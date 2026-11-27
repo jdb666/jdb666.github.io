@@ -43,9 +43,8 @@ SEED = 20261127
 FONT_MATH = "/usr/share/texmf/fonts/opentype/public/lm-math/latinmodern-math.otf"
 FONT_CJK = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"
 FONT_CJK_SC = 2  # index of "Noto Serif CJK SC" in the collection
-FONT_QUOTE = "/usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf"
 
-ORDER = ["gauss", "math", "sail", "bike", "tao", "ideas"]
+ORDER = ["gauss", "math", "sail", "bike", "tao", "thoughts"]
 STATIC = ["integral"]  # shapes shown at rest only: no transport plans
 
 # W_2^2 as the value of the Kantorovich problem for the quadratic cost.
@@ -265,6 +264,23 @@ def bike_weights():
     return s.array()
 
 
+def spiral_weights(k=0.16, turns=3.0, w_out=0.045, w_in=0.007, box=0.84):
+    """Logarithmic spiral r = r0 exp(k theta), the spira mirabilis, its stroke thinning
+    toward the pole; scaled and centred so that its outline fills `box` of the square."""
+    th = np.linspace(-turns * 2 * np.pi, 0.0, 8000)
+    r = np.exp(k * th)
+    w = w_in + (w_out - w_in) * (r - r.min()) / (r.max() - r.min())   # in units of the outer radius
+    x, y = r * np.cos(th), -r * np.sin(th)
+    x0, x1 = (x - w / 2).min(), (x + w / 2).max()
+    y0, y1 = (y - w / 2).min(), (y + w / 2).max()
+    s = box / max(x1 - x0, y1 - y0)
+    cx, cy = 0.5 - s * (x0 + x1) / 2, 0.5 - s * (y0 + y1) / 2
+    sk = Sketch()
+    for xi, yi, wi in zip(x, y, w):
+        sk.disc((cx + s * xi, cy + s * yi), s * wi / 2)
+    return sk.array()
+
+
 def shape_weights():
     return {
         "gauss": None,
@@ -272,7 +288,7 @@ def shape_weights():
         "sail": sail_weights(),
         "bike": bike_weights(),
         "tao": glyph_weights("道", FONT_CJK, index=FONT_CJK_SC, height=0.78),
-        "ideas": glyph_weights("“", FONT_QUOTE, height=0.62, width=0.84),
+        "thoughts": spiral_weights(),
         "integral": glyph_weights("∫", FONT_MATH, height=0.86, bolden=round(0.006 * R)),
     }
 

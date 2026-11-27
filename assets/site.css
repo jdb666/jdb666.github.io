@@ -160,11 +160,13 @@ main {
 
 .sections {
   display: flex;
-  gap: 1.25em;
+  flex-wrap: wrap;
+  gap: 0.25em 1.25em;
 }
 
 .sections a {
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .sections a:hover,
@@ -224,6 +226,28 @@ main {
   align-items: baseline;
   color: var(--ink);
   text-decoration: none;
+}
+
+/* A name too long for the word column takes the whole row, its gloss underneath. */
+.ways li.is-long {
+  display: block; /* out of the subgrid, and with no intrinsic width of its own, */
+  contain: inline-size; /* so that it cannot widen the word column */
+  height: auto;
+  margin-top: calc(var(--word) * 0.12);
+}
+
+.ways li.is-long .way {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ways li.is-long .word {
+  line-height: 0.98;
+}
+
+.ways li.is-long .gloss {
+  margin-top: 0.45rem;
 }
 
 @supports not (grid-template-columns: subgrid) {
@@ -319,7 +343,9 @@ main {
   }
 }
 
-@media (max-width: 52rem) {
+/* The home page stacks earlier than the menu + viewer pages: below this width the gloss
+   column gets too narrow beside the cloud. */
+@media (max-width: 68rem) {
   .home {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -485,6 +511,15 @@ main {
   margin: 0.25em 0 0.4em;
   font-size: 1rem;
   line-height: 1.4;
+  color: var(--quiet);
+}
+
+.menu-note {
+  max-width: 24em;
+  margin: 1.5rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-style: italic;
   color: var(--quiet);
 }
 
@@ -744,4 +779,95 @@ main {
 .is-framed .photos-lead {
   font-size: 1.0625rem;
   margin-bottom: 1.25rem;
+}
+
+/* ------------------------------------------------------------------ text sections (tao, bike, deep thoughts) */
+
+.section h2 {
+  margin: 2.25rem 0 0.6rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.links-note {
+  margin-left: 0.35em;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--quiet);
+}
+
+.howto {
+  max-width: 34em;
+  margin: 0 0 1.25em;
+}
+
+.howto dt {
+  margin-top: 0.8em;
+  font-weight: 600;
+}
+
+.howto dd {
+  margin: 0.1em 0 0;
+}
+
+code,
+pre.file {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+code {
+  font-size: 0.86em;
+}
+
+pre.file {
+  box-sizing: border-box;
+  max-width: 48rem;
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  border-radius: 3px;
+}
+
+pre.file code {
+  font-size: inherit;
+}
+
+/* deep thoughts: one entry per quotation, ruled like the old page */
+.thoughts {
+  list-style: none;
+  max-width: 40rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.thought {
+  padding: 1.35rem 0 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+}
+
+.thought blockquote {
+  margin: 0;
+  font-size: 1.3125rem;
+  line-height: 1.5;
+}
+
+.section .thought blockquote p,
+.section .thought p {
+  max-width: none;
+  margin: 0;
+}
+
+.thought-ref {
+  font-size: 1.1875rem;
+}
+
+.section .thought .thought-source {
+  margin-top: 0.55rem;
+  font-size: 1rem;
+  color: var(--quiet);
 }
