@@ -10,6 +10,12 @@ this is an assignment problem (scipy.optimize.linear_sum_assignment). In the bro
 each point moves along a straight line to its image: this is the displacement
 interpolation, i.e. the W2 geodesic between the two empirical measures.
 
+The "math" shape is the variational formulation of quadratic optimal transport,
+typeset with XeLaTeX (unicode-math, Latin Modern Math) and rasterised with pdftoppm:
+both are needed to regenerate the data, not to serve the site. The integral sign is
+kept as a static shape, "integral", for the small mark of the math page, where the
+formula would be too small to read.
+
 Usage:
     python3 tools/make_cloud.py                 # writes assets/cloud-data.js
     python3 tools/make_cloud.py --preview DIR   # also writes PNG previews to DIR
@@ -18,6 +24,8 @@ Usage:
 import argparse
 import base64
 import json
+import subprocess
+import tempfile
 import time
 from pathlib import Path
 
@@ -38,6 +46,16 @@ FONT_CJK_SC = 2  # index of "Noto Serif CJK SC" in the collection
 FONT_QUOTE = "/usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf"
 
 ORDER = ["gauss", "math", "sail", "bike", "tao", "ideas"]
+STATIC = ["integral"]  # shapes shown at rest only: no transport plans
+
+# W_2^2 as the value of the Kantorovich problem for the quadratic cost.
+FORMULA = r"\begin{gathered} W_2^2(\mu,\nu) = \\ \min_{\pi\in\Pi(\mu,\nu)} \int |x-y|^2\, d\pi \end{gathered}"
+TEX_TEMPLATE = r"""\documentclass[border=1pt]{standalone}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\begin{document}$%s$\end{document}
+"""
 
 rng = np.random.default_rng(SEED)
 
@@ -94,6 +112,29 @@ def glyph_weights(char, font_path, index=0, height=0.8, center=(0.5, 0.5), bolde
     crop = crop.resize((max(1, round(w * s)), max(1, round(h * s))), Image.LANCZOS)
     out = Image.new("L", (R, R), 0)
     out.paste(crop, (round(center[0] * R - crop.size[0] / 2), round(center[1] * R - crop.size[1] / 2)))
+    a = np.asarray(out, dtype=np.float64) / 255.0
+    if bolden:
+        a = np.maximum(a, binary_dilation(a > 0.5, iterations=bolden).astype(float))
+    return a
+
+
+def formula_weights(tex=FORMULA, width=0.92, height=0.86, bolden=2, dpi=1600):
+    """Typeset a formula with XeLaTeX and fit it, centred, in the unit square."""
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "f.tex").write_text(TEX_TEMPLATE % tex)
+        subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", "f.tex"],
+                       cwd=d, check=True, capture_output=True)
+        subprocess.run(["pdftoppm", "-r", str(dpi), "-gray", "-png", "-singlefile", "f.pdf", "f"],
+                       cwd=d, check=True)
+        a = 1 - np.asarray(Image.open(Path(d) / "f.png").convert("L"), dtype=np.float64) / 255
+    ys, xs = np.nonzero(a > 0.05)
+    a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    h, w = a.shape
+    s = min(width * R / w, height * R / h)
+    img = Image.fromarray(np.round(a * 255).astype(np.uint8))
+    img = img.resize((max(1, round(w * s)), max(1, round(h * s))), Image.LANCZOS)
+    out = Image.new("L", (R, R), 0)
+    out.paste(img, ((R - img.size[0]) // 2, (R - img.size[1]) // 2))
     a = np.asarray(out, dtype=np.float64) / 255.0
     if bolden:
         a = np.maximum(a, binary_dilation(a > 0.5, iterations=bolden).astype(float))
@@ -227,11 +268,12 @@ def bike_weights():
 def shape_weights():
     return {
         "gauss": None,
-        "math": glyph_weights("∫", FONT_MATH, height=0.86, bolden=round(0.006 * R)),
+        "math": formula_weights(),
         "sail": sail_weights(),
         "bike": bike_weights(),
         "tao": glyph_weights("道", FONT_CJK, index=FONT_CJK_SC, height=0.78),
         "ideas": glyph_weights("“", FONT_QUOTE, height=0.62, width=0.84),
+        "integral": glyph_weights("∫", FONT_MATH, height=0.86, bolden=round(0.006 * R)),
     }
 
 
@@ -285,7 +327,7 @@ def main():
     t0 = time.time()
     weights = shape_weights()
     shapes = {}
-    for name in ORDER:
+    for name in ORDER + STATIC:
         area = (weights[name] > 0.5).mean() if weights[name] is not None else float("nan")
         if name == "gauss":
             shapes[name] = gaussian_stipple()
@@ -320,8 +362,8 @@ def main():
 
     if args.preview:
         args.preview.mkdir(parents=True, exist_ok=True)
-        tiles = [render(shapes[k]) for k in ORDER]
-        for k, im in zip(ORDER, tiles):
+        tiles = [render(shapes[k]) for k in ORDER + STATIC]
+        for k, im in zip(ORDER + STATIC, tiles):
             im.save(args.preview / f"{k}.png")
         sheet = Image.new("RGB", (460 * len(tiles), 460), (255, 255, 255))
         for i, im in enumerate(tiles):
@@ -329,7 +371,7 @@ def main():
         sheet.save(args.preview / "sheet.png")
         # midpoints of a few geodesics
         mids = []
-        for a, b in [("gauss", "tao"), ("sail", "bike"), ("math", "sail")]:
+        for a, b in [("gauss", "math"), ("math", "sail"), ("sail", "bike")]:
             perm = np.frombuffer(base64.b64decode(perms[f"{a}>{b}"]), dtype="<u2")
             for t in (0.33, 0.66):
                 mids.append(render((1 - t) * shapes[a] + t * shapes[b][perm]))
