@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur vélo à mât-aile</title>
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  /* Plan : réglages à gauche, résultat chiffré et vue de dessus à droite, puis choix du moteur et courbes en pleine largeur ; une colonne au téléphone. */
+  --bg:#F2F4F6;
+  --surface:#FFFFFF;
+  --ink:#13202A;
+  --muted:#586874;
+  --line:#D5DCE2;
+  --wind:#0B7480;
+  --accent:#C94A17;
+  --good:#2D7A4C;
+  --warn:#9A5F0C;
+  --bad:#B0372B;
+  --soft:#E7ECF0;
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D141A;--surface:#15202A;--ink:#E3EBF0;--muted:#93A3AF;--line:#283742;--wind:#3FB3BE;--accent:#F07848;--good:#5DBE85;--warn:#E2A548;--bad:#EF7568;--soft:#1C2933;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D141A;--surface:#15202A;--ink:#E3EBF0;--muted:#93A3AF;--line:#283742;--wind:#3FB3BE;--accent:#F07848;--good:#5DBE85;--warn:#E2A548;--bad:#EF7568;--soft:#1C2933;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-body);-webkit-text-size-adjust:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 20px 48px;display:grid;gap:22px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+h1{font-weight:600;font-size:30px;line-height:1.12;letter-spacing:.1px}
+.lead{margin:8px 0 0;color:var(--muted);max-width:68ch}
+.kicker{font:600 12.5px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap>*,.top>*,.result>*,.charts>*,.notes>*{min-width:0}
+.top{display:grid;grid-template-columns:minmax(270px,320px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.top{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:18px}
+.field{display:grid;gap:6px}
+.field .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.field label,.lbl{font-weight:500}
+.val{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.hint{font-size:12.5px;color:var(--muted)}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--wind);margin:2px 0}
+input:focus-visible,button:focus-visible{outline:2px solid var(--wind);outline-offset:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:500 14px/1.25 var(--font-body);color:var(--ink);background:var(--surface);border:0;padding:8px 10px;cursor:pointer;text-align:left;display:grid;gap:1px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button small{font-size:12px;color:var(--muted);font-weight:400}
+.seg button[aria-checked="true"]{background:var(--soft);box-shadow:inset 0 -3px 0 var(--wind)}
+.result{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:1020px){.result{grid-template-columns:1fr}}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:1fr 1fr}
+.cell{padding:14px 16px;display:grid;gap:2px;align-content:start;min-width:0}
+.cell+.cell{border-left:1px solid var(--line)}
+.cell.speed{grid-column:1/-1;border-bottom:1px solid var(--line);grid-template-columns:auto 1fr;column-gap:18px;align-items:end}
+.cell.speed .n{font-size:52px;line-height:1}
+.cell.speed .meta{display:grid;gap:2px;padding-bottom:6px}
+.cell:nth-child(2),.cell:nth-child(4){border-left:0}
+.cell:nth-child(n+4){border-top:1px solid var(--line)}
+.k{font-size:12.5px;color:var(--muted)}
+.n{font:600 26px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.n small{font-size:.55em;font-weight:500;margin-left:3px;color:var(--muted)}
+.s{font-size:12.5px;color:var(--muted)}
+.pill{display:inline-block;font:600 12px/1 var(--font-body);padding:4px 8px;border-radius:99px;background:var(--soft);color:var(--ink);justify-self:start}
+.pill.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.pill.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.pill.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.scheme{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 8px 10px}
+.scheme svg{display:block;width:100%;height:auto}
+.cap{font-size:12px;color:var(--muted);margin:4px 6px 0}
+section>h2{font-weight:600;font-size:20px;margin-bottom:4px}
+.sub{color:var(--muted);margin:0 0 10px;max-width:72ch}
+.tscroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:600 12.5px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);background:var(--soft)}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.opt{cursor:pointer}
+tr.opt:hover td{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+tr.opt.on td{background:var(--soft)}
+tr.opt.on td:first-child{box-shadow:inset 4px 0 0 var(--wind)}
+.optname{display:flex;gap:10px;align-items:flex-start}
+.optname input[type=radio]{margin:3px 0 0;accent-color:var(--wind)}
+.optname b{font-weight:600}
+.optname .s{display:block}
+.vc{display:grid;grid-template-columns:minmax(120px,1fr) auto;gap:8px;align-items:center;margin-top:6px;max-width:330px}
+.flag{color:var(--bad);font-size:12.5px;display:block}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:860px){.charts{grid-template-columns:1fr}}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 14px 8px}
+figcaption{font:600 16px/1.25 var(--font-display);margin-bottom:2px}
+figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--muted);margin-top:2px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin:6px 0 4px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:6px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:860px){.notes{grid-template-columns:1fr}}
+.notes ul{margin:6px 0 0;padding-left:18px;display:grid;gap:6px;max-width:68ch}
+.notes h2{font-size:17px}
+/* SVG */
+.g-grid{stroke:var(--line);stroke-width:1}
+.g-zero{stroke:var(--muted);stroke-width:1}
+.g-tick{fill:var(--muted);font:11.5px var(--font-body);font-variant-numeric:tabular-nums}
+.g-title{fill:var(--muted);font:12px var(--font-body)}
+.c-mod{fill:none;stroke:var(--wind);stroke-width:2.6;stroke-linejoin:round}
+.c-nu{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 4}
+.c-ped{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 3}
+.c-F{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round}
+.c-area{fill:color-mix(in srgb,var(--accent) 10%,transparent);stroke:none}
+.m-dot{fill:var(--ink);stroke:var(--surface);stroke-width:2}
+.m-small{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.m-lab{fill:var(--ink);font:600 12px var(--font-body);font-variant-numeric:tabular-nums}
+.m-lab2{fill:var(--muted);font:12px var(--font-body);font-variant-numeric:tabular-nums}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.gap-good{stroke:var(--good);stroke-width:3}
+.gap-warn{stroke:var(--warn);stroke-width:3}
+.t-good{fill:var(--good)} .t-warn{fill:var(--warn)}
+.s-bike{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.s-wheel{fill:var(--soft);stroke:var(--ink);stroke-width:1.6}
+.s-rider{fill:var(--soft);stroke:var(--muted);stroke-width:1.2}
+.s-arm{stroke:var(--muted);stroke-width:3;stroke-linecap:round}
+.s-wing{fill:color-mix(in srgb,var(--wind) 70%,var(--surface));stroke:var(--wind);stroke-width:1.2}
+.s-wind{stroke:var(--wind);fill:var(--wind)}
+.s-true{stroke:var(--muted);fill:var(--muted)}
+.s-thrust{stroke:var(--accent);fill:var(--accent)}
+.s-lat{stroke:var(--muted);fill:var(--muted)}
+.s-tot{stroke:var(--ink);fill:var(--ink)}
+.s-txt{fill:var(--ink);font:12px var(--font-body)}
+.s-txt2{fill:var(--muted);font:11.5px var(--font-body)}
+.s-wtxt{fill:var(--wind);font:600 12px var(--font-body)}
+.s-atxt{fill:var(--accent);font:600 12px var(--font-body)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="kicker">Vélo prao · module latéral à mât-aile</div>
+    <h1>Calculateur vélo à mât-aile</h1>
+    <p class="lead">Ici, la vitesse n'est pas un réglage : elle sort de l'équilibre entre ce que tu fournis (pédales et moteur de la roue d'ama), la poussée de l'aile réglée au mieux et la résistance du vélo. Choisis le vent et ta puissance, puis un réglage du moteur.</p>
+  </header>
+
+  <div class="top">
+    <section class="panel" aria-labelledby="h-reg">
+      <h2 id="h-reg" class="kicker">Réglages</h2>
+      <div class="field">
+        <div class="row"><label for="vt">Vent réel à hauteur d'aile</label><output class="val" id="vtO" for="vt">15 km/h</output></div>
+        <input type="range" id="vt" min="0" max="40" step="1" value="15">
+        <div class="hint" id="vt10">≈ 21 km/h annoncés par la météo (10 m, terrain dégagé)</div>
+      </div>
+      <div class="field">
+        <div class="row"><label for="ga">Direction du vent par rapport à la route</label><output class="val" id="gaO" for="ga">90°</output></div>
+        <input type="range" id="ga" min="0" max="180" step="5" value="90">
+        <div class="scale"><span>0° de face</span><span>90° de travers</span><span>180° arrière</span></div>
+      </div>
+      <div class="field">
+        <span class="lbl" id="side-l">Côté d'où vient le vent</span>
+        <div class="seg" role="radiogroup" aria-labelledby="side-l">
+          <button type="button" id="sideL" role="radio" aria-checked="true">De gauche<small>module sous le vent</small></button>
+          <button type="button" id="sideR" role="radio" aria-checked="false">De droite<small>module au vent</small></button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="row"><label for="pp">Puissance aux pédales</label><output class="val" id="ppO" for="pp">100 W</output></div>
+        <input type="range" id="pp" min="0" max="300" step="10" value="100">
+        <div class="hint">100 W : balade soutenue. 200 W : rythme sportif.</div>
+      </div>
+    </section>
+
+    <section class="result" aria-labelledby="h-res">
+      <h2 id="h-res" class="sr">Résultat au réglage choisi</h2>
+      <div class="readout">
+        <div class="cell speed">
+          <div><div class="k">Vitesse du vélo</div><div class="n" id="rV">–</div></div>
+          <div class="meta"><span class="pill" id="rMode">–</span><span class="s" id="rV2"></span></div>
+        </div>
+        <div class="cell"><div class="k">Vent apparent</div><div class="n" id="rVa">–</div><div class="s" id="rVa2"></div></div>
+        <div class="cell"><div class="k">Poussée de l'aile</div><div class="n" id="rF">–</div><div class="s" id="rF2"></div></div>
+        <div class="cell"><div class="k">Moteur de la roue d'ama</div><div class="n" id="rM">–</div><div class="s" id="rM2"></div></div>
+        <div class="cell"><div class="k">Sans module, mêmes pédales</div><div class="n" id="rN">–</div><div class="s" id="rN2"></div></div>
+      </div>
+      <div class="scheme">
+        <svg id="scheme" viewBox="0 0 300 300" role="img" aria-label="Vue de dessus du vélo, du module et de l'aile au réglage choisi"></svg>
+        <p class="cap">Vue de dessus au réglage choisi, vélo vers le haut, aile tournée comme elle le serait vraiment. Triangle : vent réel (gris) + vent dû à ta vitesse (tirets) = vent apparent (bleu).</p>
+      </div>
+    </section>
+  </div>
+
+  <section aria-labelledby="h-mot">
+    <h2 id="h-mot">Réglage du moteur</h2>
+    <p class="sub">Chaque ligne est calculée pour le vent et les pédales ci-dessus. Clique une ligne pour l'afficher. Le moteur change ta vitesse, donc le vent apparent, donc la poussée.</p>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Réglage</th><th class="num">Vitesse</th><th class="num">Vent apparent</th><th class="num">Poussée</th><th class="num">Moteur</th><th class="num">Batterie</th></tr></thead>
+        <tbody>
+          <tr class="opt" data-mode="off"><td><label class="optname"><input type="radio" name="mode" value="off" checked><span><b>Moteur coupé</b><span class="s">Tu pédales seul, l'aile aide.</span></span></label></td><td class="num" id="t-off-v"></td><td class="num" id="t-off-a"></td><td class="num" id="t-off-f"></td><td class="num" id="t-off-m"></td><td class="num" id="t-off-b"></td></tr>
+          <tr class="opt" data-mode="set"><td><label class="optname"><input type="radio" name="mode" value="set"><span><b>Vitesse choisie</b><span class="s">Le moteur aide ou freine pour tenir cette vitesse.</span></span></label>
+            <div class="vc"><input type="range" id="vs" min="2" max="50" step="0.5" value="25" aria-label="Vitesse choisie"><output class="val" id="vsO" for="vs">25 km/h</output></div><span class="flag" id="t-set-x"></span></td>
+            <td class="num" id="t-set-v"></td><td class="num" id="t-set-a"></td><td class="num" id="t-set-f"></td><td class="num" id="t-set-m"></td><td class="num" id="t-set-b"></td></tr>
+          <tr class="opt" data-mode="reg"><td><label class="optname"><input type="radio" name="mode" value="reg"><span><b>Recharge maxi</b><span class="s">La vitesse où le vent laisse le plus de surplus à récupérer.</span></span></label><span class="s" id="t-reg-i"></span><span class="flag" id="t-reg-x"></span></td><td class="num" id="t-reg-v"></td><td class="num" id="t-reg-a"></td><td class="num" id="t-reg-f"></td><td class="num" id="t-reg-m"></td><td class="num" id="t-reg-b"></td></tr>
+          <tr class="opt" data-mode="thr"><td><label class="optname"><input type="radio" name="mode" value="thr"><span><b>Poussée maxi</b><span class="s">Tu accélères (pédales et moteur) tant que la poussée monte.</span></span></label><span class="s" id="t-thr-i"></span><span class="flag" id="t-thr-x"></span></td><td class="num" id="t-thr-v"></td><td class="num" id="t-thr-a"></td><td class="num" id="t-thr-f"></td><td class="num" id="t-thr-m"></td><td class="num" id="t-thr-b"></td></tr>
+          <tr class="opt" data-mode="max"><td><label class="optname"><input type="radio" name="mode" value="max"><span><b>Vitesse maxi</b><span class="s">Moteur à fond (350 W, limité par l'adhérence de l'ama).</span></span></label><span class="flag" id="t-max-x"></span></td><td class="num" id="t-max-v"></td><td class="num" id="t-max-a"></td><td class="num" id="t-max-f"></td><td class="num" id="t-max-m"></td><td class="num" id="t-max-b"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="charts" aria-label="Courbes selon la vitesse du vélo">
+    <figure>
+      <figcaption>Puissance à fournir selon la vitesse<span>Avec l'aile réglée au mieux à chaque vitesse. Là où la courbe croise ta ligne de pédales, c'est ta vitesse moteur coupé.</span></figcaption>
+      <div class="legend"><span><i style="border-color:var(--wind)"></i>avec module</span><span><i style="border-color:var(--muted);border-top-style:dashed"></i>vélo sans module</span><span><i style="border-color:var(--ink);border-top-style:dotted"></i>tes pédales</span></div>
+      <div class="chart" id="chP"></div>
+    </figure>
+    <figure>
+      <figcaption>Poussée de l'aile selon la vitesse<span>Ce que l'aile pousse vers l'avant quand tu roules à cette vitesse, quelle que soit la façon dont tu la tiens.</span></figcaption>
+      <div class="legend"><span><i style="border-color:var(--accent)"></i>poussée de l'aile</span><span>limite d'effort latéral : 156 N module sous le vent, 84 N au vent</span></div>
+      <div class="chart" id="chF"></div>
+    </figure>
+  </section>
+
+  <section class="notes" aria-label="Lecture et hypothèses">
+    <div>
+      <h2>Comment lire</h2>
+      <ul>
+        <li>Au-dessus de ta ligne de pédales, le moteur complète. En dessous, il freine et recharge la batterie. Le creux de la courbe bleue est la vitesse de recharge maxi.</li>
+        <li>Vent de travers : accélérer ne coûte presque rien, car le vent apparent qui monte paie la traînée en plus. La courbe bleue reste plate pendant que la grise grimpe.</li>
+        <li>Vent arrière : rouler plus vite que le vent fait passer le vent apparent sur l'avant. L'aile se met alors en drapeau et le module ne fait que peser.</li>
+        <li>La poussée maxi n'est pas le meilleur réglage : ce qui compte, c'est la puissance que tu dois fournir à la vitesse que tu veux.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Hypothèses du modèle</h2>
+      <ul>
+        <li>Mât-aile 0,55 × 2,6 m (1,43 m², allongement 4,7), CL maxi 1,1, CD ≈ 1,2 en travers, incidence optimale à chaque vitesse.</li>
+        <li>Effort latéral limité à 156 N module sous le vent, 84 N au vent (sans lest).</li>
+        <li>Vélo, cycliste et module : 109,5 kg, Crr 0,0055, SCx 0,545 m². Vélo seul : 93 kg, Crr 0,005, SCx 0,50 m².</li>
+        <li>Moteur réversible dans la roue d'ama : 350 W, adhérence ≈ 90 N, rendement 80 % en assistance, 70 % en recharge.</li>
+        <li>Vent régulier à hauteur d'aile, route plate, ni rafales ni abri : les chiffres sont optimistes.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script id="model">
+/* Modèle physique : fonctions pures, sans DOM. */
+var MODEL=(function(){
+  var RHO=1.225,G=9.81,S=1.43,AR=4.73,CD0=0.022,EO=0.85,CLM=1.1;
+  var aL=2*Math.PI*AR/(2+Math.sqrt(AR*AR+4)),kI=1/(Math.PI*EO*AR);
+  var MOD={m:109.5,crr:0.0055,cda:0.545},NU={m:93,crr:0.005,cda:0.50};
+  var LIM_LEE=156,LIM_WW=84;
+  var MOT={pmax:350,fmax:90,etaA:0.8,etaR:0.7};
+  var KH=Math.log(1.9/0.03)/Math.log(10/0.03);
+  function polar(a){var sg=a<0?-1:1,x=Math.abs(a),CL=aL*x,CD,stall=false;
+    if(CL<=CLM){CD=CD0+kI*CL*CL;}else{stall=true;var CN=1.2*Math.sin(x);CL=CN*Math.cos(x);CD=CD0+CN*Math.sin(x);}
+    return {CL:sg*CL,CD:CD,stall:stall};}
+  var ALS=[],POL=[];for(var d=-90;d<=90.0001;d+=0.5){ALS.push(d*Math.PI/180);}POL=ALS.map(polar);
+  /* W = {Vt (m/s), gam (rad, 0 = vent de face), side (+1 vent de gauche : module sous le vent, -1 vent de droite)} ; v en m/s */
+  function point(W,v){
+    var wx=W.side*W.Vt*Math.sin(W.gam),head=W.Vt*Math.cos(W.gam)+v,wy=-head,Va=Math.hypot(wx,wy);
+    var phw=Va>1e-6?Math.atan2(wy,wx):-Math.PI/2,q=0.5*RHO*Va*Va*S,sp=Math.sin(phw),cp=Math.cos(phw),b=null,ib=0;
+    function ev(a,p){p=p||polar(a);var L=q*p.CL,D=q*p.CD,fx=-L*sp+D*cp,fy=L*cp+D*sp;return {a:a,fy:fy,fx:fx,L:L,D:D,CL:p.CL,CD:p.CD,stall:p.stall,ok:Math.abs(fx)<=(fx>=0?LIM_LEE:LIM_WW)};}
+    for(var i=0;i<ALS.length;i++){var e=ev(ALS[i],POL[i]);if(!e.ok)continue;
+      if(!b||e.fy>b.fy+1e-9||(Math.abs(e.fy-b.fy)<=1e-9&&Math.abs(e.a)<Math.abs(b.a))){b=e;ib=i;}}
+    if(q>1e-6){var lo=ALS[Math.max(0,ib-1)],hi=ALS[Math.min(ALS.length-1,ib+1)],n=24,stp=(hi-lo)/n,j,k;
+      for(j=0;j<=n;j++){var e2=ev(lo+stp*j);if(e2.ok&&e2.fy>b.fy+1e-9)b=e2;}
+      [b.a+stp,b.a-stp].forEach(function(a2){var e3=ev(a2);if(!e3.ok&&e3.fy>b.fy){var A=b.a,B=a2;for(k=0;k<16;k++){var mid=(A+B)/2;if(ev(mid).ok)A=mid;else B=mid;}var eA=ev(A);if(eA.ok&&eA.fy>b.fy)b=eA;}});}
+    var Rm=MOD.crr*MOD.m*G+0.5*RHO*MOD.cda*Va*head,Rn=NU.crr*NU.m*G+0.5*RHO*NU.cda*Va*head;
+    return {v:v,Va:Va,phw:phw,beta:Math.atan2(W.Vt*Math.sin(W.gam),head),wx:wx,wy:wy,w:b,F:b.fy,Rm:Rm,Rn:Rn,Pm:(Rm-b.fy)*v,Pn:Rn*v,lim:b.fx>=0?LIM_LEE:LIM_WW};}
+  function motorLim(v){return Math.min(MOT.pmax,MOT.fmax*v);}
+  var DV=0.25/3.6,NG=240; /* grille 0 → 60 km/h */
+  function analyse(W,Pped){
+    var grid=[],i;for(i=0;i<=NG;i++)grid.push(point(W,i*DV));
+    function cross(key,tg){for(var j=1;j<grid.length;j++){if(grid[j][key]-tg(grid[j].v)>=0){var lo=grid[j-1].v,hi=grid[j].v;
+          for(var k=0;k<22;k++){var m=(lo+hi)/2,pm=point(W,m);if(pm[key]-tg(m)>=0)hi=m;else lo=m;}return (lo+hi)/2;}}return null;}
+    var vOff=cross('Pm',function(){return Pped;});
+    var vNu=cross('Pn',function(){return Pped;});
+    var vMax=cross('Pm',function(v){return Pped+motorLim(v);});
+    var iR=-1,iF=-1;
+    for(i=1;i<grid.length;i++){var g=grid[i],pmot=g.Pm-Pped,lim=motorLim(g.v);
+      if(g.v>50/3.6+1e-9)break;
+      if(-g.Pm>=2&&pmot>=-lim&&(iR<0||-g.Pm>-grid[iR].Pm))iR=i;
+      if(vOff!=null&&g.v>=vOff-1e-9&&pmot<=lim&&(iF<0||g.F>grid[iF].F+1e-9))iF=i;}
+    var vThr=null;
+    if(vOff!=null){var pOff=point(W,vOff);vThr=(iF>0&&grid[iF].F>pOff.F+0.05)?grid[iF].v:vOff;if(Math.max(pOff.F,iF>0?grid[iF].F:-1e9)<0.5)vThr=null;}
+    return {grid:grid,vOff:vOff,vNu:vNu,vMax:vMax,vReg:iR>0?grid[iR].v:null,vThr:vThr,surplus:iR>0?-grid[iR].Pm:0};}
+  function motor(W,Pped,v){var p=point(W,v),pm=p.Pm-Pped,lim=motorLim(v),bat=pm>0?-pm/MOT.etaA:-pm*MOT.etaR;
+    return {p:p,pm:pm,bat:bat,force:v>0?pm/v:0,over:Math.abs(pm)>lim+1e-6,overP:Math.abs(pm)>MOT.pmax+1e-6};}
+  return {point:point,analyse:analyse,motor:motor,KH:KH,MOT:MOT,LIM_LEE:LIM_LEE,LIM_WW:LIM_WW};
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  var st={vt:15,ga:90,side:1,pp:100,mode:'off',vs:25};
+  var nf1=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  var nf0=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
+  function r0(x){var v=Math.round(x);return v===0?0:v;}
+  function kmh(v){return nf1.format(v*3.6);}
+  function sgnW(x){var v=r0(x);return (v>0?'+':v<0?'−':'')+nf0.format(Math.abs(v))+' W';}
+  function deg(a){return nf0.format(r0(a*180/Math.PI))+'°';}
+  var NBSP=' ';
+  var LAB={off:'Moteur coupé',set:'Vitesse choisie',reg:'Recharge maxi',thr:'Poussée maxi',max:'Vitesse maxi'};
+  var res=null;
+
+  function W(){return {Vt:st.vt/3.6,gam:st.ga*Math.PI/180,side:st.side};}
+  function vOf(mode,A){return mode==='off'?A.vOff:mode==='set'?st.vs/3.6:mode==='reg'?A.vReg:mode==='thr'?A.vThr:A.vMax;}
+
+  function compute(){
+    var w=W(),A=MODEL.analyse(w,st.pp),rows={};
+    ['off','set','reg','thr','max'].forEach(function(m){var v=vOf(m,A);rows[m]=v==null?null:MODEL.motor(w,st.pp,v);});
+    res={w:w,A:A,rows:rows};
+  }
+
+  function motorText(o){
+    if(Math.abs(o.pm)<0.5)return {n:'0 W',s:'coupé',cls:''};
+    if(o.pm>0)return {n:'+'+nf0.format(r0(o.pm))+' W',s:'assistance · batterie −'+nf0.format(r0(-o.bat))+' W',cls:'warn'};
+    return {n:'−'+nf0.format(r0(-o.pm))+' W',s:'recharge · batterie +'+nf0.format(r0(o.bat))+' W',cls:'good'};
+  }
+
+  function fillTable(){
+    ['off','set','reg','thr','max'].forEach(function(m){
+      var o=res.rows[m],x=$('t-'+m+'-x');
+      if(!o){['v','a','f','m','b'].forEach(function(c){$('t-'+m+'-'+c).textContent='–';});
+        if(x)x.textContent=m==='reg'?'Le vent ne laisse aucun surplus : rien à recharger.':m==='thr'?'L\'aile ne pousse pas à ces vitesses.':m==='off'?'':'Hors de portée du moteur.';
+        if(m==='reg')$('t-reg-i').textContent='';if(m==='thr')$('t-thr-i').textContent='';
+        if(m==='off'&&res.A.vOff==null)$('t-off-v').textContent='> 60 km/h';return;}
+      $('t-'+m+'-v').textContent=kmh(o.p.v)+NBSP+'km/h';
+      $('t-'+m+'-a').textContent=nf0.format(r0(o.p.Va*3.6))+NBSP+'km/h';
+      $('t-'+m+'-f').textContent=nf0.format(r0(o.p.F))+NBSP+'N';
+      $('t-'+m+'-m').textContent=Math.abs(o.pm)<0.5?'0 W':sgnW(o.pm);
+      $('t-'+m+'-b').textContent=Math.abs(o.bat)<0.5?'0 W':sgnW(o.bat);
+      if(x){x.textContent=o.over?(o.overP?'Au-delà des 350 W du moteur.':'Au-delà de l\'adhérence de la roue d\'ama (≈ 90 N).'):'';}
+      if(m==='reg')$('t-reg-i').textContent='Surplus du vent : '+nf0.format(r0(res.A.surplus))+' W'+(st.pp>0?', le reste vient de tes pédales.':'.');
+      if(m==='thr')$('t-thr-i').textContent=res.A.vOff!=null&&Math.abs(o.p.v-res.A.vOff)<0.1/3.6?'Accélérer ne fait pas monter la poussée : même point que moteur coupé.':'';
+    });
+    document.querySelectorAll('tr.opt').forEach(function(tr){var on=tr.dataset.mode===st.mode;tr.classList.toggle('on',on);tr.querySelector('input').checked=on;});
+  }
+
+  function fillReadout(){
+    var o=res.rows[st.mode],A=res.A;
+    $('rMode').textContent=LAB[st.mode];
+    if(!o){['rV','rVa','rF','rM'].forEach(function(id){$(id).textContent='–';});
+      $('rV2').textContent=st.mode==='reg'?'Pas de surplus de vent dans ces conditions.':st.mode==='thr'?'L\'aile ne pousse pas à ces vitesses.':'Ce réglage n\'existe pas dans ces conditions.';
+      $('rVa2').textContent='';$('rF2').textContent='';$('rM2').textContent='';drawScheme(null);fillNu(null);return;}
+    var p=o.p,wb=p.w;
+    $('rV').innerHTML=kmh(p.v)+'<small>km/h</small>';
+    $('rV2').textContent='avec '+st.pp+' W aux pédales'+(Math.abs(o.pm)<0.5?'':o.pm>0?' et '+nf0.format(r0(o.pm))+' W de moteur':', moteur en recharge ('+nf0.format(r0(-o.pm))+' W)');
+    $('rVa').innerHTML=nf0.format(r0(p.Va*3.6))+'<small>km/h</small>';
+    $('rVa2').textContent=p.Va<0.15?'aucun vent ressenti':'vient de '+deg(p.beta)+' de l\'avant';
+    $('rF').innerHTML=nf0.format(r0(p.F))+'<small>N</small>';
+    var regime=p.Va<0.15?'pas de vent apparent':wb.stall&&Math.abs(wb.a)>1.05?'aile en travers, effet parachute':Math.abs(wb.a)<0.01?'aile en drapeau':'incidence '+deg(Math.abs(wb.a));
+    $('rF2').textContent=regime+' · latéral '+nf0.format(r0(Math.abs(wb.fx)))+' / '+p.lim+' N';
+    var mt=motorText(o);$('rM').innerHTML=mt.n.replace(' W','<small>W</small>');$('rM2').textContent=mt.s+(o.over?' · hors limites':'');
+    $('rM').style.color=mt.cls==='good'?'var(--good)':mt.cls==='warn'?'var(--warn)':'';
+    fillNu(o);drawScheme(o);
+  }
+  function fillNu(o){
+    var A=res.A;
+    if(A.vNu==null){$('rN').textContent='> 60';$('rN2').textContent='';return;}
+    $('rN').innerHTML=kmh(A.vNu)+'<small>km/h</small>';
+    if(A.vOff!=null){var d=(A.vOff-A.vNu)*3.6;
+      $('rN2').textContent=Math.abs(d)<0.05?'même vitesse qu\'avec le module, moteur coupé':(d>0?'le module fait gagner ':'le module fait perdre ')+nf1.format(Math.abs(d))+' km/h, moteur coupé';}
+    else $('rN2').textContent='';
+  }
+
+  /* ---------- graphiques ---------- */
+  function niceStep(span,n){var raw=span/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return (f<1.5?1:f<3.5?2:f<7.5?5:10)*p;}
+  function chart(el,cfg){
+    var Wd=560,Ht=300,m={l:50,r:18,t:14,b:40},iw=Wd-m.l-m.r,ih=Ht-m.t-m.b;
+    var X=function(v){return m.l+(v-cfg.x0)/(cfg.x1-cfg.x0)*iw;},Y=function(y){return m.t+(cfg.y1-y)/(cfg.y1-cfg.y0)*ih;};
+    var s='<svg viewBox="0 0 '+Wd+' '+Ht+'" role="img" aria-label="'+cfg.aria+'"><defs><clipPath id="'+cfg.id+'c"><rect x="'+m.l+'" y="'+m.t+'" width="'+iw+'" height="'+ih+'"/></clipPath></defs>';
+    var ys=cfg.ystep,t;
+    for(t=Math.ceil(cfg.y0/ys)*ys;t<=cfg.y1+1e-9;t+=ys){var yy=Y(t).toFixed(1);s+='<line class="'+(Math.abs(t)<1e-9?'g-zero':'g-grid')+'" x1="'+m.l+'" x2="'+(Wd-m.r)+'" y1="'+yy+'" y2="'+yy+'"/><text class="g-tick" x="'+(m.l-7)+'" y="'+(+yy+4)+'" text-anchor="end">'+nf0.format(r0(t))+'</text>';}
+    for(t=0;t<=cfg.x1+1e-9;t+=10){var xx=X(t).toFixed(1);s+='<line class="g-grid" x1="'+xx+'" x2="'+xx+'" y1="'+m.t+'" y2="'+(Ht-m.b)+'" opacity=".55"/><text class="g-tick" x="'+xx+'" y="'+(Ht-m.b+16)+'" text-anchor="middle">'+t+'</text>';}
+    s+='<text class="g-title" x="'+(m.l+iw/2)+'" y="'+(Ht-6)+'" text-anchor="middle">vitesse du vélo (km/h)</text>';
+    s+='<text class="g-title" transform="translate(13 '+(m.t+ih/2)+') rotate(-90)" text-anchor="middle">'+cfg.ylab+'</text>';
+    s+='<g clip-path="url(#'+cfg.id+'c)">';
+    (cfg.areas||[]).forEach(function(a){var d='M'+X(a.pts[0][0]).toFixed(1)+','+Y(0).toFixed(1);a.pts.forEach(function(q){d+='L'+X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1);});d+='L'+X(a.pts[a.pts.length-1][0]).toFixed(1)+','+Y(0).toFixed(1)+'Z';s+='<path class="'+a.cls+'" d="'+d+'"/>';});
+    (cfg.hlines||[]).forEach(function(h){s+='<line class="'+h.cls+'" x1="'+m.l+'" x2="'+(Wd-m.r)+'" y1="'+Y(h.y).toFixed(1)+'" y2="'+Y(h.y).toFixed(1)+'"/>';});
+    cfg.series.forEach(function(se){var d='';se.pts.forEach(function(q,i){d+=(i?'L':'M')+X(q[0]).toFixed(1)+','+Y(Math.max(cfg.y0-1e4,Math.min(cfg.y1+1e4,q[1]))).toFixed(1);});s+='<path class="'+se.cls+'" d="'+d+'"/>';});
+    (cfg.gaps||[]).forEach(function(g){s+='<line class="'+g.cls+'" x1="'+X(g.x).toFixed(1)+'" x2="'+X(g.x).toFixed(1)+'" y1="'+Y(g.ya).toFixed(1)+'" y2="'+Y(g.yb).toFixed(1)+'"/>';});
+    s+='</g>';
+    (cfg.hlines||[]).forEach(function(h){if(h.label&&h.y>=cfg.y0&&h.y<=cfg.y1)s+='<text class="m-lab2 halo" x="'+(Wd-m.r-4)+'" y="'+(Y(h.y)-6).toFixed(1)+'" text-anchor="end">'+h.label+'</text>';});
+    (cfg.marks||[]).forEach(function(k){if(k.y<cfg.y0||k.y>cfg.y1||k.x<cfg.x0||k.x>cfg.x1)return;var cx=X(k.x),cy=Y(k.y);
+      s+='<circle class="'+(k.big?'m-dot':'m-small')+'" cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(k.big?6:4.5)+'"/>';
+      if(k.label){var right=cx>m.l+iw*0.62,tx=right?cx-10:cx+10,ty=cy+(k.dy||-10);ty=Math.max(m.t+10,Math.min(Ht-m.b-6,ty));
+        s+='<text class="'+(k.cls||'m-lab')+' halo" x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="'+(right?'end':'start')+'">'+k.label+'</text>';}});
+    el.innerHTML=s+'</svg>';
+  }
+
+  function drawCharts(){
+    var A=res.A,g=A.grid.filter(function(p){return p.v<=50/3.6+1e-9;}),o=res.rows[st.mode];
+    var pm=g.map(function(p){return [p.v*3.6,p.Pm];}),pn=g.map(function(p){return [p.v*3.6,p.Pn];});
+    var mn=Math.min.apply(null,pm.map(function(q){return q[1];}));
+    var y0=Math.max(-400,Math.min(-50,Math.floor(mn/50)*50)),y1=Math.min(900,Math.max(250,Math.ceil((st.pp+250)/50)*50));
+    var marks=[],gaps=[];
+    if(A.vOff!=null&&st.mode!=='off')marks.push({x:A.vOff*3.6,y:st.pp,label:'moteur coupé',cls:'m-lab2',dy:-10});
+    if(A.vNu!=null)marks.push({x:A.vNu*3.6,y:st.pp,label:'sans module',cls:'m-lab2',dy:18});
+    if(A.vReg!=null&&st.mode!=='reg'){var pr=MODEL.point(res.w,A.vReg);marks.push({x:A.vReg*3.6,y:pr.Pm,label:'recharge maxi',cls:'m-lab2',dy:18});}
+    if(o){var x=o.p.v*3.6;if(Math.abs(o.pm)>=0.5)gaps.push({x:x,ya:st.pp,yb:o.p.Pm,cls:o.pm>0?'gap-warn':'gap-good'});
+      var lab=Math.abs(o.pm)<0.5?LAB[st.mode]+' : '+kmh(o.p.v)+' km/h':(o.pm>0?'moteur +':'recharge ')+nf0.format(r0(Math.abs(o.pm)))+' W';
+      marks.push({x:x,y:o.p.Pm,big:true,label:lab,cls:'m-lab',dy:o.pm>0?18:-12});}
+    chart($('chP'),{id:'cp',aria:'Puissance à fournir selon la vitesse',x0:0,x1:50,y0:y0,y1:y1,ystep:niceStep(y1-y0,6),ylab:'puissance (W)',
+      series:[{pts:pn,cls:'c-nu'},{pts:pm,cls:'c-mod'}],hlines:[{y:st.pp,cls:'c-ped',label:'tes pédales : '+st.pp+' W'}],gaps:gaps,marks:marks});
+    var fF=g.map(function(p){return [p.v*3.6,p.F];}),fmax=Math.max.apply(null,fF.map(function(q){return q[1];})),fmin=Math.min.apply(null,fF.map(function(q){return q[1];}));
+    var Y1=Math.max(10,Math.ceil(fmax*1.15/5)*5),Y0=Math.min(0,Math.floor(fmin/5)*5),mk=[];
+    if(A.vThr!=null&&st.mode!=='thr'){var pt=MODEL.point(res.w,A.vThr);mk.push({x:A.vThr*3.6,y:pt.F,label:'poussée maxi',cls:'m-lab2',dy:-12});}
+    if(o)mk.push({x:o.p.v*3.6,y:o.p.F,big:true,label:nf0.format(r0(o.p.F))+' N à '+kmh(o.p.v)+' km/h',cls:'m-lab',dy:18});
+    chart($('chF'),{id:'cf',aria:'Poussée de l\'aile selon la vitesse',x0:0,x1:50,y0:Y0,y1:Y1,ystep:niceStep(Y1-Y0,5),ylab:'poussée (N)',
+      series:[{pts:fF,cls:'c-F'}],areas:[{pts:fF,cls:'c-area'}],marks:mk});
+  }
+
+  /* ---------- vue de dessus ---------- */
+  function arrowSVG(x0,y0,x1,y1,cls,w,dash){var L=Math.hypot(x1-x0,y1-y0);if(L<3)return '';var a=Math.atan2(y1-y0,x1-x0),h=Math.min(9,L*0.45);
+    return '<line class="'+cls+'" x1="'+x0.toFixed(1)+'" y1="'+y0.toFixed(1)+'" x2="'+(x1-0.6*h*Math.cos(a)).toFixed(1)+'" y2="'+(y1-0.6*h*Math.sin(a)).toFixed(1)+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'+
+      '<path class="'+cls+'" stroke-width="0" d="M'+x1.toFixed(1)+','+y1.toFixed(1)+'L'+(x1-h*Math.cos(a-0.42)).toFixed(1)+','+(y1-h*Math.sin(a-0.42)).toFixed(1)+'L'+(x1-h*Math.cos(a+0.42)).toFixed(1)+','+(y1-h*Math.sin(a+0.42)).toFixed(1)+'Z"/>';}
+  var FOIL=(function(){var pts=[],n=28,c=1,i,x,yt;for(i=0;i<=n;i++){x=(1-Math.cos(Math.PI*i/n))/2;yt=5*0.18*(0.2969*Math.sqrt(x)-0.126*x-0.3516*x*x+0.2843*x*x*x-0.1015*x*x*x*x);pts.push([x,yt]);}
+    var up=pts.map(function(p){return [p[0],p[1]];}),lo=pts.slice().reverse().map(function(p){return [p[0],-p[1]];});return up.concat(lo);})();
+  function drawScheme(o){
+    var s='',svg=$('scheme');
+    var bx=104,yF=88,yR=206,mx=188,my=220,ch=50;
+    s+='<text class="s-txt2" x="113" y="53">avant</text>'+arrowSVG(104,60,104,42,'s-true',1.4);
+    s+='<rect class="s-wheel" x="'+(bx-5)+'" y="'+(yF-24)+'" width="10" height="48" rx="5"/><rect class="s-wheel" x="'+(bx-5)+'" y="'+(yR-24)+'" width="10" height="48" rx="5"/>';
+    s+='<line class="s-bike" x1="'+bx+'" y1="'+yF+'" x2="'+bx+'" y2="'+yR+'"/><line class="s-bike" x1="'+(bx-15)+'" y1="'+(yF+14)+'" x2="'+(bx+15)+'" y2="'+(yF+14)+'"/>';
+    s+='<ellipse class="s-rider" cx="'+bx+'" cy="'+(yF+58)+'" rx="15" ry="22"/>';
+    s+='<line class="s-arm" x1="'+(bx+6)+'" y1="'+yR+'" x2="'+mx+'" y2="'+yR+'"/><line class="s-arm" x1="'+(bx+6)+'" y1="'+(yR-30)+'" x2="'+mx+'" y2="'+(yR-2)+'"/>';
+    s+='<rect class="s-wheel" x="'+(mx-4)+'" y="'+(yR-17)+'" width="8" height="34" rx="4"/>';
+    s+='<text class="s-txt2" x="'+(mx+12)+'" y="'+(yR+36)+'">module</text>';
+    if(!o){svg.innerHTML=s;return;}
+    var p=o.p,wb=p.w;
+    if(p.Va>=0.15){
+      var psi=p.phw-wb.a,c=Math.cos(psi),sn=Math.sin(psi);
+      var d='';FOIL.forEach(function(q,i){var lx=(q[0]-0.25)*ch,ly=q[1]*ch,X=mx+lx*c-ly*sn,Y=my-(lx*sn+ly*c);d+=(i?'L':'M')+X.toFixed(1)+','+Y.toFixed(1);});
+      s+='<path class="s-wing" d="'+d+'Z"/>';
+      var ux=Math.cos(p.phw),uy=-Math.sin(p.phw);
+      s+=arrowSVG(mx-ux*120,my-uy*120,mx-ux*44,my-uy*44,'s-wind',2.6);
+      var lx2=mx-ux*128,ly2=my-uy*128,anc=ux>0.3?'start':ux<-0.3?'end':'middle';
+      lx2=Math.max(46,Math.min(254,lx2));ly2=Math.max(14,Math.min(292,ly2+(uy>0?-6:12)));
+      s+='<text class="s-wtxt halo" x="'+lx2.toFixed(1)+'" y="'+ly2.toFixed(1)+'" text-anchor="'+anc+'">vent apparent '+nf0.format(r0(p.Va*3.6))+' km/h</text>';
+    } else {s+='<rect class="s-wing" x="'+(mx-3)+'" y="'+(my-ch*0.25)+'" width="6" height="'+ch+'" rx="3"/><text class="s-txt2" x="'+mx+'" y="'+(my+ch)+'" text-anchor="middle">aucun vent ressenti</text>';}
+    s+='<circle cx="'+mx+'" cy="'+my+'" r="2.6" class="s-tot"/>';
+    var k=1.6,cl=function(z){return Math.max(-100,Math.min(100,z));};
+    var fyx=cl(wb.fy*k),fxx=cl(wb.fx*k);
+    s+=arrowSVG(mx,my,mx+fxx,my,'s-lat',2.2)+arrowSVG(mx,my,mx,my-fyx,'s-thrust',3);
+    if(Math.abs(wb.fy)>=0.5)s+='<text class="s-atxt halo" x="'+(mx+(fxx>=0?-8:8))+'" y="'+(my-fyx+(fyx>=0?-4:14)).toFixed(1)+'" text-anchor="'+(fxx>=0?'end':'start')+'">poussée '+nf0.format(r0(wb.fy))+' N</text>';
+    /* triangle des vitesses */
+    var tw=[p.wx-0,-(p.wy+p.v)],sc=70/Math.max(8/3.6,res.w.Vt,p.v,p.Va),Ox=34,Oy=54;
+    var t1=[p.wx,p.wy+p.v],pts=[[0,0],t1,[p.wx,p.wy]];
+    var minx=Math.min(0,t1[0]),maxy=Math.max(0,t1[1],p.wy);Ox=26-minx*sc;Oy=40+maxy*sc;
+    function P(q){return [Ox+q[0]*sc,Oy-q[1]*sc];}
+    var A0=P([0,0]),A1=P(t1),A2=P([p.wx,p.wy]);
+    s+='<text class="s-txt2" x="8" y="14">triangle des vitesses</text>';
+    if(res.w.Vt>0)s+=arrowSVG(A0[0],A0[1],A1[0],A1[1],'s-true',1.6);
+    if(p.v>0)s+=arrowSVG(A1[0],A1[1],A2[0],A2[1],'s-true',1.6,'4 3');
+    if(p.Va>=0.15)s+=arrowSVG(A0[0],A0[1],A2[0],A2[1],'s-wind',2.2);
+    svg.innerHTML=s;
+  }
+
+  function render(){compute();fillTable();fillReadout();drawCharts();}
+  var pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;render();});}
+
+  function syncLabels(){
+    $('vtO').textContent=st.vt+' km/h';$('gaO').textContent=st.ga+'°';$('ppO').textContent=st.pp+' W';$('vsO').textContent=nf1.format(st.vs)+' km/h';
+    $('vt10').textContent=st.vt===0?'air calme':'≈ '+nf0.format(Math.round(st.vt/MODEL.KH))+' km/h annoncés par la météo (10 m, terrain dégagé)';
+    $('sideL').setAttribute('aria-checked',st.side===1?'true':'false');$('sideR').setAttribute('aria-checked',st.side===-1?'true':'false');
+  }
+  $('vt').addEventListener('input',function(e){st.vt=+e.target.value;syncLabels();schedule();});
+  $('ga').addEventListener('input',function(e){st.ga=+e.target.value;syncLabels();schedule();});
+  $('pp').addEventListener('input',function(e){st.pp=+e.target.value;syncLabels();schedule();});
+  $('vs').addEventListener('input',function(e){st.vs=+e.target.value;st.mode='set';syncLabels();schedule();});
+  $('sideL').addEventListener('click',function(){st.side=1;syncLabels();schedule();});
+  $('sideR').addEventListener('click',function(){st.side=-1;syncLabels();schedule();});
+  document.querySelectorAll('tr.opt').forEach(function(tr){tr.addEventListener('click',function(e){if(e.target&&e.target.id==='vs')return;st.mode=tr.dataset.mode;schedule();});});
+  document.querySelectorAll('input[name=mode]').forEach(function(r){r.addEventListener('change',function(){st.mode=r.value;schedule();});});
+  syncLabels();render();
+})();
+</script>
+
+<a id="back-to-bike" href="./" style="position:fixed;right:14px;bottom:14px;z-index:9999;padding:6px 12px;border-radius:4px;background:#14222c;color:#f0f3f4;font:500 14px/1.2 'IBM Plex Sans',sans-serif;text-decoration:none;opacity:.88">Back to bike</a>
+<script>if(window.self!==window.top){var b=document.getElementById("back-to-bike");if(b)b.remove();}</script>
+</body>
+</html>

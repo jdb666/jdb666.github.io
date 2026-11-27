@@ -1,11 +1,12 @@
 # jdb666.github.io
 
-Personal site: math, sail, bike, tao. Plain HTML and CSS with no build step, served by GitHub Pages
+Personal site: math, sail, bike, tao, deep thoughts. Plain HTML and CSS with no build step, served by GitHub Pages
 (`.nojekyll` turns Jekyll off).
 
 ```
 index.html            home page
-math/ sail/ bike/ tao/ ideas/   one folder per section (index.html)
+math/ sail/ bike/ tao/ deep-thoughts/   one folder per section (index.html); ideas/ redirects to deep-thoughts/
+tao/maitre-taoiste/            the Taoist master skill (SKILL.md) and its ZIP, rebuilt by tools/make_tao.py
 sail/*.pdf, sail/*.html       project documents, plans and 3D model pages
 sail/p160/                     HC16 Rando (platform 160): 3D model and drawings, from the cao_hc160 repository
 sail/vendor/                   three.js (r128 and 0.160) and fonts for the 3D pages, served locally
@@ -15,6 +16,7 @@ assets/cloud.js       point-cloud animation
 assets/viewer.js      menu + viewer of the math and sail pages (content shown on hover)
 assets/cloud-data.js  generated data for the animation (do not edit by hand)
 tools/make_cloud.py   generator for assets/cloud-data.js
+tools/make_tao.py     rebuilds tao/maitre-taoiste.zip and the copy of SKILL.md on the tao page
 ```
 
 ## Editing
@@ -25,7 +27,8 @@ its link to the list on `index.html` and to the menu of each section page.
 ## The point cloud
 
 On the home page, a cloud of 900 points rests as a Gaussian. Hovering a section word sends the
-points to that section's shape (∫, a two-mast catamaran, a bicycle with a wing, 道).
+points to that section's shape (the formula of quadratic optimal transport, a two-mast catamaran, a
+bicycle with a wing, 道, a logarithmic spiral). The math page's small mark keeps the integral sign.
 
 `tools/make_cloud.py` stipples each shape with weighted Lloyd relaxation (the Gaussian by
 variable-radius dart throwing), then solves, for every pair of shapes, the exact discrete
@@ -34,7 +37,8 @@ optimal transport problem between the two uniform empirical measures for the qua
 in a straight line to its image: the displacement interpolation, i.e. the W2 geodesic between
 the two clouds.
 
-To regenerate (needs numpy, scipy, Pillow, and the Latin Modern Math and Noto Serif CJK fonts):
+To regenerate (needs numpy, scipy, Pillow, XeLaTeX with unicode-math, pdftoppm, and the Latin Modern
+Math and Noto Serif CJK fonts):
 
 ```
 python3 tools/make_cloud.py --preview /tmp/cloud-previews
