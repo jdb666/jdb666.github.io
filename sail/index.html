@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jdb666: sail</title>
+  <meta name="description" content="Sail-and-oar catamarans: E’va’a, the HC16 Rando and the Nacra 5.80 Rando.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f0f3f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13212a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <noscript><style>.section-mark, .viewer-pane { display: none; } .viewer { grid-template-columns: minmax(0, 1fr); }</style></noscript>
+</head>
+<body>
+  <div class="frame is-wide">
+    <header class="masthead">
+      <a class="wordmark" href="../">jdb666</a>
+      <nav class="sections" aria-label="Sections">
+        <a href="../math/">math</a>
+        <a href="../sail/" aria-current="page">sail</a>
+        <a href="../bike/">bike</a>
+        <a href="../tao/">tao</a>
+        <a href="../ideas/">ideas</a>
+      </nav>
+    </header>
+
+    <main class="viewer">
+      <nav class="viewer-menu" aria-label="Contents of sail">
+        <div class="viewer-head">
+          <h1 class="section-title">sail</h1>
+          <canvas class="section-mark" data-cloud="sail" aria-hidden="true"></canvas>
+        </div>
+        <p class="lead">Beach catamarans turned into boats for sailing, rowing and camping along the coast.</p>
+
+        <div class="menu-group">
+          <h2>E’va’a <span class="menu-when">2017–2019</span></h2>
+          <p class="menu-gloss">A Hobie Cat&nbsp;16 turned into a sail-and-oar catamaran.</p>
+          <ul class="menu-items">
+            <li><a class="menu-item" href="evaa-presentation.pdf" data-kind="frame" data-src="evaa-presentation.pdf#view=FitH" data-title="E’va’a: presentation (in French)">Presentation (PDF, in French)</a></li>
+            <li><a class="menu-item" href="img/evaa.jpg" data-kind="card" data-template="card-evaa" data-title="E’va’a: photos" data-open="">Photos</a></li>
+          </ul>
+        </div>
+
+        <div class="menu-group">
+          <h2>HC16 Rando <span class="menu-when">in progress</span></h2>
+          <p class="menu-gloss">Two carbon masts on the hulls, furling sails, a plywood chest and an electric motor.</p>
+          <ul class="menu-items">
+            <li><a class="menu-item" href="hc16-rando-3d.html" data-kind="frame" data-title="HC16 Rando: 3D model">3D model</a></li>
+            <li><a class="menu-item" href="hc16-rando-book.pdf" data-kind="frame" data-src="hc16-rando-book.pdf#view=FitH" data-title="HC16 Rando: book (in French)">Book (PDF, in French)</a></li>
+            <li><a class="menu-item" href="https://github.com/jdb666/cao_hc16" data-kind="card" data-template="card-hc16-sources" data-title="HC16 Rando: CAD sources">CAD sources</a></li>
+          </ul>
+        </div>
+
+        <div class="menu-group">
+          <h2>Nacra 5.80 Rando <span class="menu-when">project, since October 2026</span></h2>
+          <p class="menu-gloss">The same two-mast rig on a Nacra 5.80 platform, for a simpler build.</p>
+          <ul class="menu-items">
+            <li><a class="menu-item" href="nacra-580-rando-3d.html" data-kind="frame" data-title="Nacra 5.80 Rando: 3D model">3D model</a></li>
+            <li><a class="menu-item" href="nacra-580-rando-plans-2021.pdf" data-kind="frame" data-src="nacra-580-rando-plans-2021.pdf#view=FitH" data-title="Nacra 5.80 Rando: rig plans, 2021">Rig plans, 2021 (PDF)</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <section class="viewer-pane" aria-label="Selected content">
+        <div class="pane-bar">
+          <span class="pane-title" aria-live="polite"></span>
+          <a class="pane-open" href="#" target="_blank" rel="noopener">Open in a new tab</a>
+        </div>
+        <div class="pane-body"></div>
+      </section>
+    </main>
+
+    <template id="card-evaa">
+      <div class="pane-card">
+        <img src="img/evaa.jpg" alt="E’va’a under sail on a lake">
+        <img src="img/evaa-aviron.jpg" alt="E’va’a under oars on a lake">
+        <p>Under sail and under oars, on a lake. The narrowed Hobie Cat&nbsp;16 platform carries a rowing station with a sliding seat between the hulls, and one carbon mast with an 8&nbsp;m² furling sail by Gilles Montaubin.</p>
+      </div>
+    </template>
+
+    <template id="card-hc16-sources">
+      <div class="pane-card">
+        <img src="img/hc16-rando.jpg" alt="HC16 Rando, view of the 3D model">
+        <p>The parametric CadQuery model, all dimensions, the studies (hydrostatics, motor lift, chest volumes) and the cutting plans of the chest, with DXF files for each plank.</p>
+        <p><a href="https://github.com/jdb666/cao_hc16">Open the repository on GitHub</a></p>
+      </div>
+    </template>
+
+    <footer class="colophon">
+      <p>© 2026 jdb666. Source on <a href="https://github.com/jdb666/jdb666.github.io">GitHub</a>.</p>
+    </footer>
+  </div>
+
+  <script src="../assets/cloud-data.js" defer></script>
+  <script src="../assets/cloud.js" defer></script>
+  <script src="../assets/viewer.js" defer></script>
+</body>
+</html>

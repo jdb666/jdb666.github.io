@@ -1,0 +1,633 @@
+/* jdb666: site styles. No build step, no external requests. */
+
+@font-face {
+  font-family: "Alegreya";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("fonts/alegreya-latin-wght-normal.woff2") format("woff2-variations"),
+       url("fonts/alegreya-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("fonts/alegreya-latin-wght-italic.woff2") format("woff2-variations"),
+       url("fonts/alegreya-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("fonts/alegreya-latin-ext-wght-normal.woff2") format("woff2-variations"),
+       url("fonts/alegreya-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Alegreya";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("fonts/alegreya-latin-ext-wght-italic.woff2") format("woff2-variations"),
+       url("fonts/alegreya-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ------------------------------------------------------------------ tokens */
+
+:root {
+  color-scheme: light dark;
+  --paper: #f0f3f4;   /* overcast sailcloth */
+  --ink: #14222c;     /* slate ink: text and points */
+  --quiet: #526370;   /* glosses, captions */
+  --sea: #1b5873;     /* links, active section */
+  --serif: "Alegreya", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --word: clamp(3.25rem, 1.5rem + 5.4vw, 6rem);
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #13212a;
+    --ink: #e2e8eb;
+    --quiet: #9aaab5;
+    --sea: #8cc5de;
+  }
+}
+
+/* ------------------------------------------------------------------ base */
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  font-kerning: normal;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+}
+
+a {
+  color: var(--sea);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+.frame {
+  box-sizing: border-box;
+  max-width: 76rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* ------------------------------------------------------------------ masthead */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1.75rem;
+}
+
+.wordmark {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.masthead nav a {
+  color: var(--ink);
+}
+
+.sections {
+  display: flex;
+  gap: 1.25em;
+}
+
+.sections a {
+  text-decoration: none;
+}
+
+.sections a:hover,
+.sections a[aria-current="page"] {
+  color: var(--sea);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* ------------------------------------------------------------------ home */
+
+.lead {
+  max-width: 27em;
+  font-size: clamp(1.3125rem, 1.15rem + 0.5vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 29rem);
+  grid-template-areas:
+    "lead cloud"
+    "ways cloud";
+  column-gap: clamp(2rem, 5vw, 5rem);
+  align-content: center;
+  padding: clamp(2rem, 6.5vh, 4.5rem) 0 clamp(1.5rem, 4vh, 3rem);
+}
+
+.home .lead {
+  grid-area: lead;
+  margin: 0 0 clamp(1.25rem, 4vh, 2.5rem);
+}
+
+.ways {
+  grid-area: ways;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 23em);
+  column-gap: clamp(1rem, 2.4vw, 2rem);
+}
+
+.ways li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  /* Every row has the height of a word, whatever the length of its gloss: the big words keep
+     an even rhythm and a long gloss runs into the free space above the next one. */
+  height: calc(var(--word) * 1.08);
+}
+
+.way {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+@supports not (grid-template-columns: subgrid) {
+  .ways li,
+  .way {
+    grid-template-columns: calc(var(--word) * 2.3) minmax(0, 23em);
+  }
+}
+
+.word {
+  font-size: var(--word);
+  line-height: 1.04;
+  font-weight: 460;
+  letter-spacing: -0.015em;
+}
+
+.gloss {
+  padding-bottom: 0.1em;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-style: italic;
+  color: var(--quiet);
+}
+
+.way:hover .word,
+.way:focus-visible .word,
+.way.is-active .word {
+  color: var(--sea);
+}
+
+.way:hover .gloss,
+.way:focus-visible .gloss,
+.way.is-active .gloss {
+  color: var(--ink);
+}
+
+/* A long gloss can run into the next row, so the focus ring goes around the word only. */
+.way:focus-visible {
+  outline: none;
+}
+
+.way:focus-visible .word {
+  outline: 2px solid var(--sea);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.cloud {
+  grid-area: cloud;
+  align-self: center;
+  margin: 0;
+}
+
+.cloud canvas,
+.section-mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  color: var(--ink);
+}
+
+.cloud canvas {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .cloud canvas {
+    cursor: pointer;
+  }
+}
+
+.cloud figcaption {
+  max-width: 24em;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-style: italic;
+  color: var(--quiet);
+}
+
+.caption-touch {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .caption-hover {
+    display: none;
+  }
+  .caption-touch {
+    display: inline;
+  }
+}
+
+@media (max-width: 52rem) {
+  .home {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "lead"
+      "ways"
+      "cloud";
+    padding-top: clamp(2rem, 6vh, 3.5rem);
+  }
+  .ways,
+  .ways li,
+  .way {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ways li {
+    height: auto;
+    margin-bottom: 1rem;
+  }
+  .gloss {
+    max-width: 26em;
+  }
+  .cloud {
+    width: min(100%, 21rem);
+    margin-top: 1.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------ section pages */
+
+.section {
+  padding: clamp(2rem, 7vh, 4.5rem) 0 clamp(2rem, 6vh, 4rem);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(7.5rem, 22vw, 14rem);
+  align-items: end;
+  gap: 1.5rem;
+  margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.section-title {
+  margin: 0;
+  font-size: var(--word);
+  line-height: 1;
+  font-weight: 460;
+  letter-spacing: -0.015em;
+}
+
+.section .lead {
+  margin-bottom: 1.25em;
+}
+
+.section p:not(.lead) {
+  max-width: 32em;
+}
+
+.status {
+  font-style: italic;
+  color: var(--quiet);
+}
+
+/* ------------------------------------------------------------------ footer */
+
+.colophon {
+  padding: 2.5rem 0 2rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--quiet);
+}
+
+.colophon p {
+  margin: 0;
+}
+
+.colophon a {
+  color: inherit;
+}
+
+/* ------------------------------------------------------------------ misc */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ link lists */
+
+.links {
+  list-style: none;
+  margin: 0 0 1.5em;
+  padding: 0;
+  font-size: 1.3125rem;
+  line-height: 1.5;
+}
+
+.links li {
+  margin: 0.15em 0;
+}
+
+/* ------------------------------------------------------------------ menu + viewer pages (math, sail) */
+
+.frame.is-wide {
+  max-width: 112rem;
+}
+
+.viewer {
+  display: grid;
+  grid-template-columns: minmax(16rem, 25rem) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+  padding: clamp(1.25rem, 3.5vh, 2.25rem) 0 0.5rem;
+}
+
+.viewer-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.viewer-head .section-title {
+  font-size: clamp(3rem, 2rem + 2.6vw, 4.75rem);
+}
+
+.viewer-head .section-mark {
+  width: clamp(4.5rem, 7vw, 6.5rem);
+  flex: none;
+}
+
+.viewer-menu .lead {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+
+.viewer-menu .intro {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.menu-group {
+  margin-top: 1.5rem;
+}
+
+.menu-group h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+.menu-when {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+
+.menu-gloss {
+  margin: 0.25em 0 0.4em;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--quiet);
+}
+
+.menu-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-item {
+  display: block;
+  margin: 0 0 0 -0.55em;
+  padding: 0.22em 0.55em;
+  border-radius: 3px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.menu-item:hover,
+.menu-item.is-active {
+  color: var(--sea);
+  background: color-mix(in srgb, var(--sea) 11%, transparent);
+}
+
+.menu-item.is-active {
+  font-weight: 500;
+}
+
+.viewer-pane {
+  position: sticky;
+  top: 1rem;
+  height: calc(100vh - 6rem);
+  height: calc(100svh - 6rem);
+  min-height: 26rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.pane-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.9375rem;
+  background: var(--paper);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.pane-title {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pane-open {
+  white-space: nowrap;
+}
+
+.pane-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.pane-body > iframe,
+.pane-body > .pane-scroll {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.pane-body > iframe {
+  background: #fff;
+}
+
+.pane-scroll {
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 1.5rem clamp(1.25rem, 3vw, 2.5rem) 2rem;
+  background: var(--paper);
+}
+
+.pane-scroll > :first-child {
+  margin-top: 0;
+}
+
+.pane-note {
+  color: var(--quiet);
+  font-style: italic;
+}
+
+.pane-card {
+  max-width: 34em;
+}
+
+.pane-card h3 {
+  margin: 0 0 0.5em;
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+.pane-card img {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  margin: 0 0 1rem;
+  border-radius: 2px;
+}
+
+.pubs-year {
+  margin: 1.4em 0 0.4em;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--sea);
+}
+
+.pubs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pubs li {
+  margin: 0 0 0.85em;
+  max-width: 46em;
+  line-height: 1.35;
+}
+
+.pub-title {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.pub-title:hover {
+  color: var(--sea);
+  text-decoration: underline;
+}
+
+.pub-authors,
+.pub-venue {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--quiet);
+}
+
+.pub-venue {
+  font-style: italic;
+}
+
+@media (max-width: 52rem) {
+  .viewer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .viewer-pane {
+    display: none;
+  }
+}

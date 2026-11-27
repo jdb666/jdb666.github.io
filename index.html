@@ -1,18 +1,81 @@
----
-layout: default
----
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jdb666: math, sail, bike, tao, ideas</title>
+  <meta name="description" content="Research director at Inria working on optimal transport. Mathematics, sailing rigs, a wind-assisted bicycle, Taoist thought, and ideas I consider important.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f0f3f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13212a" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="jdb666: math, sail, bike, tao, ideas">
+  <meta property="og:description" content="Optimal transport at Inria, and other work: sailing rigs, a wind-assisted bicycle, Taoist thought.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <noscript><style>.cloud { display: none; }</style></noscript>
+</head>
+<body>
+  <div class="frame">
+    <header class="masthead">
+      <h1 class="wordmark">jdb666</h1>
+      <nav aria-label="Elsewhere">
+        <a href="https://github.com/jdb666">GitHub</a>
+      </nav>
+    </header>
 
-<div class="posts">
-  {% for post in site.posts %}
-    <article class="post">
+    <main class="home">
+      <p class="lead">I am a research director at Inria, working on optimal transport. This site gathers my contributions, in mathematics and elsewhere.</p>
 
-      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
+      <ul class="ways" aria-label="Sections">
+        <li>
+          <a class="way" href="math/" data-shape="math">
+            <span class="word">math</span>
+            <span class="gloss">Optimal transport, entropic regularization, Schrödinger bridges, stochastic control.</span>
+          </a>
+        </li>
+        <li>
+          <a class="way" href="sail/" data-shape="sail">
+            <span class="word">sail</span>
+            <span class="gloss">Sail-and-oar catamarans: E’va’a, then the two-mast Rando rigs.</span>
+          </a>
+        </li>
+        <li>
+          <a class="way" href="bike/" data-shape="bike">
+            <span class="word">bike</span>
+            <span class="gloss">A wind-assisted bicycle, built like a proa.</span>
+          </a>
+        </li>
+        <li>
+          <a class="way" href="tao/" data-shape="tao">
+            <span class="word">tao</span>
+            <span class="gloss">Agent Tao, a language model trained toward wu&nbsp;wei.</span>
+          </a>
+        </li>
+        <li>
+          <a class="way" href="ideas/" data-shape="ideas">
+            <span class="word">ideas</span>
+            <span class="gloss">Thoughts I consider important.</span>
+          </a>
+        </li>
+      </ul>
 
-      <div class="entry">
-        {{ post.excerpt }}
-      </div>
+      <figure class="cloud">
+        <canvas data-cloud="gauss" data-burst data-interactive aria-hidden="true"></canvas>
+        <figcaption>
+          <span class="caption-hover">Hover a word and the points travel to its shape along the optimal transport geodesic.</span>
+          <span class="caption-touch">Tap the points and they travel to the next shape along the optimal transport geodesic.</span>
+        </figcaption>
+      </figure>
+    </main>
 
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
-  {% endfor %}
-</div>
+    <footer class="colophon">
+      <p>© 2026 jdb666. Set in Alegreya. Source on <a href="https://github.com/jdb666/jdb666.github.io">GitHub</a>.</p>
+    </footer>
+  </div>
+
+  <script src="assets/cloud-data.js" defer></script>
+  <script src="assets/cloud.js" defer></script>
+</body>
+</html>
