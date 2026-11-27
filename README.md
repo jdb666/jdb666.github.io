@@ -6,7 +6,7 @@ Personal site: math, sail, bike, tao. Plain HTML and CSS with no build step, ser
 ```
 index.html            home page
 math/ sail/ bike/ tao/ ideas/   one folder per section (index.html)
-sail/*.pdf, sail/*-3d.html     project documents and 3D model pages (from cao_hc16 and cao_nacra580)
+sail/*.pdf, sail/*.html       project documents, plans and 3D model pages
 sail/vendor/                   three.js r128 and fonts for the 3D pages, served locally
 404.html              page shown for unknown addresses
 assets/site.css       styles (Alegreya, self-hosted in assets/fonts, SIL Open Font License)
