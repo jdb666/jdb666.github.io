@@ -691,7 +691,8 @@ main {
   display: block;
 }
 
-.gallery img {
+.gallery img,
+.gallery video {
   display: block;
   width: 100%;
   height: auto;
@@ -699,6 +700,19 @@ main {
   object-fit: cover;
   border-radius: 2px;
   background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+/* The lead photo takes the whole row, uncropped. */
+.gallery .is-lead {
+  grid-column: 1 / -1;
+}
+
+.gallery .is-lead img {
+  aspect-ratio: auto 3 / 2;
+}
+
+.gallery .is-lead figcaption {
+  max-width: 40em;
 }
 
 .gallery figcaption {
