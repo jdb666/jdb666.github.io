@@ -133,6 +133,27 @@ main {
   text-decoration: none;
 }
 
+.identity {
+  display: flex;
+  flex-direction: column;
+}
+
+.whoami {
+  margin: 0.2rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--quiet);
+}
+
+.whoami a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.whoami a[href]:hover {
+  color: var(--sea);
+}
+
 .masthead nav a {
   color: var(--ink);
 }
@@ -169,7 +190,7 @@ main {
     "ways cloud";
   column-gap: clamp(2rem, 5vw, 5rem);
   align-content: center;
-  padding: clamp(2rem, 6.5vh, 4.5rem) 0 clamp(1.5rem, 4vh, 3rem);
+  padding: clamp(1.25rem, 3vh, 2.5rem) 0 clamp(1rem, 3vh, 2rem);
 }
 
 .home .lead {
