@@ -1,11 +1,11 @@
 # jdb666.github.io
 
-Personal site: math, sail, bike, tao, deep thoughts. Plain HTML and CSS with no build step, served by GitHub Pages
+Personal site: math, sail, bike, tao, deep thoughts, videos. Plain HTML and CSS with no build step, served by GitHub Pages
 (`.nojekyll` turns Jekyll off).
 
 ```
 index.html            home page
-math/ sail/ bike/ tao/ deep-thoughts/   one folder per section (index.html); ideas/ redirects to deep-thoughts/
+math/ sail/ bike/ tao/ deep-thoughts/ videos/   one folder per section (index.html); ideas/ redirects to deep-thoughts/
 tao/maitre-taoiste/            the Taoist master skill (SKILL.md) and its ZIP, rebuilt by tools/make_tao.py
 sail/*.pdf, sail/*.html       project documents, plans and 3D model pages
 sail/p160/                     HC16 Rando (platform 160): 3D model and drawings, from the cao_hc160 repository
