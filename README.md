@@ -8,7 +8,7 @@ index.html            home page
 math/ sail/ bike/ tao/ deep-thoughts/ whistling/   one folder per section (index.html); ideas/ and videos/ redirect
 tao/maitre-taoiste/            the Taoist master skill (SKILL.md) and its ZIP, rebuilt by tools/make_tao.py
 sail/*.pdf, sail/*.html       project documents, plans and 3D model pages
-sail/p160/                     HC16 Rando (platform 160): 3D model and drawings, from the cao_hc160 repository
+sail/p160/                     E’vva’a (HC16 Rando, platform 160): 3D model and drawings, from the cao_hc160 repository
 sail/vendor/                   three.js (r128 and 0.160) and fonts for the 3D pages, served locally
 404.html              page shown for unknown addresses
 assets/site.css       styles (Alegreya, self-hosted in assets/fonts, SIL Open Font License)
