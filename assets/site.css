@@ -46,7 +46,7 @@
   --quiet: #526370;   /* glosses, captions */
   --sea: #1b5873;     /* links, active section */
   --serif: "Alegreya", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --word: clamp(3.25rem, 1.5rem + 5.4vw, 6rem);
+  --word: clamp(3.25rem, min(1.5rem + 5.4vw, 9.6svh), 6rem);
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
 }
 

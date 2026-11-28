@@ -44,7 +44,7 @@ FONT_MATH = "/usr/share/texmf/fonts/opentype/public/lm-math/latinmodern-math.otf
 FONT_CJK = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"
 FONT_CJK_SC = 2  # index of "Noto Serif CJK SC" in the collection
 
-ORDER = ["gauss", "math", "sail", "bike", "tao", "thoughts"]
+ORDER = ["gauss", "math", "sail", "bike", "tao", "thoughts", "videos"]
 STATIC = ["integral"]  # shapes shown at rest only: no transport plans
 
 # W_2^2 as the value of the Kantorovich problem for the quadratic cost.
@@ -281,6 +281,22 @@ def spiral_weights(k=0.16, turns=3.0, w_out=0.045, w_in=0.007, box=0.84):
     return sk.array()
 
 
+def play_weights(h=0.72, w=0.64, x0=0.215, corner=0.045):
+    """A play triangle pointing right, its corners rounded, set between its centroid
+    and its bounding box so that it looks centred."""
+    a, b, c = np.array([x0, 0.5 - h / 2]), np.array([x0, 0.5 + h / 2]), np.array([x0 + w, 0.5])
+    side = np.hypot(w, h / 2)
+    rho = (w * h / 2) / ((h + 2 * side) / 2)          # inradius
+    inc = np.array([x0 + rho, 0.5])                    # incentre, on the axis
+    k = (rho - corner) / rho                           # shrink, then add back a disc of radius `corner`
+    pa, pb, pc = (inc + k * (q - inc) for q in (a, b, c))
+    sk = Sketch()
+    sk.poly([tuple(pa), tuple(pb), tuple(pc)])
+    for u, v in ((pa, pb), (pb, pc), (pc, pa)):
+        sk.line(tuple(u), tuple(v), 2 * corner)
+    return sk.array()
+
+
 def shape_weights():
     return {
         "gauss": None,
@@ -289,6 +305,7 @@ def shape_weights():
         "bike": bike_weights(),
         "tao": glyph_weights("道", FONT_CJK, index=FONT_CJK_SC, height=0.78),
         "thoughts": spiral_weights(),
+        "videos": play_weights(),
         "integral": glyph_weights("∫", FONT_MATH, height=0.86, bolden=round(0.006 * R)),
     }
 
