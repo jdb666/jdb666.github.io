@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="Jean-David Benamou">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nacra 5.80 Rando : gréement biplan</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script>if (window.self !== window.top) document.documentElement.classList.add("is-framed");</script>
+</head>
+<body>
+  <div class="frame doc-frame">
+    <p class="doc-up"><a href="../">sail</a></p>
+    <article class="doc">
+<h1 id="gréement-biplan--interaction-des-voiles-vitesses-prévues-position-des-mâts-voile-au-vent-réduite-jd-1211--dérive-au-vent-relevée-barre-quête-jd-1311">Gréement biplan : interaction des voiles, vitesses prévues, position des mâts, voile au vent réduite (JD 12/11) ; dérive au vent relevée, barre, quête (JD 13/11)</h1>
+<p><em>Extrait de la <a href="synthese.html">synthèse du projet</a>, où sont aussi la plateforme, les centres véliques, les tubes de mât, la capote et le coffre.</em></p>
+<p>JD 12/11 : « je voudrais que tu étudies le gréement de mon Nacra biplan et que tu établisses/optimises ses performances ; je peux bouger les mâts sur chaque coque mais rien de plus » ; puis, au vu de ce que la position des mâts commande : « gardons les mâts où ils sont donc ; par contre réfléchis à utiliser la voile au vent réduite pour des allures de près et de travers ». JD 13/11 : « il faut prévoir de relever la dérive au vent dans ce cas ; on peut toujours régler le mou/ardent en déroulant la voile au vent ? » ; puis : « la question est de savoir si l'implantation des mâts et la quête est correcte et ne va pas générer un bateau trop ardent ». JD 13/11 : tout garder dans le projet ; en décembre, JD prendra les cotes précises des safrans et des dérives, et on affinera.</p>
+<p>Scripts dans <code>etudes/</code> : <code>biplan_carene.py</code> (carène), <code>biplan_vlm.py</code> et <code>biplan_aero.py</code> (voiles), <code>biplan_vpp.py</code> (vitesses), <code>biplan_reduction.py</code> (voile au vent réduite), <code>biplan_barre.py</code> (dérive au vent relevée, barre réglée par la voile au vent), <code>biplan_mats.py</code> (position et quête des mâts), <code>biplan_origine.py</code> (contrôle sur le Nacra d'origine), <code>biplan_page.js</code> et <code>biplan_page_enroulement.js</code> (relevés sur la page 3D du 22/10) → <code>etudes/biplan_*.json</code>, <code>biplan_aero.png</code>, <code>biplan_polaires.png</code>, <code>biplan_reduction.png</code>, <code>biplan_barre.png</code>, <code>biplan_mats.png</code> ; tables d'efforts dans <code>etudes/biplan_*.npz</code> (≈ 1 h 30 de calcul sur 2 cœurs, relues ensuite).</p>
+<h2 id="modèle">Modèle</h2>
+<ul>
+<li><strong>Carène</strong> (<code>etudes/biplan_carene.py</code>) : sections coupées dans la coque de la maquette du 22/10 ; hydrostatique (434 kg, centre de gravité à x 3 143 : assiette +1,15°, tableau immergé de 93 mm, 5,70 m² mouillés ; mêmes chiffres que <code>etudes/capote.py</code>) ; frottement ITTC 57 avec un coefficient de forme de 1,10 ; vagues par l'intégrale de Michell (coque mince) pour les deux coques avec leur interférence, tableau fermé par un appendice virtuel, traînée hydrostatique du tableau sec ; table selon la vitesse, le couple piqueur des voiles et la part du poids portée par la coque au vent. Coques nues : 83 N à 5 nd, 228 N à 8 nd, 305 N à 10 nd, 398 N à 12 nd. Eau plate.</li>
+<li><strong>Voiles</strong> (<code>etudes/biplan_vlm.py</code>, <code>etudes/biplan_aero.py</code>) : surface portante par anneaux de tourbillons (6 × 16 panneaux par voile, découpage en cosinus), image dans la mer, sillage droit le long du vent apparent, gradient de vent ; voile de <code>greement.yaml</code> sur son mât incliné de 3°, creux de 9 % au tiers avant, vrillage de 10° ; par bande : portance de section plafonnée à 1,55 (décrochage progressif), traînée de profil 0,025 + 0,02 (cl − 0,6)², bande qui faseye quand son bord d'attaque est à contre ; pas de succion aux bords libres. Tables des efforts et moments selon l'angle du vent apparent (20 à 110°), l'incidence de la bordure de chaque voile (6 à 33°, jusqu'à 42° pour la voile sous le vent), le décalage en long des deux mâts (−0,6 à +0,6 m), pour deux voiles pleines, deux voiles roulées de 30 et 50 %, une voile roulée (30, 50, 70 %) et l'autre pleine, voile au vent roulée de 70 % et voile sous le vent de 30 %, une voile seule. Voile roulée : même creux et même vrillage que pleine (la livarde n'est pas modélisée).</li>
+<li><strong>Au-delà du décrochage</strong> (grand largue, vent arrière) : chaque voile est une plaque, effort normal 1,40 à 35° d'incidence, 1,25 en travers du vent, au centre de surface ; deux voiles du même bord : la part de la voile sous le vent masquée par l'autre (projection dans le lit du vent) ne garde que 20 % de son effort ; papillon : chaque voile de son côté, celle au vent entre 70 et 90° de l'axe, tenue seulement si le vent la prend à plus de 30°.</li>
+<li><strong>Équilibre en route</strong> (<code>etudes/biplan_vpp.py</code>) : avance, dérive et lacet résolus ensemble ; dérives (0,199 m², allongement effectif 4,0, effort au quart de la corde, x 3 326), safrans (0,161 m² immergés, allongement 3,0, x 5 892, dans la déflexion de leur dérive : moitié de l'angle de dérive), coques en dérive (corps élancé : avant-corps entier, arrière-corps à moitié) ; (13/11) chaque dérive peut être relevée à part (<code>cfg['derives']</code>) : sa surface, sa traînée et la déflexion qu'elle donne à son safran disparaissent, et la traînée de celle qui reste, sur une seule coque, entre dans le lacet ; fardage 1,6 m² de face et 4,5 m² de côté (coques, poutres, coffre, capote repliée, bancs, équipage, bas des mâts), mât portant sa voile roulée 0,46 m² ; réglage de chaque voile et choix de la voilure pour la plus grande vitesse.</li>
+<li><strong>Limites imposées</strong> : gîte : couple de chavirage ≤ 80 % de celui qui décharge entièrement la coque au vent (équipage assis sur les bancs, un par coque : 4,19 kN·m avec F au vent, 4,54 avec H, 4,36 en moyenne) ; sancissage : couple piqueur ≤ 3,5 kN·m (il reste 0,3 m de franc-bord à l'étrave) ; barre ≤ 12° ; moteur relevé : la voile au vent pleine bute dessus à 54° de choqué, réduite de 20 % ou plus à 64° (relevés de la page).</li>
+<li><strong>Contrôles</strong> : aile rectangulaire (pente de portance et traînée induite à 1 % de la théorie), biplan de Prandtl (facteur d'interférence à 4 %), convergence en maillage (1 % entre 6 × 16 et 8 × 24) ; coque de Wigley pour Michell (bosses à Fn 0,32 et 0,5) ; hydrostatique identique à celle de la page ; Nacra 5.8 d'origine (ci-dessous).</li>
+</ul>
+<h2 id="les-deux-voiles-ensemble-etudesbiplan_aerojson-etudesbiplan_aeropng">Les deux voiles ensemble (<code>etudes/biplan_aero.json</code>, <code>etudes/biplan_aero.png</code>)</h2>
+<figure><a href="img/biplan_aero.png" target="_blank" rel="noopener"><img src="img/biplan_aero.png" alt="" loading="lazy"></a><figcaption>Les deux voiles ensemble : efforts selon le vent apparent, le réglage et l’enroulement.</figcaption></figure>
+<ul>
+<li><strong>Une voile seule</strong> : portance maximale 1,33 (incidence de la bordure 27 à 30°) ; finesse 8,2 à CL 0,78, 6,8 à CL 1,09. Son effort passe à <strong>4,2 m au-dessus de l'eau</strong> (centre de surface : 3,78 m) et à 1,0–1,1 m derrière le pied de mât (centre de surface : 1,24 m) : la bordure est à 1,3 m de l'eau, la voile se charge comme une aile libre aux deux bouts. Couple de chavirage 11 % plus fort, à effort égal, que par le centre de surface.</li>
+<li><strong>Les deux voiles du même bord</strong> donnent 83 % (vent apparent à 20°), 87 % (25°), 89 % (30°), 91 % (40 à 80°) et 93 % (90°) de la poussée de deux voiles isolées. Au près la traînée induite est celle du biplan de Prandtl (voiles écartées de ≈ 0,3 envergure : + 37 %) : finesse de l'ensemble ≈ 5,2 à CL 1,1, contre 6,7 pour une voile seule.</li>
+<li><strong>Réglage</strong> : la voile sous le vent travaille dans le vent dévié par l'autre et se borde davantage : incidences de bordure 21°/24° (au vent / sous le vent) vent apparent à 30°, 27°/30° à 60°, 27°/39° à 90°. Elle porte ≈ 55 % de l'effort latéral au près.</li>
+<li><strong>Décalage des mâts d'une coque à l'autre</strong> : mât au vent 0,4 à 0,6 m plus en arrière, + 1 à + 3 % de poussée ; plus en avant, − 1 à − 2 % jusqu'à 75° de vent apparent, − 4 à − 12 % entre 80 et 90° (la voile sous le vent passe dans le sillage de l'autre). Un bateau aux mâts décalés gagne sur un bord ce qu'il perd sur l'autre.</li>
+</ul>
+<h2 id="vitesses-prévues-mâts-au-plan-etudesbiplan_vppjson-etudesbiplan_polairespng">Vitesses prévues, mâts au plan (<code>etudes/biplan_vpp.json</code>, <code>etudes/biplan_polaires.png</code>)</h2>
+<figure><a href="img/biplan_polaires.png" target="_blank" rel="noopener"><img src="img/biplan_polaires.png" alt="" loading="lazy"></a><figcaption>Vitesses prévues, mâts au plan.</figcaption></figure>
+<p>434 kg, équipage assis sur les bancs, moteur relevé, eau plate ; vitesses en nœuds selon l'angle du vent réel, voilure la plus rapide.</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Vent réel</th>
+<th>Près : gain au vent (angle, vitesse)</th>
+<th>60°</th>
+<th>90°</th>
+<th>120°</th>
+<th>150°</th>
+<th>Portant : gain sous le vent (angle)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6 nd</td>
+<td>2,3 (52°, 3,8)</td>
+<td>4,3</td>
+<td>5,1</td>
+<td>4,3</td>
+<td>3,0</td>
+<td>2,6 (152°, papillon)</td>
+</tr>
+<tr class="even">
+<td>8 nd</td>
+<td>3,3 (48°, 4,9)</td>
+<td>5,7</td>
+<td>6,4</td>
+<td>5,7</td>
+<td>4,1</td>
+<td>3,7 (154°)</td>
+</tr>
+<tr class="odd">
+<td>10 nd</td>
+<td>4,0 (47°, 5,9)</td>
+<td>7,0</td>
+<td>8,3</td>
+<td>7,0</td>
+<td>5,2</td>
+<td>4,7 (154°)</td>
+</tr>
+<tr class="even">
+<td>12 nd</td>
+<td>4,4 (45°, 6,2)</td>
+<td>7,7</td>
+<td>10,3</td>
+<td>8,8</td>
+<td>6,2</td>
+<td>5,5 (154°)</td>
+</tr>
+<tr class="odd">
+<td>15 nd</td>
+<td>4,7 (45°, 6,6)</td>
+<td>8,3</td>
+<td>11,6</td>
+<td>11,7</td>
+<td>7,8</td>
+<td>7,0 (154°)</td>
+</tr>
+<tr class="even">
+<td>20 nd</td>
+<td>4,9 (49°, 7,4)</td>
+<td>8,9</td>
+<td>12,9</td>
+<td>15,1</td>
+<td>10,3</td>
+<td>9,7 (156°)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Le bateau est limité par la gîte dès 10–12 nd de vent au près</strong> (équipage assis à l'intérieur, centre de poussée à 4,2 m) : le gain au vent plafonne vers 4,5–4,9 nd ; au-delà de 12 nd il faut réduire. Au travers, la limite de gîte est atteinte à 12 nd de vent (10,3 nd de vitesse) ; à 20 nd et 120° du vent c'est le couple piqueur qui borne (15 nd, eau plate : bien moins dans la mer formée).</li>
+<li>Au près : 45 à 52° du vent réel, vent apparent à 29–35°, dérive 4 à 5°, voiles bordées à moins de 12° de l'axe jusqu'à 15 nd de vent.</li>
+<li><strong>Portant</strong> : entre 130 et 150° du vent réel ni les deux voiles du même bord (la voile au vent masque l'autre et bute sur le moteur) ni le papillon ne marchent bien ; le meilleur gain sous le vent est en <strong>papillon à ≈ 154° du vent réel</strong>.</li>
+<li>Le gréement d'origine (sloop de 18,7 m², même modèle) sur la même plateforme et avec les mêmes limites : gain au vent + 6 à + 7 % jusqu'à 10 nd de vent (finesse ≈ 8 au lieu de 5), travers et largue 0 à + 3 % ; à 14 nd il n'a plus l'avantage au près (− 4 % : centre de poussée plus haut, pas de réduction modélisée).</li>
+</ul>
+<h2 id="position-et-quête-des-mâts--au-plan-quête-3-jd-1211-et-1311--etudesbiplan_matsjson-etudesbiplan_matspng-etudesbiplan_pagejson">Position et quête des mâts : au plan, quête 3° (JD 12/11 et 13/11 ; <code>etudes/biplan_mats.json</code>, <code>etudes/biplan_mats.png</code>, <code>etudes/biplan_page.json</code>)</h2>
+<figure><a href="img/biplan_mats.png" target="_blank" rel="noopener"><img src="img/biplan_mats.png" alt="" loading="lazy"></a><figcaption>Position et quête des mâts.</figcaption></figure>
+<p>Relevé sur la page 3D (pieds de 1 800 à 2 600, tubes rehaussés de 350, quête 3°) et VPP :</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Recul des deux mâts</th>
+<th>Tête de H sous sa voile</th>
+<th>Voile au vent : touche le moteur relevé à</th>
+<th>Renfort de pont Ø 220 / coffre</th>
+<th>Point d'écoute / axe de la poutre AR</th>
+<th>Safrans au près (deux voiles pleines)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>− 250 mm</td>
+<td>+ 52 mm</td>
+<td>45°</td>
+<td>324 mm</td>
+<td>347 mm devant</td>
+<td>− 2 % (mou)</td>
+</tr>
+<tr class="even">
+<td>0 (plan)</td>
+<td>+ 16 mm</td>
+<td>54°</td>
+<td>181 mm</td>
+<td>97 mm devant</td>
+<td>+ 6 %</td>
+</tr>
+<tr class="odd">
+<td>+ 100 mm</td>
+<td>+ 1 mm</td>
+<td>58°</td>
+<td>131 mm</td>
+<td>à l'aplomb</td>
+<td>+ 9 %</td>
+</tr>
+<tr class="even">
+<td>+ 250 mm</td>
+<td>− 19 mm</td>
+<td>64°</td>
+<td>86 mm</td>
+<td>153 mm derrière</td>
+<td>+ 14 %</td>
+</tr>
+<tr class="odd">
+<td>+ 450 mm</td>
+<td>− 39 mm</td>
+<td>75°</td>
+<td>dans le réceptacle de la capote</td>
+<td>353 mm derrière</td>
+<td>+ 20 %</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Les vitesses ne dépendent pas de la position</strong> : de − 250 à + 550 mm, gain au vent + 1,5 %, travers + 0,6 % ; seul le petit largue (130° du vent) gagne 5 % à partir de + 100 mm, quand la voile au vent pleine passe le moteur relevé.</li>
+<li>La position règle l'équilibre de barre : + 3 % d'effort latéral sur les safrans par 100 mm de recul. Vers l'arrière, butée à + 100 mm si H doit rester assis droit sous sa voile, à ≈ + 430 mm dans tous les cas (réceptacle de la capote).</li>
+<li>Décalage (mât de F reculé seul, jusqu'à + 400 mm) : + 1 % sur un bord, − 1 % sur l'autre, moyenne inchangée.</li>
+<li><strong>Décision (JD 12/11) : mâts au plan</strong> (pied à x 2 053 au fond des coques). L'équilibre de barre se règle par la façon de réduire (ci-dessous).</li>
+<li><strong>Quête (JD 13/11 : « l'implantation des mâts et la quête sont-elles correctes, sans faire un bateau trop ardent ? »)</strong> : oui ; <code>python3 etudes/biplan_mats.py D</code> → <code>etudes/biplan_mats.json</code> (clé <code>quete</code>). La quête est prise comme un déplacement en long de la poussée, qui passe 4,02 m au-dessus du pied de mât : 70 mm par degré, soit + 2 points de part des safrans par degré (+ 3 par 100 mm de recul des pieds) ; vrillage et écoute ne sont pas recalculés. Part de l'effort latéral prise par les safrans au près (meilleur gain au vent), vent de 10 et 14 nd :</li>
+</ul>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Quête</th>
+<th>Deux voiles pleines</th>
+<th>Les deux roulées de 30 %</th>
+<th>Voile au vent roulée de 50 %</th>
+<th>Voile sous le vent seule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0°</td>
+<td>0 et + 6 %</td>
+<td>− 4 et − 5 %</td>
+<td>+ 2 et + 3 %</td>
+<td>+ 16 et + 13 %</td>
+</tr>
+<tr class="even">
+<td>2°</td>
+<td>+ 4 et + 10 %</td>
+<td>+ 1 et − 1 %</td>
+<td>+ 6 et + 7 %</td>
+<td>+ 20 et + 17 %</td>
+</tr>
+<tr class="odd">
+<td><strong>3° (plan)</strong></td>
+<td><strong>+ 6 et + 12 %</strong></td>
+<td><strong>+ 3 et + 1 %</strong></td>
+<td><strong>+ 8 et + 10 %</strong></td>
+<td><strong>+ 22 et + 19 %</strong></td>
+</tr>
+<tr class="even">
+<td>4°</td>
+<td>+ 8 et + 14 %</td>
+<td>+ 5 et + 4 %</td>
+<td>+ 11 et + 12 %</td>
+<td>+ 24 et + 21 %</td>
+</tr>
+<tr class="odd">
+<td>6°</td>
+<td>+ 13 et + 19 %</td>
+<td>+ 9 et + 9 %</td>
+<td>+ 15 et + 16 %</td>
+<td>+ 28 et + 26 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Au travers (90° du vent réel), quête 3° : + 5 et + 9 % (deux voiles pleines), + 4 et − 1 % (roulées de 30 %), + 15 et + 9 % (voile au vent roulée de 50 %), + 39 et + 35 % (voile sous le vent seule) ; même pente de 2 points par degré. Nacra 5.8 d'origine, même calcul : 26 à 32 % au près et au travers de 6 à 12 nd (17 à 30 % au-delà).</p>
+<ul>
+<li><strong>Pas de risque de bateau trop ardent</strong> : sous deux voiles pleines, + 6 à + 12 % au près, 46 à 94 N sur les deux safrans, barre tenue 1 à 2° sous le vent de l'axe (les safrans prennent déjà de l'incidence dans la dérive du bateau). Pour rejoindre le Nacra d'origine il faudrait ≈ 650 mm de recul des pieds ou ≈ 9° de quête de plus.</li>
+<li><strong>La marge est de l'autre côté</strong> : ne pas avancer les mâts, ne pas descendre sous 3° ; à 0° le bateau devient mou dès qu'on roule les deux voiles (− 4 à − 5 %).</li>
+<li>La voile sous le vent seule est ardente par le décalage latéral de sa poussée (1,6 m sous le vent de l'axe), pas par l'implantation ni la quête ; la corriger par l'implantation (≈ 600 mm plus en avant) rendrait le bateau mou sous deux voiles : elle se règle par la voile au vent (voir « Dérive au vent relevée, barre réglée par la voile au vent »).</li>
+<li>Vitesses : 1 % au plus de 0 à 6° (gain au vent 3,97 → 4,01 nd par 10 nd), moins de 0,5 % entre 2 et 4°.</li>
+<li>Incertitude : ± 5 points sur le niveau (ce que portent les coques en dérive, voir « Limites du modèle ») ; les écarts entre quêtes et entre voilures sont sûrs.</li>
+<li>Assurance contre le mou si l'on veut : 4° (+ 2 points partout), 6° (+ 7). Côté barre, <strong>3° et la rehausse de 350 suffisent</strong> : le 6° du 13/10 visait un léger ardent que le calcul complet donne déjà à 3°.</li>
+</ul>
+<h2 id="voile-au-vent-réduite-voile-sous-le-vent-pleine-jd-1211--etudesbiplan_reductionjson-etudesbiplan_reductionpng-etudesbiplan_page_enroulementjson">Voile au vent réduite, voile sous le vent pleine (JD 12/11 ; <code>etudes/biplan_reduction.json</code>, <code>etudes/biplan_reduction.png</code>, <code>etudes/biplan_page_enroulement.json</code>)</h2>
+<figure><a href="img/biplan_reduction.png" target="_blank" rel="noopener"><img src="img/biplan_reduction.png" alt="" loading="lazy"></a><figcaption>Voile au vent réduite, voile sous le vent pleine, et les autres façons de réduire.</figcaption></figure>
+<p>Mâts au plan, moteur relevé. Voilures comparées (<code>etudes/biplan_reduction.py</code>) : deux voiles pleines ; voile au vent roulée de 30, 50, 70 % ou en entier, voile sous le vent pleine ; les deux roulées de 30 ou 50 % ; voile au vent roulée de 70 % et voile sous le vent de 30 % ; et l'inverse (voile sous le vent roulée de 50 % ou en entier, l'autre pleine).</p>
+<p>Gain au vent / vitesse à 90° du vent réel, en nœuds (en gras : le meilleur de la ligne) :</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Vent réel</th>
+<th>Deux pleines (22,2 m²)</th>
+<th>Au vent − 30 % (18,8)</th>
+<th>Au vent − 50 % (16,6)</th>
+<th>Au vent − 70 % (14,4)</th>
+<th>Au vent − 70 %, sous le vent − 30 % (11,1)</th>
+<th>Au vent roulée en entier (11,1)</th>
+<th>Les deux − 30 % (15,5)</th>
+<th>Les deux − 50 % (11,1)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10 nd</td>
+<td><strong>3,99 / 8,35</strong></td>
+<td>3,77 / 7,49</td>
+<td>3,56 / 6,94</td>
+<td>3,34 / 6,46</td>
+<td>2,77 / 5,71</td>
+<td>2,65 / 5,72</td>
+<td>3,47 / 6,67</td>
+<td>2,75 / 5,68</td>
+</tr>
+<tr class="even">
+<td>12 nd</td>
+<td><strong>4,38 / 10,35</strong></td>
+<td>4,35 / 9,57</td>
+<td>4,17 / 8,75</td>
+<td>3,91 / 7,97</td>
+<td>3,41 / 6,69</td>
+<td>3,27 / 6,71</td>
+<td>4,06 / 8,33</td>
+<td>3,40 / 6,64</td>
+</tr>
+<tr class="odd">
+<td>14 nd</td>
+<td>4,51 / <strong>11,20</strong></td>
+<td><strong>4,57</strong> / 11,10</td>
+<td><strong>4,57</strong> / 10,73</td>
+<td>4,43 / 9,80</td>
+<td>3,90 / 8,04</td>
+<td>3,75 / 8,07</td>
+<td>4,55 / 10,27</td>
+<td>3,89 / 7,97</td>
+</tr>
+<tr class="even">
+<td>16 nd</td>
+<td>4,47 / 11,81</td>
+<td>4,61 / <strong>11,89</strong></td>
+<td>4,68 / 11,83</td>
+<td>4,67 / 11,51</td>
+<td>4,38 / 9,62</td>
+<td>4,19 / 9,65</td>
+<td><strong>4,72</strong> / 11,79</td>
+<td>4,35 / 9,54</td>
+</tr>
+<tr class="odd">
+<td>18 nd</td>
+<td>4,50 / 11,91</td>
+<td>4,54 / <strong>12,49</strong></td>
+<td>4,72 / 12,46</td>
+<td>4,72 / 12,36</td>
+<td><strong>4,77</strong> / 11,19</td>
+<td>4,36 / 11,20</td>
+<td><strong>4,77</strong> / 12,44</td>
+<td>4,75 / 11,11</td>
+</tr>
+<tr class="even">
+<td>20 nd</td>
+<td>4,34 / 12,61</td>
+<td>4,43 / 12,55</td>
+<td>4,35 / 12,90</td>
+<td>4,62 / 12,88</td>
+<td>4,82 / 12,62</td>
+<td>4,28 / 12,08</td>
+<td>4,61 / <strong>12,94</strong></td>
+<td><strong>4,86</strong> / 12,59</td>
+</tr>
+<tr class="odd">
+<td>24 nd</td>
+<td>3,82 / 12,64</td>
+<td>4,14 / 13,17</td>
+<td>4,31 / 13,41</td>
+<td>4,40 / 13,54</td>
+<td>4,65 / 13,80</td>
+<td>4,11 / 12,84</td>
+<td>4,26 / 12,94</td>
+<td><strong>4,68 / 13,94</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Jusqu'à 12 nd de vent, rien ne vaut les deux voiles pleines</strong> : à 10 nd, rouler la voile au vent de 30 % coûte 6 % au près et 10 % au travers.</li>
+<li><strong>De 13 à 18 nd, le bateau est à sa limite de gîte et toutes les réductions se valent</strong> : voile au vent roulée de 30 à 70 %, même gain au vent que les deux roulées de 30 % (0 à − 1 %) ; au travers + 8 % à 14 nd, puis égalité. La raison : pour un couple de chavirage donné, la poussée ne dépend presque pas de la façon de réduire (vent apparent à 28°, couple de 2,0 m × pression dynamique × 22,2 m² : poussée 0,173 à 0,187 pour toutes les voilures réduites). Deux voiles pleines qu'on laisse faseyer donnent 12 % de moins (0,163) : il faut réduire plutôt que choquer.</li>
+<li><strong>Ce qui change, c'est la barre.</strong> Part de l'effort latéral prise par les safrans, de 10 à 24 nd de vent (&gt; 0 : ardent ; &lt; 0 : mou) :</li>
+</ul>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Voilure</th>
+<th>Au près</th>
+<th>Au travers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Deux voiles pleines</td>
+<td>+ 3 à + 19 %</td>
+<td>− 12 à + 9 % (selon la voile qu'on laisse porter quand il faut choquer)</td>
+</tr>
+<tr class="even">
+<td>Voile au vent − 30 %</td>
+<td>+ 3 à + 16 %</td>
+<td>0 à + 20 %</td>
+</tr>
+<tr class="odd">
+<td>Voile au vent − 50 %</td>
+<td>+ 7 à + 23 %</td>
+<td>+ 9 à + 22 %</td>
+</tr>
+<tr class="even">
+<td>Voile au vent − 70 %</td>
+<td>+ 10 à + 20 %</td>
+<td>+ 14 à + 27 %</td>
+</tr>
+<tr class="odd">
+<td>Au vent − 70 %, sous le vent − 30 %</td>
+<td>+ 3 à + 7 %</td>
+<td>+ 7 à + 17 %</td>
+</tr>
+<tr class="even">
+<td>Voile au vent roulée en entier</td>
+<td>+ 19 à + 31 %</td>
+<td>+ 29 à + 39 %</td>
+</tr>
+<tr class="odd">
+<td>Les deux − 30 %</td>
+<td>+ 1 à + 6 %</td>
+<td>− 2 à + 4 % (+ 21 % à 24 nd)</td>
+</tr>
+<tr class="even">
+<td>Les deux − 50 %</td>
+<td>− 3 à + 1 %</td>
+<td>− 5 à + 4 %</td>
+</tr>
+<tr class="odd">
+<td>Inverse : voile sous le vent − 50 %</td>
+<td>0 à + 11 %</td>
+<td>− 7 à − 2 % (+ 8 % à 24 nd)</td>
+</tr>
+<tr class="even">
+<td>Inverse : voile sous le vent roulée en entier</td>
+<td>− 5 à − 2 %</td>
+<td>− 21 à − 13 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>La poussée de la voile pleine passe sous le vent de l'axe du bateau et le fait lofer : <strong>la voile au vent réduite garde le bateau ardent</strong> (≈ + 10 % au près, + 10 à + 20 % au travers), là où les deux voiles roulées pareil le laissent neutre, et mou au travers. La voile au vent roulée en entier : 30 à 40 % de l'effort latéral aux safrans au travers, ce qui reste peu en valeur (≈ 165 N sur les deux safrans à 14 nd de vent, ≈ 1° d'incidence) : le bateau lofe franchement barre lâchée, les safrans gardent toute leur marge.</p>
+<ul>
+<li><strong>Pourquoi</strong> (JD 12/11 : « pourquoi c'est très ardent avec la voile au vent roulée ? la coque sous le vent a sa dérive ») : la dérive reprend l'effort latéral, pas la poussée ; pour le lacet, peu importe la coque où s'applique un effort latéral, seule compte sa position en long. Avec la seule voile sous le vent, la coque sous le vent navigue et remorque la coque au vent, qui traîne 2,05 m au vent d'elle. Au travers par 14 nd (8,1 nd) : poussée 365 N à 1,58 m sous le vent de l'axe (mât à 1,03 m, voile choquée à 32° : 0,56 m de plus), soit 579 N·m qui font lofer ; la traînée des coques (233 N, dont 28 % sur la coque au vent) n'en retire que 103 ; restent ≈ 480 N·m pour 474 N d'effort latéral, comme si le centre de voilure reculait de 1,0 m : les safrans, 3,1 m derrière le centre de dérive, en prennent un tiers. La même voile sur la coque au vent : − 16 %. Au près, la poussée n'est qu'un tiers de l'effort latéral (211 N pour 587 N) et le bras 1,19 m : 19 % aux safrans. Coque au vent déchargée, il ne resterait que le décalage de la voile choquée.</li>
+<li><strong>Au-delà de 18–20 nd c'est la hauteur de la voilure qui compte</strong> : les deux voiles roulées de 50 % (4,86 nd de gain au vent à 20 nd) passent devant la voile au vent roulée de 70 % (4,62) et devant la voile sous le vent seule (4,28). Voile au vent roulée de 70 % et voile sous le vent de 30 % : même vitesse (4,82) et + 3 à + 7 % sur les safrans au lieu de − 3 à + 1 %.</li>
+<li><strong>L'inverse</strong> (réduire la voile sous le vent) donne les mêmes vitesses, avec une barre neutre au près et molle au travers : après un virement on peut garder la voilure telle quelle pour un contre-bord au près, pas pour un bord de travers.</li>
+<li><strong>Sur le bateau</strong> (relevé de la page, mâts au plan) : réduite de 20 % ou plus, la voile au vent passe au-dessus de la tête du moteur relevé et ne bute qu'à 64° de choqué (54° pleine) ; la tête de H sous sa voile passe de 15 mm de garde à 107 mm (30 %), 173 mm (50 %), 362 mm (70 %) quand c'est sa voile qui est au vent ; la voile au vent est celle dont la livarde est du côté sous le vent de la toile : roulée, elle n'en a plus, et la voile sous le vent, pleine, garde la sienne du bon côté.</li>
+<li><strong>Écoute de la voile au vent réduite</strong> : sur le rail de la poutre AR (point P de l'étude du 21/10 pour 40 à 60 % roulés) ; à 30 %, la tire idéale tombe derrière la poutre (point T, au tableau) : à essayer.</li>
+<li><strong>Mât sous le vent</strong> : il porte davantage, jusqu'à 0,72 kN au près et 0,83 kN au travers à 20 nd (0,90 kN à 24 nd) avec la voile au vent roulée de 70 %, contre 0,4 à 0,6 kN en voilure symétrique jusqu'à 20 nd. Le tube est calculé pour 1,03 kN en service (au portant, 60/40) et un coefficient 2,5 en rafale : dans l'enveloppe.</li>
+<li><strong>Réglage</strong> (16 nd) : au près, les deux voiles à 12–15° de l'axe ; au travers, voile au vent à 35–37°, voile sous le vent, pleine, à 26–31°.</li>
+<li><strong>Conduite proposée</strong> : jusqu'à 12 nd, deux voiles pleines ; 13 à 15 nd, voile au vent roulée de 30 % ; 15 à 18 nd, de 50 % au près (30 % suffisent au travers) ; 18 à 20 nd, de 70 % ; au-delà, voile au vent 70 % et voile sous le vent 30 %. Pour tirer des bords courts : les deux voiles roulées pareil (rien à inverser au virement), barre plus neutre.</li>
+<li>Écarts de vitesse entre voilures de moins de 2 % : dans le bruit du calcul (pas des réglages, recherche de l'angle de près).</li>
+</ul>
+<h2 id="dérive-au-vent-relevée-barre-réglée-par-la-voile-au-vent-jd-1311--etudesbiplan_barrepy--etudesbiplan_barrejson-etudesbiplan_barrepng">Dérive au vent relevée, barre réglée par la voile au vent (JD 13/11 ; <code>etudes/biplan_barre.py</code> → <code>etudes/biplan_barre.json</code>, <code>etudes/biplan_barre.png</code>)</h2>
+<figure><a href="img/biplan_barre.png" target="_blank" rel="noopener"><img src="img/biplan_barre.png" alt="" loading="lazy"></a><figcaption>Dérive au vent relevée, barre réglée par la voile au vent.</figcaption></figure>
+<p>JD 13/11, après l'explication du bateau ardent sous la seule voile sous le vent : « il faut prévoir de relever la dérive au vent dans ce cas ; on peut toujours régler le mou/ardent en déroulant la voile au vent ? ». Cinq voilures (voile au vent déroulée de 0, 30, 50, 70, 100 % de sa bordure, voile sous le vent pleine), vent de 8 à 20 nd, au près (meilleur gain au vent), au bon plein, au travers et au largue (70, 90, 110° du vent réel) ; deux dérives basses, dérive au vent relevée (en entier, à moitié), dérive sous le vent relevée à sa place.</p>
+<ul>
+<li><strong>Vitesse, dérive au vent relevée</strong> : <strong>+ 3 à + 4 % au travers, + 3 à + 4,5 % au largue</strong>, + 2 à + 2,7 % au bon plein (moyennes des cinq voilures ; voile au vent roulée par 14 nd, au travers : 8,07 → 8,42 nd). C'est le frottement d'une dérive : ≈ 20 N à 8 nd, 6 à 7 % de la traînée (310 N) ; celle qui reste porte à Cz 0,10–0,20. <strong>Au près, rien de sûr</strong> : + 0,5 à + 1,8 % jusqu'à 16 nd, ± 2 % au-delà, dans le bruit du calcul ; avec une traînée transversale des coques en dérive (essai : Cx 0,8 sur leurs 2,2 m² de surface latérale) : 0 ± 1,5 % ; le bateau dérive de 4,4 à 8,3° (6° en moyenne) au lieu de 2,9 à 5,0° (4°), la dérive restante porte à Cz 0,30–0,57 au lieu de 0,20–0,34. À demi relevée : la moitié de ces écarts.</li>
+<li><strong>Barre : la dérive au vent relevée ne soulage pas les safrans, elle les charge un peu</strong> : + 5 points au travers avec la voile au vent roulée (+ 8 en moyenne des voilures), + 9 à + 10 au près ; la barre se tient 0,5° (travers) à 2° (près) plus sous le vent. Deux effets de sens contraires (voile au vent roulée, travers par 14 nd) : la traînée ôtée de la coque au vent, et celle de la dérive restée seule sous le vent, retirent 23 N·m au couple qui fait lofer (≈ 480 N·m) : − 1,5 point ; mais le plan antidérive est réduit de moitié, le bateau dérive plus (1,1 → 1,8°), les coques portent davantage par leur avant, et le centre de ce qui porte hors safrans avance de 2,76 à 2,32 m (effort des voiles ramené à 3,86 m, safrans à 5,89 m) : + 7 points. Bilan : 35 → 40 % de l'effort latéral aux safrans, 164 → 196 N sur les deux, ≈ 1° d'incidence. La dérive sous le vent relevée à la place : même vitesse, 43 %. Selon ce que portent les coques (arrière-corps qui ne rend rien, ou tout) : + 3 à + 4 ou + 8 à + 11 points au travers, + 6 à + 8 ou + 12 à + 13 au près : toujours dans ce sens.</li>
+<li><strong>La voile au vent règle bien la barre</strong> (part de l'effort latéral aux safrans, &gt; 0 : ardent ; voile sous le vent pleine, réglages les plus rapides) :</li>
+</ul>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Voile au vent déroulée</th>
+<th>0 %</th>
+<th>30 %</th>
+<th>50 %</th>
+<th>70 %</th>
+<th>100 %</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Travers, 10 nd, deux dérives</td>
+<td>+ 39 %</td>
+<td>+ 21</td>
+<td>+ 15</td>
+<td>+ 10</td>
+<td>+ 5</td>
+</tr>
+<tr class="even">
+<td>Travers, 10 nd, dérive au vent relevée</td>
+<td>+ 44 %</td>
+<td>+ 29</td>
+<td>+ 24</td>
+<td>+ 19</td>
+<td>+ 15</td>
+</tr>
+<tr class="odd">
+<td>Travers, 14 nd, deux dérives</td>
+<td>+ 35 %</td>
+<td>+ 15</td>
+<td>+ 9</td>
+<td>+ 5</td>
+<td>+ 9</td>
+</tr>
+<tr class="even">
+<td>Travers, 14 nd, dérive au vent relevée</td>
+<td>+ 40 %</td>
+<td>+ 23</td>
+<td>+ 18</td>
+<td>+ 17</td>
+<td>+ 19</td>
+</tr>
+<tr class="odd">
+<td>Travers, 18 nd, deux dérives</td>
+<td>+ 29 %</td>
+<td>+ 18</td>
+<td>+ 11</td>
+<td>+ 10</td>
+<td>− 8</td>
+</tr>
+<tr class="even">
+<td>Travers, 18 nd, dérive au vent relevée</td>
+<td>+ 36 %</td>
+<td>+ 24</td>
+<td>+ 19</td>
+<td>+ 21</td>
+<td>+ 10</td>
+</tr>
+<tr class="odd">
+<td>Près, 10 nd, deux dérives</td>
+<td>+ 22 %</td>
+<td>+ 12</td>
+<td>+ 8</td>
+<td>+ 7</td>
+<td>+ 6</td>
+</tr>
+<tr class="even">
+<td>Près, 10 nd, dérive au vent relevée</td>
+<td>+ 31 %</td>
+<td>+ 21</td>
+<td>+ 19</td>
+<td>+ 18</td>
+<td>+ 17</td>
+</tr>
+<tr class="odd">
+<td>Près, 14 nd, deux dérives</td>
+<td>+ 19 %</td>
+<td>+ 11</td>
+<td>+ 10</td>
+<td>+ 10</td>
+<td>+ 12</td>
+</tr>
+<tr class="even">
+<td>Près, 14 nd, dérive au vent relevée</td>
+<td>+ 28 %</td>
+<td>+ 20</td>
+<td>+ 19</td>
+<td>+ 20</td>
+<td>+ 22</td>
+</tr>
+<tr class="odd">
+<td>Près, 18 nd, deux dérives</td>
+<td>+ 22 %</td>
+<td>+ 12</td>
+<td>+ 14</td>
+<td>+ 13</td>
+<td>+ 19</td>
+</tr>
+<tr class="even">
+<td>Près, 18 nd, dérive au vent relevée</td>
+<td>+ 32 %</td>
+<td>+ 22</td>
+<td>+ 24</td>
+<td>+ 28</td>
+<td>+ 28</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Les 30 premiers % déroulés font la moitié du chemin</strong> ; par 10 nd la barre s'adoucit jusqu'aux voiles pleines ; à partir de 14 nd elle s'arrête vers + 5 à + 10 % (la gîte limite la toile : les réglages les plus rapides déventent une des voiles). Dérive au vent relevée, le plancher est à + 15–20 % : on ne revient pas au neutre par la voile seule, et ce n'est pas un défaut (Nacra d'origine : 26 à 32 % dans le même calcul). <strong>Jamais mou.</strong> Effort sur les deux safrans, au travers par 14 nd : 164, 104, 69, 40, 75 N (deux dérives) ; 196, 166, 147, 139, 150 N (dérive au vent relevée).</p>
+<ul>
+<li><strong>Les écoutes seules</strong> (réglages qui tiennent 98 % de la vitesse, deux dérives) ne déplacent la part des safrans que de 3 à 7 points (au travers par 14 nd : + 31 à + 38 % voile au vent roulée, + 14 à + 19 % déroulée de 30 %, + 8 à + 11 % de 50 %) ; davantage seulement quand il faut déventer (deux voiles pleines par 18 nd : − 10 à + 24 %, selon la voile qu'on laisse porter). C'est l'enroulement qui règle.</li>
+<li><strong>Sur le bateau</strong> : rien à ajouter, le relevage est prévu sur chaque coque (guide et poulie du 20/10, taquet sur le bras) ; relevée en entier (tête à z 1 179), la dérive passe ≈ 0,25 m sous la bordure de la voile ramenée dans l'axe de sa coque (bordure à z 1 430–1 470 au droit du puits), comme la poulie de son guide (0,245 m, page du 22/10).</li>
+<li><strong>Conduite proposée</strong> : au près, les deux dérives basses ; au travers et au largue, dérive au vent relevée, voile au vent déroulée à la demande (dérouler adoucit la barre, rouler la durcit ; redescendre la dérive au vent l'adoucit de 5 à 10 points). À chaque virement il faut inverser les dérives en plus des voiles : pour les longs bords. Par vent fort et rafales (hors calcul) : l'usage sur les catamarans à dérives est de relever plutôt la dérive sous le vent (la dérive au vent sort de l'eau quand sa coque se soulage, le bateau glisse au lieu de buter sur sa dérive) ; le modèle donne la même vitesse et 3 points de plus aux safrans.</li>
+<li>Limites propres à ce calcul : même enfoncement des deux coques pour ce qu'elles portent en dérive ; chaque coque fait plan de symétrie à 90 % pour sa dérive quelle que soit sa charge ; pas de décrochage des dérives (Cz ≤ 0,57 ici) ; fente du puits, dérive relevée, non comptée.</li>
+</ul>
+<h2 id="contrôle-sur-le-nacra-58-dorigine-etudesbiplan_originepy--etudesbiplan_originejson">Contrôle sur le Nacra 5.8 d'origine (<code>etudes/biplan_origine.py</code> → <code>etudes/biplan_origine.json</code>)</h2>
+<p>Même surface portante, mêmes corrections, même carène et même équilibre, appliqués au sloop d'origine (grand-voile 13,3 m² et foc 5,4 m² de la maquette), 327 kg, deux équipiers au trapèze (couple de redressement 6,5 kN·m, coque au vent déchargée en entier) :</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Vent réel</th>
+<th>Gain au vent (vitesse)</th>
+<th>70°</th>
+<th>90°</th>
+<th>110°</th>
+<th>Safrans au près</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8 nd</td>
+<td>4,1 nd (5,1)</td>
+<td>7,1</td>
+<td>7,4</td>
+<td>6,7</td>
+<td>32 %</td>
+</tr>
+<tr class="even">
+<td>10 nd</td>
+<td>4,8 nd (7,0)</td>
+<td>9,4</td>
+<td>9,8</td>
+<td>8,8</td>
+<td>30 %</td>
+</tr>
+<tr class="odd">
+<td>12 nd</td>
+<td>6,0 nd (9,4)</td>
+<td>11,8</td>
+<td>12,2</td>
+<td>11,0</td>
+<td>26 %</td>
+</tr>
+<tr class="even">
+<td>15 nd</td>
+<td>6,9 nd (9,2)</td>
+<td>13,2</td>
+<td>14,9</td>
+<td>14,2</td>
+<td>30 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>C'est l'ordre de grandeur connu d'un Nacra 5.8 (vitesse voisine de celle du vent au travers par 10 à 12 nd, 9 nd au près par 12 nd) ; barre presque dans l'axe (0,2 à 0,7°), safrans portant 26 à 32 % de l'effort latéral : bateau équilibré, comme attendu. Le modèle n'est pas recalé sur des mesures : vitesses à ± 10 % environ.</p>
+<h2 id="limites-du-modèle">Limites du modèle</h2>
+<ul>
+<li>Eau plate, vent établi ; ni vagues ni rafales (le couple piqueur admis, 3,5 kN·m, est une borne d'eau plate).</li>
+<li>Voiles : creux et vrillage fixes ; décrochage et faseyement par des lois de bande simples ; sillage droit (peu sûr au-delà de 90° de vent apparent, où les deux voiles du même bord se gênent) ; la livarde de la voile au vent, côté sous le vent de la toile, n'est pas modélisée ; les voiles roulées gardent la forme des voiles pleines.</li>
+<li>Équilibre de barre : la part des safrans dépend de ce que portent les coques en dérive (+ 1 à + 11 % pour deux voiles pleines au près, selon que l'arrière-corps des coques ne rend rien ou rend tout de l'effort de l'écoulement idéal ; + 6 % retenu) ; les écarts entre voilures, eux, tiennent à la géométrie (côté et abscisse de la poussée) et sont sûrs.</li>
+<li>Appendices : surfaces, allongements et positions des dérives et des safrans pris sur la maquette du 22/10 et les données publiques ; JD en relèvera les cotes précises en décembre (13/11) : refaire alors la barre, la quête et les vitesses.</li>
+<li>Fardage estimé (1,6 et 4,5 m²) : ± 30 % changent le gain au vent de ± 3,5 % à 10 nd et ± 4,5 % à 14 nd, le travers de ± 3 % ; résistance des coques + 15 % : − 4,5 % au près, − 7,5 % au travers ; coque au vent déchargée en entier (marge de gîte 1 au lieu de 0,8) : + 10 % de gain au vent à 14 nd.</li>
+</ul>
+
+    </article>
+  </div>
+</body>
+</html>

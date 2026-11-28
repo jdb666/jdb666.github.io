@@ -8,6 +8,7 @@ index.html            home page
 math/ sail/ bike/ tao/ deep-thoughts/ whistling/   one folder per section (index.html); ideas/ and videos/ redirect
 tao/maitre-taoiste/            the Taoist master skill (SKILL.md) and its ZIP, rebuilt by tools/make_tao.py
 sail/*.pdf, sail/*.html       project documents, plans and 3D model pages
+sail/nacra580/                 Nacra 5.80 Rando: synthesis and rig analysis pages, mast foot drawings, CAD of the Nacra 5.8
 sail/p160/                     E’vva’a (HC16 Rando, platform 160): 3D model and drawings, from the cao_hc160 repository
 sail/vendor/                   three.js (r128 and 0.160) and fonts for the 3D pages, served locally
 404.html              page shown for unknown addresses
@@ -17,6 +18,7 @@ assets/viewer.js      menu + viewer of the math and sail pages (content shown on
 assets/cloud-data.js  generated data for the animation (do not edit by hand)
 tools/make_cloud.py   generator for assets/cloud-data.js
 tools/make_tao.py     rebuilds tao/maitre-taoiste.zip and the copy of SKILL.md on the tao page
+tools/make_nacra.py   builds sail/nacra580/ (synthesis, rig analysis, mast foot drawings, CAD) from a checkout of cao_nacra580
 ```
 
 ## Editing

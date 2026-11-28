@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="Jean-David Benamou">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nacra 5.80 Rando : synthèse</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script>if (window.self !== window.top) document.documentElement.classList.add("is-framed");</script>
+</head>
+<body>
+  <div class="frame doc-frame">
+    <p class="doc-up"><a href="../">sail</a></p>
+    <article class="doc">
+<h1 id="nacra-580-rando--synthèse-démarrée-le-12102026">Nacra 5.80 Rando : synthèse (démarrée le 12/10/2026)</h1>
+      <nav class="doc-toc" aria-label="Sommaire">
+        <p>Sommaire</p>
+        <ol>
+        <li><a href="#le-projet">Le projet</a></li>
+        <li><a href="#gréement-mâts-et-voiles-du-hc16-rando-livardes-du-dessin-de-2021--greementyaml">Gréement (mâts et voiles du HC16 Rando, livardes du dessin de 2021) : greement.yaml</a></li>
+        <li><a href="#plateforme-nacra-580">Plateforme Nacra 5.80</a></li>
+        <li><a href="#cotes-publiques-plus-précises-recherche-du-1210">Cotes publiques plus précises (recherche du 12/10)</a></li>
+        <li><a href="#maquette-du-nacra-58-dorigine-1210">Maquette du Nacra 5.8 d'origine (12/10)</a></li>
+        <li><a href="#centres-véliques-des-deux-gréements-1310">Centres véliques des deux gréements (13/10)</a></li>
+        <li><a href="#gréement-biplan--interaction-des-voiles-vitesses-prévues-position-des-mâts-voile-au-vent-réduite-jd-1211--dérive-au-vent-relevée-barre-quête-jd-1311">Gréement biplan : interaction des voiles, vitesses prévues, position des mâts, voile au vent réduite (JD 12/11) ; dérive au vent relevée, barre, quête (JD 13/11)</a></li>
+        <li><a href="#mâts--ce-qui-était-prévu-plans-de-jd-24082021--dessinsnacra580_rando_mats_2021pdf">Mâts : ce qui était prévu (plans de JD, 24/08/2021 : dessins/nacra580_rando_mats_2021.pdf)</a></li>
+        <li><a href="#hauteur-de-la-bordure--les-voiles-dans-la-tête-1310">Hauteur de la bordure : les voiles dans la tête (13/10)</a></li>
+        <li><a href="#asseoir-deux-personnes-pour-naviguer-et-manœuvrer-1310">Asseoir deux personnes pour naviguer et manœuvrer (13/10)</a></li>
+        <li><a href="#tubes-rehaussés-de-035-m-équipiers-assis-sur-les-coques-1310">Tubes rehaussés de 0,35 m, équipiers assis sur les coques (13/10)</a></li>
+        <li><a href="#capote-coffre-avant-et-bancs-jd-132010-page-v23-du-2010">Capote, coffre avant et bancs (JD 13–20/10, page v23 du 20/10)</a></li>
+        <li><a href="#étude-complète-jd-2110-etude--etudenacra580_rando_etudepdf">Étude complète (JD 21/10, etude/ → etude/nacra580_rando_etude.pdf)</a></li>
+        <li><a href="#page-3d--nacra-580-rando--1310">Page 3D « Nacra 5.80 Rando » (13/10)</a></li>
+        <li><a href="#revue-de-conception-jd-1511">Revue de conception (JD 15/11)</a></li>
+        <li><a href="#à-définir-ensemble">À définir ensemble</a></li>
+        <li><a href="#sources">Sources</a></li>
+        </ol>
+      </nav>
+
+<h2 id="le-projet">Le projet</h2>
+<ul>
+<li>Nouveau projet, plus simple que le HC16 Rando, relié à lui par le gréement (JD 12/10 : « on commence un nouveau projet mais relié : on change de plateforme pour un Nacra 5.80 » ; « le projet Nacra va être différent, plus simple : garde seulement les informations sur le gréement, mât, voile, qui seront pareils, et le schéma Nacra que je t'ai déjà donné »).</li>
+<li>Le gréement Rando a d'abord été dessiné par JD pour un Nacra 5.80 (plan au 1/25), puis adapté au Hobie 16 dans le projet HC16 Rando (dépôt <code>cao_hc16</code>). Ici, on revient au Nacra.</li>
+<li>Cotes du Nacra : données publiques d'abord, relevés ensuite. Le reste (coffre, assises, moteur, tente…) : à définir ensemble.</li>
+</ul>
+<h2 id="gréement-mâts-et-voiles-du-hc16-rando-livardes-du-dessin-de-2021--greementyaml">Gréement (mâts et voiles du HC16 Rando, livardes du dessin de 2021) : <code>greement.yaml</code></h2>
+<div class="doc-table"><table>
+<tbody>
+<tr class="odd">
+<td>Mâts</td>
+<td>deux mâts carbone, 7 300 × Ø 60 + renforts (non raccourcissables) ; quête visée 3° (2,4° au plan) ; ≈ 6,5 kg chacun (estimé)</td>
+</tr>
+<tr class="even">
+<td>Voiles</td>
+<td>une voile sur enrouleur autour de chaque mât : 10,2 m² au plan, 11,1 m² rond de chute compris ; guindant 6 040, bordure 2 879 ; ≈ 3,5 kg chacune (estimé)</td>
+</tr>
+<tr class="odd">
+<td>Centre de surface d'une voile pleine</td>
+<td>1,05 m en arrière de l'axe du mât, 3,66 m au-dessus de son pied</td>
+</tr>
+<tr class="even">
+<td>Livarde</td>
+<td>voile pleine seulement : tube carbone Ø 32 × 3 200 (dessin de JD de 2021 ; JD 13/10 : « les livardes du dessin d'origine sont les bonnes »), d'un seul côté de la toile, du point d'écoute au mât qu'il longe à 2,06 m du pied (5,10 m sous la têtière) et dépasse de ≈ 0,32 m vers l'avant ; palan type trapèze en tête, croc inox au pied ; rangée dès que la voile est roulée (au HC16 Rando : Ø 30 × 2 841)</td>
+</tr>
+<tr class="odd">
+<td>Voile réduite</td>
+<td>ni livarde ni bôme, lattes diagonales</td>
+</tr>
+<tr class="even">
+<td>Écoute</td>
+<td>attachée à la poutre arrière</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="plateforme-nacra-580">Plateforme Nacra 5.80</h2>
+<ul>
+<li><strong>Schéma</strong> (JD) : <code>dessins/rando_profil_complet.png</code>, coque, poutres et gréement extraits du plan au 1/25 ; <code>dessins/rando_profil_redresse.png</code>, le même plan redressé sur la flottaison (rotation de 2,34°), avec le pied de mât, la quête dessinée (2,4°) et visée (3°), et le centre de surface de la voile : 1,21 m en arrière du pied de mât, 3,45 m au-dessus de la flottaison.</li>
+<li>Sur le schéma : poutre AV vers 2,9 m de l'étrave, poutre AR vers 5,15 m ; dérive vers 3,3–3,6 m ; safran au tableau ; pied de mât du plan vers 2,1 m de l'étrave, au fond de la coque. À confirmer aux relevés.</li>
+<li><strong>Données publiques (Nacra 5.8)</strong> : Roy Seaman, Nacra (USA), à partir de 1982 ; longueur 5,79 à 5,80 m ; largeur 2,44 m ; 177 kg (185 kg selon Multihulls World) ; deux dérives, tirant d'eau 0,13 m dérives hautes, 0,97 m basses ; mât tournant d'origine au milieu de la poutre AV, sur martingale ; trampoline tenu par une ralingue dans des rails le long des coques ; poutres tenues par des sangles et une pièce moulée intérieure boulonnée dans la coque.</li>
+</ul>
+<h2 id="cotes-publiques-plus-précises-recherche-du-1210">Cotes publiques plus précises (recherche du 12/10)</h2>
+<p>Pas de modèle CAO du Nacra 5.8 trouvé : rien sur GrabCAD, Sketchfab, CGTrader ni dans les forums ; seul un croquis hors échelle sur boatdesign.net. Les cotes viennent du guide de jauge Nacra, des règles de classe nord-américaines, des listes de pièces et des voileries :</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Cote (mm)</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Poutre AV, longueur</td>
+<td>2 456</td>
+<td>guide de jauge Nacra (mars 2024)</td>
+</tr>
+<tr class="even">
+<td>Poutre AR, longueur</td>
+<td>2 439</td>
+<td>guide de jauge</td>
+</tr>
+<tr class="odd">
+<td>Ferrures AV (patte d'oie, étai)</td>
+<td>1 892 devant la face AV de la poutre AV</td>
+<td>guide de jauge</td>
+</tr>
+<tr class="even">
+<td>Cadènes des haubans</td>
+<td>710 derrière la face AR de la poutre AV</td>
+<td>guide de jauge</td>
+</tr>
+<tr class="odd">
+<td>Martingale</td>
+<td>sangle 1 876 ; tige Ø 14,3 (9/16") × 385</td>
+<td>guide de jauge</td>
+</tr>
+<tr class="even">
+<td>Trampoline</td>
+<td>largeur 1 791 devant, 1 803 derrière (± 16) ; côtés en ralingue dans les rails des coques, arrière lacé</td>
+<td>SLO Sail and Canvas</td>
+</tr>
+<tr class="odd">
+<td>Barre d'accouplement</td>
+<td>1 880 ou 1 990 selon les versions ; bras de safran 787 (31") ; stick 2 550</td>
+<td>Goose Marine, Murrays</td>
+</tr>
+<tr class="even">
+<td>Mât d'origine</td>
+<td>9 156 ; profil 127 × 76 ; capelage à 6 604 ; barres de flèche 325 ou 465</td>
+<td>guide de jauge</td>
+</tr>
+<tr class="odd">
+<td>Poids</td>
+<td>177 kg annoncé ; 190,5 kg (420 lb) minimum en jauge nord-américaine</td>
+<td>sailboatdata, règles de classe</td>
+</tr>
+</tbody>
+</table></div>
+<p>On en tire, à vérifier : entraxe des coques d'environ 2,0 à 2,1 m (barre d'accouplement, trampoline de 1,8 m entre les rails, poutres de 2,44 à 2,46 m) ; largeur d'une coque au pont d'environ 0,3 m.</p>
+<p><strong>Position de la poutre AV (JD, 13/10) : la cote du plan est la bonne</strong>, axe à 2 883 de l'étrave. Ce sont les ferrures d'étrave (patte d'oie, étai) qui sont loin de l'étrave : 1 892 devant la face AV de la poutre (guide de jauge), soit ≈ 0,95 m de l'étrave. Depuis 1995, la classe a une barre profilée de patte d'oie de 1 727 (deux ferrures de 160) avec l'étai au milieu, au droit des ferrures, et un foc plus grand ; avec les anciens fils de 1 180, la pointe recule vers 1,53 m. La maquette met l'étai sur la barre (JD 13/10 : « le foc est plus en avant »).</p>
+<h2 id="maquette-du-nacra-58-dorigine-1210">Maquette du Nacra 5.8 d'origine (12/10)</h2>
+<ul>
+<li><code>nacra58.py</code> (CadQuery), cotes dans <code>nacra58.yaml</code> → <code>nacra58.step</code>, <code>page/nacra58.html</code> (page 3D publiée « Nacra 5.8 d'origine »), <code>nacra58_info.json</code>.</li>
+<li>Coques lissées sur le profil du plan redressé (livet, quille, étrave, tableau), abscisses ramenées de 5 875 à 5 800 ; largeur hors-tout 2 440, entraxe 2 050 ; sections et largeur en plan estimées : demi-largeur maxi 195 aux deux tiers de la hauteur ; <strong>(JD 19/10) section plus plate sur le dessus</strong> : pont presque plat (bombé ≈ 10, au lieu de 45) jusqu'à un livet arrondi, bordés presque droits, rails du trampoline à ±900 sur le pont (à relever : largeur du pont, bombé, arrondi du livet, hauteur du plus large, angle du puits).</li>
+<li>Poutres sur le plan : axes à 2 883 et 5 084 de l'étrave (2 202 d'entraxe), Ø 90 ; martingale : tige de 385 (jauge) qui traverse la poutre jusqu'à la boule de pied de mât, ≈ 220 sous la poutre, sangle de 1 876 attachée à ±912 (JD 13/10 : « elle ne descend pas aussi bas » ; à relever) ; trampoline 2 112 × 1 796 ; dérives de 3 228 à 3 574, bas à −844 ; safrans (axe 5 854, bas à −620), barre d'accouplement 1 990.</li>
+<li>Gréement d'origine : mât tournant de 9 156 (profil 127 × 76, quête 5° estimée), capelage à 6 604, barres de flèche et losanges, haubans aux cadènes 710 derrière la poutre AV, ferrures de patte d'oie à 946 de l'étrave (1 892 devant la poutre AV), barre de patte d'oie et étai au milieu ; grand-voile 13,3 m² (guindant 8 780, bordure 2 320, rond estimé), foc 5,4 m² (amure à 350 sur l'étai, bordure 1 900, estimé). Surface totale annoncée : 22,4 m² (sailboatdata) contre 18,7 ici ; voiles d'origine à confirmer, on reste ainsi pour le moment (JD 13/10).</li>
+<li>Contrôles : profil de la maquette sur le plan (<code>controle_plan.py</code> → <code>page/controle_plan.jpg</code>) : coque, poutres, dérive et safran tombent sur les traits du plan. Carène à la flottaison du plan : 0,132 m³ par coque, soit 271 kg pour le bateau, à comparer aux 177 kg annoncés plus l'équipage.</li>
+</ul>
+<h2 id="centres-véliques-des-deux-gréements-1310">Centres véliques des deux gréements (13/10)</h2>
+<p><code>etudes/cv_nacra.py</code> → <code>etudes/cv_nacra.json</code>, <code>etudes/cv_nacra.png</code>. Centres de surface des voiles pleines, dans l'axe ; x depuis l'étrave, z au-dessus de la flottaison du plan (mm).</p>
+<figure><a href="img/cv_nacra.png" target="_blank" rel="noopener"><img src="img/cv_nacra.png" alt="" loading="lazy"></a><figcaption>Centres véliques des deux gréements et centre de dérive.</figcaption></figure>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Gréement</th>
+<th>Surface</th>
+<th>CV x</th>
+<th>CV z</th>
+<th>Surface × z</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D'origine : mât au milieu de la poutre AV (2 883), quête 5° (estimée), étai sur la barre de patte d'oie</td>
+<td>18,7 m² (GV 13,3 + foc 5,4)</td>
+<td>3 719</td>
+<td>3 756</td>
+<td>70 m³</td>
+</tr>
+<tr class="even">
+<td>Rando : pieds de mât à 2 053 au fond des coques, quête 3°</td>
+<td>22,2 m² (2 × 11,1)</td>
+<td>3 297</td>
+<td>3 433</td>
+<td>76 m³</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Centre de dérive géométrique : 3 142 (une coque sous la flottaison, 0,80 m² centrés à 2 575 ; dérive 0,20 m² à 3 401 ; safran 0,14 m² à 5 949) ; 2 740 sans les safrans. Flottaison 5,6 m.</li>
+<li><strong>Le CV Rando est 422 plus en avant que le CV d'origine</strong> (527 avec l'étai sur les anciens fils de patte d'oie). Par rapport au centre de dérive : origine 577 derrière, Rando 155 derrière.</li>
+<li>Couple de chavirage à pleine toile (surface × hauteur du CV) : +9 % pour le Rando (19 % de surface en plus, CV 323 plus bas). Une seule voile : 38 m³, à peu près la moitié du Nacra d'origine.</li>
+<li>Hypothèses : rond de la GV, foc et quête (5°) du gréement d'origine estimés (±60 mm de CV par degré de quête ; ±0,15 m environ au total).</li>
+</ul>
+<h3 id="équilibre--le-cv-rando-par-rapport-aux-dérives-1310">Équilibre : le CV Rando par rapport aux dérives (13/10)</h3>
+<ul>
+<li>Le CV Rando (3 297) est au-dessus de l'avant des dérives (3 228 → 3 574) : 104 devant leur centre, 69 derrière leur bord d'attaque. C'est la règle « CV à l'aplomb des dérives » (E. Sponberg).</li>
+<li>Part de l'effort latéral prise par les safrans pour équilibrer le bateau : dérives et coque portent ensemble dans un rapport fixe (portance de la coque ≈ 0,156 × celle d'une dérive : corps élancé contre aile d'allongement effectif ≈ 4,4, appliquée vers 2,0–2,6 m), les safrans prennent le reste du moment. Part des safrans = (x CV − 3 252) / (5 949 − 3 252) ; 0 : barre neutre, positif : ardent, négatif : mou.</li>
+<li>Nacra d'origine : ≈ 16 à 19 % (ardent modéré, normal sur un catamaran de plage). Rando, quête 3° : ≈ 0 à 3 %, <strong>presque neutre</strong>. Quête 6° : CV à 3 485, ≈ 7 à 10 %, légèrement ardent, et le point d'écoute de la voile pleine reste au-dessus de la poutre AR (5 044) : c'est le réglage à viser, sans déplacer les pieds de mât. <strong>(21/10, étude complète) Avec les équipiers assis sur les bancs, sous les voiles, la quête baisse la bordure sur leurs têtes (≈ 30 mm par degré au droit des équipiers) : à 6° avec la rehausse de 350, la bordure entre de 65 mm dans la tête de H (contact dès le près serré, calcul de la page). Quête et rehausse se choisissent ensemble : 3° et 350 (15 mm), 4° et 400 (30 mm, +5 %), 6° et 450 (13 mm, +10 %) ; <code>etude/garde_quete.py</code> → <code>etude/quete_rehausse.json</code>.</strong> <strong>(13/11, calcul complet) À 3°, deux voiles pleines sont déjà légèrement ardentes (+ 6 à + 12 % au près, le Nacra d'origine à 26–32 % dans le même calcul) : le 6° n'est plus nécessaire pour la barre ; voir « Position et quête des mâts ».</strong></li>
+<li>Voiles roulées toutes les deux d'autant : le CV avance (la largeur roulée part du guindant) et le bateau devient mou : quête 3° : −4 % à 20 % roulé, −13 % à 50 % ; quête 6° : +1 % à 25 %, −7 % à 50 % (valeurs de la page, coque portant vers 2,3 m) ; (13/11, calcul complet, quête 3°) roulées de 30 % : + 1 à + 6 % au près, − 2 à + 4 % au travers ; de 50 % : − 3 à + 1 %, − 5 à + 4 % : neutre plutôt que mou. Une voile pleine et l'autre roulée entièrement garde le CV de la voile pleine : pour réduire, mieux vaut rouler une voile en entier que les deux à moitié.</li>
+<li>Les dérives à demi relevées reculent le centre de dérive : à éviter avec ce gréement. <strong>(13/11, calcul complet : une dérive relevée, le bateau dérive plus, la barre se tient 0,5 à 2° plus sous le vent, et les safrans portent davantage (+ 5 à + 10 points) ; sans conséquence, et + 3 à + 4 % de vitesse au travers : voir « Dérive au vent relevée ».)</strong></li>
+<li>Leviers : la quête (63 mm de CV par degré) ; les pieds de mât plus en arrière (un pour un sur le CV, mais au-delà de +0,1 m le point d'écoute passe derrière la poutre AR et l'écoute tire vers l'avant) ; la place ne manque pas (mât au pont à 2 087, face AV de la poutre AV à 2 838).</li>
+</ul>
+<h2 id="gréement-biplan--interaction-des-voiles-vitesses-prévues-position-des-mâts-voile-au-vent-réduite-jd-1211--dérive-au-vent-relevée-barre-quête-jd-1311">Gréement biplan : interaction des voiles, vitesses prévues, position des mâts, voile au vent réduite (JD 12/11) ; dérive au vent relevée, barre, quête (JD 13/11)</h2>
+<p>JD 12/11 : « je voudrais que tu étudies le gréement de mon Nacra biplan et que tu établisses/optimises ses performances ; je peux bouger les mâts sur chaque coque mais rien de plus » ; puis, au vu de ce que la position des mâts commande : « gardons les mâts où ils sont donc ; par contre réfléchis à utiliser la voile au vent réduite pour des allures de près et de travers ». JD 13/11 : « il faut prévoir de relever la dérive au vent dans ce cas ; on peut toujours régler le mou/ardent en déroulant la voile au vent ? » ; puis : « la question est de savoir si l'implantation des mâts et la quête est correcte et ne va pas générer un bateau trop ardent ». JD 13/11 : tout garder dans le projet ; en décembre, JD prendra les cotes précises des safrans et des dérives, et on affinera.</p>
+<p>Scripts dans <code>etudes/</code> : <code>biplan_carene.py</code> (carène), <code>biplan_vlm.py</code> et <code>biplan_aero.py</code> (voiles), <code>biplan_vpp.py</code> (vitesses), <code>biplan_reduction.py</code> (voile au vent réduite), <code>biplan_barre.py</code> (dérive au vent relevée, barre réglée par la voile au vent), <code>biplan_mats.py</code> (position et quête des mâts), <code>biplan_origine.py</code> (contrôle sur le Nacra d'origine), <code>biplan_page.js</code> et <code>biplan_page_enroulement.js</code> (relevés sur la page 3D du 22/10) → <code>etudes/biplan_*.json</code>, <code>biplan_aero.png</code>, <code>biplan_polaires.png</code>, <code>biplan_reduction.png</code>, <code>biplan_barre.png</code>, <code>biplan_mats.png</code> ; tables d'efforts dans <code>etudes/biplan_*.npz</code> (≈ 1 h 30 de calcul sur 2 cœurs, relues ensuite).</p>
+<h3 id="modèle">Modèle</h3>
+<ul>
+<li><strong>Carène</strong> (<code>etudes/biplan_carene.py</code>) : sections coupées dans la coque de la maquette du 22/10 ; hydrostatique (434 kg, centre de gravité à x 3 143 : assiette +1,15°, tableau immergé de 93 mm, 5,70 m² mouillés ; mêmes chiffres que <code>etudes/capote.py</code>) ; frottement ITTC 57 avec un coefficient de forme de 1,10 ; vagues par l'intégrale de Michell (coque mince) pour les deux coques avec leur interférence, tableau fermé par un appendice virtuel, traînée hydrostatique du tableau sec ; table selon la vitesse, le couple piqueur des voiles et la part du poids portée par la coque au vent. Coques nues : 83 N à 5 nd, 228 N à 8 nd, 305 N à 10 nd, 398 N à 12 nd. Eau plate.</li>
+<li><strong>Voiles</strong> (<code>etudes/biplan_vlm.py</code>, <code>etudes/biplan_aero.py</code>) : surface portante par anneaux de tourbillons (6 × 16 panneaux par voile, découpage en cosinus), image dans la mer, sillage droit le long du vent apparent, gradient de vent ; voile de <code>greement.yaml</code> sur son mât incliné de 3°, creux de 9 % au tiers avant, vrillage de 10° ; par bande : portance de section plafonnée à 1,55 (décrochage progressif), traînée de profil 0,025 + 0,02 (cl − 0,6)², bande qui faseye quand son bord d'attaque est à contre ; pas de succion aux bords libres. Tables des efforts et moments selon l'angle du vent apparent (20 à 110°), l'incidence de la bordure de chaque voile (6 à 33°, jusqu'à 42° pour la voile sous le vent), le décalage en long des deux mâts (−0,6 à +0,6 m), pour deux voiles pleines, deux voiles roulées de 30 et 50 %, une voile roulée (30, 50, 70 %) et l'autre pleine, voile au vent roulée de 70 % et voile sous le vent de 30 %, une voile seule. Voile roulée : même creux et même vrillage que pleine (la livarde n'est pas modélisée).</li>
+<li><strong>Au-delà du décrochage</strong> (grand largue, vent arrière) : chaque voile est une plaque, effort normal 1,40 à 35° d'incidence, 1,25 en travers du vent, au centre de surface ; deux voiles du même bord : la part de la voile sous le vent masquée par l'autre (projection dans le lit du vent) ne garde que 20 % de son effort ; papillon : chaque voile de son côté, celle au vent entre 70 et 90° de l'axe, tenue seulement si le vent la prend à plus de 30°.</li>
+<li><strong>Équilibre en route</strong> (<code>etudes/biplan_vpp.py</code>) : avance, dérive et lacet résolus ensemble ; dérives (0,199 m², allongement effectif 4,0, effort au quart de la corde, x 3 326), safrans (0,161 m² immergés, allongement 3,0, x 5 892, dans la déflexion de leur dérive : moitié de l'angle de dérive), coques en dérive (corps élancé : avant-corps entier, arrière-corps à moitié) ; (13/11) chaque dérive peut être relevée à part (<code>cfg['derives']</code>) : sa surface, sa traînée et la déflexion qu'elle donne à son safran disparaissent, et la traînée de celle qui reste, sur une seule coque, entre dans le lacet ; fardage 1,6 m² de face et 4,5 m² de côté (coques, poutres, coffre, capote repliée, bancs, équipage, bas des mâts), mât portant sa voile roulée 0,46 m² ; réglage de chaque voile et choix de la voilure pour la plus grande vitesse.</li>
+<li><strong>Limites imposées</strong> : gîte : couple de chavirage ≤ 80 % de celui qui décharge entièrement la coque au vent (équipage assis sur les bancs, un par coque : 4,19 kN·m avec F au vent, 4,54 avec H, 4,36 en moyenne) ; sancissage : couple piqueur ≤ 3,5 kN·m (il reste 0,3 m de franc-bord à l'étrave) ; barre ≤ 12° ; moteur relevé : la voile au vent pleine bute dessus à 54° de choqué, réduite de 20 % ou plus à 64° (relevés de la page).</li>
+<li><strong>Contrôles</strong> : aile rectangulaire (pente de portance et traînée induite à 1 % de la théorie), biplan de Prandtl (facteur d'interférence à 4 %), convergence en maillage (1 % entre 6 × 16 et 8 × 24) ; coque de Wigley pour Michell (bosses à Fn 0,32 et 0,5) ; hydrostatique identique à celle de la page ; Nacra 5.8 d'origine (ci-dessous).</li>
+</ul>
+<h3 id="les-deux-voiles-ensemble-etudesbiplan_aerojson-etudesbiplan_aeropng">Les deux voiles ensemble (<code>etudes/biplan_aero.json</code>, <code>etudes/biplan_aero.png</code>)</h3>
+<figure><a href="img/biplan_aero.png" target="_blank" rel="noopener"><img src="img/biplan_aero.png" alt="" loading="lazy"></a><figcaption>Les deux voiles ensemble : efforts selon le vent apparent, le réglage et l’enroulement.</figcaption></figure>
+<ul>
+<li><strong>Une voile seule</strong> : portance maximale 1,33 (incidence de la bordure 27 à 30°) ; finesse 8,2 à CL 0,78, 6,8 à CL 1,09. Son effort passe à <strong>4,2 m au-dessus de l'eau</strong> (centre de surface : 3,78 m) et à 1,0–1,1 m derrière le pied de mât (centre de surface : 1,24 m) : la bordure est à 1,3 m de l'eau, la voile se charge comme une aile libre aux deux bouts. Couple de chavirage 11 % plus fort, à effort égal, que par le centre de surface.</li>
+<li><strong>Les deux voiles du même bord</strong> donnent 83 % (vent apparent à 20°), 87 % (25°), 89 % (30°), 91 % (40 à 80°) et 93 % (90°) de la poussée de deux voiles isolées. Au près la traînée induite est celle du biplan de Prandtl (voiles écartées de ≈ 0,3 envergure : + 37 %) : finesse de l'ensemble ≈ 5,2 à CL 1,1, contre 6,7 pour une voile seule.</li>
+<li><strong>Réglage</strong> : la voile sous le vent travaille dans le vent dévié par l'autre et se borde davantage : incidences de bordure 21°/24° (au vent / sous le vent) vent apparent à 30°, 27°/30° à 60°, 27°/39° à 90°. Elle porte ≈ 55 % de l'effort latéral au près.</li>
+<li><strong>Décalage des mâts d'une coque à l'autre</strong> : mât au vent 0,4 à 0,6 m plus en arrière, + 1 à + 3 % de poussée ; plus en avant, − 1 à − 2 % jusqu'à 75° de vent apparent, − 4 à − 12 % entre 80 et 90° (la voile sous le vent passe dans le sillage de l'autre). Un bateau aux mâts décalés gagne sur un bord ce qu'il perd sur l'autre.</li>
+</ul>
+<h3 id="vitesses-prévues-mâts-au-plan-etudesbiplan_vppjson-etudesbiplan_polairespng">Vitesses prévues, mâts au plan (<code>etudes/biplan_vpp.json</code>, <code>etudes/biplan_polaires.png</code>)</h3>
+<figure><a href="img/biplan_polaires.png" target="_blank" rel="noopener"><img src="img/biplan_polaires.png" alt="" loading="lazy"></a><figcaption>Vitesses prévues, mâts au plan.</figcaption></figure>
+<p>434 kg, équipage assis sur les bancs, moteur relevé, eau plate ; vitesses en nœuds selon l'angle du vent réel, voilure la plus rapide.</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Vent réel</th>
+<th>Près : gain au vent (angle, vitesse)</th>
+<th>60°</th>
+<th>90°</th>
+<th>120°</th>
+<th>150°</th>
+<th>Portant : gain sous le vent (angle)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6 nd</td>
+<td>2,3 (52°, 3,8)</td>
+<td>4,3</td>
+<td>5,1</td>
+<td>4,3</td>
+<td>3,0</td>
+<td>2,6 (152°, papillon)</td>
+</tr>
+<tr class="even">
+<td>8 nd</td>
+<td>3,3 (48°, 4,9)</td>
+<td>5,7</td>
+<td>6,4</td>
+<td>5,7</td>
+<td>4,1</td>
+<td>3,7 (154°)</td>
+</tr>
+<tr class="odd">
+<td>10 nd</td>
+<td>4,0 (47°, 5,9)</td>
+<td>7,0</td>
+<td>8,3</td>
+<td>7,0</td>
+<td>5,2</td>
+<td>4,7 (154°)</td>
+</tr>
+<tr class="even">
+<td>12 nd</td>
+<td>4,4 (45°, 6,2)</td>
+<td>7,7</td>
+<td>10,3</td>
+<td>8,8</td>
+<td>6,2</td>
+<td>5,5 (154°)</td>
+</tr>
+<tr class="odd">
+<td>15 nd</td>
+<td>4,7 (45°, 6,6)</td>
+<td>8,3</td>
+<td>11,6</td>
+<td>11,7</td>
+<td>7,8</td>
+<td>7,0 (154°)</td>
+</tr>
+<tr class="even">
+<td>20 nd</td>
+<td>4,9 (49°, 7,4)</td>
+<td>8,9</td>
+<td>12,9</td>
+<td>15,1</td>
+<td>10,3</td>
+<td>9,7 (156°)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Le bateau est limité par la gîte dès 10–12 nd de vent au près</strong> (équipage assis à l'intérieur, centre de poussée à 4,2 m) : le gain au vent plafonne vers 4,5–4,9 nd ; au-delà de 12 nd il faut réduire. Au travers, la limite de gîte est atteinte à 12 nd de vent (10,3 nd de vitesse) ; à 20 nd et 120° du vent c'est le couple piqueur qui borne (15 nd, eau plate : bien moins dans la mer formée).</li>
+<li>Au près : 45 à 52° du vent réel, vent apparent à 29–35°, dérive 4 à 5°, voiles bordées à moins de 12° de l'axe jusqu'à 15 nd de vent.</li>
+<li><strong>Portant</strong> : entre 130 et 150° du vent réel ni les deux voiles du même bord (la voile au vent masque l'autre et bute sur le moteur) ni le papillon ne marchent bien ; le meilleur gain sous le vent est en <strong>papillon à ≈ 154° du vent réel</strong>.</li>
+<li>Le gréement d'origine (sloop de 18,7 m², même modèle) sur la même plateforme et avec les mêmes limites : gain au vent + 6 à + 7 % jusqu'à 10 nd de vent (finesse ≈ 8 au lieu de 5), travers et largue 0 à + 3 % ; à 14 nd il n'a plus l'avantage au près (− 4 % : centre de poussée plus haut, pas de réduction modélisée).</li>
+</ul>
+<h3 id="position-et-quête-des-mâts--au-plan-quête-3-jd-1211-et-1311--etudesbiplan_matsjson-etudesbiplan_matspng-etudesbiplan_pagejson">Position et quête des mâts : au plan, quête 3° (JD 12/11 et 13/11 ; <code>etudes/biplan_mats.json</code>, <code>etudes/biplan_mats.png</code>, <code>etudes/biplan_page.json</code>)</h3>
+<figure><a href="img/biplan_mats.png" target="_blank" rel="noopener"><img src="img/biplan_mats.png" alt="" loading="lazy"></a><figcaption>Position et quête des mâts.</figcaption></figure>
+<p>Relevé sur la page 3D (pieds de 1 800 à 2 600, tubes rehaussés de 350, quête 3°) et VPP :</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Recul des deux mâts</th>
+<th>Tête de H sous sa voile</th>
+<th>Voile au vent : touche le moteur relevé à</th>
+<th>Renfort de pont Ø 220 / coffre</th>
+<th>Point d'écoute / axe de la poutre AR</th>
+<th>Safrans au près (deux voiles pleines)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>− 250 mm</td>
+<td>+ 52 mm</td>
+<td>45°</td>
+<td>324 mm</td>
+<td>347 mm devant</td>
+<td>− 2 % (mou)</td>
+</tr>
+<tr class="even">
+<td>0 (plan)</td>
+<td>+ 16 mm</td>
+<td>54°</td>
+<td>181 mm</td>
+<td>97 mm devant</td>
+<td>+ 6 %</td>
+</tr>
+<tr class="odd">
+<td>+ 100 mm</td>
+<td>+ 1 mm</td>
+<td>58°</td>
+<td>131 mm</td>
+<td>à l'aplomb</td>
+<td>+ 9 %</td>
+</tr>
+<tr class="even">
+<td>+ 250 mm</td>
+<td>− 19 mm</td>
+<td>64°</td>
+<td>86 mm</td>
+<td>153 mm derrière</td>
+<td>+ 14 %</td>
+</tr>
+<tr class="odd">
+<td>+ 450 mm</td>
+<td>− 39 mm</td>
+<td>75°</td>
+<td>dans le réceptacle de la capote</td>
+<td>353 mm derrière</td>
+<td>+ 20 %</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Les vitesses ne dépendent pas de la position</strong> : de − 250 à + 550 mm, gain au vent + 1,5 %, travers + 0,6 % ; seul le petit largue (130° du vent) gagne 5 % à partir de + 100 mm, quand la voile au vent pleine passe le moteur relevé.</li>
+<li>La position règle l'équilibre de barre : + 3 % d'effort latéral sur les safrans par 100 mm de recul. Vers l'arrière, butée à + 100 mm si H doit rester assis droit sous sa voile, à ≈ + 430 mm dans tous les cas (réceptacle de la capote).</li>
+<li>Décalage (mât de F reculé seul, jusqu'à + 400 mm) : + 1 % sur un bord, − 1 % sur l'autre, moyenne inchangée.</li>
+<li><strong>Décision (JD 12/11) : mâts au plan</strong> (pied à x 2 053 au fond des coques). L'équilibre de barre se règle par la façon de réduire (ci-dessous).</li>
+<li><strong>Quête (JD 13/11 : « l'implantation des mâts et la quête sont-elles correctes, sans faire un bateau trop ardent ? »)</strong> : oui ; <code>python3 etudes/biplan_mats.py D</code> → <code>etudes/biplan_mats.json</code> (clé <code>quete</code>). La quête est prise comme un déplacement en long de la poussée, qui passe 4,02 m au-dessus du pied de mât : 70 mm par degré, soit + 2 points de part des safrans par degré (+ 3 par 100 mm de recul des pieds) ; vrillage et écoute ne sont pas recalculés. Part de l'effort latéral prise par les safrans au près (meilleur gain au vent), vent de 10 et 14 nd :</li>
+</ul>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Quête</th>
+<th>Deux voiles pleines</th>
+<th>Les deux roulées de 30 %</th>
+<th>Voile au vent roulée de 50 %</th>
+<th>Voile sous le vent seule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0°</td>
+<td>0 et + 6 %</td>
+<td>− 4 et − 5 %</td>
+<td>+ 2 et + 3 %</td>
+<td>+ 16 et + 13 %</td>
+</tr>
+<tr class="even">
+<td>2°</td>
+<td>+ 4 et + 10 %</td>
+<td>+ 1 et − 1 %</td>
+<td>+ 6 et + 7 %</td>
+<td>+ 20 et + 17 %</td>
+</tr>
+<tr class="odd">
+<td><strong>3° (plan)</strong></td>
+<td><strong>+ 6 et + 12 %</strong></td>
+<td><strong>+ 3 et + 1 %</strong></td>
+<td><strong>+ 8 et + 10 %</strong></td>
+<td><strong>+ 22 et + 19 %</strong></td>
+</tr>
+<tr class="even">
+<td>4°</td>
+<td>+ 8 et + 14 %</td>
+<td>+ 5 et + 4 %</td>
+<td>+ 11 et + 12 %</td>
+<td>+ 24 et + 21 %</td>
+</tr>
+<tr class="odd">
+<td>6°</td>
+<td>+ 13 et + 19 %</td>
+<td>+ 9 et + 9 %</td>
+<td>+ 15 et + 16 %</td>
+<td>+ 28 et + 26 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Au travers (90° du vent réel), quête 3° : + 5 et + 9 % (deux voiles pleines), + 4 et − 1 % (roulées de 30 %), + 15 et + 9 % (voile au vent roulée de 50 %), + 39 et + 35 % (voile sous le vent seule) ; même pente de 2 points par degré. Nacra 5.8 d'origine, même calcul : 26 à 32 % au près et au travers de 6 à 12 nd (17 à 30 % au-delà).</p>
+<ul>
+<li><strong>Pas de risque de bateau trop ardent</strong> : sous deux voiles pleines, + 6 à + 12 % au près, 46 à 94 N sur les deux safrans, barre tenue 1 à 2° sous le vent de l'axe (les safrans prennent déjà de l'incidence dans la dérive du bateau). Pour rejoindre le Nacra d'origine il faudrait ≈ 650 mm de recul des pieds ou ≈ 9° de quête de plus.</li>
+<li><strong>La marge est de l'autre côté</strong> : ne pas avancer les mâts, ne pas descendre sous 3° ; à 0° le bateau devient mou dès qu'on roule les deux voiles (− 4 à − 5 %).</li>
+<li>La voile sous le vent seule est ardente par le décalage latéral de sa poussée (1,6 m sous le vent de l'axe), pas par l'implantation ni la quête ; la corriger par l'implantation (≈ 600 mm plus en avant) rendrait le bateau mou sous deux voiles : elle se règle par la voile au vent (voir « Dérive au vent relevée, barre réglée par la voile au vent »).</li>
+<li>Vitesses : 1 % au plus de 0 à 6° (gain au vent 3,97 → 4,01 nd par 10 nd), moins de 0,5 % entre 2 et 4°.</li>
+<li>Incertitude : ± 5 points sur le niveau (ce que portent les coques en dérive, voir « Limites du modèle ») ; les écarts entre quêtes et entre voilures sont sûrs.</li>
+<li>Assurance contre le mou si l'on veut : 4° (+ 2 points partout), 6° (+ 7). Côté barre, <strong>3° et la rehausse de 350 suffisent</strong> : le 6° du 13/10 visait un léger ardent que le calcul complet donne déjà à 3°.</li>
+</ul>
+<h3 id="voile-au-vent-réduite-voile-sous-le-vent-pleine-jd-1211--etudesbiplan_reductionjson-etudesbiplan_reductionpng-etudesbiplan_page_enroulementjson">Voile au vent réduite, voile sous le vent pleine (JD 12/11 ; <code>etudes/biplan_reduction.json</code>, <code>etudes/biplan_reduction.png</code>, <code>etudes/biplan_page_enroulement.json</code>)</h3>
+<figure><a href="img/biplan_reduction.png" target="_blank" rel="noopener"><img src="img/biplan_reduction.png" alt="" loading="lazy"></a><figcaption>Voile au vent réduite, voile sous le vent pleine, et les autres façons de réduire.</figcaption></figure>
+<p>Mâts au plan, moteur relevé. Voilures comparées (<code>etudes/biplan_reduction.py</code>) : deux voiles pleines ; voile au vent roulée de 30, 50, 70 % ou en entier, voile sous le vent pleine ; les deux roulées de 30 ou 50 % ; voile au vent roulée de 70 % et voile sous le vent de 30 % ; et l'inverse (voile sous le vent roulée de 50 % ou en entier, l'autre pleine).</p>
+<p>Gain au vent / vitesse à 90° du vent réel, en nœuds (en gras : le meilleur de la ligne) :</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Vent réel</th>
+<th>Deux pleines (22,2 m²)</th>
+<th>Au vent − 30 % (18,8)</th>
+<th>Au vent − 50 % (16,6)</th>
+<th>Au vent − 70 % (14,4)</th>
+<th>Au vent − 70 %, sous le vent − 30 % (11,1)</th>
+<th>Au vent roulée en entier (11,1)</th>
+<th>Les deux − 30 % (15,5)</th>
+<th>Les deux − 50 % (11,1)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10 nd</td>
+<td><strong>3,99 / 8,35</strong></td>
+<td>3,77 / 7,49</td>
+<td>3,56 / 6,94</td>
+<td>3,34 / 6,46</td>
+<td>2,77 / 5,71</td>
+<td>2,65 / 5,72</td>
+<td>3,47 / 6,67</td>
+<td>2,75 / 5,68</td>
+</tr>
+<tr class="even">
+<td>12 nd</td>
+<td><strong>4,38 / 10,35</strong></td>
+<td>4,35 / 9,57</td>
+<td>4,17 / 8,75</td>
+<td>3,91 / 7,97</td>
+<td>3,41 / 6,69</td>
+<td>3,27 / 6,71</td>
+<td>4,06 / 8,33</td>
+<td>3,40 / 6,64</td>
+</tr>
+<tr class="odd">
+<td>14 nd</td>
+<td>4,51 / <strong>11,20</strong></td>
+<td><strong>4,57</strong> / 11,10</td>
+<td><strong>4,57</strong> / 10,73</td>
+<td>4,43 / 9,80</td>
+<td>3,90 / 8,04</td>
+<td>3,75 / 8,07</td>
+<td>4,55 / 10,27</td>
+<td>3,89 / 7,97</td>
+</tr>
+<tr class="even">
+<td>16 nd</td>
+<td>4,47 / 11,81</td>
+<td>4,61 / <strong>11,89</strong></td>
+<td>4,68 / 11,83</td>
+<td>4,67 / 11,51</td>
+<td>4,38 / 9,62</td>
+<td>4,19 / 9,65</td>
+<td><strong>4,72</strong> / 11,79</td>
+<td>4,35 / 9,54</td>
+</tr>
+<tr class="odd">
+<td>18 nd</td>
+<td>4,50 / 11,91</td>
+<td>4,54 / <strong>12,49</strong></td>
+<td>4,72 / 12,46</td>
+<td>4,72 / 12,36</td>
+<td><strong>4,77</strong> / 11,19</td>
+<td>4,36 / 11,20</td>
+<td><strong>4,77</strong> / 12,44</td>
+<td>4,75 / 11,11</td>
+</tr>
+<tr class="even">
+<td>20 nd</td>
+<td>4,34 / 12,61</td>
+<td>4,43 / 12,55</td>
+<td>4,35 / 12,90</td>
+<td>4,62 / 12,88</td>
+<td>4,82 / 12,62</td>
+<td>4,28 / 12,08</td>
+<td>4,61 / <strong>12,94</strong></td>
+<td><strong>4,86</strong> / 12,59</td>
+</tr>
+<tr class="odd">
+<td>24 nd</td>
+<td>3,82 / 12,64</td>
+<td>4,14 / 13,17</td>
+<td>4,31 / 13,41</td>
+<td>4,40 / 13,54</td>
+<td>4,65 / 13,80</td>
+<td>4,11 / 12,84</td>
+<td>4,26 / 12,94</td>
+<td><strong>4,68 / 13,94</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Jusqu'à 12 nd de vent, rien ne vaut les deux voiles pleines</strong> : à 10 nd, rouler la voile au vent de 30 % coûte 6 % au près et 10 % au travers.</li>
+<li><strong>De 13 à 18 nd, le bateau est à sa limite de gîte et toutes les réductions se valent</strong> : voile au vent roulée de 30 à 70 %, même gain au vent que les deux roulées de 30 % (0 à − 1 %) ; au travers + 8 % à 14 nd, puis égalité. La raison : pour un couple de chavirage donné, la poussée ne dépend presque pas de la façon de réduire (vent apparent à 28°, couple de 2,0 m × pression dynamique × 22,2 m² : poussée 0,173 à 0,187 pour toutes les voilures réduites). Deux voiles pleines qu'on laisse faseyer donnent 12 % de moins (0,163) : il faut réduire plutôt que choquer.</li>
+<li><strong>Ce qui change, c'est la barre.</strong> Part de l'effort latéral prise par les safrans, de 10 à 24 nd de vent (&gt; 0 : ardent ; &lt; 0 : mou) :</li>
+</ul>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Voilure</th>
+<th>Au près</th>
+<th>Au travers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Deux voiles pleines</td>
+<td>+ 3 à + 19 %</td>
+<td>− 12 à + 9 % (selon la voile qu'on laisse porter quand il faut choquer)</td>
+</tr>
+<tr class="even">
+<td>Voile au vent − 30 %</td>
+<td>+ 3 à + 16 %</td>
+<td>0 à + 20 %</td>
+</tr>
+<tr class="odd">
+<td>Voile au vent − 50 %</td>
+<td>+ 7 à + 23 %</td>
+<td>+ 9 à + 22 %</td>
+</tr>
+<tr class="even">
+<td>Voile au vent − 70 %</td>
+<td>+ 10 à + 20 %</td>
+<td>+ 14 à + 27 %</td>
+</tr>
+<tr class="odd">
+<td>Au vent − 70 %, sous le vent − 30 %</td>
+<td>+ 3 à + 7 %</td>
+<td>+ 7 à + 17 %</td>
+</tr>
+<tr class="even">
+<td>Voile au vent roulée en entier</td>
+<td>+ 19 à + 31 %</td>
+<td>+ 29 à + 39 %</td>
+</tr>
+<tr class="odd">
+<td>Les deux − 30 %</td>
+<td>+ 1 à + 6 %</td>
+<td>− 2 à + 4 % (+ 21 % à 24 nd)</td>
+</tr>
+<tr class="even">
+<td>Les deux − 50 %</td>
+<td>− 3 à + 1 %</td>
+<td>− 5 à + 4 %</td>
+</tr>
+<tr class="odd">
+<td>Inverse : voile sous le vent − 50 %</td>
+<td>0 à + 11 %</td>
+<td>− 7 à − 2 % (+ 8 % à 24 nd)</td>
+</tr>
+<tr class="even">
+<td>Inverse : voile sous le vent roulée en entier</td>
+<td>− 5 à − 2 %</td>
+<td>− 21 à − 13 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>La poussée de la voile pleine passe sous le vent de l'axe du bateau et le fait lofer : <strong>la voile au vent réduite garde le bateau ardent</strong> (≈ + 10 % au près, + 10 à + 20 % au travers), là où les deux voiles roulées pareil le laissent neutre, et mou au travers. La voile au vent roulée en entier : 30 à 40 % de l'effort latéral aux safrans au travers, ce qui reste peu en valeur (≈ 165 N sur les deux safrans à 14 nd de vent, ≈ 1° d'incidence) : le bateau lofe franchement barre lâchée, les safrans gardent toute leur marge.</p>
+<ul>
+<li><strong>Pourquoi</strong> (JD 12/11 : « pourquoi c'est très ardent avec la voile au vent roulée ? la coque sous le vent a sa dérive ») : la dérive reprend l'effort latéral, pas la poussée ; pour le lacet, peu importe la coque où s'applique un effort latéral, seule compte sa position en long. Avec la seule voile sous le vent, la coque sous le vent navigue et remorque la coque au vent, qui traîne 2,05 m au vent d'elle. Au travers par 14 nd (8,1 nd) : poussée 365 N à 1,58 m sous le vent de l'axe (mât à 1,03 m, voile choquée à 32° : 0,56 m de plus), soit 579 N·m qui font lofer ; la traînée des coques (233 N, dont 28 % sur la coque au vent) n'en retire que 103 ; restent ≈ 480 N·m pour 474 N d'effort latéral, comme si le centre de voilure reculait de 1,0 m : les safrans, 3,1 m derrière le centre de dérive, en prennent un tiers. La même voile sur la coque au vent : − 16 %. Au près, la poussée n'est qu'un tiers de l'effort latéral (211 N pour 587 N) et le bras 1,19 m : 19 % aux safrans. Coque au vent déchargée, il ne resterait que le décalage de la voile choquée.</li>
+<li><strong>Au-delà de 18–20 nd c'est la hauteur de la voilure qui compte</strong> : les deux voiles roulées de 50 % (4,86 nd de gain au vent à 20 nd) passent devant la voile au vent roulée de 70 % (4,62) et devant la voile sous le vent seule (4,28). Voile au vent roulée de 70 % et voile sous le vent de 30 % : même vitesse (4,82) et + 3 à + 7 % sur les safrans au lieu de − 3 à + 1 %.</li>
+<li><strong>L'inverse</strong> (réduire la voile sous le vent) donne les mêmes vitesses, avec une barre neutre au près et molle au travers : après un virement on peut garder la voilure telle quelle pour un contre-bord au près, pas pour un bord de travers.</li>
+<li><strong>Sur le bateau</strong> (relevé de la page, mâts au plan) : réduite de 20 % ou plus, la voile au vent passe au-dessus de la tête du moteur relevé et ne bute qu'à 64° de choqué (54° pleine) ; la tête de H sous sa voile passe de 15 mm de garde à 107 mm (30 %), 173 mm (50 %), 362 mm (70 %) quand c'est sa voile qui est au vent ; la voile au vent est celle dont la livarde est du côté sous le vent de la toile : roulée, elle n'en a plus, et la voile sous le vent, pleine, garde la sienne du bon côté.</li>
+<li><strong>Écoute de la voile au vent réduite</strong> : sur le rail de la poutre AR (point P de l'étude du 21/10 pour 40 à 60 % roulés) ; à 30 %, la tire idéale tombe derrière la poutre (point T, au tableau) : à essayer.</li>
+<li><strong>Mât sous le vent</strong> : il porte davantage, jusqu'à 0,72 kN au près et 0,83 kN au travers à 20 nd (0,90 kN à 24 nd) avec la voile au vent roulée de 70 %, contre 0,4 à 0,6 kN en voilure symétrique jusqu'à 20 nd. Le tube est calculé pour 1,03 kN en service (au portant, 60/40) et un coefficient 2,5 en rafale : dans l'enveloppe.</li>
+<li><strong>Réglage</strong> (16 nd) : au près, les deux voiles à 12–15° de l'axe ; au travers, voile au vent à 35–37°, voile sous le vent, pleine, à 26–31°.</li>
+<li><strong>Conduite proposée</strong> : jusqu'à 12 nd, deux voiles pleines ; 13 à 15 nd, voile au vent roulée de 30 % ; 15 à 18 nd, de 50 % au près (30 % suffisent au travers) ; 18 à 20 nd, de 70 % ; au-delà, voile au vent 70 % et voile sous le vent 30 %. Pour tirer des bords courts : les deux voiles roulées pareil (rien à inverser au virement), barre plus neutre.</li>
+<li>Écarts de vitesse entre voilures de moins de 2 % : dans le bruit du calcul (pas des réglages, recherche de l'angle de près).</li>
+</ul>
+<h3 id="dérive-au-vent-relevée-barre-réglée-par-la-voile-au-vent-jd-1311--etudesbiplan_barrepy--etudesbiplan_barrejson-etudesbiplan_barrepng">Dérive au vent relevée, barre réglée par la voile au vent (JD 13/11 ; <code>etudes/biplan_barre.py</code> → <code>etudes/biplan_barre.json</code>, <code>etudes/biplan_barre.png</code>)</h3>
+<figure><a href="img/biplan_barre.png" target="_blank" rel="noopener"><img src="img/biplan_barre.png" alt="" loading="lazy"></a><figcaption>Dérive au vent relevée, barre réglée par la voile au vent.</figcaption></figure>
+<p>JD 13/11, après l'explication du bateau ardent sous la seule voile sous le vent : « il faut prévoir de relever la dérive au vent dans ce cas ; on peut toujours régler le mou/ardent en déroulant la voile au vent ? ». Cinq voilures (voile au vent déroulée de 0, 30, 50, 70, 100 % de sa bordure, voile sous le vent pleine), vent de 8 à 20 nd, au près (meilleur gain au vent), au bon plein, au travers et au largue (70, 90, 110° du vent réel) ; deux dérives basses, dérive au vent relevée (en entier, à moitié), dérive sous le vent relevée à sa place.</p>
+<ul>
+<li><strong>Vitesse, dérive au vent relevée</strong> : <strong>+ 3 à + 4 % au travers, + 3 à + 4,5 % au largue</strong>, + 2 à + 2,7 % au bon plein (moyennes des cinq voilures ; voile au vent roulée par 14 nd, au travers : 8,07 → 8,42 nd). C'est le frottement d'une dérive : ≈ 20 N à 8 nd, 6 à 7 % de la traînée (310 N) ; celle qui reste porte à Cz 0,10–0,20. <strong>Au près, rien de sûr</strong> : + 0,5 à + 1,8 % jusqu'à 16 nd, ± 2 % au-delà, dans le bruit du calcul ; avec une traînée transversale des coques en dérive (essai : Cx 0,8 sur leurs 2,2 m² de surface latérale) : 0 ± 1,5 % ; le bateau dérive de 4,4 à 8,3° (6° en moyenne) au lieu de 2,9 à 5,0° (4°), la dérive restante porte à Cz 0,30–0,57 au lieu de 0,20–0,34. À demi relevée : la moitié de ces écarts.</li>
+<li><strong>Barre : la dérive au vent relevée ne soulage pas les safrans, elle les charge un peu</strong> : + 5 points au travers avec la voile au vent roulée (+ 8 en moyenne des voilures), + 9 à + 10 au près ; la barre se tient 0,5° (travers) à 2° (près) plus sous le vent. Deux effets de sens contraires (voile au vent roulée, travers par 14 nd) : la traînée ôtée de la coque au vent, et celle de la dérive restée seule sous le vent, retirent 23 N·m au couple qui fait lofer (≈ 480 N·m) : − 1,5 point ; mais le plan antidérive est réduit de moitié, le bateau dérive plus (1,1 → 1,8°), les coques portent davantage par leur avant, et le centre de ce qui porte hors safrans avance de 2,76 à 2,32 m (effort des voiles ramené à 3,86 m, safrans à 5,89 m) : + 7 points. Bilan : 35 → 40 % de l'effort latéral aux safrans, 164 → 196 N sur les deux, ≈ 1° d'incidence. La dérive sous le vent relevée à la place : même vitesse, 43 %. Selon ce que portent les coques (arrière-corps qui ne rend rien, ou tout) : + 3 à + 4 ou + 8 à + 11 points au travers, + 6 à + 8 ou + 12 à + 13 au près : toujours dans ce sens.</li>
+<li><strong>La voile au vent règle bien la barre</strong> (part de l'effort latéral aux safrans, &gt; 0 : ardent ; voile sous le vent pleine, réglages les plus rapides) :</li>
+</ul>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Voile au vent déroulée</th>
+<th>0 %</th>
+<th>30 %</th>
+<th>50 %</th>
+<th>70 %</th>
+<th>100 %</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Travers, 10 nd, deux dérives</td>
+<td>+ 39 %</td>
+<td>+ 21</td>
+<td>+ 15</td>
+<td>+ 10</td>
+<td>+ 5</td>
+</tr>
+<tr class="even">
+<td>Travers, 10 nd, dérive au vent relevée</td>
+<td>+ 44 %</td>
+<td>+ 29</td>
+<td>+ 24</td>
+<td>+ 19</td>
+<td>+ 15</td>
+</tr>
+<tr class="odd">
+<td>Travers, 14 nd, deux dérives</td>
+<td>+ 35 %</td>
+<td>+ 15</td>
+<td>+ 9</td>
+<td>+ 5</td>
+<td>+ 9</td>
+</tr>
+<tr class="even">
+<td>Travers, 14 nd, dérive au vent relevée</td>
+<td>+ 40 %</td>
+<td>+ 23</td>
+<td>+ 18</td>
+<td>+ 17</td>
+<td>+ 19</td>
+</tr>
+<tr class="odd">
+<td>Travers, 18 nd, deux dérives</td>
+<td>+ 29 %</td>
+<td>+ 18</td>
+<td>+ 11</td>
+<td>+ 10</td>
+<td>− 8</td>
+</tr>
+<tr class="even">
+<td>Travers, 18 nd, dérive au vent relevée</td>
+<td>+ 36 %</td>
+<td>+ 24</td>
+<td>+ 19</td>
+<td>+ 21</td>
+<td>+ 10</td>
+</tr>
+<tr class="odd">
+<td>Près, 10 nd, deux dérives</td>
+<td>+ 22 %</td>
+<td>+ 12</td>
+<td>+ 8</td>
+<td>+ 7</td>
+<td>+ 6</td>
+</tr>
+<tr class="even">
+<td>Près, 10 nd, dérive au vent relevée</td>
+<td>+ 31 %</td>
+<td>+ 21</td>
+<td>+ 19</td>
+<td>+ 18</td>
+<td>+ 17</td>
+</tr>
+<tr class="odd">
+<td>Près, 14 nd, deux dérives</td>
+<td>+ 19 %</td>
+<td>+ 11</td>
+<td>+ 10</td>
+<td>+ 10</td>
+<td>+ 12</td>
+</tr>
+<tr class="even">
+<td>Près, 14 nd, dérive au vent relevée</td>
+<td>+ 28 %</td>
+<td>+ 20</td>
+<td>+ 19</td>
+<td>+ 20</td>
+<td>+ 22</td>
+</tr>
+<tr class="odd">
+<td>Près, 18 nd, deux dérives</td>
+<td>+ 22 %</td>
+<td>+ 12</td>
+<td>+ 14</td>
+<td>+ 13</td>
+<td>+ 19</td>
+</tr>
+<tr class="even">
+<td>Près, 18 nd, dérive au vent relevée</td>
+<td>+ 32 %</td>
+<td>+ 22</td>
+<td>+ 24</td>
+<td>+ 28</td>
+<td>+ 28</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Les 30 premiers % déroulés font la moitié du chemin</strong> ; par 10 nd la barre s'adoucit jusqu'aux voiles pleines ; à partir de 14 nd elle s'arrête vers + 5 à + 10 % (la gîte limite la toile : les réglages les plus rapides déventent une des voiles). Dérive au vent relevée, le plancher est à + 15–20 % : on ne revient pas au neutre par la voile seule, et ce n'est pas un défaut (Nacra d'origine : 26 à 32 % dans le même calcul). <strong>Jamais mou.</strong> Effort sur les deux safrans, au travers par 14 nd : 164, 104, 69, 40, 75 N (deux dérives) ; 196, 166, 147, 139, 150 N (dérive au vent relevée).</p>
+<ul>
+<li><strong>Les écoutes seules</strong> (réglages qui tiennent 98 % de la vitesse, deux dérives) ne déplacent la part des safrans que de 3 à 7 points (au travers par 14 nd : + 31 à + 38 % voile au vent roulée, + 14 à + 19 % déroulée de 30 %, + 8 à + 11 % de 50 %) ; davantage seulement quand il faut déventer (deux voiles pleines par 18 nd : − 10 à + 24 %, selon la voile qu'on laisse porter). C'est l'enroulement qui règle.</li>
+<li><strong>Sur le bateau</strong> : rien à ajouter, le relevage est prévu sur chaque coque (guide et poulie du 20/10, taquet sur le bras) ; relevée en entier (tête à z 1 179), la dérive passe ≈ 0,25 m sous la bordure de la voile ramenée dans l'axe de sa coque (bordure à z 1 430–1 470 au droit du puits), comme la poulie de son guide (0,245 m, page du 22/10).</li>
+<li><strong>Conduite proposée</strong> : au près, les deux dérives basses ; au travers et au largue, dérive au vent relevée, voile au vent déroulée à la demande (dérouler adoucit la barre, rouler la durcit ; redescendre la dérive au vent l'adoucit de 5 à 10 points). À chaque virement il faut inverser les dérives en plus des voiles : pour les longs bords. Par vent fort et rafales (hors calcul) : l'usage sur les catamarans à dérives est de relever plutôt la dérive sous le vent (la dérive au vent sort de l'eau quand sa coque se soulage, le bateau glisse au lieu de buter sur sa dérive) ; le modèle donne la même vitesse et 3 points de plus aux safrans.</li>
+<li>Limites propres à ce calcul : même enfoncement des deux coques pour ce qu'elles portent en dérive ; chaque coque fait plan de symétrie à 90 % pour sa dérive quelle que soit sa charge ; pas de décrochage des dérives (Cz ≤ 0,57 ici) ; fente du puits, dérive relevée, non comptée.</li>
+</ul>
+<h3 id="contrôle-sur-le-nacra-58-dorigine-etudesbiplan_originepy--etudesbiplan_originejson">Contrôle sur le Nacra 5.8 d'origine (<code>etudes/biplan_origine.py</code> → <code>etudes/biplan_origine.json</code>)</h3>
+<p>Même surface portante, mêmes corrections, même carène et même équilibre, appliqués au sloop d'origine (grand-voile 13,3 m² et foc 5,4 m² de la maquette), 327 kg, deux équipiers au trapèze (couple de redressement 6,5 kN·m, coque au vent déchargée en entier) :</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Vent réel</th>
+<th>Gain au vent (vitesse)</th>
+<th>70°</th>
+<th>90°</th>
+<th>110°</th>
+<th>Safrans au près</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8 nd</td>
+<td>4,1 nd (5,1)</td>
+<td>7,1</td>
+<td>7,4</td>
+<td>6,7</td>
+<td>32 %</td>
+</tr>
+<tr class="even">
+<td>10 nd</td>
+<td>4,8 nd (7,0)</td>
+<td>9,4</td>
+<td>9,8</td>
+<td>8,8</td>
+<td>30 %</td>
+</tr>
+<tr class="odd">
+<td>12 nd</td>
+<td>6,0 nd (9,4)</td>
+<td>11,8</td>
+<td>12,2</td>
+<td>11,0</td>
+<td>26 %</td>
+</tr>
+<tr class="even">
+<td>15 nd</td>
+<td>6,9 nd (9,2)</td>
+<td>13,2</td>
+<td>14,9</td>
+<td>14,2</td>
+<td>30 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>C'est l'ordre de grandeur connu d'un Nacra 5.8 (vitesse voisine de celle du vent au travers par 10 à 12 nd, 9 nd au près par 12 nd) ; barre presque dans l'axe (0,2 à 0,7°), safrans portant 26 à 32 % de l'effort latéral : bateau équilibré, comme attendu. Le modèle n'est pas recalé sur des mesures : vitesses à ± 10 % environ.</p>
+<h3 id="limites-du-modèle">Limites du modèle</h3>
+<ul>
+<li>Eau plate, vent établi ; ni vagues ni rafales (le couple piqueur admis, 3,5 kN·m, est une borne d'eau plate).</li>
+<li>Voiles : creux et vrillage fixes ; décrochage et faseyement par des lois de bande simples ; sillage droit (peu sûr au-delà de 90° de vent apparent, où les deux voiles du même bord se gênent) ; la livarde de la voile au vent, côté sous le vent de la toile, n'est pas modélisée ; les voiles roulées gardent la forme des voiles pleines.</li>
+<li>Équilibre de barre : la part des safrans dépend de ce que portent les coques en dérive (+ 1 à + 11 % pour deux voiles pleines au près, selon que l'arrière-corps des coques ne rend rien ou rend tout de l'effort de l'écoulement idéal ; + 6 % retenu) ; les écarts entre voilures, eux, tiennent à la géométrie (côté et abscisse de la poussée) et sont sûrs.</li>
+<li>Appendices : surfaces, allongements et positions des dérives et des safrans pris sur la maquette du 22/10 et les données publiques ; JD en relèvera les cotes précises en décembre (13/11) : refaire alors la barre, la quête et les vitesses.</li>
+<li>Fardage estimé (1,6 et 4,5 m²) : ± 30 % changent le gain au vent de ± 3,5 % à 10 nd et ± 4,5 % à 14 nd, le travers de ± 3 % ; résistance des coques + 15 % : − 4,5 % au près, − 7,5 % au travers ; coque au vent déchargée en entier (marge de gîte 1 au lieu de 0,8) : + 10 % de gain au vent à 14 nd.</li>
+</ul>
+<h2 id="mâts--ce-qui-était-prévu-plans-de-jd-24082021--dessinsnacra580_rando_mats_2021pdf">Mâts : ce qui était prévu (plans de JD, 24/08/2021 : <code>dessins/nacra580_rando_mats_2021.pdf</code>)</h2>
+<ul>
+<li>Mâts tournants (la voile s'enroule avec le mât), carbone Ø 60 × 55, 7 300 ; tête : bouchon iroko et œil inox Ø 5 ; pied : doublante intérieure (tube fendu, collé) sur 1 100, filoir vissé-collé vers 1 000 du pied.</li>
+<li>Implantation dans chaque coque, quête 3° vers l'arrière : tube PVC Ø 80 × 2,4 (Ø int 75) poncé et collé du pont au fond, cloison CP 10 collée (joints congés), joint et stratifié ; au fond, cale de perpendicularité iroko, rondelle inox et axe collés avant la pose du tube ; au pont, cale de perpendicularité (CP bakélisé ou stratifié).</li>
+<li>Paliers en Ertalite : palier de pont (collerette Ø 81 × 10, alésage Ø 61, hauteur 50) ; palier de pied (Ø 50 × 40, collerette Ø 60 × 10, alésage Ø 21) sur un axe inox plein Ø 20 × 50 soudé sur une platine de 76 × 3. Entre le pied et le pont : ≈ 650 le long du mât.</li>
+<li>Livardes (2021) : carbone Ø 32, 3 200 ; en tête, bouchon iroko, manille et palan type trapèze ; au pied, croc inox (Ø int 26, rond Ø 5, sur tiges filetées Ø 4). <strong>Ce sont les bonnes</strong> (JD 13/10) : <code>greement.yaml</code> et la page les reprennent ; au plan, la livarde dépasse le mât vers l'avant (du point d'écoute au mât : 2 875 ; dépassement ≈ 325).</li>
+<li>La maquette suit ce plan : pied au fond de la coque (z −170), quête 3°.</li>
+</ul>
+<h2 id="hauteur-de-la-bordure--les-voiles-dans-la-tête-1310">Hauteur de la bordure : les voiles dans la tête (13/10)</h2>
+<ul>
+<li>Mâts au fond des coques, quête 3° : amure à 0,95 m au-dessus de l'eau, point d'écoute à 1,28 m ; soit 0,47 m au-dessus du pont au mât et 0,83 m au point d'écoute. Livarde : de 1,89 m au mât à 1,28 m au point d'écoute.</li>
+<li>Assis sur le pont des coques (0,45 m), sommet de la tête à 1,39 m (1,80 m, hauteur assise 0,52 × la taille) ou 1,29 m (1,60 m). Entre les poutres (x 3,0 à 4,5 m), la bordure passe 0,16 à 0,34 m <strong>sous</strong> le sommet de la tête (1,80 m), 0,05 à 0,24 m (1,60 m) : la tête est dans la voile, entre la bordure et la livarde. Choquée, la voile au vent balaie le pont de la coque au vent et le trampoline à la même hauteur.</li>
+<li>Pour comparaison, au HC16 Rando le pied de mât est 0,56 m plus haut (sur le coffre) : même là, la bordure frôlait la tête d'un équipier de 1,80 m assis.</li>
+<li>Pistes (à décider) : remonter les mâts (le mât ne se raccourcit pas et la têtière est à 137 du haut du mât) : pied au niveau du pont, +0,665 m : bordure à 1,62–1,95 m, 0,33 à 0,51 m au-dessus des têtes, mais CV 0,665 m plus haut (couple de chavirage +20 %, +30 % sur le Nacra d'origine) et il faut un autre appui que le tube du plan de 2021 (pylône au-dessus du pont, ou haubans) ; recouper les voiles en remontant la bordure (≈ 0,5 m : ≈ 1,3 m² de moins par voile) ; ou s'asseoir hors de la voile (sur le trampoline côté sous le vent, ou derrière la poutre AR).</li>
+</ul>
+<h2 id="asseoir-deux-personnes-pour-naviguer-et-manœuvrer-1310">Asseoir deux personnes pour naviguer et manœuvrer (13/10)</h2>
+<p>(JD 15/10 : on s'assied sur les bancs latéraux, voir « Capote, coffre avant et bancs » ; les places ci-dessous ne sont plus sur la page.) <code>etudes/assises.py</code> → <code>etudes/assises.json</code>, <code>etudes/assises.png</code> ; page 3D : section « Deux équipiers assis » (H 1,80 m et F 1,60 m, proportions de la page HC16 ; gardes et choqué de contact calculés en direct, rehausse des mâts réglable).</p>
+<figure><a href="img/assises.png" target="_blank" rel="noopener"><img src="img/assises.png" alt="" loading="lazy"></a><figcaption>Deux équipiers assis : contact avec les voiles selon la place et la rehausse des mâts.</figcaption></figure>
+<ul>
+<li>La contrainte : en choquant, la voile au vent pivote vers l'intérieur du bateau. À hauteur de tête d'un équipier assis, elle balaie tout ce qui est à moins de ≈ 2,9 m de son mât (bordure de 0,95 à 1,28 m au-dessus de l'eau). Tête assise : 1,39 m (H) et 1,29 m (F) sur le pont des coques ; 1,44 et 1,34 m sur un coussin de 0,1 m sur le trampoline.</li>
+<li>Dispositions, mâts du plan (contact : choqué à partir duquel la voile au vent touche la tête ou les épaules, sur les deux amures ; assiette : 140 kg d'équipage et 20 kg d'affaires, bateau de 177 kg réglé à plat ; positive, l'arrière s'enfonce) :</li>
+</ul>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Disposition</th>
+<th>Contact</th>
+<th>Assiette</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sur la coque au vent (x 3,5 et 4,2), pieds sur le trampoline</td>
+<td>dès 0° : tête dans la voile</td>
+<td>+1,5° (tableau +10 cm)</td>
+</tr>
+<tr class="even">
+<td>Trampoline avant, dos à la poutre AV (x 3,15, y ±0,3), regard vers l'arrière</td>
+<td>25° (H), 27° (F)</td>
+<td>+0,6° (tableau +6 cm)</td>
+</tr>
+<tr class="odd">
+<td>Trampoline au milieu (x 4,0, y ±0,3)</td>
+<td>19°</td>
+<td>+1,7° (tableau +11 cm)</td>
+</tr>
+<tr class="even">
+<td>Banc sur la poutre AR (assise à 0,80 m, x 5,05), au-dessus de la barre d'accouplement</td>
+<td>jamais</td>
+<td>+3,3° (tableau +17 cm, étrave −16 cm)</td>
+</tr>
+<tr class="odd">
+<td>Filet entre les étraves, devant les mâts (x 1,75)</td>
+<td>jamais</td>
+<td>−1,7° (étrave +11 cm)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Mâts remontés : de 0,25 m, plus de contact sur la coque ni au milieu (trampoline avant : 31° pour H) ; de 0,35 m, plus aucun contact nulle part, 0,17 à 0,18 m de garde au-dessus des têtes assises sur la coque voiles dans l'axe (0,20 à 0,27 m choquées). CV 0,35 m plus haut : couple de chavirage +10 %.</li>
+<li><strong>Avec les mâts du plan</strong>, la meilleure place est le trampoline avant, contre la poutre AV, près de l'axe : bateau à plat, enrouleurs (pieds de mât à 1 m) et dérives à portée, stick tenu près de son bout, on ne change pas de côté au virement. Mais la voile au vent touche la tête au-delà de ≈ 25° de choqué : au près et au bon plein seulement ; au largue, rouler la voile au vent ; au vent arrière, en ciseaux (chaque voile de son côté).</li>
+<li>Le banc AR et le filet avant sont hors des voiles mais mettent le bateau sur le cul ou sur le nez (et le filet demande un stick plus long : celui de 2,55 m s'arrête à x 2,66).</li>
+<li><strong>Pour s'asseoir n'importe où</strong>, y compris sur la coque au vent comme sur un catamaran de plage, il faut remonter les mâts de 0,3 à 0,35 m : palier de pied plus haut dans le tube (la base entre paliers passe de 0,65 à ≈ 0,3 m : efforts doublés), ou tube prolongé au-dessus du pont (pylône de 0,35 m).</li>
+<li>Confort et manœuvres au trampoline avant : deux coussins de ≈ 0,1 m et deux dossiers sanglés contre la poutre AV ; écoutes ramenées de la poutre AR et des rails de coque par des poulies jusqu'à des taquets coinceurs près des places ; bouts d'enrouleur ramenés des pieds de mât ; sangles de pieds sur le trampoline.</li>
+</ul>
+<h2 id="tubes-rehaussés-de-035-m-équipiers-assis-sur-les-coques-1310">Tubes rehaussés de 0,35 m, équipiers assis sur les coques (13/10)</h2>
+<p><code>dessins/tube_rehausse.py</code> → <code>dessins/tube_rehausse_350.png</code> (coupe et élévation) ; vue 3D : <code>dessins/tubes_rehausses_3d.png</code> ; page 3D : bouton « Tubes rehaussés, assis sur les coques ».</p>
+<figure><a href="img/tube_rehausse_350.png" target="_blank" rel="noopener"><img src="img/tube_rehausse_350.png" alt="" loading="lazy"></a><figcaption>Tube de mât prolongé de 0,35 m au-dessus du pont : coupe et élévation.</figcaption></figure>
+<figure><a href="img/tubes_rehausses_3d.png" target="_blank" rel="noopener"><img src="img/tubes_rehausses_3d.png" alt="" loading="lazy"></a><figcaption>Tubes rehaussés, vue 3D.</figcaption></figure>
+<ul>
+<li>Implantation de 2021 gardée (tube PVC Ø 80 × 2,4 du fond de la coque, cloison CP 10, paliers en Ertalite, axe inox au pied, quête 3°), avec le tube prolongé de 0,35 m au-dessus du pont (haut du tube à z 825) et le palier de pont en haut du tube. Le mât monte de 0,35 m dans son tube : son pied repose sur une cale (≈ 300) posée sur la cale iroko du fond, puis platine inox, axe Ø 20 et palier de pied (pied du mât à z +180). La base entre les paliers ne change pas : 646.</li>
+<li>Ajouts : manchon stratifié sur la partie hors du pont (≈ 4 mm de verre-époxy, depuis 80 sous le pont), renfort de pont en CP autour du tube, cloison collée jusqu'au pont.</li>
+<li>Équipiers assis sur les coques, un sur chaque coque ou les deux sur la coque au vent : plus aucun contact de 0 à 90° de choqué. <strong>Un sur chaque coque (JD 13/10) : dans l'axe de la coque, face à l'avant</strong>, coussin de 4 cm et dossier posés sur le pont (dos à x 4,05, tête vers 3,9), jambes allongées sur le pont ; voiles dans l'axe, ≈ 8 cm au-dessus de la tête d'un équipier de 1,80 m et 18 cm pour 1,60 m (la tête est juste sous la bordure, dans le plan de la voile). Sur la coque au vent, pieds sur le trampoline : 0,17 à 0,18 m ; choquées à 30°, ≈ 0,8 m. Toutes les autres places sont dégagées aussi (trampoline avant et milieu, banc AR, filet avant).</li>
+<li>Prix : CV 0,35 m plus haut (z 3 783, x 3 316 : le mât coulisse le long de son axe incliné), couple de chavirage 120 % du gréement d'origine (109 % avec les mâts du plan) ; tête de mât à 7,47 m au-dessus de l'eau.</li>
+<li>Efforts indicatifs, 15 nœuds de vent apparent (≈ 0,5 kN par voile) : ≈ 1,4 kN·m au palier de pont ; réactions ≈ 2,7 kN en haut du tube, 2,2 kN au pied. En haut du tube, 2,7 kN à 0,35 m du pont donnent ≈ 0,95 kN·m au pont : ≈ 80 MPa dans le PVC seul (il en tient ≈ 50), ≈ 45 MPa avec le manchon de 4 mm. À dimensionner avec les rafales (charge ×2 à ×3) ; un tube alu Ø 90 × 4 serait l'autre solution.</li>
+</ul>
+<h3 id="le-tube-pvc-stratifié-tient-il--1310-etudestube_resistancepy--etudestube_resistancejson">Le tube PVC stratifié tient-il ? (13/10, <code>etudes/tube_resistance.py</code> → <code>etudes/tube_resistance.json</code>)</h3>
+<ul>
+<li>Charge bornée par la stabilité : au-delà, la coque au vent décolle. Couple de redressement ≈ 4,8 kN·m (337 kg, équipage sur la coque au vent) ; avec le CV à 3,78 m, ≈ 1,2 kN de force sur les deux voiles, ≈ 0,7 kN sur le mât le plus chargé (60 %).</li>
+<li>Au palier de pont : ≈ 2,1 kN·m ; réactions ≈ 3,9 kN en haut du tube, 3,2 kN au pied. Au pied du porte-à-faux (pont) : ≈ 1,3 kN·m.</li>
+<li>PVC seul : ≈ 110 MPa, il casse (il tient ≈ 50). Stratifié verre-époxy riche en fibres le long du tube (E ≈ 18 GPa, ≈ 200 MPa à rupture) : 4 mm → 57 MPa ; 5 mm → 45 MPa ; 6 mm → 37 MPa ; avec un coefficient 2,5 (rafales, chocs) : 144, 112, 91 MPa. Flèche en haut du tube ≈ 2 mm. <strong>5 à 6 mm suffisent.</strong></li>
+<li>Conditions : fibres unidirectionnelles le long du tube pour la flexion, biaxial ±45° pour le cercle ; stratifié prolongé de 0,2 à 0,3 m sous le pont et marouflé sur la cloison et sous le pont (encastrement ; <strong>13/10 : trop court</strong>, le moment est presque constant du pied au pont, voir le plan de réalisation) ; renfort de pont en CP (≈ 250 × 250, 2 × CP 10) collé et stratifié ; quelques tours de bande de verre sur les 100 mm du haut, où le palier pousse (≈ 3,9 kN) ; ne pas compter sur le collage au PVC (poncer, dégraisser ; le stratifié doit travailler seul) ; stratifier en 2 ou 3 fois, le PVC ramollit vers 75–80 °C.</li>
+<li>Mât carbone au palier : ≈ 330 MPa sans doublante, ≈ 200 MPa avec une doublante de 2 mm (le palier de pont reste à 0,65 m du pied, dans la doublante de 1,1 m).</li>
+<li>L'autre solution (palier de pont au ras du pont, pied remonté dans le tube, 0,30 m entre paliers) évite le porte-à-faux mais double les efforts aux paliers : ≈ 6,9 kN au pied, 7,6 kN au pont.</li>
+<li><strong>Tube du commerce à la place du PVC (JD 13/10), d'une seule pièce du fond au haut : ≈ 1,0 m par mât.</strong> Carbone-époxy tressé-pultrudé 80 × 74 (80 % d'UD à 0°, 10 % de tour, 10 % de tresse ; Prince Fibre, 182 €/m HT, coupé à 1 m) : 95 MPa en service, 237 avec le coefficient 2,5, pour une rupture de l'ordre de 900 MPa (estimée) ; flèche en haut ≈ 0,8 mm ; 1,1 kg/m. Le verre-époxy de même construction suffit aussi (rupture ≈ 600 MPa estimée, flèche ≈ 2,6 mm, 1,4 kg/m), si le Ø 80 existe (le fabricant le fait en 60 × 56 à 25 €/m). À éviter : les tubes enroulés à ±55° (canalisations), trop faibles dans le sens du tube (≈ 130 MPa).</li>
+<li>Mieux que le PVC stratifié : plus léger (≈ 3 kg/m pour le PVC et 5–6 mm de stratifié au contact), fibres dans le bon sens, collage époxy fiable après ponçage. Paliers en Ertalite retournés à Ø 74. Restent les mêmes conditions : encastrement au pont (renfort CP, tube collé et marouflé sur la cloison et sous le pont) et renforts du haut du tube, où le palier pousse (ci-dessous).</li>
+</ul>
+<h3 id="haut-du-tube--le-palier-de-pont-au-bord-libre-1310-etudespalier_hautpy--etudespalier_hautjson">Haut du tube : le palier de pont au bord libre (13/10, <code>etudes/palier_haut.py</code> → <code>etudes/palier_haut.json</code>)</h3>
+<ul>
+<li>Le palier pousse ≈ 3,9 kN (≈ 10 kN avec le coefficient 2,5) au bord libre d'un tube à 80 % de fibres le long : le tube s'ovalise et se fend en long. Calcul : ovalisation du tube (coque semi-membranaire, harmoniques de la charge du palier, bord libre en haut, pont 350 plus bas), vérifiée sur l'anneau seul.</li>
+<li>Le mât s'incline dans son palier : il fléchit entre ses paliers (0,84°) et le haut du tube suit un peu (0,22°) : 0,6° en service, 1,6° en rafale. Dans la bague de 50 du plan, le mât appuie sur l'arête du haut (≈ 10 mm portants, ≈ 50 MPa sur l'Ertalite), c'est-à-dire au bord libre du tube ; au-delà de 1,1° (jeu de 1 mm) il est pincé entre les deux arêtes : efforts aux arêtes, rotation dure pour enrouler.</li>
+</ul>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Haut du tube</th>
+<th>Tube, en tour (rafale ; fissure ≈ 5 ‰)</th>
+<th>Cerclage (rafale)</th>
+<th>Bague Ertalite (service ; ≈ 20 MPa en continu)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nu, palier de 50 au bord (plan)</td>
+<td>16 ‰ : se fend</td>
+<td>–</td>
+<td>56 MPa : flue</td>
+</tr>
+<tr class="even">
+<td>Cerclage carbone 3 mm sur 120, même palier</td>
+<td>11 ‰</td>
+<td>500 MPa (≈ 600 en compression)</td>
+<td>13 MPa</td>
+</tr>
+<tr class="odd">
+<td>Cerclage carbone 3 mm + palier de 120 à portée centrale</td>
+<td>3,9 ‰</td>
+<td>180 MPa</td>
+<td>5 MPa</td>
+</tr>
+<tr class="even">
+<td>Idem, cerclage carbone 2 mm</td>
+<td>5,2 ‰</td>
+<td>215 MPa</td>
+<td>7 MPa</td>
+</tr>
+<tr class="odd">
+<td>Idem, cerclage verre UD 4 mm</td>
+<td>3,8 ‰</td>
+<td>90 MPa (≈ 420)</td>
+<td>5 MPa</td>
+</tr>
+<tr class="even">
+<td>Idem, bague alu 6082 Ø 80/90 collée</td>
+<td>2,3 ‰</td>
+<td>92 MPa (limite 250)</td>
+<td>2 MPa</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Contact sur ±15° au lieu de ±25° : 6,2 ‰ et 290 MPa en rafale pour le cerclage carbone 3 mm (la fissure du tube sous le cerclage reste tenue par lui). Plus la portée est loin du bord, mieux c'est : appui à 0–15 du bord 4,3 ‰ en service, 10–30 → 2,6, 20–40 → 2,0, 40–60 → 1,6.</li>
+<li><strong>Renforts du haut du tube :</strong>
+<ol type="1">
+<li>Cerclage sur les 120 mm du haut, jusqu'au bord : 3 mm de carbone UD (ou 4 mm de verre UD), fibres en tour ; le mieux : mèche enroulée sous tension, le tube tournant. Une bague alu collée marche aussi, isolée du carbone (tissu de verre) contre la corrosion.</li>
+<li>Bague Ertalite de 120 dans le tube (au lieu de 50) : alésage Ø 61 sur une portée de 30 à 45–75 du bord, bombée de ≈ 0,3 ; dégagée à Ø 64 au-dessus et Ø 63 au-dessous (le mât incliné de 1,6° n'y touche pas) ; collerette Ø 86 × 10 qui coiffe le cerclage. La portée de 30 tourne comme un pivot jusqu'à 1,9°. Pression 2,1 MPa en service, 5,4 en rafale.</li>
+<li>Bague arrêtée en rotation par 2 vis inox M5 vers 100 du bord (le cerclage y travaille peu) : frottement du mât ≈ 25 N·m, ≈ 60 en rafale. Vis démontables : le mât sort avec sa bague.</li>
+<li>La portée 60 sous le bord ramène la base entre paliers de 646 à ≈ 590 : +11 % aux paliers (≈ 4,3 kN en haut, 3,6 au pied), absorbés par ces marges ; ou tube rallongé de 60 (haut à 0,41 m du pont) pour garder 646 (1,37 kN·m au pont au lieu de 1,27).</li>
+<li>Jupe en néoprène serrée sur le mât au-dessus de la collerette : sinon l'eau qui descend le long du mât remplit le tube jusqu'au pied. Peinture anti-UV sur le carbone hors du pont.</li>
+</ol></li>
+<li>Côté mât, rien de nouveau : mêmes efforts et même base que le plan de 2021, palier dans la doublante de 1,1 m.</li>
+</ul>
+<h3 id="jambes-en-cp-sur-la-partie-hors-du-pont--jd-1310-etudestube_resistancepy-jambes_cp">Jambes en CP sur la partie hors du pont ? (JD 13/10, <code>etudes/tube_resistance.py</code>, <code>jambes_cp</code>)</h3>
+<ul>
+<li>Au mât, le pont ne fait que 235 mm de large, bombé de 45 (section estimée au 13/10 ; JD 19/10 : pont plus plat, ≈ 0,29 m de large au mât au modèle corrigé, à relever) : des jambes en travers ont leurs pieds à 43–110 mm de l'axe. Si elles reprennent le moment au pont (≈ 1,3 kN·m), le pied de la jambe au vent tire ≈ 7,9 kN sur la peau du pont (≈ 20 kN en rafale) : elle ne tient pas ça en arrachement. Avec le tube carbone, elles n'en prendraient qu'à peu près la moitié, ce qui reste trop.</li>
+<li>Le tube qui traverse jusqu'au fond est le meilleur chemin : il appuie sur le pont dans son plan (≈ 5,8 kN, ≈ 15 kN en rafale, réparti par le renfort CP) et sur le fond (≈ 1,9 kN), avec 0,67 m de bras, et la cloison le tient en travers sur toute la hauteur de la coque.</li>
+<li>Des jambes ne serviraient qu'en continuant la cloison (dans son plan, à travers le pont, collées à elle) : la cloison prolongée au-dessus du pont, en trapèze. Elles ne reprendraient que les efforts en travers ; au portant, l'effort d'avant en arrière est plus fort (ci-dessous) et le tube doit le tenir seul : pas d'économie sur le tube.</li>
+<li>En haut : des jambes courtes ne changent rien au palier. Montées jusqu'en haut et collées sur les flancs du tube, elles le tiendraient pour les efforts en travers, pas pour les autres. Le cerclage (≈ 150 g de carbone, rien qui dépasse) agit dans toutes les directions.</li>
+<li>Sur 235 mm de pont, des jambes autour du mât gênent pour marcher sur la coque et accrochent les bouts. <strong>On garde le tube qui traverse, sans jambes.</strong></li>
+</ul>
+<h3 id="au-portant--le-sancissage-borne-la-force-1310-etudesportantpy--etudesportantjson">Au portant : le sancissage borne la force (13/10, <code>etudes/portant.py</code> → <code>etudes/portant.json</code>)</h3>
+<ul>
+<li>Équipage de 140 kg à l'arrière (x 4,5 m) : couple longitudinal maximal ≈ 6,7 kN·m quand le pont des étraves atteint l'eau (≈ 12° d'assiette) ; avec le CV à 3,78 m, ≈ 1,7 kN sur les deux voiles, ≈ 0,86 kN par mât (50/50), 1,03 kN si 60/40, contre 0,7 kN au près : <strong>+22 % (+46 %)</strong>, d'avant en arrière.</li>
+<li>Conséquences : tube carbone ≈ 290 MPa avec le coefficient 2,5 (≈ 900 à rupture) : bon ; PVC stratifié : 6 mm plutôt que 5 (≈ 110 MPa contre 140, pour ≈ 200) ; cerclage carbone ≈ 220 MPa (bon), le tube dessous ≈ 4,8 ‰ (cerclage de 4 mm pour garder la marge) ; mât au palier ≈ 240 MPa en service avec la doublante de 2 mm (≈ 600 avec le coefficient 2,5) : à comparer à la résistance réelle du tube de mât, une doublante de 3 mm ramène à ≈ 210 (≈ 520).</li>
+</ul>
+<h3 id="plan-de-réalisation--tube-verre-doublé-jd-1310-etudestube_doublepy-dessinstube_doublepy--dessinstube_double_planpdf-2-planches-a3">Plan de réalisation : tube verre doublé (JD 13/10, <code>etudes/tube_double.py</code>, <code>dessins/tube_double.py</code> → <code>dessins/tube_double_plan.pdf</code>, 2 planches A3)</h3>
+<ul>
+<li>Le PVC ne sert à rien (3 GPa, l'époxy y colle mal) : <strong>tube verre-époxy 80 × 76 du commerce</strong> (Prince Fibre, 27,50 €/m HT, 5 jours) du fond au haut, même Ø ext. que le PVC de 2021. Aucun tube de verre du commerce ne coiffe un Ø 80 (il faudrait Ø int 81–84 ; Prince Fibre : 80 × 76 et 100 × 94 ; tube de jaumière Jefa 90 × 80 trop juste).</li>
+<li>Le tube porte le mât à deux hauteurs (bague de pied 350 au-dessus de la cale iroko, portée 350 au-dessus du pont) et s'appuie sur la coque au fond et au pont : <strong>moment presque constant du pied au pont</strong>, ≈ 1,44 kN·m au près, 1,75 au portant, 4,4 en rafale au portant. Il faut donc doubler tout le tube, pas seulement le haut.</li>
+<li>Stratifié au contact, sur le tube poncé : biax ±45° 450 g/m², 6 UD 600 g/m² fibres le long (2 de bout en bout, 2 de t 100 à 896, 2 de t 200 à 796), biax 450 : 4,2 mm du pied au pont ; cerclage ruban UD 50 mm, 4 mm sur les 140 du haut. Ø ext. ≈ 88 au pont, 92 au cerclage. Trois séances, tissu d'arrachage entre elles.</li>
+<li>Haut du tube à 410 au-dessus du pont : tube de 1 057 depuis la cale iroko (hauteur du pont à relever, plan : 646). Bague haute Ertalite de 120 dans le tube, collerette Ø 94 × 10 sur joint néoprène, portée Ø 61 bombée à 45–75 sous le bord (milieu à 350 au-dessus du pont), dégagée Ø 64 / Ø 63, 2 vis inox M5 × 14 démontables à 100 sous le bord ; jupe néoprène. Base entre la bague de pied et la portée : 613.</li>
+<li>Pied : cale de 350 en rondelles de CP 18 collées dans le bas du tube, platine inox Ø 76 × 3 et axe Ø 20 × 50 (2021) vissés-collés dessus.</li>
+<li>Pose : trou du pont Ø 92 (âme remplacée par de l'époxy si sandwich) ; cale iroko au fond ; tube descendu par le pont, collé et marouflé au fond ; cloison CP 10 (2021) ; renfort de pont stratifié (6 couronnes de biax 450, Ø 200 → 120) et marouflage tube/pont ; trappe de visite pour l'intérieur.</li>
+<li>Contrôles en rafale au portant : stratifié UD 159 MPa (tient ≈ 400), tube 134 MPa (≈ 500, à confirmer avec le fabricant), cerclage 110 MPa ; si 60/40 entre les mâts : 191 et 161. Mât incliné de 0,5° dans la portée en service, 1,3° en rafale (pincé au-delà de 1,9°). Appuis : pont 5,3 kN (13 en rafale), fond 4,4 kN (11). Flèche du haut du tube ≈ 8 mm en service au portant (la cloison, non comptée, raidit en travers).</li>
+<li>Quantités pour deux tubes : 2 × 1,08 m de tube 80 × 76 ; UD 600 g/m² 2,8 m² ; biax 450 g/m² ≈ 1,6 m² ; ruban UD 50 mm ≈ 27 m ; bande biax 100 ≈ 8 m ; époxy lente ≈ 5 kg ; Ertalite Ø 100 × 2 × 135.</li>
+</ul>
+<h3 id="tube-du-commerce-utilisé-tel-quel-sans-stratifié--jd-1310-etudestube_seulpy--etudestube_seuljson">Tube du commerce utilisé tel quel, sans stratifié ? (JD 13/10, <code>etudes/tube_seul.py</code> → <code>etudes/tube_seul.json</code>)</h3>
+<ul>
+<li>Mêmes efforts et même géométrie que le plan de réalisation (moment au pont 1,75 kN·m au portant, coefficient 2,5 en rafale).</li>
+</ul>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Tube</th>
+<th>Ø int</th>
+<th>Au pont : service / rafale (60/40)</th>
+<th>Limite</th>
+<th>Haut du tube (rafale)</th>
+<th>Flèche du haut</th>
+<th>Masse par tube</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Alu 6082-T6 Ø 90 × 5</strong></td>
+<td>80</td>
+<td>65 / 163 (196) MPa</td>
+<td>250</td>
+<td>140 MPa</td>
+<td>3,4 mm</td>
+<td>3,8 kg</td>
+</tr>
+<tr class="even">
+<td>Alu 6082-T6 Ø 85 × 5</td>
+<td>75 (comme le PVC de 2021)</td>
+<td>74 / 185 (222)</td>
+<td>250</td>
+<td>170</td>
+<td>4,1</td>
+<td>3,6</td>
+</tr>
+<tr class="odd">
+<td>Alu 6082-T6 Ø 88,9 × 6,35 (3½″ × ¼″)</td>
+<td>76,2</td>
+<td>55 / 138 (166)</td>
+<td>250</td>
+<td>118</td>
+<td>2,9</td>
+<td>4,7</td>
+</tr>
+<tr class="even">
+<td>Alu 6082-T6 Ø 80 × 5</td>
+<td>70</td>
+<td>84 / 211 (253)</td>
+<td>250</td>
+<td>188</td>
+<td>5,0</td>
+<td>3,4</td>
+</tr>
+<tr class="odd">
+<td>Alu 6060-T66 (l'alu courant) Ø 90 × 5</td>
+<td>80</td>
+<td>65 / 163</td>
+<td><strong>160</strong> : non</td>
+<td>140</td>
+<td>3,4</td>
+<td>3,8</td>
+</tr>
+<tr class="even">
+<td>Carbone 80 × 74 + bague inox collée en haut</td>
+<td>74</td>
+<td>130 / 326 (391)</td>
+<td>≈ 700</td>
+<td>bague inox 275 MPa : trop</td>
+<td>5,4</td>
+<td>2,1</td>
+</tr>
+<tr class="odd">
+<td>Verre 80 × 76 seul</td>
+<td>76</td>
+<td>188 / 470 (564)</td>
+<td>≈ 500 : non</td>
+<td>bague PET 32 MPa : non</td>
+<td>26</td>
+<td>1,0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Oui : tube alu 6082-T6 Ø 90 × 5</strong> (ou 6061-T6), en barre de 6 m chez un marchand de métaux, coupé à la longueur. Pas l'alu de bricolage (6060-T66, limite ≈ 160 MPa). L'alu tient aussi l'effort de la portée en haut (isotrope) : ni stratifié, ni cerclage. Masse : voir ci-dessous (+ 1,0 kg par tube par rapport au tube verre stratifié).</li>
+<li>Précautions : primaire époxy et peinture (ou anodisation) avant la pose ; collages époxy sur alu poncé au P80 et mouillé de résine aussitôt ; inox (platine, vis) isolé de l'alu (Tef-Gel ou Duralac, rondelles nylon, platine plus petite que l'alésage) ; le mât carbone ne touche pas l'alu (bagues PET) ; jupe indispensable (pas d'eau de mer stagnante dans le tube).</li>
+<li>Changements par rapport au plan : pas de stratifié ; bague haute de corps Ø 80, collerette Ø 96 ; cale de pied Ø 80 ; platine Ø 78 ; trou du pont Ø 95. Le reste ne change pas (portée, renfort de pont, marouflages, cloison).</li>
+<li>Le carbone 80 × 74 serait 1,7 kg plus léger par tube, mais il faut tenir son haut (80 % d'UD) : la bague inox collée y travaille trop ; il reste le cerclage stratifié.</li>
+</ul>
+<h3 id="plan-de-réalisation-du-tube-alu-jd-1310-etudestube_alupy-dessinstube_alupy--dessinstube_alu_planpdf-2-planches-a3">Plan de réalisation du tube alu (JD 13/10, <code>etudes/tube_alu.py</code>, <code>dessins/tube_alu.py</code> → <code>dessins/tube_alu_plan.pdf</code>, 2 planches A3)</h3>
+<ul>
+<li>Même géométrie et mêmes efforts que le tube verre doublé ; planche 1 commune aux deux variantes (<code>dessins/plan_tube.py</code>).</li>
+<li>Tube alu 6082-T6 Ø 90 × 5 de 1 057 (hauteur du pont à relever), sans stratifié ni cerclage ; bague haute Ertalite corps Ø 80, collerette Ø 96, même portée bombée ; cale de pied Ø 80 en rondelles de CP 18 ; platine inox Ø 78 × 3 qui ne touche pas l'alu ; trou du pont Ø 95 ; 2 vis inox M5 × 12 au Tef-Gel ; zones de collage nues, poncées et enduites d'époxy dans l'heure, ailleurs primaire époxy dedans et dehors et peinture PU au-dessus du pont.</li>
+<li>Contrôles : au pont 54 MPa au près, 65 au portant, 163 en rafale (196 si 60/40) pour ≈ 250 ; haut du tube 140 MPa en rafale ; flèche 3,4 mm. Le tube alu, raide, ne suit pas le mât : inclinaison dans la portée 0,8° en service, 2,0° en rafale ; la portée bombée (Ø 61,0 au milieu, 61,6 aux bords) le laisse pivoter jusqu'à 3,1°, une portée droite le pincerait dès 1,9° : le bombé est indispensable.</li>
+</ul>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Par tube (kg)</th>
+<th>Verre doublé</th>
+<th>Alu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tube</td>
+<td>1,01 (80 × 76)</td>
+<td>3,81 (Ø 90 × 5)</td>
+</tr>
+<tr class="even">
+<td>Stratifié (biax, 6 UD, biax, cerclage ; Vf 0,42)</td>
+<td>2,06</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Bague haute Ertalite</td>
+<td>0,29</td>
+<td>0,38</td>
+</tr>
+<tr class="even">
+<td>Cale de pied CP 18</td>
+<td>1,03</td>
+<td>1,15</td>
+</tr>
+<tr class="odd">
+<td>Platine inox</td>
+<td>0,11</td>
+<td>0,11</td>
+</tr>
+<tr class="even">
+<td>Primaire, peinture</td>
+<td>0,02</td>
+<td>0,12</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><strong>4,52</strong></td>
+<td><strong>5,56</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>L'alu pèse 1,0 kg de plus par tube, 2,1 kg pour les deux mâts (tube porteur seul : 3,07 contre 3,81 kg). Mon « 3,8 contre 3,4 » précédent comptait la résine à 1 pour 1 ; au contact bien débullé (Vf 0,42), le stratifié pèse 2,1 kg. Communs aux deux : renfort de pont, marouflages, cloison, cale iroko, bague de pied et axe, mât.</li>
+<li>La cale de pied pèse ≈ 1 kg dans les deux cas : creuse (tube PVC et 4 rondelles de CP en haut, où le pied pousse), elle en pèserait ≈ 0,4.</li>
+</ul>
+<h3 id="toutes-les-options-de-tube-et-le-montage-peu-stratifié-jd-2110---toutes-les-possibilités-y-compris-sans-trop-stratifier-avec-des-liens-">Toutes les options de tube, et le montage peu stratifié (JD 21/10 : « toutes les possibilités, y compris sans trop stratifier, avec des liens »)</h3>
+<p>Contrainte au pont en rafale au portant 60/40 (moment 2,1 kN·m en service × 2,5), rehausse 350 / 450 (+29 %) ; tube seul de 1 057 (1 157 à 450).</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Tube</th>
+<th>Stratification</th>
+<th>Tube seul</th>
+<th>Rafale 350 / 450</th>
+<th>Limite</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Alu 6082-T6 Ø 90 × 5</td>
+<td>aucune</td>
+<td>3,8 kg</td>
+<td>196 / 252 MPa</td>
+<td>250 : bon à 350, limite à 450</td>
+</tr>
+<tr class="even">
+<td>Alu 6082-T6 Ø 100 × 5 (trou Ø 105, bague corps Ø 90)</td>
+<td>aucune</td>
+<td>4,3 kg</td>
+<td>156 / 201</td>
+<td>250 : bon aux deux</td>
+</tr>
+<tr class="odd">
+<td>Alu 6082-T6 Ø 88,9 × 6,35 (3½" × ¼")</td>
+<td>aucune</td>
+<td>4,7 kg</td>
+<td>166 / 213</td>
+<td>250 : bon aux deux</td>
+</tr>
+<tr class="even">
+<td>Carbone 80 × 74 tressé-pultrudé, 80 % UD (Prince Fibre, 182 €/m HT, en stock, coupe gratuite)</td>
+<td>cerclage local en haut (≈ 150 g)</td>
+<td>≈ 1,3 kg</td>
+<td>391 / 503</td>
+<td>≈ 700 (rupture estimée)</td>
+</tr>
+<tr class="odd">
+<td>Verre 80 × 76 doublé (plan C)</td>
+<td>beaucoup (4,2 mm + cerclage, 3 séances)</td>
+<td>3,1 kg</td>
+<td>191 / 246</td>
+<td>≈ 400</td>
+</tr>
+<tr class="even">
+<td>Verre-époxy enroulé épais, Ø int 80 × 6 (type tube d'isolateur ou de jaumière, sur devis)</td>
+<td>aucune si couches en tour</td>
+<td>≈ 3,4 kg</td>
+<td>161 / 207</td>
+<td>≥ 300 en flexion (fiche à obtenir)</td>
+</tr>
+<tr class="odd">
+<td>Inox 316L Ø 88,9 × 3</td>
+<td>aucune</td>
+<td>6,8 kg</td>
+<td>313 / 402</td>
+<td>≈ 220–290 : non</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Pas d'alu 6060 (AlMgSi0,5 : le 90 × 5 d'alu-verkauf.de) ; demander EN AW-6082 T6 (AlMgSi1) ou 6061-T6, EN 755-2, certificat 3.1. Ne rien souder sur le tube alu (la zone soudée perd la moitié de sa résistance) : brides serrées ou collées seulement.</li>
+<li>Écartés : tubes carbone roulés minces (Easy Composites ≤ 60 mm ; Rock West 3,25" × 1,3 mm, &gt; 1 000 $), carbone roulé 80 × 76 vendu sur eBay (tissu, 500 mm), tube verre 80 × 76 seul, PVC stratifié verre (2021) ; (15/11) PVC stratifié carbone : bon, voir « Carbone stratifié sur le tube PVC Ø 80 ».</li>
+<li>(JD 21/10) Ø intérieur de l'alu 90 × 5 : 80 (± ≈ 1 selon la paroi) : mesurer le tube reçu avant de tourner la bague haute et la cale. <strong>Le tube PVC Ø 80 n'entre pas dedans</strong> (jeu nul : PVC 80,0 à 80,3 dehors) et ne servirait à rien (il ne porte rien, + 0,9 kg) ; sinon PVC tourné à Ø 79,3–79,5, ou PVC Ø 75 noyé d'époxy. <strong>Palier de pied de 2021 réutilisable tel quel</strong> (platine Ø 76 centrée par un lamage dans la cale CP ; (19/11) son axe ne tient pas l'effort latéral du pied, voir « Paliers et platine de 2021 dans le tube carbone 98 × 90 ») ; <strong>palier de pont de 2021 inadapté</strong> au haut du tube alu (alésage droit de 50 : mât pincé au-delà de ≈ 1,1°, il s'incline de 2,0° en rafale ; collerette au bord libre) : bague neuve en PET-P Ø 100 × 135, l'ancien en rechange.</li>
+<li>(JD 21/10) Hauteur au-dessus du pont : le moment au pont est proportionnel à la hauteur de la bague haute ; alu 90 × 5 en rafale 60/40 : bague à 24 cm (tube à 30 cm) 134 MPa, 30 cm 168, <strong>35 cm (plan, tube à 41 cm) 196</strong>, 40 cm 224, 45 cm 252 (limite). Le tube tient ; c'est la garde des têtes qui fixe la hauteur : H 1,80 m à 3° de quête : −95 mm (tube à 30 cm), −35 (bague à 30 cm), +15 (35 cm), +63 (40 cm), +112 (45 cm).</li>
+<li>PDF de l'étude, révision 2 (21/10) : § 6 refait (toutes les options de tube avec liens, hauteur du tube, pièces de 2021, montage peu stratifié).</li>
+<li>Montage peu stratifié : étambrai en anneaux de CP (2 × CP 12, Ø ≈ 200) collé à l'époxy chargé sur le pont et boulonné (6 × M6, contre-bague sous le pont, âme remplacée par de l'époxy), tube collé dedans ; emplanture en CP 18 percée au Ø du tube, collée à l'époxy chargé sur le fond poncé avec la cale iroko ; cloison CP 10 en congés époxy et une bande de verre de 100 de chaque côté. Efforts en rafale 60/40 : ≈ 16 kN au pont, 13 kN au fond.</li>
+<li>Liens : <a href="https://www.alumeco-service.de/aluminium/profile/rundrohre/en-aw-6082/90-x-5-mm/p/10001291/10000393">Alumeco, 6082-T6 90 × 5</a> (B2B, sur devis) ; <a href="https://www.metalsupermarkets.co.uk/product/aluminium-round-tube-6082t6/">Metal Supermarkets, 6082-T6 3½" × ¼"</a> ; <a href="https://www.gemmel-metalle.de/aluminiumhalbzeuge/rohre-rund/6082/1.html">Gemmel, tubes 6082</a> ; <a href="https://alu-verkauf.de/en/products/aluminium-profile-rundrohr">alu-verkauf.de</a> (90 × 5 en 6060 seulement) ; <a href="https://shop.princefibre.com/en/product/tube-80x74-mm-carbon-epoxy-5/">Prince Fibre, carbone 80 × 74</a> ; <a href="https://shop.princefibre.com/en/product-category/glasvezel-buizen/">Prince Fibre, tubes verre</a> ; <a href="https://iel.lukasiewicz.gov.pl/wp-content/uploads/sites/24/2024/10/Pipes-glass-epoxy-tubes-for-insulator-housings.pdf">Łukasiewicz-IEL, tubes verre-époxy enroulés</a> ; <a href="https://pdf.nauticexpo.com/pdf/clements-engineering-ltd/rudder-tubes/22830-2089.html">Clements Engineering, tubes de jaumière GRP</a> ; <a href="https://outletspecialist.com/en/products/jefa-grp-tube-tru0641-dia90-x-dia80-x-500mm">Jefa GRP 90 × 80 × 500</a> (trop court, épuisé) ; bagues PET-P : <a href="https://www.lemu.dk/en/product/pet-p-round-bar-d-80mm-nature-l3000mm-id-3437001998">Lemu Ø 80</a>, <a href="https://shop-technology.cellpack.com/en/petp-tube-o-80-60-mm-nature-181551.html">Cellpack tube 80/60</a>.</li>
+</ul>
+<h3 id="tube-carbone-98--90-proposé-pour-le-pied-de-mât-jd-0211-etudestube_carbone_98py--etudestube_carbone_98json">Tube carbone 98 × 90 proposé pour le pied de mât (JD 02/11, <code>etudes/tube_carbone_98.py</code> → <code>etudes/tube_carbone_98.json</code>)</h3>
+<ul>
+<li>JD 02/11 : « on me propose des tubes carbone 90x98 pour le pied de mât ». Lu Ø ext. 98, Ø int. 90, paroi 4 (à confirmer). Même modèle que <code>etudes/tube_seul.py</code> (rafale au portant 60/40, coefficient 2,5) ; rehausse 450 : moment au pont × 45/35, haut du tube inchangé.</li>
+<li>Au pont, même contrainte que l'alu Ø 90 × 5 (module de flexion 26 700 mm³ contre 26 900) : 197 MPa en rafale à 350, 254 à 450. C'est la limite qui change, et elle dépend du drapage :</li>
+</ul>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Drapage du tube</th>
+<th>Limite estimée (MPa)</th>
+<th>Marge 350 / 450</th>
+<th>Flèche du haut (service)</th>
+<th>Haut du tube en tour (rafale)</th>
+<th>Tube seul (350)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>AG+ Spars : 70 % UD 0°, 25 % UD 90°, 5 % sergé verre</strong></td>
+<td>≈ 500 (1re fissuration), ≈ 800 (compression)</td>
+<td>2,5 / 2,0</td>
+<td>2,3 mm</td>
+<td>1,2 ‰ (fissure ≈ 5,1)</td>
+<td>2,1 kg (2,0 kg/m)</td>
+</tr>
+<tr class="even">
+<td>Surtout UD à 0° (roulé, ou tressé-pultrudé ≈ 80 % d'UD)</td>
+<td>≈ 700</td>
+<td>3,6 / 2,8</td>
+<td>2,2 mm</td>
+<td>1,2 ‰ (fissure ≈ 5)</td>
+<td>1,93 kg</td>
+</tr>
+<tr class="odd">
+<td>Tissu 0/90 roulé</td>
+<td>≈ 450</td>
+<td>2,3 / 1,8</td>
+<td>4,1 mm</td>
+<td>1,2 ‰ (≈ 8)</td>
+<td>1,87 kg</td>
+</tr>
+<tr class="even">
+<td>Enroulé filamentaire à ±45–55° (type canalisation)</td>
+<td>≈ 130</td>
+<td>0,66 / 0,51 : casse</td>
+<td>13,9 mm</td>
+<td>1,6 ‰</td>
+<td>1,93 kg</td>
+</tr>
+<tr class="odd">
+<td>Rappel : alu 6082-T6 Ø 90 × 5</td>
+<td>250 (élastique)</td>
+<td>1,28 / 0,99</td>
+<td>3,4 mm</td>
+<td>140 MPa</td>
+<td>3,81 kg</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Haut du tube : la bague haute en PET qui comble les 15 mm de jeu radial (corps Ø 90 ajusté au Ø int. mesuré, paroi de 14,5) est raide en anneau et tient l'ovalisation : 1,2 ‰ dans le tube en rafale, 8 MPa dans le PET en service (≈ 20 en continu) ; <strong>pas de cerclage</strong>, même pour un tube surtout UD (au 80 × 74, il en fallait un).</li>
+<li>Masses par tube, rehausse 350 : tube 1,93 kg (alu 3,81) ; bague haute 0,63 kg (0,38) ; cale de pied pleine en CP 18, Ø 90 × 350 : 1,45 kg (1,14 en Ø 80 ; creuse ≈ 0,5) : <strong>≈ 1,3 kg de moins par tube que l'alu</strong>, 2,6 kg pour les deux. Rehausse 450 : tube de 2,12 kg.</li>
+<li>Changements au plan du tube alu : trou du pont Ø 102 (95) ; étambrai et renfort de pont Ø ≈ 220 ; bague haute en PET-P Ø 110 (corps Ø 90, collerette Ø 106 × 10) ; cale de pied, emplanture et jupe au Ø du tube ; palier de pied de 2021 inchangé (platine Ø 76 centrée dans la cale ; (19/11) montage retenu : les PVC de 2021, paliers et platine montés, dans le haut du tube carbone, voir « Tube PVC de 2021 collé dans le tube carbone 98 × 90 ») ; ni isolation alu/inox ni primaire, mais peinture blanche anti-UV au-dessus du pont (le carbone noir chauffe au soleil). Vérifier que le Ø 98 descend jusqu'au fond de la coque au droit du mât (section à relever).</li>
+<li><strong>Avis : oui, si le tube est surtout UD ou en tissu 0/90 ; non s'il est enroulé à ±45–55°.</strong> Il tient aussi la rehausse de 450 (quête 6°), que l'alu Ø 90 × 5 ne tient plus en rafale.</li>
+<li><strong>Drapage annoncé (JD 02/11, AG+ Spars, 2,0 kg/m) : 70 % UD 0°, 25 % UD 90°, 5 % sergé verre : bon.</strong> C'est bien du carbone : 2,0 kg/m pour 11,8 cm² de section donnent une densité de 1,69 ; carbone avec 5 % de sergé verre ≈ 1,56 (1,85 kg/m, l'écart tient dans la tolérance de paroi et la finition), tout verre ≈ 2,05 (2,4 kg/m) ; le sergé est la couche extérieure. Calcul en stratifié (plis carbone-époxy UD estimés : E1 132, E2 8,8 GPa, Xc 1 100, Yt 45 MPa ; sergé verre 20 GPa) : E ≈ 96 GPa le long, 40 GPa en tour, 1,56 de densité ; première fissuration en traction ≈ 500 MPa (les plis à 90° se fendent en travers à 5,1 ‰), rupture en compression ≈ 800 MPa, rupture des fibres en traction ≈ 1 560 MPa. Au pont en rafale 60/40 : 197 MPa (rehausse 350) et 254 MPa (450), soit 2,1 et 2,7 ‰ : marges de 2,5 et 2,0 sur la première fissuration, 4,0 et 3,1 en compression, en plus du coefficient 2,5. Haut du tube : 1,2 ‰ en tour en rafale pour 5,1, pas de cerclage ; les 25 % à 90° tiennent aussi le serrage de l'étambrai et du tenon. Flèche du haut 2,3 mm en service ; 2,1 kg le tube de 1 053 (2,0 kg/m annoncés). Restent à demander : Tg ou température de cuisson, tolérance du Ø int., le côté du sergé (dehors, a priori : bon pour le collage, isole le carbone de l'inox), longueur et prix.</li>
+<li><strong>Longueur (JD 02/11 : « est-on sûr de la longueur ? ») : non, elle dépend de h</strong>, du dessus de la semelle au dessus du pont dans l'axe du tube, qui vient du plan au 1/25 et n'a pas été relevé (643 à la maquette du 22/10, 646 aux plans des tubes). Le long de l'axe : tube = h + 411 et cale de pied = h − 296 avec la rehausse de 350 ; h + 511 et h − 196 avec 450 (le pied du mât reste à ≈ 295 ou 195 sous le pont, ce qui fixe la garde des têtes). Pour h entre 615 et 675 : tube de 1 026 à 1 086 (350) ou de 1 126 à 1 186 (450). <strong>Commander 2 × 1,20 m et recouper sur place</strong> : ça couvre les deux rehausses. (JD 02/11, « c'est facile à recouper ? ») Avec la cale iroko Ø 99 sous le tube (voir le schéma), le tube fait h + 371 (350) ou h + 471 (450) ; le haut se recoupe en place, après collage, à 411 au-dessus du pont, et le dessus de la cale de pied se met à 706 sous le haut du tube : h n'a plus besoin d'être connu à l'avance, 1,20 m suffit jusqu'à h = 729 avec la rehausse de 450. Relevé : au trou du pont, une règle jusqu'au fond dans l'axe, moins la semelle (18 + colle) ; ou par l'extérieur, hauteur pont-quille moins le fond (≈ 3,5) et la semelle.</li>
+<li><strong>Recoupe (JD 02/11) : facile.</strong> Disque diamant fin sur meuleuse (le plus net), ou scie à métaux à lame au carbure (grains) ; lame bi-métal 32 dents possible mais elle s'use vite ; pas de lame à bois. Ruban de masquage sur 2 ou 3 tours au trait, coupe lente sans forcer, tube calé des deux côtés pour que la chute ne tombe pas (les dernières fibres s'arrachent). Équerre : trait tracé avec une bande de papier enroulée ou un collier de serrage en guide ; tranche dressée sur une cale de ponçage plane (P80 puis P180), léger chanfrein, une couche d'époxy sur la tranche. Le bas reste coupé d'équerre (posé sur la cale iroko Ø 99) ; le haut, qui porte la collerette de la bague, se coupe perpendiculaire au tube, pas à l'horizontale (quête de 3°). Poussière de carbone : masque FFP3, lunettes, gants, aspiration (pas de soufflette), dehors, trait humidifié.</li>
+<li><strong>Renforts (JD 02/11 : « me passer de renfort sauf à la base et à la traversée du pont ? ») : oui</strong>, c'est le montage calculé : semelle longue et tenon à la base, selle sur toute la largeur du pont et les livets sous l'étambrai à la traversée ; ni cloison, ni stratifié ni cerclage sur le tube (la bague haute en PET et la jupe restent). Conditions : la selle couvre le pont jusqu'aux livets (un anneau seul ne suffit pas), semelle de 400 × 180, bords chanfreinés et congés, et une carotte du pont qui montre au moins 3 mm de stratifié plein.</li>
+<li>À demander au fournisseur : drapage et procédé (part de fibres à 0°, roulé, tressé ou enroulé, et à quel angle) ; module et résistance le long (fiche) ; Tg ou température de cuisson (au moins 80 °C) ; tolérance du Ø int. ; état de surface pour le collage ; longueur : 2 × 1,20 m (couvre les deux rehausses, voir ci-dessus) ; prix.</li>
+<li><strong>Achat (JD 24/11 : « je m'apprête à acheter le tube AG+ Spars, es-tu sûr que ça va marcher ? » ; « 600 € TTC pour les 3 m »)</strong> : oui pour le tube, c'est la pièce la plus en marge du montage. Au pont en rafale (portant 60/40, × 2,5, montage retenu) ≈ 230 MPa pour ≈ 500 à la première fissuration (marge 2,2, ≈ 5 sur la charge de service) ; paroi de 3,5 au lieu de 4 : marge 1,9 ; module 20 % plus faible : 1,8. Haut du tube : palier de 2021 repris au tour <strong>et</strong> cerclage de 2 mm (2,4 ‰ pour 5,1). Prix : 200 €/m TTC, ≈ 100 €/kg, environ la moitié du marché (e-kite 100 × 94 × 3 tressé-pultrudé 332 €/m TTC, ≈ 225 €/kg ; 110 × 100 préimprégné 637 €/m ; Rock West et DragonPlate ≈ 215–255 $/kg). Avant de payer, faire confirmer par écrit drapage, paroi et Tg ≥ 80 °C ; demande de fiche technique préparée (drapage et épaisseurs, fibre et taux, procédé, résine, cuisson, Tg, tolérances, propriétés mesurées, état de surface pour le collage, délai). À la réception : Ø int. et ext. au pied à coulisse aux deux bouts dans deux directions, pesée (≈ 2,4 kg par 1,20 m), tranches sans délaminage. Ce qui peut ne pas marcher ne tient pas au tube : stratifié de la coque (carotte du pont), section au mât, axe Ø 20 de 2021, mât au-dessus de la doublante.</li>
+<li><strong>Vérifications de résistance : méthodes (JD 24/11 : « quelles ressources as-tu utilisées ? »)</strong> : aucune norme, aucune fiche du fabricant, aucun essai ; calculs aux principes avec les scripts de <code>etudes/</code> : efforts bornés par la stabilité (chavirage au près, sancissage au portant ; carène de la maquette) avec un coefficient 2,5 choisi pour les rafales et les chocs ; tube par la théorie classique des stratifiés (drapage AG+, plis carbone HR-époxy et sergé verre aux valeurs typiques de manuel) ; haut du tube en coque cylindrique semi-membranaire (Vlasov, harmoniques, contrôle sur l'anneau seul) ; coque en éléments finis de coques (OpenSees, ShellMITC4 ; sections de la maquette et stratifié de 3,5 mm supposés ; maillages de 25 et 12,5) ; limites admissibles de jugement (vieux polyester ≈ 50 MPa en fatigue, Ertalite ≈ 20 MPa en continu). Contre-calcul indépendant possible : ISO 12215-10 (efforts de gréement et attaches, emplantures comprises ; moment de calcul tiré du couple de redressement ou de gîte), non appliquée.</li>
+</ul>
+<h3 id="cloisons-cp-10-au-droit-du-tube--nécessaires--jd-0211-etudescloison_tubepy--etudescloison_tubejson--schéma-dessinspied_mat_carbonepdf">Cloisons CP 10 au droit du tube : nécessaires ? (JD 02/11, <code>etudes/cloison_tube.py</code> → <code>etudes/cloison_tube.json</code> ; schéma <code>dessins/pied_mat_carbone.pdf</code>)</h3>
+<ul>
+<li>JD 02/11 : « est-ce que les renforts transversaux à l'intérieur de la coque sont nécessaires ? » (cloisons CP 10 collées, joints congés, du plan de 2021).</li>
+<li>Modèle en coques (OpenSees) de la coque bâbord, de x 403 (bout libre) à la poutre AV (x 2 883, encastrée), sections de la maquette du 22/10 ; stratifié verre-polyester supposé de 3,5 mm (E 12 GPa) ; tube carbone 98 × 90 tenu par l'étambrai, l'emplanture et, s'il y en a une, la cloison ; efforts du mât en rafale (× 2,5), au près en travers, au portant en long. Contraintes à plus de 20 mm du bord des renforts, maximum des maillages de 25 et de 12,5 mm (au bord même, des pics qui dépendent du maillage : chanfreiner et congéer les bords, draper la selle en escalier).</li>
+<li>(02/11, corrigé) Sections refaites à partir des points de la maquette, bordés droits : la première version les bombait de 5 à 30 mm et donnait, sans cloison, 73 MPa au pont et 2,5 mm de distorsion. Les conclusions ne changent pas.</li>
+</ul>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Montage</th>
+<th>Près : pont / fond / bordés (MPa)</th>
+<th>Portant : pont / fond (MPa)</th>
+<th>Distorsion de la section (près)</th>
+<th>Inclinaison du tube</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Anneau Ø 220 et semelle 220 × 140, sans cloison</td>
+<td>53 près de l'anneau (31 plus loin) / 22 / 30</td>
+<td>24 / 27</td>
+<td>2,4 à 4,3 mm</td>
+<td>1,0 à 1,2°</td>
+</tr>
+<tr class="even">
+<td>Idem, avec cloison CP 10 pleine</td>
+<td>18 / 15 / 25</td>
+<td>23 / 28</td>
+<td>0,3 mm</td>
+<td>0,6°</td>
+</tr>
+<tr class="odd">
+<td>Idem, avec cloison évidée (cadre de 50, âme de 120 ; maillage de 25 seul)</td>
+<td>22 / 11 / 18</td>
+<td>23 / 28</td>
+<td>0,5 mm</td>
+<td>0,8°</td>
+</tr>
+<tr class="even">
+<td><strong>Selle stratifiée (+ 6 mm sur le pont et les livets jusqu'à 60 sous le pont, ± 110 en long, bande dégressive de 50) sous l'anneau, semelle 400 × 180, sans cloison</strong></td>
+<td>18 / 18 / 20</td>
+<td>22 / 21</td>
+<td>1,8 à 2,8 mm</td>
+<td>0,8 à 1,0°</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Au portant, les efforts sont les plus forts (17 à 21 kN à l'étambrai, 15 à 18 kN à l'emplanture en rafale) et la cloison transversale ne change rien : elle est chargée hors de son plan.</li>
+<li>Au près, sans cloison, l'anneau Ø 220 sur un pont de ≈ 288 concentre l'effort à son bord, côté livet : ≈ 53 MPa en rafale, ≈ 21 en service, limite pour un polyester de 35 ans en fatigue ; la section se déforme de 2,4 à 4,3 mm. La cloison corrige tout et raidit (0,3 mm) ; la selle corrige les contraintes (≤ 20 MPa) mais laisse 2 à 3 mm de distorsion, sans conséquence (≈ 8 MPa en service aux livets).</li>
+<li>Coque de 3 mm au lieu de 3,5 : + 10 à + 30 %.</li>
+<li><strong>Avis : les cloisons ne sont pas nécessaires avec la selle stratifiée et la semelle longue</strong> ; elles n'apportent plus que de la raideur. La selle se stratifie de l'extérieur ; la semelle, en deux planches de CP 18 de 90 × 400 (diagonale de la section 92), passe par le trou du tube (Ø 102), taillée pour épouser le V et collée à l'époxy chargé, bouts amincis ; une trappe de visite Ø 125 devant le tube aide à poncer et à coller. Les cloisons demanderaient d'ouvrir la coque (≈ 0,37 × 0,66 m, congés et bandes des deux côtés, jusqu'au fond).</li>
+<li>Réserve : le stratifié de la coque n'est pas connu. La carotte du trou du pont (Ø 102) donne l'épaisseur et la nature du pont : moins de 3 mm, ou un sandwich à âme molle, et les cloisons redeviennent la solution sûre.</li>
+<li><strong>Schéma (02/11, <code>dessins/pied_mat_carbone.py</code> → <code>.pdf</code>, <code>.png</code>, A3)</strong> : coupe au droit du tube et coupe dans l'axe de la coque au 1:5, vue de dessus du pont, pièces, gamme de pose. Pied : la semelle (2 planches CP 18 sur le V du fond) ; la cale iroko Ø 99 (elle passe par le trou du pont), taillée au V dessous, dessus plat perpendiculaire au tube (≈ 40 au-dessus de la semelle dans l'axe), porte le tube coupé d'équerre ; deux rondelles collées dessus font tenon ; cale de pied en rondelles CP 18 Ø 89,5 jusqu'à 706 sous le haut du tube (≈ 350 au-dessus de la semelle), palier de pied de 2021 (19/11 : montage retenu, PVC de 2021 dans le haut du tube carbone : <code>dessins/pied_mat_pvc.pdf</code>). Haut : bague PET-P (corps Ø 90, collerette Ø 106), jupe. Pont : selle sous l'étambrai (2 anneaux CP 12 Ø 220 / 99). Trappe de visite Ø 125 à ≈ 305 devant le trou du tube. Tube ≈ 1 013 dans l'axe (pont de la maquette du 22/10 : 643 au-dessus de la semelle), commandé en 1,20 m et recoupé en place.</li>
+</ul>
+<h3 id="carbone-stratifié-sur-le-tube-pvc-ø-80-à-la-place-dun-tube-carbone-acheté-jd-1511">Carbone stratifié sur le tube PVC Ø 80, à la place d'un tube carbone acheté (JD 15/11)</h3>
+<ul>
+<li>JD 15/11 : « replace the carbon tube by carbon stratification of the pvc tube ? ». Tube PVC Ø 80 × 2,4 (Ø int. 75,2) de 1 057 (rehausse 350) en mandrin perdu : le stratifié porte tout (PVC à 3 GPa, collage médiocre ; il se dilate bien plus que le carbone et se décollera peut-être à la chaleur, sans conséquence). Même chargement que les autres options : rafale au portant 60/40, × 2,5 ; 15,0 kN à la portée, 16,4 au pont, 13,9 au fond ; moment 4,85 kN·m au pied, 5,26 au pont, nul au fond et à la portée.</li>
+<li>Drapage au contact, Vf ≈ 0,45 (pli de 300 g/m² ≈ 0,375 mm), du PVC vers l'extérieur : cerclage intérieur, 3 tours d'UD 300 en tour (1,1 mm) sur les 140 du haut, bord bas dégressif ; biax ±45 carbone 300 g/m² ; 10 UD carbone 300 g/m² le long (3,75 mm) : 4 de bout en bout, 3 de t 100 à 900, 3 de t 200 à 800, arrêts décalés de 30 ; biax ±45 ; cerclage extérieur, 5 tours d'UD 300 (1,9 mm) sur les 140 du haut ; tissu d'arrachage, ruban thermo-rétractable. Ø ext. 89 au pont, 90,5 au cerclage, 84,5 aux bouts. Une séance par tube, le tube sur un axe entre deux tréteaux ; <strong>PVC rempli de sable tassé et bouché pendant la pose</strong> (le Ø 80 × 2,4 flambe sous ≈ 0,2 MPa de pression extérieure, ce qu'un ruban thermo serré peut donner sur un PVC chauffé au décapeur) ; post-cuisson 16 h à 60–70 °C (époxy R&amp;G L + LT : Tg ≈ 52 °C sans) ; peinture blanche au-dessus du pont.</li>
+<li>Au pont, en rafale (E ≈ 100 GPa le long ; limite en compression d'un stratifié au contact estimée à ≈ 550 MPa, ± 20 % selon la qualité) : 250 MPa (rehausse 350), 321 MPa (450), 2,5 ‰ : marges 2,2 et 1,7 en plus du coefficient 2,5 (AG+ 98 × 90 : 2,5 et 2,0 sur la première fissure ; alu Ø 90 × 5 : 1,28 et 0,99). Aux arrêts de plis : 181 à 193 MPa. Avec 8 UD : 312 et 401 MPa, marges 1,8 et 1,4. Raideur 9,3·10¹⁰ N·mm² (alu Ø 90 × 5 : 8,5·10¹⁰) : la portée bombée reste indispensable. Cisaillement au-dessus du pont : ≈ 90 MPa dans les biax, ≈ 12 dans les UD : bon.</li>
+<li><strong>Haut du tube : le cerclage se fait en deux.</strong> Dans le PVC, la bague n'a que 7 mm de paroi (Ø 75 → 61) et tient mal l'ovalisation. Anneau en poutres (bague et tube en contact, flux de cisaillement de flexion, tranche de 100 à 120 mm ; calé sur le tube verre doublé du 13/10 : cerclage 97–116 MPa contre 110), rafale de 15 kN : cerclage dehors seulement, 2,25 mm : 7,1–8,5 ‰ en travers dans les UD dessous (fissure ≈ 5 ‰) ; 3 mm : 5,6–6,8 ‰ ; 3,75 mm : 4,3–5,2 ‰ ; <strong>1,1 mm dedans et 1,9 mm dehors : 1,3–1,5 ‰, cerclage 240–290 MPa, bague 19–23 MPa en rafale (8–9 en service)</strong>. Pris entre deux cerclages, le stratifié ne travaille presque plus en anneau.</li>
+<li>Pièces : bague haute neuve (Ertalite ou PET-P Ø 100 × 135 : corps Ø 75 ajusté au Ø int. mesuré du PVC, portée bombée Ø 61 à 45–75 sous le bord, collerette Ø 98 × 10, 2 vis M5 à 100 sous le bord) ; cale de pied CP 18 Ø 75 ; platine du palier de pied de 2021 ramenée de 76 à 74 ; trou du pont Ø 95 et étambrai du plan alu, selle et semelle du 02/11 (au Ø 89). Si les PVC de 2021 ont été coupés au pont (≈ 650), PVC Ø 80 neuf, 1,20 m par mât, recoupé en place.</li>
+<li>Masses par tube : PVC 0,87, stratifié 1,50, cerclages 0,16 : <strong>tube 2,53 kg</strong> ; avec la bague (0,26) et la cale pleine (1,00) : <strong>3,8 kg</strong> (AG+ 98 × 90 : 4,0–4,2 ; alu Ø 90 × 5 : 5,3).</li>
+<li>Variante : film de démoulage sur le PVC. S'il sort après cuisson (au froid, il se rétracte bien plus que le carbone) : tube de 1,66 kg, Ø int. 80 (bague et cale du plan alu), 3,2 kg avec elles ; sinon il reste en place, comme prévu.</li>
+<li>Matériaux pour les deux tubes (prix du 15/11) : UD carbone 300 g/m² en 50 cm, 2 × 8,4 m (une coupe par pli ; les chutes de 22 cm font les cerclages) : rouleau de 20 m <a href="https://www.r-g.de/en/art/192300050-UUD">R&amp;G UNIDRY</a>, 206 € TTC ; biax ±45 carbone 300 g/m², 2,5 m (<a href="https://www.easycomposites.eu/300g-45-biaxial-carbon-fibre-cloth">Easy Composites, 540 mm</a>, 6 €/m HT en promotion, 11,16 normalement) ; époxy <a href="https://r-g.de/en/art/100130">R&amp;G L + durcisseur LT (90 min)</a>, kit de 3,125 kg, 62 € TTC (≈ 1 kg de fibres et ≈ 1 kg de résine par tube) ; <a href="https://easycomposites.eu/composites-shrink-tape">ruban thermo-rétractable</a> (≈ 50 m de 25 mm), tissu d'arrachage, consommables : ≈ 50 €. <strong>≈ 350 € TTC, port en plus</strong>, à comparer au carbone 80 × 74 de Prince Fibre (≈ 400 € HT les deux, prix du 13/10) et au prix d'AG+ Spars.</li>
+<li><strong>Avis : faisable et solide, à condition de faire le cerclage en deux ; un peu plus léger que l'AG+, même trou de pont que l'alu.</strong> Pas d'économie sur un tube acheté, une séance par tube plus la post-cuisson, et une résistance qui dépend de la stratification. Si l'AG+ coûte moins de ≈ 400–500 € les deux, le prendre ; sinon, ou par goût, le PVC stratifié carbone convient.</li>
+</ul>
+<h3 id="tube-pvc-de-2021-collé-dans-le-tube-carbone-98--90-jd-1911-etudeschemise_pvcpy--etudeschemise_pvcjson">Tube PVC de 2021 collé dans le tube carbone 98 × 90 (JD 19/11, <code>etudes/chemise_pvc.py</code> → <code>etudes/chemise_pvc.json</code>)</h3>
+<ul>
+<li>JD 19/11 : « je prévois d'insérer mon tube PVC dedans et de le coller à l'époxy pour les quelques mm de jeu ; peux-tu refaire les calculs et vérifier que je pourrais monter ça comme on a dit ? juste coller l'emplanture du tube carbone, renforcer la traversée de pont et insérer le tube PVC ? ». PVC Ø 80 × 2,4 dans le Ø int. 90 : 5 mm de jeu au rayon, 1,35 l d'époxy coulable par tube (1,49 à 450). Montage du 02/11 inchangé par ailleurs.</li>
+<li><strong>Ça se monte comme prévu</strong> (emplanture collée, selle et étambrai, sans cloison) : le carbone garde 96 % de la raideur ; au pont en rafale 60/40, carbone 189 MPa (197 seul) à 350, 243 (254) à 450, époxy ≤ 8,1 MPa, PVC ≤ 6,2 : marges inchangées ; efforts sur la coque inchangés.</li>
+<li>Haut du tube, bague neuve dans le PVC (corps Ø 75, même portée bombée) : 2,0 ‰ en tour dans le carbone en rafale (1,2 sans PVC ; fissure 5,1) ; 3,6 ‰ si le joint se décolle en haut : coller les 150 du haut avec soin. Le palier de pont de 2021 ne sert toujours pas : tel quel, alésage droit de 50, le mât est pincé au-delà de 1,1° et il en prend ≈ 2 en rafale ; repris au tour (portée bombée de 30 à 5–35 sous le bord) : 3,8 ‰ dans le carbone et 38 MPa dans le PVC en rafale. Bague neuve de 120 dans tous les cas (corps ajusté au Ø int. mesuré du PVC, collerette Ø 106 qui coiffe carbone, époxy et PVC ; vis M5 plus longues).</li>
+<li>Palier de pied de 2021 : platine ramenée de Ø 76 à 74 (Ø int. du PVC 75,2) ; cale de pied en rondelles Ø 75 ; elle pousse sur le PVC : joint plein au moins sur la hauteur de la cale (≈ 400) et en haut (150). PVC de la longueur du tube (1,20 m avant recoupe) : des PVC de 2021 coupés pont-fond (≈ 0,65 m) seraient trop courts.</li>
+<li>Masses par tube, bague et cale comprises (rehausse 350) : 5,8 kg collé sur toute la longueur (PVC 0,83, époxy 1,62), 5,0 kg collé seulement sur la cale de pied et en haut (0,73 l), contre 4,1 kg sans PVC (alu Ø 90 × 5 : 5,3 ; PVC stratifié carbone : 3,8).</li>
+<li>Dilatation (PVC ≈ 70·10⁻⁶/K, carbone ≈ 0 le long) : PVC bridé à 8,4 MPa pour 40 °C d'écart (4,9 kN), 3,8 MPa de cisaillement sur ≈ 5 mm aux bouts du joint, où l'époxy colle mal sur le PVC : décollement possible aux bouts, sans conséquence en bas (le PVC est prisonnier), 3,6 ‰ au lieu de 2,0 en haut.</li>
+<li>Pose, si on le fait : à l'établi avant la mise en place, tube vertical, bas bouché, PVC centré par des cales ponctuelles (pas d'anneaux : l'époxy doit descendre), intérieur du carbone (ponceuse à lamelles sur rallonge) et PVC poncés au P80 et dégraissés, époxy lente peu chargée coulée en gâchées de 300 g au plus (exotherme ; le PVC ramollit vers 75 °C), en tapotant ; le haut se recoupe ensemble en place.</li>
+<li><strong>Avis : faisable, mais le PVC n'apporte rien</strong> (+ 1,7 kg par tube, une coulée délicate, un haut de tube moins bon) : <strong>sans PVC</strong>, bague PET corps Ø 90, cale de pied Ø 89,5, pied du mât dans le palier de pont de 2021 (voir « Paliers et platine de 2021 dans le tube carbone 98 × 90 »).</li>
+<li><strong>Montage retenu (JD 19/11 : « j'ai déjà les tubes PVC montés (de 70/80 cm de long) ; ils vont s'insérer dans le tube carbone qui dépasse de 300 ou 350 mm du pont ; trouve une façon simple de combler l'espace au niveau de la platine et du palier haut » ; « avec des baguettes verticales ? »)</strong> : le PVC de 2021, paliers et platine montés, dans le haut du tube carbone, le jeu comblé à deux endroits seulement (<code>etudes/chemise_pvc.py</code>, <code>montage_retenu_1911</code>).
+<ul>
+<li>Au droit de la platine : 12 baguettes verticales 5 × 12 × 100 (CP 5 ou bois dur) collées sur le PVC poncé, de 20 sous la platine à 80 au-dessus (si l'axe plie, le pied du mât vient sur le PVC, qui doit être tenu là), poncées pour glisser juste dans le carbone (chute du tube en calibre), à sec : 2,7 MPa en rafale.</li>
+<li>En haut : 4 baguettes de centrage sur les 150 du haut, un tour de mousse adhésive dessous en barrage, époxy chargée silice coulée jusqu'au bord (0,16 l par tube), intérieur du carbone et PVC poncés au P80 : le remplissage plein et collé fait l'anneau PVC + époxy + carbone ; des baguettes seules n'y suffisent pas.</li>
+<li>Palier de pont de 2021 au bord (alésage droit Ø 61 × 50, appui à l'arête du haut), même rempli : 5,8 ‰ dans le carbone en rafale (fissuration 5,1) et 55 MPa dans le PVC : non. Repris au tour (Ø 64 sur les 15 du haut, Ø 63 sur les 10 du bas, portée de 25 bombée au milieu) : 4,1 ‰, 40 MPa, et le mât ne s'y pince plus ; tel quel avec un cerclage carbone UD de 2 mm (≈ 6 tours d'UD 300 g/m²) sur les 100 du haut du tube : 3,7 ‰, 38 MPa, mât pincé en rafale ; <strong>les deux : 2,4 ‰, 22 MPa</strong> (à viser).</li>
+<li><strong>Hauteur du mât : c'est la platine qui la donne, ≈ 300 sous le pont pour la garde des têtes du plan</strong> (rehausse 350 ; 1 mm de garde par mm). PVC de 70–80 cm affleurant un tube qui dépasse de 300–350 : platine 350 à 500 sous le pont, bordure 3,5 à 18,5 cm dans la tête de H. Tube dépassant de la longueur du PVC moins 300 (400 pour 70 cm, 500 pour 80) : garde du plan, base plus longue, moment au pont + 7 à + 17 % (AG+ ≈ 230 MPa en rafale au plus, marge 2,2), effort au pied − 1 à − 17 % ; tube de 1,20 m suffisant (h − 40 + D, ≈ 1 020 à 1 120 ; h du fond intérieur au dessus du pont dans l'axe, 661 à la maquette, voir la semelle stratifiée ci-dessous).</li>
+<li><strong>PVC posé sur une pile de rondelles (JD 19/11 : « pour le tube il y avait des rondelles CP pour surélever le tube PVC »)</strong> : rondelles CP 18 Ø 89,5 collées dans le tube carbone sur la cale iroko, tenon compris (19/11 : sur le lit d'époxy qui la remplace, ci-dessous), sur h − 340 (≈ 321 avec h mesuré au fond : 18 rondelles, ajustées au ponçage ; contrôle à la règle par le haut du tube, dessus de la pile à 300 sous le pont) ; le PVC et la platine reposent dessus (hauteur du mât réglée à la rondelle, PVC tenu pendant la coulée du haut, poids du mât jusqu'au lit d'époxy) ; 1,3 kg pleines, 0,7 kg en couronnes (trou Ø 60) ; baguettes du bas gardées (elles tiennent le PVC en travers au droit de la platine et du pied du mât) ; D = L − 300 inchangé.</li>
+<li><strong>Lit d'époxy à la place de la cale iroko, semelle façonnée en variante (JD 19/11 : « supprimer la cale iroko ? » ; « pourquoi je ne peux pas juste noyer le pied de mât dans l'époxy chargée ? » ; « donne-moi un schéma plus précis de la semelle ») ; <code>dessins/semelle_cp.py</code> → <code>.pdf</code>, <code>.png</code> (A3, variante en planches de CP)</strong> : la cale iroko ne servait qu'à donner au bas du tube, coupé d'équerre, une assise perpendiculaire au tube sur le V : remplacée par un lit d'époxy chargée silice et microfibres coulé en place (≈ 0,3 l ; 6 mm sur les côtés, 34 dans l'axe sur la semelle stratifiée, 41 sur les planches ; en deux couches, durcisseur lent ; tube descendu dans la pâte, quête 3° au gabarit, cales dans le trou du pont), la première rondelle posée sur le lit fait tenon. L'époxy seule ne remplace pas la semelle : effort étalé sur sa tache (Ø ≈ 150) au lieu de 400 × 180, 25 à 30 MPa au fond en rafale au lieu de 18 à 21 (limite en fatigue d'un vieux polyester ≈ 50), point dur au bord du bloc, ≈ 2 kg pour couvrir 400 × 180. Semelle : le fond est arrondi près de la quille (≈ 12° de pente contre 35° en moyenne sur 90 développés, maquette du 22/10) : une planche plate y laisserait 9,3 mm de jour au milieu ; planches CP 18 de 87 × 400 façonnées dessous au gabarit (à enlever sous le brut, depuis le chant intérieur : 0 : 9,3 ; 10 : 3,8 ; 20 : 0,9 ; 30 : 0 ; 40 : 0,4 ; 50 : 1,3 ; 60 : 2,6 ; 70 : 4,8 ; 80 : 7,1 ; 87 : 9,2 ; ± 1 aux bouts), dessus plat (8,7 aux bords, 18 au plus épais), chant intérieur à 35° (vertical en place, joint collé dans l'axe), chant extérieur chanfreiné, bouts amincis à 3 sur 60, 0,29 kg chacune ; variante sans façonnage : 3 baguettes CP 18 × 30 × 400 par côté, en éventail (jours ≤ 2,3 pris par la pâte). Sections de la maquette estimées : relever le fond au conformateur par le trou du pont avant de tailler.</li>
+<li><strong>Semelle stratifiée au fond, retenue à la place des planches (JD 19/11 : « pourquoi pas juste un renfort fibre de verre au fond ? » ; « oui » au schéma ; <code>etudes/semelle_strat.py</code> → <code>etudes/semelle_strat.json</code>, modèle en coques du 02/11 avec l'option <code>fond</code> ; schéma <code>dessins/semelle.py</code> → <code>.pdf</code>, <code>.png</code>, A3)</strong> : contraintes du fond en rafale, à plus de 20 mm du bord / au bord : semelle CP 400 × 180 (patch rigide) 18 / 37 MPa au près, 21 / 41 au portant ; stratifié + 6 mm sur 400 × 180 sous un lit Ø 130 : 13 / 28 et 15 / 32 ; + 4 mm : 15 / 35 et 16 / 36 ; + 6 mm sur 250 × 140 : 19 / 28 et 18 / 32 ; lit d'époxy seul, sans renfort : 34 / 65 et 27 / 49 (non : pic au bord au-delà de la limite en fatigue d'un vieux polyester). Le stratifié vaut la semelle CP (un peu mieux au calcul, où la semelle est rigide et sans ses bouts amincis) et épouse le fond arrondi sans façonnage. <strong>Retenu : 11 plis de biax ±45 600 g/m² (≈ 6 mm), pleine épaisseur sur 400 × 180 développés, escalier de 4,5 par pli et par bord jusqu'à 490 × 270 (pente ≈ 1:8), le plus petit pli d'abord, le plus grand dessus</strong> (il recouvre les bords des autres) ; 1,1 m² de biax, 0,67 kg de verre, ≈ 1,1 kg de stratifié (planches CP : 0,6 kg et la colle). Pose par la trappe et le trou du pont : fond poncé P40–P80 sur ≈ 520 × 300 et dégraissé ; plis mouillés sur film à l'extérieur, roulés, passés par le trou du pont, déroulés le long de la quille et marouflés au rouleau sur manche, en 3 séances (plis 1–4, 5–8, 9–11) avec tissu d'arrachage ; puis le lit d'époxy (34 dans l'axe, 6 sur les côtés) et le tube, première rondelle sur un lit de pâte dans le tube. Le bas du tube est alors à ≈ 40 au-dessus du fond intérieur (58 sur la semelle CP 18 du 02/11) : <strong>h se mesure au fond</strong> (règle dans l'axe par le trou du pont, avant la semelle ; + 6 après), 661 à la maquette ; tube = h − 40 + D et pile = h − 340 restent vrais (1 021 à 1 121 de tube, pile ≈ 321). Au pied du tube dans le modèle, en rafale : ≈ 6,6 kN au près, 13 à 16 au portant.</li>
+<li><strong>Schéma (19/11, <code>dessins/pied_mat_pvc.py</code> → <code>.pdf</code>, <code>.png</code>, A3)</strong> : coupe dans l'axe de la coque au 1:5 (exemple : PVC de 750, D = 450 ; pied sur la semelle stratifiée et le lit d'époxy, h = 661, pile ≈ 321, tube 1 071), détails du haut et du bas au 1:2, sections A–A (12 baguettes) et B–B (époxy, 4 baguettes, palier) au 1:2, pièces, hauteur du mât selon L, pose, chiffres.</li>
+<li><strong>Quête à la pose (JD 19/11 : « comment mettre le bateau à plat et mesurer les angles de quête ? » ; « poutres de niveau dans tous les sens ? » ; « le tableau doit-il être vertical ? »)</strong> : référence = les deux poutres de niveau en travers et à la même hauteur en long (l'écart avec la flottaison du plan, 0,35 ± 0,3° lu sur le croquis au 1/25, est dans la tolérance) ; 3,0 ± 0,3° sur chaque tube, les deux à 0,2° l'un de l'autre, 0,0° en travers ; inclinomètre numérique sur une règle de 1 m plaquée sur la génératrice arrière, lecture refaite inclinomètre retourné et moyennée ; contrôle au fil à plomb (52 mm par mètre) ; si les poutres ne sont pas tout à fait de niveau en long : angle à lire = 3,0° + angle de la règle posée sur les poutres (positif avant haut). Pied repéré au fil à plomb par le centre du trou du pont, 34 devant (le trou Ø 102 ne laisse que ± 0,2°) ; tube calé dans le trou pendant la prise du lit, contrôlé avant le gel et 30 min après. Sur les catamarans de sport, la quête se mesure par rapport à la coque (drisse au tableau sur Hobie 16, inclinomètre à zéro sur le tableau sur Nacra) : le tableau n'a pas à être vertical ; une fois la quête réglée, noter la lecture du tube inclinomètre à zéro sur le tableau, valeur de contrôle sans remettre le bateau à plat.</li>
+</ul></li>
+</ul>
+<h3 id="paliers-et-platine-de-2021-dans-le-tube-carbone-98--90-jd-1911-etudespied_2021py--etudespied_2021json">Paliers et platine de 2021 dans le tube carbone 98 × 90 (JD 19/11, <code>etudes/pied_2021.py</code> → <code>etudes/pied_2021.json</code>)</h3>
+<ul>
+<li>JD 19/11 : « j'ai déjà les paliers et la platine pour le tube PVC de 75 ; comment adapter pour le tube de 90 ? ». Pièces de 2021 : palier de pont Ertalite (corps Ø 75, collerette Ø 81 × 10, alésage Ø 61, hauteur 50) ; palier de pied Ertalite dans le pied du mât (Ø 50 × 40, collerette Ø 60 × 10, alésage Ø 21) ; axe inox Ø 20 × 50 soudé sur la platine Ø 76 × 3.</li>
+<li><strong>L'axe et la platine ne tiennent pas l'effort latéral du pied</strong> (c'était déjà le cas au plan de 2021) : 5,0 kN en service (portant 60/40, limite de sancissage), 12,4 kN en rafale, à ≈ 30 au-dessus de la platine : 0,15 kN·m au pied de l'axe (0,37 en rafale), 190 MPa dans l'axe Ø 20 (475 en rafale ; inox 316 recuit ou près de la soudure ≈ 200–300). Une platine de 3 collée sur du CP reprend ce moment sur ≈ 25 mm de rayon : ≈ 14 MPa sur le CP en service, 34 en rafale (il s'écrase vers 10–15), et autant en traction de l'autre côté (le collage arrache le pli vers 1–2).</li>
+<li><strong>Proposé : le palier de pont de 2021 devient le palier de pied</strong> (non retenu, JD 19/11 : les PVC sont déjà montés ; voir « Montage retenu » dans « Tube PVC de 2021 collé dans le tube carbone 98 × 90 »). Logé en haut de la cale de pied, dans des rondelles alésées Ø 75 sur 40 (2 × CP 18 + CP 4, ajustées au corps mesuré), collerette posée dessus, collé et arrêté en rotation par une vis dans la collerette. Le pied du mât (Ø 60) tourne dans son alésage et y appuie : 1,7 MPa en service, 4,1 en rafale (CP derrière : de même ; sur le tube : 3,5). Le mât prend 0,6° au pied en service, 1,5° en rafale : l'alésage droit de 50 le pince dès 1,15° ; <strong>réalésé Ø 62</strong> : 2,3°. Entrée chanfreinée.</li>
+<li><strong>Platine et axe au fond de ce palier</strong>, dans un lamage Ø 76,5 × 3 de la dernière rondelle pleine, vissés-collés, tenus aussi par le bord des rondelles alésées ; dessus de la platine à la hauteur du plan (703 sous le haut du tube). <strong>Palier de pied du mât réalésé de Ø 21 à Ø 23</strong> : 1,5 de jeu au rayon sur l'axe contre 0,5 dans le palier Ø 61, l'axe ne fait plus que centrer, la platine que porter le mât (collerette Ertalite sur l'inox).</li>
+<li>Enroulement : frottement au pied 23–30 N·m sous la charge maximale (μ 0,15–0,2, rayon 30,5 ; axe de 2021 : 7–10), 11–15 N·m à 0,5 kN sur le mât : choquer avant de rouler (revue du 15/11).</li>
+<li><strong>Haut du tube : aucune pièce de 2021 n'y va</strong> (palier de pont : alésage droit au bord libre, mât pincé au-delà de 1,1° alors qu'il en prend ≈ 2 en rafale ; une bague d'adaptation Ø 90/75 n'y change rien) : bague neuve en PET-P, corps Ø 90, portée bombée de 30, collerette Ø 106 (plan du 02/11).</li>
+<li>Même montage dans le PVC stratifié carbone du 15/11 (Ø int. 75,2) : le palier de pont s'y loge directement.</li>
+<li>Autre solution, pour garder un pied à faible frottement : axe neuf Ø 25 (≈ 240 MPa en rafale), enfoncé de 40 dans un disque épais au Ø du tube (alu 6082 ou G10 : ≈ 70 MPa de matage), palier de pied réalésé Ø 26.</li>
+</ul>
+<h2 id="capote-coffre-avant-et-bancs-jd-132010-page-v23-du-2010">Capote, coffre avant et bancs (JD 13–20/10, page v23 du 20/10)</h2>
+<p><code>etudes/capote.py</code> → <code>etudes/capote.json</code> (capote, coffre, moteur, batterie, bancs, colliers, guides de dérive, assiette) ; <strong>construction du coffre en CP (7e) : <code>etudes/coffre_cp.py</code> → <code>etudes/coffre_cp.json</code>, <code>dessins/coffre_cp.py</code> → <code>dessins/coffre_cp_plan.pdf</code> (11 planches A3 : assemblage et accroches, nomenclature et efforts, développés avec tables de traçage, plans de découpe) et <code>dessins/coffre_cp_decoupe.dxf</code></strong> ; <strong>découpe des coques de rechange : <code>dessins/coques_decoupe.py</code> → <code>dessins/coques_decoupe.pdf</code></strong> (2 planches A3) ; <code>etudes/coffre_capote.py</code> → <code>etudes/coffre_capote.png</code> (vue de dessus, coupe dans l'axe, coupe du guide de dérive, coupe d'un banc ; aussi sur la page) ; <code>etudes/moteur_coffre.py</code> → <code>etudes/moteur_coffre.png</code> (dispositions A, B, C du moteur, 15/10 : étude d'alors, fond sans pente) ; page 3D : sections « Capote », « Bancs latéraux », « Coffre avant, moteur, batterie », couches séparées Capote / Bancs / Coffre, étiquettes masquées d'entrée (bouton « Étiquettes »), vue « Abri ».</p>
+<figure><a href="img/moteur_coffre.png" target="_blank" rel="noopener"><img src="img/moteur_coffre.png" alt="" loading="lazy"></a><figcaption>Moteur et batterie dans le coffre avant : les trois solutions étudiées.</figcaption></figure>
+<ul>
+<li><strong>Programme (JD 14–15/10)</strong> : pas de grande plateforme devant ; on s'assied sur les bancs latéraux ; « tout ce qui est devant est un coffre, comme pour le HC16 » : dessus au niveau du haut de la poutre AV, fond en V (moustache) le long de la martingale ; moteur et batterie 24 V 100 Ah dedans, <strong>solution B : batterie en travers contre C4, puits du moteur devant elle</strong>. Bancs : enveloppe symétrique de la coque par rapport au pont (coques de rechange découpées et retournées). <strong>Capote inchangée</strong> (« je ne peux pas changer la capote »), <strong>sa base au niveau du pont des coques et du coffre</strong>.</li>
+<li><strong>Programme (JD 19/10)</strong> : <strong>livardes toujours côté intérieur du bateau</strong> ; <strong>bancs limités en longueur pour rester sous la capote dépliée</strong> ; <strong>le support de la capote, devant, définit le coffre (arrondi)</strong> ; <strong>un logement le long de l'arrondi reçoit la capote repliée et sert d'hiloire jusqu'à la poutre AV</strong> ; <strong>fond moustache conservé</strong> ; <strong>avancée du coffre au plus court</strong> (batterie, puits du moteur, petit coffre à ancre). Les <strong>2 coques de rechange</strong> font la structure des bancs et des <strong>colliers de poutre</strong> ; leurs <strong>puits de dérive prolongent les puits</strong> (guidage et relevage de la dérive au bout).</li>
+<li><strong>Programme (JD 19/10, 2e)</strong> : « la section de coque est plus plate sur le dessus » : <strong>la coque de rechange retournée se recolle pont contre pont</strong> ; « la coque à l'envers au-dessus du puits de dérive est assez haute pour relever la dérive avec un bout sur une poulie » : <strong>au droit du puits, la coque retournée garde toute sa hauteur</strong>, plus de potence.</li>
+<li><strong>Programme (JD 20/10)</strong> : « le guide de dérive côté extérieur, dans le prolongement du dossier ; si nécessaire avance un peu la capote/coffre et/ou utilise juste la moitié du puits de dérive retourné (poulie sur l'axe central) » ; « la coque retournée sert à fabriquer le banc sur toute la longueur entre les poutres et sert de coffre ; le dossier reste inchangé » ; « on va repasser le coffre batterie devant le puits de moteur ; en même temps le fond du coffre doit avoir une pente pour ne pas taper sur les vagues » ; « la partie du coffre qui accueille la capote fermée peut être moins haute et plus en forme de croissant (plus large devant, plus de tissu) ; essaie de rendre la façade plus aérodynamique » ; « peux-tu essayer d'intégrer mieux la batterie au coffre ? une plateforme devant la poutre ? ».</li>
+<li><strong>Programme (JD 20/10, suite)</strong> : « peut-être qu'un caisson étanche CP suffit pour la batterie ? » ; « pour la poulie remonte-dérive, elle est au milieu de la dérive, donc son support (puits à l'envers) peut être seulement la moitié en largeur » — précisé : « moitié de la longueur mais côté dossier » ; « c'est quoi les boîtes devant la poutre avant contre le coffre ? » ; « il faut un espace plus grand pour laisser se replier la capote ; repliée elle est volumineuse devant mais diminue quand on va vers le point de rotation → forme croissant pour le réceptacle ».</li>
+<li><strong>Programme (JD 20/10, 7e)</strong> : « 1) est-ce que la poulie ne peut pas être sur le bout de la coque retournée ? il faut la remonter comme tu as fait ? 2) je dois découper les deux coques que j'ai récupérées pour faire la partie banc, dérive et collier de poutre : peux-tu suggérer un plan de découpe ? 3) peux-tu étudier la construction du coffre attaché à la poutre et à la martingale (elle est très solide) en CP, avec plans de découpe, deux trappes sur le dessus pour les compartiments du coffre ? 4) faire des ouvertures verticales côté siège dans la structure de dérive : rangement pratique à portée de main » ; « possibilité d'une capote blanche opaque ? » (bouton « Toile : transparente / blanche opaque » sur la page).</li>
+<li><strong>La capote</strong> : abri du type HideyHood 180 (Cave Innovations : 3,34 × 2,50 × 1,67, 8 kg, toile polyester 400D). Arceaux de fibre de verre en demi-ellipses identiques (1,25 × 1,67, 4,61 m) dont les bouts se rejoignent sur un pivot de chaque côté : ouverte, demi-ellipsoïde de révolution autour de l'axe des pivots ; <strong>10 arceaux au moins (JD)</strong>, fuseaux de 20°.</li>
+<li><strong>Pivots</strong> : <strong>x 3 879</strong> (305 derrière les puits de dérive), y ±1 250, <strong>z 546</strong>, sur une ferrure boulonnée sur le flanc extérieur des bancs : les plus en arrière possible (le coffre avance le moins possible) <strong>avec le réceptacle juste devant les coins avant du caisson de la batterie</strong> ; (JD 20/10, 5e) le caisson étanche, plus court (222 au lieu de 330 en x) et plus étroit (553 au lieu de 668), les laisse reculer de 126 mm (x 3 753 avec bac et caisse).</li>
+<li><strong>Ouverte</strong> : de x 2 209 (0,63 m devant la poutre AV ; l'arceau AV couché dans le réceptacle, posé sur la poutre AV) à x 5 549 : <strong>elle dépasse la poutre AR de 0,42 m</strong> (0,29 avant le recul des pivots), 34 mm au-dessus de la barre d'accouplement. Sommet à z 2 216 (1,81 m au-dessus du trampoline), 7,3 m³. Arceaux AV et AR couchés à z 546, posés sur la poutre AV, les colliers et les couvercles des bancs-coffres : petite jupe le long du trampoline. <strong>Sur les bancs, dos au dossier, H et F touchent la toile</strong> : tête dessous assis droit 50 mm (H) ou 10 mm (F) plus à l'intérieur. <strong>La plateforme et l'hiloire du réceptacle sont sous la toile : 37 mm (17 si les fuseaux sont tendus droits, à l'arête de l'hiloire au nez)</strong>. <strong>Moteur relevé, barre repliée vers le haut : elle traverse la toile de 87 mm</strong> (pivots reculés) ; <strong>tête tournée de 180° (barre vers l'arrière), 48 mm dessous</strong> : au mouillage capote ouverte, tourner la tête ou baisser le moteur ; en marche, 302 mm dessous.</li>
+<li><strong>Repliée</strong> : à plat dans son réceptacle, le nez sur le plancher (z 539), posée sur la poutre AV, les colliers et les couvercles des bancs-coffres ; 10 arceaux serrés (≈ 14 mm chacun au nez, 138 en tout), dessus à z 692 au nez, 624 dans l'axe des coques ; <strong>(JD 20/10, 6e) la toile de chaque fuseau (20°, ρ·0,35 de large) se replie en boucle d'une demi-largeur vers l'avant, dans le plan perpendiculaire à l'axe des pivots (y constant) : ≈ 300 mm au nez, 218 au bord du coffre (y ±860), de moins en moins vers les pivots (∝ ρ) : croissant</strong> ; en coin, de toute la hauteur des arceaux contre eux à 100 mm d'épaisseur à son bord, au nez (≈ 2,2 fois le paquet du 20/10, 3e) ; housse (hypothèse de pliage, à vérifier sur la capote). Moteur relevé à 0,51 m du paquet, dérives relevées à 107 mm ; près des pivots, le paquet passe à 7 mm du dossier (x 3 604) et à 11 mm du biais des guides de dérive.</li>
+<li><strong>Coffre avant en croissant</strong> : <strong>contour = le pied de la façade</strong>, autour de la base de la capote ; nez à x 1 737 (arête à z 569), C4 à x 2 838 (<strong>1,10 m</strong>), entre les coques (±860), côtés droits de x 2 242 à C4, <strong>rentrés à ±828 sur les 104 derniers mm</strong> (colliers de la poutre AV) ; <strong>≈ 279 l avec la plateforme</strong> ; fond en moustache : plat ±150 à z 266 contre C4, 13,6° le long des sangles de la martingale ; <strong>(JD 20/10) relevé de 8° vers l'avant depuis C4 pour ne pas taper dans les vagues</strong>, puis de 25° devant x 2 195. Pente réglable sur la page (curseur) : le caisson de la batterie monte avec le fond, et la plateforme avec lui : 0° → z 578 ; 5° → 625 ; <strong>8° → 653 (0,11 au-dessus de la poutre AV)</strong> ; 12° → 691 ; 15° → 721 (l'aileron du moteur relevé dépasse alors du fond de 1 à 20 mm).</li>
+<li><strong>Réceptacle de la capote repliée, en croissant, ouvert dessus (JD 20/10, 6e ; le logement du 3e était trop juste)</strong> : tout le long de l'arrondi, du nez jusqu'au collier de la poutre AV ; <strong>plancher au niveau du couvercle (z 539), 557 de large au nez, ouvert dessus sur 355</strong> (la toile tombe dedans en se repliant) ; <strong>paroi intérieure CP 6 à 39 mm derrière les arceaux : le devant de la plateforme, en hiloire jusqu'au dessus des arceaux (z 702 au nez, 49 au-dessus de la plateforme ; 664 au bord du coffre)</strong> ; <strong>façade CP 6 inclinée à 30° depuis son bord, au-dessus du bord de la toile (z 662 au nez), jusqu'au fond : arête en coin avec le fond tout le long</strong> (JD 20/10, 7e : la bande verticale près des coques, ≤ 24 mm, disparaît) ; housse sur le réceptacle ; ≈ 9 kg. <strong>Au-delà de ±860 (les « boîtes » du 20/10 : les bouts du logement sur les coques, fermés jusqu'au pont, plus les colliers de la poutre AV derrière) : simple rebord, plancher et façade, au-dessus du livet jusqu'au collier AV (y ±1 074), ouvert dessous</strong> ; derrière la poutre, le paquet se pose sur les colliers et les couvercles des bancs-coffres.</li>
+<li><strong>Plateforme (JD 20/10, 4e : « intégrer mieux la batterie au coffre ? une plateforme devant la poutre ? »)</strong> : <strong>CP 9 au niveau du dessus du caisson de la batterie, z 653</strong> (0,11 au-dessus de la poutre AV, 0,25 au-dessus du trampoline, 0,10 au-dessus de l'assise des bancs ; 738 avec bac et caisse), <strong>de la paroi intérieure du réceptacle (x 2 260 dans l'axe) à C4</strong>, entre les coques ; ≈ 0,64 m² ; un de ses panneaux est le couvercle du caisson (à joint, vissé, de l'hiloire à la paroi avant du puits) ; <strong>deux trappes (7e), une par compartiment</strong>. <strong>(7e) Ouverte au droit du puits du moteur : 288 × 306, de sa paroi avant à C4</strong> (plus de cheminée ni de parois d'encoche ; le moteur sort entier par le haut, hélice Ø 236) ; <strong>en marche, la tête du moteur tourne 37 mm au-dessus de la plateforme</strong>. <strong>C4 monte jusqu'à la plateforme</strong> (ouverte au droit du puits).</li>
+<li><strong>Dedans (JD 20/10, retour à la disposition A)</strong> : <strong>contre C4, le puits du moteur</strong> (<strong>288</strong> × 300, x 2 532 → 2 832, arbre à x 2 732 ; <strong>7e : parois CP 6 sur les arêtes du fond plat, y ±144 → 150, montées jusqu'à la plateforme</strong>) ; <strong>devant lui, en travers, la batterie dans un caisson CP 6 étanche ajusté (JD 20/10, 5e)</strong> : 222 × 553 × 272 hors tout (5 de jeu autour de la batterie, 40 au-dessus pour les bornes et les cosses), batterie x 2 315 → 2 521, z 387 → 604, fond du caisson à z 381 sur deux cales taillées au fond ; sa paroi arrière est la paroi avant du puits ; couvercle : un panneau de la plateforme à joint, vissé ; presse-étoupe pour les câbles ; 2,6 kg (LiFePO4 scellée : pas de dégazage, le bac du commerce ne sert à rien) ; <strong>(7e) deux compartiments, bâbord et tribord, de part et d'autre du caisson et du puits</strong> (plus de cloisons de coffre à ancre : l'ancre au fond, contre C4) : <strong>≈ 104 l chacun, ≈ 98 l nets, dont ≈ 71 sous la plateforme</strong> ; cloison axiale devant le caisson, raidisseurs de fond à ±500 ; <strong>une trappe à feuillure dans la plateforme de chaque côté : découpe 250 × 470 (coins R 25), passage 210 × 430</strong>, couvercle CP 9 (la pièce découpée) sur joint, deux tourniquets. Coffre ≈ 29 kg avec le réceptacle, la plateforme et les accroches (≈ 32 kg avec le caisson de la batterie : <code>etudes/coffre_cp.py</code>). Les mâts (renfort de pont Ø 220) sont à 179 mm du coffre. Moteur relevé : l'aileron dépasse de 6 mm sous le fond (pente de 8°).</li>
+<li><strong>Moteur : montage (JD 20/10, « vérifie le puits et la planche pour accrocher le moteur, regarde le HC16 »)</strong> : celui du HC16 (relevage vertical dans l'axe ; cotes du Protruar 2.0 relevées sur le schéma du manuel, <code>cao_hc16/cotes.yaml</code>) : <strong>bride fixe</strong> (fourreau de direction de 164, z 474 → 638 ; collier de hauteur de 52 sous la tête en marche), l'arbre y coulisse ; étrier serré sur une <strong>planche CP 40 × 110 (z 480 → 590) collée entre les parois du puits</strong>, face arrière à 56 de l'arbre ; en marche, axe d'hélice à −260, bas de pale −378, aileron −400 ; levée 674. Le couvercle du coffre est à z 539 (810 au HC16) : <strong>la planche dépasse de 51 ; (7e) les parois du puits montent jusqu'à la plateforme (z 644)</strong>. Puits CP 6 de 288 × 300 <strong>ouvert dessous, dessus et derrière (C4 ouverte sur ±144, comme au HC16 le 09/10 : l'eau des vagues ressort vers la poutre AV)</strong>. La page dessinait la bride et la planche au ras du couvercle : la nacelle relevée y entrait de 89 mm (corrigé). Balayage de la levée de 0 à 674 tous les 25 (<code>etudes/levee_moteur.py</code>, refait avec le caisson) : aucun contact ; jeux mini (7e, puits de 288) 10 nacelle / bride (relevé), 15 hélice / poutre AV, 16 nacelle / planche et étrier, 16 hélice / bord du fond, 26 hélice / parois du puits, 28 hélice / C4, 41 nacelle / caisson de la batterie, 52 hélice / martingale ; en marche, direction sur 360° : 37 tête / plateforme (au-dessus), 46 tête / parois du puits, 52 tête / bride, 54 tête / C4, 64 tête / caisson. <strong>Relevé, à tenir par un second collier serré sur l'arbre au ras de la bride</strong> (au HC16 : bras rabattu du tube des colliers, qu'il n'y a pas ici).</li>
+<li><strong>Construction du coffre en CP (JD 20/10, 7e : « attaché à la poutre et à la martingale, elle est très solide »)</strong> : <strong>cousu-collé époxy, panneaux aux lignes extérieures</strong>, congés et bandes de verre ; <strong>fond en six facettes planes</strong> (bande plate ±150 et ailes à 13,6°, relevées de 8° depuis C4 puis de 25° devant x 2 195 : pliures de 13,6° et 17°), <strong>CP 4 + verre</strong> (fond, côtés) ; <strong>CP 6 + verre</strong> : C4 (deux moitiés, y 144 → 828), parois du puits, caisson, <strong>façade inclinée</strong> (cylindre à génératrices à 30°, <strong>déroulée exactement : 2 483 développés, deux moitiés jointes dans l'axe</strong>), <strong>hiloire</strong> (cylindre vertical, 2 024 de long, cintrée à R ≈ 0,9 m), <strong>plancher du réceptacle d'une pièce</strong> (2 144 × 923, d'un rebord à l'autre), cloison axiale et raidisseurs ; <strong>CP 9</strong> : plateforme (deux moitiés), couvercle du caisson, trappes (couvercle = la pièce découpée, feuillure CP 9 collée dessous en débord de 20) ; CP 18 : genoux, cales du caisson, appuis. <strong>Plaques : 1 CP 4, 2 CP 6, une demi-plaque de CP 9, un quart de CP 18</strong> (imbrication automatique, DXF). <strong>≈ 31,7 kg</strong> (CP 21,6 kg, + 20 % de congés et tasseaux, + 5,7 kg de quincaillerie). <strong>Accroches</strong> : <strong>étriers inox M8 autour de la poutre AV à travers C4</strong> (y ±250, ±600 ; jambes au ras du haut et du bas de la poutre, caoutchouc 4, plaques inox et contre-plaques CP 9) ; <strong>genoux CP 18</strong> collés sur C4 (y ±400), posés sur le haut de la poutre ; <strong>deux biellettes plat inox 30 × 5 (≈ 176 entre axes) du bas de C4 (y ±170) au pied de la tige de la martingale</strong> : le fond est ouvert au droit du puits, la ferrure ne peut pas être dans l'axe ; la tige n'est tenue en x que par sa flexion, les biellettes (presque en travers) tiennent le bas du coffre en y et en z ; <strong>deux appuis sur les ponts des coques sous les rebords du réceptacle (x 2 500, y ±910 : bloc 120 × 60 de 3 × CP 18 sur semelle 180 × 90, caoutchouc 10, saisines)</strong>. <strong>Efforts</strong> (<code>etudes/coffre_cp.py</code>) : le centre de gravité du coffre chargé est à x ≈ 2 500, à l'aplomb des appuis : <strong>ils portent presque tout (0,57 kN à vide équipé, 1,52 kN avec 100 kg d'affaires ; ×3 en mer : 4,6 kN, 0,14 MPa sur le pont)</strong>, la poutre AV presque rien en statique ; moment du porte-à-faux autour de la poutre ≈ 0,58 kN·m (100 kg) ; arrêt brutal à 1 g : ≈ 0,39 kN par étrier ; ½ g latéral : ≈ 0,83 kN par biellette.</li>
+<li><strong>Bancs-coffres (JD 20/10)</strong> : <strong>la coque retournée, collée pont contre pont</strong> (bombé ≈ 7–12 estimé : joint de 15–25 au bord, congé dans la gorge des deux livets), <strong>fait le banc de collier à collier</strong> (x 3 028 → 4 939, <strong>1,91 m</strong>) <strong>et sert de coffre</strong> : coupée au niveau de la base de la capote, <strong>couvercles CP 12 à z 539</strong> (à trappes ; les arceaux couchés s'y posent, 18 sous l'assise) ; <strong>≈ 56 l de rangement par banc</strong> (dont ≈ 22 sous l'assise) ; <strong>≈ 45 l net</strong> : <strong>plats, 5,5 à 7,5 cm de haut sous les couvercles, 7 à 9 sous l'assise</strong>. <strong>Assise et dossier inchangés</strong>, au droit des pivots, derrière le guide de dérive : <strong>0,61 m (x 3 602 → 4 209)</strong> (0,47 avant le recul des pivots), le flanc extérieur au plus large à 10 mm de la toile ; un équipier par banc, dos à x 3 880, au droit des pivots ; à x 3 879, 313 de large au pont, 387 au plus large (125 au-dessus) ; assise CP 12 à 0,10 m au-dessus du pont (z 557), 379 de large ; dossier coupé à 0,45 m au-dessus du bord du pont, penché vers l'intérieur ; ≈ 21 kg les deux bancs-coffres (coque ≈ 5,6 kg/m² : coque de 1989-90 pesée ≈ 61 kg, boatdesign.net). Le rail du trampoline passe sous leur flanc intérieur.</li>
+<li><strong>Colliers de poutre, sur les deux poutres (JD 19/10)</strong> (même coque retournée sur le bout de chaque poutre, du bord du pont au haut de la poutre, dessus CP 9 au ras, la poutre traversant les flancs) : AV x 2 738 → 3 028 (z 539), AR x 4 939 → 5 179 (z 526 ; la barre d'accouplement passe à x 5 197) ; ≈ 5 kg les quatre. La capote couchée passe dessus à 1 mm, comme sur la poutre.</li>
+<li><strong>Guide de dérive (JD 19–20/10)</strong> : au droit du puits de dérive, la coque retournée garde toute sa hauteur pour relever la dérive ; on n'en garde que la moitié extérieure, dans le prolongement du dossier, coupée dans l'axe du puits (panneau CP 6) ; <strong>(JD 20/10, 6e) et seulement la moitié arrière, côté dossier : x 3 401 → 3 602 (201 mm, du milieu de la dérive à 30 derrière le puits)</strong> ; le demi-puits de rechange, ouvert vers l'intérieur, prolonge le puits de 0,61 m jusqu'à la quille retournée (z 1 069) : la dérive y coulisse contre la paroi extérieure (bande de PEHD) sur la moitié arrière de sa corde, guidée sur 1,25 m avec le puits de la coque ; le guide commence au couvercle du banc-coffre, qui passe dessous (fente sur toute la corde). <strong>Poulie au milieu de la dérive (x 3 401), à côté d'elle, côté intérieur</strong> (le demi-puits y est ouvert ; 35 de l'axe du puits, réa dans le plan de la dérive), axe à z 1 164 (95 au-dessus du guide), <strong>sur un bras (plat inox 30 × 8, 207) qui part de l'arrière du guide et rejoint son axe derrière le bord de fuite</strong> ; <strong>bout passé dans la dérive au milieu de sa corde</strong> : la tête monte à côté de la poulie, <strong>la dérive se relève en entier</strong> (tête à z 1 179) ; taquet coinceur sur le bras ; descente à la main. <strong>(JD 20/10, 7e : « la poulie ne peut pas être sur le bout de la coque retournée ? ») Si : axe au ras de la quille retournée (z 1 107, 38 au-dessus du guide)</strong> ; la dérive (1,36 m) est plus longue que la coque retournée n'est haute : il suffit de frapper le bout <strong>90 sous la tête</strong> (au lieu de 30) pour qu'elle remonte encore en entier ; dérive basse, ce point est 40 sous le pont : <strong>gorge de 10 en haut du puits, côté intérieur (z 417 → 539)</strong>. <strong>Rangement côté siège (7e) : ouverture verticale de 110 × 230 (coins R 35) dans la cloison arrière du guide</strong> (z 610 → 840, de 30 à 140 de l'axe du puits), face à l'équipier assis ; <strong>fond de poche CP 6 à z 600</strong> (sinon tout tombe dans le coffre du banc) ; poche ≈ 8 l. <strong>Le flanc extérieur est coupé en biais</strong> (panneau CP 6 vertical, oblique en plan, de 121 de l'axe du puits devant à 191 derrière ; 196 au plus large) : près des pivots, la capote repliée passe entre 0,09 et 0,18 m au-dessus du pont ; entier, le guide serait dans le paquet (19 mm) et 23 mm hors de la toile ouverte ; coupé : paquet à 11 mm, toile ouverte à 12 mm. ≈ 5,5 kg les deux. Cloisons CP 9 aux bouts (devant : hors de la fente) ; l'assise commence derrière.</li>
+<li><strong>Découpe des coques de rechange (JD 20/10, 7e, <code>dessins/coques_decoupe.pdf</code>)</strong> : <strong>chaque coque donne, d'un seul tronçon de x 2 738 à 5 179 (2,44 m)</strong>, le collier AV (deux morceaux : x 2 738 → 2 833 et 2 933 → 3 028, la poutre passe entre), le <strong>banc-coffre d'une pièce (x 3 028 → 4 939)</strong> avec le guide de dérive et le dossier, et le collier AR (x 4 939 → 5 034, et 5 134 → 5 179 ou la seule cloison). <strong>Coque à l'endroit sur tréteaux ; profondeurs sous le livet</strong> : ≈ 80 sous le livet (colliers, couvercles CP 12 posés sur les flancs des bancs-coffres) ; <strong>dossier : flanc extérieur jusqu'à 450, flanc intérieur ≈ 100 (sous l'assise CP 12)</strong> ; <strong>guide (x 3 401 → 3 602) : moitié extérieure jusqu'à la quille</strong>, coupée dans l'axe du puits (la coupe passe dans la fente) et en biais sur le flanc extérieur (121 → 191 de l'axe). <strong>Pont gardé au banc-coffre (collé pont contre pont), enlevé aux colliers</strong> (rebord de 20). Repères des x : les emboîtures de poutre de la coque de rechange (axes à 2 883 et 5 084). <strong>La coque est retournée autour de son axe : son côté qui était à l'intérieur (trampoline) passe à l'extérieur</strong> : c'est lui qui fait le dossier et la moitié gardée du guide. Poussière de verre : masque FFP3, aspiration.</li>
+<li><strong>Avancer la capote et le coffre ?</strong> (JD : « si nécessaire ») : pour le guide seul, non retenu le 20/10 au matin (l'assise, limitée derrière par la capote ouverte, raccourcit d'autant) ; la batterie devant le puits l'impose ensuite (82 mm, assise de 0,40 m) ; le logement en croissant les fait reculer de 108 mm (assise de 0,51 m) ; la plateforme, avancer de 38 (assise de 0,47 m) ; <strong>le caisson étanche, reculer de 126 (pivots à x 3 879, assise de 0,61 m), le réceptacle agrandi gardant le nez du coffre à x 1 737 (1 789 le 20/10, 4e)</strong>. Le recul coûte de la place au coffre (≈ 141 l net au lieu de 179, avant les compartiments du 7e) et fait passer la barre du moteur relevé dans la toile ouverte : garder les pivots à x 3 753 est possible (coffre de 1,23 m, assise de 0,47 m).</li>
+<li><strong>Voiles</strong> : livardes côté intérieur ; au plus près, 0,245 m au-dessus des guides de dérive (le bras de la poulie, le plus proche) ; voile au vent choquée à 54° : touche le moteur relevé. <strong>Tête de H à 15 mm de la voile</strong> au près (tubes rehaussés de 0,35 m) ; F à 114.</li>
+<li><strong>Assiette</strong> (bateau 177 kg réglé à plat, 140 kg d'équipage sur les bancs à x 3 880 ; coffre et réceptacle, moteur, batterie et caisson, 20 kg d'affaires, bancs-coffres, colliers, guides de dérive, capote) : <strong>+1,15° à la voile, +1,2° au mouillage</strong> ; +0,9° avec 60 kg dans le coffre (pivots et équipage reculés de 126 et 80 mm : +0,2°).</li>
+<li><strong>Charge (JD 20/10, « flottabilité ok ? poids en charge dispo ? » ; masses du 7e)</strong> : bateau Rando à vide ≈ 274 kg (177 + 97 : coffre et réceptacle avec accroches, batterie et caisson, moteur, bancs-coffres, colliers, guides de dérive, capote) ; coques 2 × 0,93 m³ (≈ 1 900 kg de flottabilité) ; ≈ 33 kg par cm d'enfoncement. Avec 140 kg d'équipage sur les bancs : + 20 kg d'affaires, 434 kg, 23 % du volume des coques ; <strong>+ 100 kg au coffre avant, 514 kg, 27 %</strong>, tableau immergé de 99 mm (Nacra d'origine à deux : 83), fond du coffre à 184 mm de l'eau à C4 (211 avec 20 kg), trampoline à 311 ; + 140 kg, 554 kg, 29 %, fond du coffre à 171. Un tiers de la charge dans les bancs-coffres enfonce le tableau de 20 mm de plus. La flottabilité n'est pas la limite : ce sont la garde sous le coffre, la vitesse (équipage optimal du Nacra 5.8 : 130–150 kg) et la tenue de la poutre AV et des accroches du coffre (à vérifier) ; charge raisonnable ≈ 100 kg d'affaires et d'eau, le lourd au coffre avant.</li>
+<li><strong>Volume pour une semaine à deux (JD 20/10 ; compartiments du 7e)</strong> : ≈ 286 l nets (2 × 98 au coffre avant, dont 2 × 71 sous la plateforme, le reste à l'avant sous le plancher du réceptacle, plat ; 2 × 45 dans les bancs-coffres ; ≈ 140 l par personne ; + la poche des guides, 2 × 8 l) : toujours de quoi partir une semaine à deux, l'eau de plusieurs jours comprise (pas de tente : la capote), mais moins qu'avec bac et caisse (269 l) ; le lourd sous la plateforme (assiette). Bancs-coffres : objets plats seulement ; le volumineux (duvets, matelas) sous la plateforme.</li>
+<li><strong>À définir</strong> : relever la section des coques (largeur du pont, bombé, arrondi du livet, hauteur du plus large) et l'angle du puits (s'il n'est pas vertical, le puits de la coque retournée ne s'aligne pas : prolongement à mouler droit) ; pliage réel de la toile (croissant de 300 au nez sur 100 d'épaisseur, arceaux serrés à 14 : à vérifier sur la capote) et housse du réceptacle ; place des pivots (x 3 879, réglée par le caisson ; ou garder 3 753 pour le rangement) ; place assise sous la capote ouverte (H touche la toile dos au dossier) ; moteur relevé au mouillage capote ouverte : tête tournée ; trou de la dérive pour le bout de relevage (au milieu de la corde, 30 sous la tête) et bras de la poulie ; arrondi de l'arête de l'hiloire (toile) ; pente du fond du coffre (8° retenus) ; rehausse des mâts (0,35 ou 0,40 m) ; stick raccourci à 2,34 m ; trappes des couvercles des bancs-coffres, second collier du moteur (maintien relevé), rail du trampoline sous le flanc intérieur des bancs-coffres ; <strong>(7e) relever le pied de la martingale (biellettes), le laçage du trampoline sur la poutre AV (étriers entre deux laçages), la hauteur des appuis sur les ponts (présentation)</strong>.</li>
+</ul>
+<h2 id="étude-complète-jd-2110-etude--etudenacra580_rando_etudepdf">Étude complète (JD 21/10, <code>etude/</code> → <code>etude/nacra580_rando_etude.pdf</code>)</h2>
+<ul>
+<li>PDF de 53 pages (XeLaTeX, <code>etude/etude.tex</code> et <code>etude/tex/*.tex</code>) : projet, Nacra 5.8, gréement, centres véliques et équilibre selon l'enroulement, points d'écoute selon l'enroulement (calculés et réalisables), pieds de mâts (tubes rehaussés), capote, coffre avant (forme, plateforme, réceptacle, moteur, batterie, construction CP, accroches et efforts), bancs-coffres, colliers et guides de dérive, découpe des coques de rechange, masses, assiette, charge, décisions et relevés ; annexes : plans du coffre (11 A3), découpe des coques (2 A3), tubes verre doublé et alu (2 + 2 A3), plans de JD de 2021 (3 A4).</li>
+<li>Chaîne : <code>etude/extraction.py</code> (relève dans la page les voiles, CV et points d'écoute pour chaque enroulement → <code>etude/enroulement.json</code>), <code>etude/ecoutes_pratique.py</code> (points P et T, écarts, gardes au corps des équipiers → <code>etude/ecoutes_pratique.json</code>), <code>etude/garde_quete.py</code> (quête × rehausse : gardes de la page → <code>etude/quete_rehausse.json</code>), <code>etude/tables.py</code>, <code>etude/figures.py</code>, <code>etude/rendus.py</code> (rendus 3D) ; <code>cd etude &amp;&amp; xelatex etude &amp;&amp; xelatex etude</code>.</li>
+<li>Nouveau : quête et rehausse liées par les têtes des équipiers (6° → rehausse 450, moment au pont +29 % : tube alu Ø 90 × 5 à sa limite en rafale, le verre doublé tient ; 400 → +14 %) ; points d'écoute réalisables P et T, deux voiles roulées au plus à 60 % ; une voile seule tire de côté (≈ 0,3 m de CV équivalent : la voile sous le vent seule rend ardent, la voile au vent seule rend mou ; ordre de grandeur à vérifier) ; l'arceau arrière de la capote ouverte se couche sur la poutre AR vers y ±865, au-dessus du rail de chariot.</li>
+</ul>
+<h2 id="page-3d--nacra-580-rando--1310">Page 3D « Nacra 5.80 Rando » (13/10)</h2>
+<ul>
+<li>Page publiée (même lien que « Nacra 5.8 d'origine »), <code>page/gabarit.html</code> + <code>page/rig.py</code> (données des gréements) → <code>page/nacra58.html</code>.</li>
+<li>(02/11) Les sources du 16 au 22/10 sont perdues ; celles de la page sont récupérées depuis la page publiée : <code>page/2210/</code> (<code>gabarit_2210.html</code>, données figées <code>n58_2210.json</code>, <code>rig_2210.json</code>, <code>capote_2210.json</code> (sortie de <code>etudes/capote.py</code> au 22/10), images) ; <code>python3 page/2210/page_2210.py</code> refait la page du 22/10 à l'octet près. Les 13 planches A3 du coffre et de la découpe des coques, en annexe de l'étude, sont vectorielles (plans de découpe à 2,304 mm/pt) : le DXF et les développés en sont récupérables.</li>
+<li>Choix du gréement : Rando ou d'origine. Voiles Rando enroulables (bâbord et tribord séparément), quête et pied des mâts réglables, choqué et amures ; la voile se roule autour du mât, la livarde n'est posée que voile pleine ; yin-yang sur la toile.</li>
+<li>CV Rando (bleu), CV d'origine au même choqué (rouge), centre de dérive (vert) ; voilure, couple de chavirage, part des safrans.</li>
+<li>Points d'écoute : automatique, comme au HC16 : voile pleine, chariot sur le rail de la poutre AR (y 150 → 1 150) sous le point d'écoute ; roulée, point qui suit au mieux la tire idéale (milieu du guindant → point d'écoute), sur ce rail ou sur un rail dans l'axe des coques (x 3 600 → 5 720, coupé par la poutre AR) ; à la main sinon. Gréement d'origine : chariot de GV sur la poutre AR, point de tire du foc sur le trampoline.</li>
+<li>Tableau des points d'écoute optimaux selon l'enroulement (21/10, tubes rehaussés de 350, voiles dans l'axe, quête 3°) : 0 % chariot de la poutre AR sous le point d'écoute (livarde) ; 10 et 20 % → bout du rail de coque, x 5 720 (8° et 1° d'écart ; la tire idéale arrive derrière, x 6 010 et 5 755) ; 30 % → 5 440 ; 40 % → 5 150 ; 50 % → 4 910 ; 60 % → 4 665 ; 70 % → 4 380 ; 80 % → 4 060 ; 90 % → 3 645 ; 95 % → 3 600 (8°). ≈ 300 mm par 10 %.</li>
+<li><strong>Réalisable (étude du 21/10, <code>etude/ecoutes_pratique.py</code>)</strong> : le rail dans l'axe des coques est un support de calcul ; l'axe est pris par les colliers et les bancs-coffres (x 2 738 → 5 179, l'équipier assis sous sa voile) et, derrière la poutre AR, par le bras de safran (z ≈ 500). Deux points par coque : <strong>P, chariot du rail de la poutre AR à y 1 025</strong> (sur le dessus du collier AR) et <strong>T, poulie sur le pont au tableau (x ≈ 5 700), à côté du bras de safran</strong>. Pleine : P (livarde) ; 10 à 30 % roulés : T (8°, 1°, 5°) ; 40 à 60 % : P (0°, 7°, 13°) ; au-delà de 60 % sur les deux voiles, l'écoute vers P traverse la tête de l'équipier assis (H dès 70 %, H et F dès 80 %) : rouler une voile en entier et garder l'autre entre 0 et 60 %.</li>
+</ul>
+<h2 id="revue-de-conception-jd-1511">Revue de conception (JD 15/11)</h2>
+<p>JD 15/11 : « can you review the nacra rando project and propose design improvements ? ». Gardés tels quels : implantation et quête des mâts (3°), rehausse 350, tube du commerce d'une pièce (alu 6082-T6 Ø 90 × 5 ou carbone AG+ 98 × 90) avec emplanture en époxy chargée et selle de pont, coffre, capote, bancs-coffres, conduite de réduction. Propositions, par priorité :</p>
+<ol type="1">
+<li><strong>Mât : le maillon faible du gréement.</strong> Au droit de la bague haute, 3,21 kN·m en service (portant 60/40 à la limite de sancissage : 1,03 kN sur le mât, résultante 3,12 m au-dessus de la bague), 8,0 en rafale (× 2,5) : 317 / 792 MPa avec la doublante de 2 mm, 273 / 682 avec 3 mm. L'amure est 0,47 m au-dessus de la bague : le moment ne baisse presque pas au-dessus. Au bout de la doublante (1 100 du pied, 454 au-dessus de la bague), tube nu Ø 60 × 55 : 2,74 kN·m, <strong>440 MPa en service, 1 100 en rafale</strong> ; déjà 256 MPa pour 0,6 kN (charges courantes du VPP). Charge répartie le long du guindant : tube nu ≤ 350 MPa en service à partir de ≈ 1,7 m du pied, ≤ 250 à partir de 2,44 m. Un tube carbone roulé surtout UD casse vers 600–900 MPa en flexion, moins s'il est en tissu. À faire : drapage et résistance du tube (fiche du fabricant) ; doublante prolongée jusqu'à ≈ 1,7 m du pied au moins (2,4 m pour ≤ 250 MPa), 3 mm au droit de la bague ; ou stratifié UD extérieur, s'il ne gêne pas l'enroulement. <strong>(JD 15/11) « normalement le renfort du mât intérieur suffit »</strong> : oui pour un renfort intérieur, s'il monte à ≈ 1,7 m du pied (la doublante de 1,1 m laisse le tube nu à 440 MPa en service, 85 % du moment maximal), bout biseauté sur ≈ 10 cm ; la doublante actuelle ne suffit que si le tube tient ≥ 900 MPa en flexion (fiche).</li>
+<li><strong>Fond du coffre avant.</strong> Garde 0,18–0,21 m sous C4 chargé (trampoline 0,31) : c'est le point le plus bas entre les coques, il prendra la vague. Claquement (Wagner, 1,5–2 m/s de vitesse verticale) : 15–27 kPa sur les ailes à 13,6°, 26–46 kPa sur le relevé de 8°, davantage sur le plat. CP 4 + verre 200 des deux faces, bande de 350 sous 25 kPa : 186 MPa dans les peaux, 74 dans le CP, flèche 59 mm (calcul linéaire) : trop faible. CP 6 + biax 300 dedans et dehors, raidisseurs tous les 250 mm : 41 MPa, 16 dans le CP, 4 mm ; ≈ + 3 kg. Vérifier les accroches à l'effort vers le haut (≈ 5 kN en claquement : étriers, saisines des appuis en traction) ; remonter le plat du fond si le pied de la martingale le permet (à relever).</li>
+<li><strong>Mâts étanches.</strong> Bouchon de tête collé et palier de pied étanche : 20,6 l, 14 kg de flottabilité nette par mât (13 voile roulée). Chaviré, le mât sous le vent flotte : pas de retournement complet. Bout de redressement ; essai de chavirage par petit temps, voiles roulées.</li>
+<li><strong>Les deux équipiers au vent dès 10 nd</strong> (JD 15/11 : abandonné, on garde un équipier par banc). Redressement : 4,26 (F au vent) à 4,46 kN·m (H) un par banc ; 5,74 les deux au vent (+ 32 %), ≈ 6,15 penchés dehors sur des sangles (+ 41 %). Le bateau étant limité par la gîte dès 10–12 nd (VPP du 12/11), on réduit vers 14 nd au lieu de 12 (vent × √1,32) ; à chiffrer au VPP (<code>etudes/biplan_vpp.py</code>, équipage). Deuxième place derrière l'assise de chaque banc-coffre (x ≈ 4 300–4 800) : coussin sur le couvercle, sangle de rappel ; pas de dossier (il sortirait de la capote ouverte) ; la bordure y est 6 à 9 cm plus haute qu'au droit de l'assise (H : 1,5 cm de garde à x 3 880). Pour la place de l'assise : rehausse 400, 6,3 cm de garde à 3° (moment au pont + 14 % : alu 90 × 5 à 224 MPa en rafale, marge 1,12 ; AG+ sans souci). <strong>(JD 15/11) Place haute derrière l'assise : étudiée puis abandonnée</strong> (« laisse tomber, on va plutôt laisser comme c'est ») : bancs inchangés, un équipier par banc. Pour mémoire : boîte sur le couvercle du banc-coffre, x 4 230 → 4 600, y 0,76 → 1,07, dessus à z 595 ; l'arceau arrière de la capote ouverte passait à 48 mm ; H y avait 76 mm sous la voile au vent pleine (15 à l'assise), mais l'écoute de la voile au vent passait à 3–4 cm de sa tête de 40 à 60 % roulés. La page 3D, modifiée un moment (version 28), est revenue à la version du 22/10.</li>
+<li><strong>Plan de pont avant de construire.</strong> Écoutes (P, T), bouts d'enrouleur, relevage des dérives et commande du moteur ramenés aux places des bancs, taquets coinceurs accessibles des deux places. Enrouleur : frottement de la bague haute 27–37 N·m sous charge (6 kN, μ 0,15–0,2 : 370–490 N sur un tambour Ø 150), 5–6 N·m écoute choquée (60–80 N) : tambour Ø 150 au-dessus de la collerette, choquer avant de rouler. Livarde : croc au mât, mousqueton à ouverture rapide au point d'écoute ; <strong>rangement (JD 15/11 : « plutôt trouver une méthode de rangement des livardes », à la place de la place haute ; « oui » pour la page) : le long du flanc extérieur de sa coque, sous le livet</strong> (35 à 45 sous le bord du pont, x 1 830 → 5 030), tête (palan) vers l'avant, pied (croc) vers l'arrière ; elle passe 30 mm sous le bout de la poutre AV et s'arrête devant la poutre AR ; trois clips à ressort porte-gaffe Ø 32 sur le flanc (x ≈ 2 230, 3 280, 4 630 ; écart à la coque 3 à 35 mm) et un bout de sécurité frappé à demeure ; pour la ranger : choquer le palan, décrocher le croc du point d'écoute, larguer la tête au mât ; cadènes d'origine sur le flanc (x ≈ 3 640) à déposer si elles y sont. Page 3D (15/11, version 30) : dessinée sur la coque de chaque voile roulée, vue « Livardes rangées ». Variante cachée : livarde en deux (manchon carbone de 300 mm collé dans une moitié, bouton-poussoir), moitiés de 1,6 m dans le banc-coffre (1,91 m, 55 à 90 mm de haut) ; en voilure asymétrique au près, ne pas inverser aux virements (même vitesse, barre neutre). <strong>Écoutes (JD 19/11 : « quel type de palan de grand-voile recommandes-tu ? »)</strong> : palan 4:1 par voile ; l'écoute tient la voile en rotation autour du mât (poussée à ≈ 1,05 m de l'axe, point d'écoute à 2,9 m ; la livarde, descendant du mât au point d'écoute, fait hale-bas) : ≈ 0,3 à 0,6 kN au près dans la brise, moins de 1 kN en rafale (estimation) ; ≈ 10 kg à la main en courant, jusqu'à 20 pour border au plus fort, moins au cliquet ; 3:1 trop dur au-delà de 12 nd, 6:1 ou 7:1 (Hobie 16 : une voile de 13,7 m² à bôme) inutiles. Poulie double sur l'œillet d'écoute (manille textile, à côté du croc de livarde, reste voile roulée) ; poulie double à ringot sur le chariot P de la poutre AR (butée à y ≈ 1 025, bout de réglage pour ramener le chariot de la voile au vent vers l'axe au largue) ; retour le long du banc-coffre vers une poulie à cliquet sur embase pivotante à taquet coinceur, côté intérieur, sous la main de l'équipier ; écoute Ø 8 tressée, ≈ 18–20 m par voile (point d'écoute à ≈ 3,9 m du chariot au grand largue ; 15 m en 3:1) ; pontet au tableau (T) pour y reporter la poulie basse à 10–30 % roulés, à essayer. (JD 19/11 : « le taquet restera au banc sur la bordée de la voile ? pas de croisement ? ») Chaque écoute reste sur sa coque (point d'écoute, chariot P du côté de son mât, banc-coffre, taquet) : chaque équipier règle la voile de son mât au vent comme sous le vent, rien à changer au virement, les deux écoutes ne se croisent jamais. La voile au vent choquée part vers l'intérieur : point d'écoute dans l'axe du bateau à 21° de choqué, au-dessus de la coque sous le vent à 45° ; son écoute traverse le trampoline en diagonale derrière l'équipier sous le vent ; à 35–37° (travers) le point d'écoute reste à ≈ 0,6 m de sa tête, à 54° (contact du moteur relevé) à ≈ 0,3 m sur le côté, la poulie du haut à quelques cm au-dessus de la tête de H : poulie de 40 et manille textile au point d'écoute, rien en inox ; au grand largue, papillon (le plus rapide au portant, ≈ 154° du vent réel). Prix relevés le 23/11 (relance Black Friday, pas encore de remise ; nouvelle relance le 27/11) : doubles 40 Ronstan S40 RF40200 71,95 € (Stock4less), double à ringot RF41210 55 € (Nautisports), Harken 2638 / 2639 84–96 € ; cliquet 57 Harken Carbo Air T2 Ratchamatic 2160 87,39 € (Upffront) ; embase pivotante Harken 205 et taquet 150 Cam-Matic 165,95 € ; taquet Carbo-Cam 365 39,10 € ; écoute Lancelin Matt Polyester 32 Ø 8 à 1,95 €/m (H2R) : ≈ 840 € pour les deux voiles avec embases pivotantes, ≈ 585 € avec un taquet fixe par banc.</li>
+<li><strong>Relevés avant de couper</strong> : drapage du mât ; carotte du pont (≥ 3 mm de stratifié plein) ; h ; section de la coque au mât ; pied de la martingale et garde sous le coffre ; safrans et dérives (décembre).</li>
+</ol>
+<h2 id="à-définir-ensemble">À définir ensemble</h2>
+<ul>
+<li>(15/11) Revue de conception : renfort du mât au-dessus de la bague (doublante intérieure prolongée), fond du coffre, mâts étanches, plan de pont, relevés (voir « Revue de conception ») ; deuxième place au vent abandonnée.</li>
+<li>(12/11) Mâts au plan (JD) ; réduction de voilure par la voile au vent d'abord, la voile sous le vent restant pleine (étude du gréement biplan) : à essayer en mer ; écoute de la voile au vent réduite sur le rail de la poutre AR (point T au tableau à 30 % roulés) ; inversion de la voilure aux virements (livarde à changer de voile) ; barre du moteur relevé : c'est elle qui arrête la voile au vent réduite à 64° de choqué. (13/11) Dérive au vent relevée au travers et au largue (+ 3 à + 4 %), les deux basses au près ; barre réglée par l'enroulement de la voile au vent : à essayer en mer.</li>
+<li>Coffre avant arrondi (support de la capote, réceptacle en croissant ouvert dessus, caisson étanche de la batterie, deux compartiments à trappes ; construction en CP et accroches dessinées le 20/10, 7e : à valider avant découpe), bancs-coffres de collier à collier (assise et dossier sous la capote dépliée), colliers des deux poutres (plan de découpe des coques de rechange : à valider), guide de dérive (moitié extérieure et arrière de la coque retournée, coupée en biais pour la capote repliée ; poulie au ras de la quille retournée, à côté de la dérive, sur un bras ; poche de rangement côté siège : à valider), capote (pliage de la toile, housse, place assise dessous ; ferrures des pivots, jupe) ; stick raccourci à 2,34 m.</li>
+<li>La hauteur des voiles au-dessus des équipiers (bordure à 0,47–0,83 m au-dessus du pont) : places au trampoline avant avec les mâts du plan, ou tubes rehaussés de 0,35 m (assis sur les coques) : plans de réalisation faits (tube verre 80 × 76 doublé, ou tube alu 6082-T6 Ø 90 × 5 tel quel) ; proposé le 02/11 : tube carbone 98 × 90, 70 % UD 0°, 25 % UD 90°, 5 % sergé verre (bon, voir plus haut), ou (15/11) le PVC Ø 80 stratifié carbone, cerclage en deux (voir « Carbone stratifié sur le tube PVC Ø 80 ») : choisir ; (19/11) le PVC de 2021 collé dans l'AG+ : possible mais inutile (voir « Tube PVC de 2021 collé dans le tube carbone 98 × 90 ») ; (19/11) montage retenu : PVC de 2021 (paliers et platine montés) dans le haut du tube carbone, baguettes au droit de la platine, époxy coulée en haut, palier de 2021 repris au tour ou cerclage, tube dépassant de la longueur du PVC moins 300 (voir « Tube PVC de 2021 collé dans le tube carbone 98 × 90 ») ; l'axe de 2021 reste faible (voir « Paliers et platine de 2021 dans le tube carbone 98 × 90 ») ; cloisons CP 10 remplacées par une selle stratifiée sur le pont et une semelle d'emplanture longue (02/11), à confirmer avec la carotte du trou du pont ; relever la hauteur du pont au-dessus de la cale iroko ; faire confirmer construction et module du tube par Prince Fibre.</li>
+<li>Quête et rehausse ensemble (3° et 350, 4° et 400, ou 6° et 450 : étude du 21/10) ; (13/11) côté barre, 3° et 350 suffisent (4° : + 2 points aux safrans, 6° : + 7, voir « Position et quête des mâts ») ; supports d'écoute : rail de la poutre AR (P) et poulie au tableau à côté du bras de safran (T) ; relever les bras de safran.</li>
+<li>Les cotes à relever sur le bateau, une fois le programme fixé. (JD 13/11) En décembre : cotes précises des safrans et des dérives (contour, épaisseur et profil, partie immergée, position en long, angle) → refaire les appendices du modèle (<code>etudes/biplan_vpp.py</code>, dictionnaire <code>B</code>), puis la barre (<code>biplan_barre.py</code>), la quête et la position des mâts (<code>biplan_mats.py</code>), les vitesses (<code>biplan_vpp.py</code>, <code>biplan_reduction.py</code>).</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Plan de JD au 1/25 (<code>dessins/</code>).</li>
+<li><a href="https://www.regattanetwork.com/clubmgmt/regatta_uploads/28619/NacraMeasurementGuide.pdf">Guide de jauge Nacra (mars 2024)</a> ; <a href="https://www.regattanetwork.com/clubmgmt/regatta_uploads/28619/NacraClassRules.pdf">règles de classe Nacra, Amérique du Nord</a> ; <a href="https://www.goosemarine.com.au/content/parts-guide-nacra-5_8.pdf">liste de pièces Nacra 5.8, Goose Marine</a> ; <a href="https://slosailandcanvas.com/nacra-5-8-catamaran-trampoline-bias-cut-mesh/">trampoline Nacra 5.8, SLO Sail and Canvas</a> ; <a href="https://murrays.com/collections/nacra-n5-8-parts">pièces Nacra 5.8, Murrays</a> ; <a href="https://www.boatdesign.net/threads/nacra-5-8-based-foiling-trimaran.50134/">croquis du 5.8, boatdesign.net</a>.</li>
+<li><a href="https://sailboatdata.com/sailboat/nacra-58/">sailboatdata.com, Nacra 5.8</a> ; <a href="https://goodoldboat.com/saildata/boat/nacra-58/">Good Old Boat, sail data</a> ; <a href="https://www.multihulls-world.com/technical-specifications/nacra-58">Multihulls World</a> ; forums thebeachcats.com : <a href="https://thebeachcats.com/forums/general-sailing-forum/setting-up-nacra-5-8/">réglage d'un Nacra 5.8</a>, <a href="https://thebeachcats.com/forums/technical-help/nacra-5-8-trampoline-removal-and-replacement/">démontage du trampoline</a>.</li>
+<li>Interaction de deux voiles rigides en soufflerie (pour l'étude du gréement biplan, 12/11) : <a href="https://repository.tudelft.nl/record/uuid:4fafbad6-51fd-4390-8fda-1e9ee89f4ac4">Bordogna et al., TU Delft</a> ; <a href="https://content.iospress.com/articles/international-shipbuilding-progress/isp143">International Shipbuilding Progress</a>.</li>
+<li>Équilibre des catamarans, boatdesign.net : <a href="https://www.boatdesign.net/posts/84800">position des dérives, E. Sponberg</a> ; <a href="https://www.boatdesign.net/goto/post?id=957708">équilibre d'un catamaran de plage sans dérives</a>.</li>
+</ul>
+
+    </article>
+  </div>
+</body>
+</html>
