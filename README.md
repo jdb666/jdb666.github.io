@@ -1,11 +1,11 @@
 # jdb666.github.io
 
-Personal site: math, sail, bike, Dao, deep thoughts, whistling. Plain HTML and CSS with no build step, served by GitHub Pages
+Personal site: math, sail, bike, Dao, whistling (deep thoughts stays online at deep-thoughts/, but is no longer linked). Plain HTML and CSS with no build step, served by GitHub Pages
 (`.nojekyll` turns Jekyll off).
 
 ```
 index.html            home page
-math/ sail/ bike/ dao/ deep-thoughts/ whistling/   one folder per section (index.html); ideas/, videos/ and tao/ redirect
+math/ sail/ bike/ dao/ deep-thoughts/ whistling/   one folder per section (index.html); deep-thoughts/ is in no menu; ideas/, videos/ and tao/ redirect
 dao/maitre-taoiste/            the Daoist master skill (SKILL.md) and its ZIP, rebuilt by tools/make_tao.py
 dao/llm-et-dao/                the essay « Le modèle de langage et le Dao » (page, diagrams, PDF), built by tools/make_llm_dao.py
 sail/*.pdf, sail/*.html       project documents, plans and 3D model pages
@@ -32,7 +32,9 @@ its link to the list on `index.html` and to the menu of each section page.
 
 On the home page, a cloud of 900 points rests as a Gaussian. Hovering a section word sends the
 points to that section's shape (the formula of quadratic optimal transport, a two-mast catamaran, a
-bicycle with a wing, 道, a logarithmic spiral). The math page's small mark keeps the integral sign.
+bicycle with a wing, 道, a logarithmic spiral). Clicking the points goes through the shapes of the words
+shown on the page, so the spiral of the hidden deep thoughts section stays out. The math page's small mark
+keeps the integral sign.
 
 `tools/make_cloud.py` stipples each shape with weighted Lloyd relaxation (the Gaussian by
 variable-radius dart throwing), then solves, for every pair of shapes, the exact discrete
