@@ -179,9 +179,11 @@
       w.addEventListener("blur", settle);
     });
 
-    // Clicking (or tapping) the points sends them to the next shape.
+    // Clicking (or tapping) the points sends them to the next shape, among the words on the page.
     canvas.addEventListener("click", function () {
-      var order = D.order.slice(1).concat(D.order[0]);
+      var order = D.order.slice(1).concat(D.order[0]).filter(function (name) {
+        return name === rest || ways.some(function (w) { return w.getAttribute("data-shape") === name; });
+      });
       show(order[(order.indexOf(cloud.target()) + 1) % order.length]);
     });
 
