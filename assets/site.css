@@ -995,6 +995,40 @@ pre.file code {
   margin-top: 0.2em;
 }
 
+.doc-toc ol ol {
+  margin-top: 0.2em;
+}
+
+.doc blockquote {
+  margin: 1.1rem 0 1.25rem;
+  padding-left: 1.1rem;
+  border-left: 2px solid color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.doc blockquote p {
+  margin: 0 0 0.5em;
+}
+
+/* the notes that end each section of the essay (dao/llm-et-dao), under a short rule */
+.doc-notes {
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--quiet);
+}
+
+.doc-notes::before {
+  content: "";
+  display: block;
+  width: 6rem;
+  margin-bottom: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.doc-notes p {
+  margin: 0 0 0.55em;
+}
+
 /* Inside the sail page's pane: only the document. */
 .is-framed .doc-frame {
   min-height: 0;
