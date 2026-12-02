@@ -1,24 +1,26 @@
 # jdb666.github.io
 
-Personal site: math, sail, bike, tao, deep thoughts, whistling. Plain HTML and CSS with no build step, served by GitHub Pages
+Personal site: math, sail, bike, Dao, deep thoughts, whistling. Plain HTML and CSS with no build step, served by GitHub Pages
 (`.nojekyll` turns Jekyll off).
 
 ```
 index.html            home page
-math/ sail/ bike/ tao/ deep-thoughts/ whistling/   one folder per section (index.html); ideas/ and videos/ redirect
-tao/maitre-taoiste/            the Taoist master skill (SKILL.md) and its ZIP, rebuilt by tools/make_tao.py
+math/ sail/ bike/ dao/ deep-thoughts/ whistling/   one folder per section (index.html); ideas/, videos/ and tao/ redirect
+dao/maitre-taoiste/            the Daoist master skill (SKILL.md) and its ZIP, rebuilt by tools/make_tao.py
+dao/llm-et-dao/                the essay « Le modèle de langage et le Dao » (page, diagrams, PDF), built by tools/make_llm_dao.py
 sail/*.pdf, sail/*.html       project documents, plans and 3D model pages
 sail/nacra580/                 Nacra 5.80 Rando: synthesis and rig analysis pages, mast foot drawings, CAD of the Nacra 5.8
 sail/p160/                     E’vva’a (HC16 Rando, platform 160): 3D model and drawings, from the cao_hc160 repository
 sail/vendor/                   three.js (r128 and 0.160) and fonts for the 3D pages, served locally
-404.html              page shown for unknown addresses
+404.html              page shown for unknown addresses (sends old addresses below tao/ to dao/)
 assets/site.css       styles (Alegreya, self-hosted in assets/fonts, SIL Open Font License)
 assets/cloud.js       point-cloud animation
 assets/viewer.js      menu + viewer of the math and sail pages (content shown on hover)
 assets/cloud-data.js  generated data for the animation (do not edit by hand)
 tools/make_cloud.py   generator for assets/cloud-data.js
-tools/make_tao.py     rebuilds tao/maitre-taoiste.zip and the copy of SKILL.md on the tao page
+tools/make_tao.py     rebuilds dao/maitre-taoiste.zip and the copy of SKILL.md on the Dao page
 tools/make_nacra.py   builds sail/nacra580/ (synthesis, rig analysis, mast foot drawings, CAD) from a checkout of cao_nacra580
+tools/make_llm_dao.py builds dao/llm-et-dao/ from the docs/ folder of a checkout of D-AI-O
 ```
 
 ## Editing
