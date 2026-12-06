@@ -55,7 +55,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 <section class="ctl" aria-label="Commandes de la maquette">
 <div class="row"><label for="lean">Inclinaison du vélo</label><input type="range" id="lean" min="-25" max="25" step="1" value="0"><span class="out" id="leanOut">0°</span><span class="gap" id="gapOut"></span></div>
 <div class="row"><label for="wing">Orientation de l'aile</label><input type="range" id="wing" min="-180" max="180" step="1" value="20"><span class="out" id="wingOut">20°</span></div>
-<div class="row"><button type="button" id="anim">Animer le roulis</button><label class="chk"><input type="checkbox" id="forces" checked>Efforts</label><span class="views"><button type="button" id="v34">3/4</button><button type="button" id="vback">Arrière</button><button type="button" id="vtop">Dessus</button><button type="button" id="vside">Côté</button></span></div>
+<div class="row"><button type="button" id="anim">Animer le roulis</button><label class="chk"><input type="checkbox" id="lbls" checked>Étiquettes</label><label class="chk"><input type="checkbox" id="forces" checked>Efforts</label><span class="views"><button type="button" id="v34">3/4</button><button type="button" id="vback">Arrière</button><button type="button" id="vtop">Dessus</button><button type="button" id="vside">Côté</button></span></div>
 <p class="legend"><span><i style="background:#D85A30"></i>biellettes et efforts</span><span><i style="background:#1D9E75"></i>mât-aile et queue</span><span><i style="background:#5F5E5A"></i>module et balancier</span><span><i style="background:#3E7CB1"></i>coffre</span><span><i style="background:#B4B2A9"></i>cycliste</span></p>
 </section>
 
@@ -210,8 +210,8 @@ L('contrepoids',()=>wingG.localToWorld(lp.set(0.45,BY-0.14,0)));
 L('coffre',()=>pp.set(0,0.3,MZ+0.45*SIDE));
 L('poussée',()=>pp.set(0.62,2.0,MZ+0.14*SIDE),true);
 L('effort latéral',()=>pp.set(-0.2,2.0,MZ+0.72*SIDE),true);
-let showF=true;
-function placeLabels(){const w=W(),h=H();labels.forEach(o=>{if(o.force&&!showF){o.d.style.display='none';return;}
+let showF=true,showL=true;
+function placeLabels(){const w=W(),h=H();labels.forEach(o=>{if(!showL||(o.force&&!showF)){o.d.style.display='none';return;}
   const p=o.pos().clone().project(camera);if(p.z>1){o.d.style.display='none';return;}
   o.d.style.display='block';o.d.style.left=((p.x+1)/2*w)+'px';o.d.style.top=((1-p.y)/2*h)+'px';});}
 const target=V(0.3,1.5,0.45*SIDE);let az=0.75*SIDE,el=0.3,rad=6.6;
@@ -234,6 +234,7 @@ function setWing(){wingOut.textContent=wingEl.value+'°';wingG.rotation.y=SIDE*(
 wingEl.addEventListener('input',setWing);setWing();
 animBtn.addEventListener('click',()=>{animOn=!animOn;animBtn.textContent=animOn?'Arrêter':'Animer le roulis';});
 document.getElementById('forces').addEventListener('change',e=>{showF=e.target.checked;fG.visible=showF;});
+document.getElementById('lbls').addEventListener('change',e=>{showL=e.target.checked;});
 const views={v34:[0.75*SIDE,0.3,6.6],vback:[Math.PI,0.1,6.8],vtop:[Math.PI,1.45,5.6],vside:[SIDE*Math.PI/2,0.12,6.8]};
 Object.keys(views).forEach(id=>document.getElementById(id).addEventListener('click',()=>{az=views[id][0];el=views[id][1];rad=views[id][2];setCam();}));
 const ro=new ResizeObserver(()=>{renderer.setSize(W(),H());camera.aspect=W()/H();camera.updateProjectionMatrix();});
