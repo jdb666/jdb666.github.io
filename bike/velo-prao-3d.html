@@ -26,7 +26,7 @@ h1{font:600 clamp(32px,4.4vw,46px)/1.05 "Barlow Semi Condensed","Arial Narrow",A
 <main class="page">
 <header>
 <h1>Vélo prao en 3D</h1>
-<p class="lead">Le module latéral amovible : charnière libre en roulis, bras, roue d'ama et mât-aile. Glisse pour tourner la maquette, molette ou pincement pour zoomer.</p>
+<p class="lead">Le module latéral amovible : charnière libre en roulis, bras, roue d'ama sous son coffre, mât-aile et balancier. Glisse pour tourner la maquette, molette ou pincement pour zoomer.</p>
 </header>
 
 <style>
@@ -35,7 +35,7 @@ h1{font:600 clamp(32px,4.4vw,46px)/1.05 "Barlow Semi Condensed","Arial Narrow",A
 #wrap .nogl{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted)}
 .lbl{position:absolute;transform:translate(-50%,-100%);font-size:13px;line-height:1.3;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 7px;white-space:nowrap;pointer-events:none}
 </style>
-<div id="wrap" role="img" aria-label="Maquette 3D du vélo et de son module latéral : le vélo penche, le module et le mât-aile restent verticaux"></div>
+<div id="wrap" role="img" aria-label="Maquette 3D du vélo et de son module latéral : le vélo penche, le module, le coffre et le mât-aile avec son balancier restent verticaux"></div>
 
 <style>
 .ctl{display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
@@ -53,9 +53,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 </style>
 <section class="ctl" aria-label="Commandes de la maquette">
 <div class="row"><label for="lean">Inclinaison du vélo</label><input type="range" id="lean" min="-25" max="25" step="1" value="0"><span class="out" id="leanOut">0°</span></div>
-<div class="row"><label for="wing">Orientation de l'aile</label><input type="range" id="wing" min="-60" max="60" step="1" value="20"><span class="out" id="wingOut">20°</span></div>
+<div class="row"><label for="wing">Orientation de l'aile</label><input type="range" id="wing" min="-180" max="180" step="1" value="20"><span class="out" id="wingOut">20°</span></div>
 <div class="row"><button type="button" id="anim">Animer le roulis</button><label class="chk"><input type="checkbox" id="forces" checked>Efforts</label><span class="views"><button type="button" id="v34">3/4</button><button type="button" id="vback">Arrière</button><button type="button" id="vtop">Dessus</button><button type="button" id="vside">Côté</button></span></div>
-<p class="legend"><span><i style="background:#D85A30"></i>charnière et efforts</span><span><i style="background:#1D9E75"></i>mât-aile</span><span><i style="background:#5F5E5A"></i>module</span><span><i style="background:#B4B2A9"></i>cycliste</span></p>
+<p class="legend"><span><i style="background:#D85A30"></i>charnière et efforts</span><span><i style="background:#1D9E75"></i>mât-aile et queue</span><span><i style="background:#5F5E5A"></i>module et balancier</span><span><i style="background:#3E7CB1"></i>coffre</span><span><i style="background:#B4B2A9"></i>cycliste</span></p>
 </section>
 
 <style>
@@ -72,9 +72,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 <li><b>Vue arrière, puis « Animer le roulis ».</b> Le vélo et le cycliste basculent autour de la charnière orange ; le bras, l'ama et le mât-aile restent droits. Le module tient sur la roue d'ama et sur les deux paliers de la charnière, qui ne laisse libre que le roulis du vélo.</li>
 <li><b>Vue de dessus.</b> La poussée part du mât-aile, passe par le nœud, le bras et la charnière, puis pousse le vélo par son axe arrière.</li>
 <li><b>Effort latéral.</b> Il pousse le module vers l'extérieur et l'ama encaisse le couple de chavirage. La charnière est à 25 cm du sol : le vélo ne reçoit presque pas de couple de roulis.</li>
-<li><b>Orientation de l'aile.</b> Le mât-aile pivote sur son axe, comme lorsqu'il se règle sur le vent apparent.</li>
+<li><b>Orientation de l'aile.</b> Le mât-aile pivote sur son axe avec son balancier, comme lorsqu'il se règle sur le vent apparent. Vers −120°, la queue passe au-dessus du cycliste ; les tirets marquent le cercle de 1,2&nbsp;m de rayon qu'elle balaie.</li>
+<li><b>Balancier, en tête de mât vers 2,8&nbsp;m.</b> La queue de 0,20&nbsp;m², à 1&nbsp;m derrière le mât, est braquée de 9° : l'aile prend environ 13° d'incidence, 1,44 fois l'angle de queue. Le contrepoids de 2,6&nbsp;kg, à 0,35&nbsp;m devant le mât, ramène le centre de gravité de l'aile sur son axe.</li>
+<li><b>Coffre, sur le nœud, au-dessus de la roue latérale.</b> Une coque en goutte d'eau d'environ 50&nbsp;L, tout sous 0,55&nbsp;m pour que l'aile tourne au-dessus, la batterie au fond, près du moyeu. Chaque kilo chargé ajoute environ 6&nbsp;N de marge d'effort latéral, module au vent.</li>
 </ul>
-<p>Maquette de principe : elle ne montre pas encore le balancier en tête de mât ni le coffre, ajoutés depuis au <a href="velo-prao.pdf" target="_blank" rel="noopener">dossier du kit</a>.</p>
+<p>Maquette de principe, d'après le <a href="velo-prao.pdf" target="_blank" rel="noopener">dossier du kit</a> : la forme du coffre et la place de la batterie y sont indicatives.</p>
 </section>
 </main>
 
@@ -127,22 +129,38 @@ tube(V(-0.13,HY,HZ),V(0.13,HY,HZ),0.012,mHinge,bike);
 const hingeLocal=V(0,HY,HZ);
 const MZ=1.0;
 const nodeBox=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.07,0.1),mMod);nodeBox.position.set(-0.06,0.5,MZ);scene.add(nodeBox);
-const bat=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.09,0.12),mTire);bat.position.set(0.09,0.58,MZ);scene.add(bat);
 const aka=tube(V(0,0,0),V(0,1,0),0.03,mMod);
 tube(V(-0.15,0.5,MZ),V(-0.15,0.62,MZ),0.03,mMod);
 [-0.045,0.045].forEach(dz=>tube(V(0,0.47,MZ+dz),V(0,0.2,MZ+dz),0.01,mMod));
 const amaT=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.03,10,32),mTire);amaT.position.set(0,0.2,MZ);scene.add(amaT);
 tube(V(0,0.2,MZ-0.06),V(0,0.2,MZ+0.06),0.015,mFrame);
 const wingG=new THREE.Group();wingG.position.set(-0.15,0.62,MZ);scene.add(wingG);
-const c=0.55,tmax=0.18,xLE=0.11,span=2.58,N=24,pts=[];
-for(let i=0;i<=N;i++){const t=0.5*(1-Math.cos(Math.PI*i/N));const yt=5*tmax*c*(0.2969*Math.sqrt(t)-0.126*t-0.3516*t*t+0.2843*t*t*t-0.1036*t*t*t*t);pts.push([xLE-c*t,yt]);}
-const shp=new THREE.Shape();shp.moveTo(pts[0][0],pts[0][1]);
-for(let i=1;i<=N;i++)shp.lineTo(pts[i][0],pts[i][1]);
-for(let i=N-1;i>0;i--)shp.lineTo(pts[i][0],-pts[i][1]);
-shp.lineTo(pts[0][0],pts[0][1]);
+function foilShape(c,tmax,xLE){const N=24,pts=[];
+  for(let i=0;i<=N;i++){const t=0.5*(1-Math.cos(Math.PI*i/N));pts.push([xLE-c*t,5*tmax*c*(0.2969*Math.sqrt(t)-0.126*t-0.3516*t*t+0.2843*t*t*t-0.1036*t*t*t*t)]);}
+  const s=new THREE.Shape();s.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<=N;i++)s.lineTo(pts[i][0],pts[i][1]);
+  for(let i=N-1;i>0;i--)s.lineTo(pts[i][0],-pts[i][1]);
+  s.lineTo(pts[0][0],pts[0][1]);return s;}
+const span=2.58,shp=foilShape(0.55,0.18,0.11);
 const wg=new THREE.ExtrudeGeometry(shp,{depth:span,bevelEnabled:false});wg.rotateX(-Math.PI/2);
 wingG.add(new THREE.Mesh(wg,mWing));
 tube(V(0,span,0),V(0,span+0.08,0),0.012,mMod,wingG);
+/* Balancier en tête de mât, vers 2,8 m : queue de 0,20 m² à 1 m derrière le mât, braquée de 9°, contrepoids à 0,35 m devant. Il tourne avec l'aile. */
+const BY=2.8-0.62,balG=new THREE.Group();balG.position.set(0,BY,0);wingG.add(balG);
+tube(V(0.38,0,0),V(-1.0,0,0),0.014,mMod,balG);
+const cw=new THREE.Mesh(new THREE.CylinderGeometry(0.042,0.042,0.06,16),mTire);cw.rotation.z=Math.PI/2;cw.position.set(0.35,0,0);balG.add(cw);
+const servo=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.045,0.035),mTire);servo.position.set(-0.88,0,0);balG.add(servo);
+const tailG=new THREE.Group();tailG.position.set(-1.0,0,0);tailG.rotation.y=9*Math.PI/180;balG.add(tailG);
+const tC=0.26,tS=0.775,tg=new THREE.ExtrudeGeometry(foilShape(tC,0.12,0.25*tC),{depth:tS,bevelEnabled:false});tg.rotateX(-Math.PI/2);tg.translate(0,-tS/2,0);
+tailG.add(new THREE.Mesh(tg,mWing));
+const ring=[];for(let i=0;i<=96;i++){const a=i/96*2*Math.PI;ring.push(V(-0.15+1.2*Math.cos(a),2.8,MZ+1.2*Math.sin(a)));}
+const ringL=new THREE.Line(new THREE.BufferGeometry().setFromPoints(ring),new THREE.LineDashedMaterial({color:0x5F5E5A,dashSize:0.06,gapSize:0.05}));ringL.computeLineDistances();scene.add(ringL);
+/* Coffre en goutte d'eau sur le nœud, au-dessus de la roue latérale, tout sous 0,55 m ; batterie au fond, près du moyeu. */
+const mBox=M(0x3E7CB1,{transparent:true,opacity:0.28,depthWrite:false,side:THREE.DoubleSide});
+const bL=0.68,bY0=0.19,bY1=0.55,bgeo=new THREE.ExtrudeGeometry(foilShape(bL,0.55,0.42*bL),{depth:bY1-bY0,bevelEnabled:false});bgeo.rotateX(-Math.PI/2);
+const coffre=new THREE.Mesh(bgeo,mBox);coffre.position.set(0,bY0,MZ);coffre.renderOrder=1;scene.add(coffre);
+const cEdge=new THREE.LineSegments(new THREE.EdgesGeometry(bgeo,25),new THREE.LineBasicMaterial({color:0x3E7CB1}));cEdge.position.copy(coffre.position);scene.add(cEdge);
+const batt=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.09,0.09),mTire);batt.position.set(0,0.245,MZ-0.12);scene.add(batt);
 const fG=new THREE.Group();scene.add(fG);
 const CO=0xD85A30;
 fG.add(new THREE.ArrowHelper(V(1,0,0),V(-0.15,1.9,MZ+0.14),0.7,CO,0.14,0.08));
@@ -159,7 +177,12 @@ const mid=new THREE.Vector3(),pp=new THREE.Vector3();
 L('charnière : roulis libre',()=>pp.set(hingeW.x-0.3,hingeW.y-0.2,hingeW.z));
 L('bras',()=>mid.copy(hingeW).lerp(akaEnd,0.5).add(V(0,0.18,0)));
 L('ama',()=>pp.set(0.35,0.02,MZ+0.25));
-L('mât-aile',()=>pp.set(-0.45,2.9,MZ));
+L('mât-aile',()=>pp.set(-0.45,1.3,MZ));
+const lp=new THREE.Vector3();
+L('balancier',()=>wingG.localToWorld(lp.set(-0.75,BY+0.06,0)));
+L('queue',()=>wingG.localToWorld(lp.set(-1.0,BY+0.25,0)));
+L('contrepoids',()=>wingG.localToWorld(lp.set(0.45,BY-0.14,0)));
+L('coffre',()=>pp.set(0,0.3,MZ+0.45));
 L('poussée',()=>pp.set(0.62,2.0,MZ+0.14),true);
 L('effort latéral',()=>pp.set(-0.2,2.0,MZ+0.72),true);
 let showF=true;
