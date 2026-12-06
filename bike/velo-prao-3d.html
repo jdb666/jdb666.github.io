@@ -26,7 +26,7 @@ h1{font:600 clamp(32px,4.4vw,46px)/1.05 "Barlow Semi Condensed","Arial Narrow",A
 <main class="page">
 <header>
 <h1>Vélo prao en 3D</h1>
-<p class="lead">Le module latéral amovible : charnière libre en roulis, bras, roue d'ama sous son coffre, mât-aile et balancier. Glisse pour tourner la maquette, molette ou pincement pour zoomer.</p>
+<p class="lead">Le module latéral amovible, à gauche du vélo : biellettes de roulis, bras, roue d'ama sous son coffre, mât-aile et balancier. Glisse pour tourner la maquette, molette ou pincement pour zoomer.</p>
 </header>
 
 <style>
@@ -49,13 +49,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .chk input{width:20px;height:20px;accent-color:var(--accent)}
 .views{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
 .legend{font-size:14px;color:var(--muted);margin:2px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.gap{flex-basis:100%;text-align:right;font-size:14px;color:var(--muted)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
 </style>
 <section class="ctl" aria-label="Commandes de la maquette">
-<div class="row"><label for="lean">Inclinaison du vélo</label><input type="range" id="lean" min="-25" max="25" step="1" value="0"><span class="out" id="leanOut">0°</span></div>
+<div class="row"><label for="lean">Inclinaison du vélo</label><input type="range" id="lean" min="-25" max="25" step="1" value="0"><span class="out" id="leanOut">0°</span><span class="gap" id="gapOut"></span></div>
 <div class="row"><label for="wing">Orientation de l'aile</label><input type="range" id="wing" min="-180" max="180" step="1" value="20"><span class="out" id="wingOut">20°</span></div>
 <div class="row"><button type="button" id="anim">Animer le roulis</button><label class="chk"><input type="checkbox" id="forces" checked>Efforts</label><span class="views"><button type="button" id="v34">3/4</button><button type="button" id="vback">Arrière</button><button type="button" id="vtop">Dessus</button><button type="button" id="vside">Côté</button></span></div>
-<p class="legend"><span><i style="background:#D85A30"></i>charnière et efforts</span><span><i style="background:#1D9E75"></i>mât-aile et queue</span><span><i style="background:#5F5E5A"></i>module et balancier</span><span><i style="background:#3E7CB1"></i>coffre</span><span><i style="background:#B4B2A9"></i>cycliste</span></p>
+<p class="legend"><span><i style="background:#D85A30"></i>biellettes et efforts</span><span><i style="background:#1D9E75"></i>mât-aile et queue</span><span><i style="background:#5F5E5A"></i>module et balancier</span><span><i style="background:#3E7CB1"></i>coffre</span><span><i style="background:#B4B2A9"></i>cycliste</span></p>
 </section>
 
 <style>
@@ -69,9 +70,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 <section class="notes">
 <h2>Ce qu'il faut regarder</h2>
 <ul>
-<li><b>Vue arrière, puis « Animer le roulis ».</b> Le vélo et le cycliste basculent autour de la charnière orange ; le bras, l'ama et le mât-aile restent droits. Le module tient sur la roue d'ama et sur les deux paliers de la charnière, qui ne laisse libre que le roulis du vélo.</li>
+<li><b>Vue arrière, puis « Animer le roulis ».</b> Le vélo penche autour du contact de son pneu arrière au sol : les axes des deux biellettes orange s'y croisent, au centre de roulis. Le bras, l'ama et le mât-aile restent droits, et ni le bras ni les biellettes ne changent de longueur. Ce pivot virtuel n'est qu'approché : le contact du pneu se décale de 2 à 3&nbsp;mm à 10° d'inclinaison et d'environ 13&nbsp;mm à 20°, ce que les pneus absorbent.</li>
+<li><b>Module à gauche, transmission à droite.</b> La platine des biellettes se monte du côté sans dérailleur, et les pignons restent accessibles. Elle doit en revanche contourner l'étrier de frein à disque, souvent placé à gauche.</li>
 <li><b>Vue de dessus.</b> La poussée part du mât-aile, passe par le nœud, le bras et la charnière, puis pousse le vélo par son axe arrière.</li>
-<li><b>Effort latéral.</b> Il pousse le module vers l'extérieur et l'ama encaisse le couple de chavirage. La charnière est à 25 cm du sol : le vélo ne reçoit presque pas de couple de roulis.</li>
+<li><b>Effort latéral.</b> Il pousse le module vers l'extérieur et l'ama encaisse le couple de chavirage. Les efforts des biellettes passent par le centre de roulis, au sol : le module ne donne pas de couple de roulis au vélo.</li>
 <li><b>Orientation de l'aile.</b> Le mât-aile pivote sur son axe avec son balancier, comme lorsqu'il se règle sur le vent apparent. Vers −120°, la queue passe au-dessus du cycliste ; les tirets marquent le cercle de 1,2&nbsp;m de rayon qu'elle balaie.</li>
 <li><b>Balancier, en tête de mât vers 2,8&nbsp;m.</b> La queue de 0,20&nbsp;m², à 1&nbsp;m derrière le mât, est braquée de 9° : l'aile prend environ 13° d'incidence, 1,44 fois l'angle de queue. Le contrepoids de 2,6&nbsp;kg, à 0,35&nbsp;m devant le mât, ramène le centre de gravité de l'aile sur son axe.</li>
 <li><b>Coffre, sur le nœud, au-dessus de la roue latérale.</b> Une coque en goutte d'eau d'environ 50&nbsp;L, tout sous 0,55&nbsp;m pour que l'aile tourne au-dessus, la batterie au fond, près du moyeu. Chaque kilo chargé ajoute environ 6&nbsp;N de marge d'effort latéral, module au vent.</li>
@@ -96,9 +98,10 @@ wrap.appendChild(renderer.domElement);
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(35,W()/H(),0.05,100);
 scene.add(new THREE.HemisphereLight(0xffffff,0x888780,0.85));
-const back=new THREE.DirectionalLight(0xffffff,0.35);back.position.set(-4,3,-3);scene.add(back);
-const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(5,7,6);scene.add(sun);
-const grid=new THREE.GridHelper(8,16,0x888780,0x888780);grid.material.transparent=true;grid.material.opacity=0.35;grid.position.set(0.4,0,0.5);scene.add(grid);
+const back=new THREE.DirectionalLight(0xffffff,0.35);back.position.set(-4,3,3);scene.add(back);
+const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(5,7,-6);scene.add(sun);
+const SIDE=-1; /* côté du module : -1 à gauche du vélo, +1 à droite */
+const grid=new THREE.GridHelper(8,16,0x888780,0x888780);grid.material.transparent=true;grid.material.opacity=0.35;grid.position.set(0.4,0,0.5*SIDE);scene.add(grid);
 const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.6,metalness:0.1},o||{}));
 const mFrame=M(0x888780),mTire=M(0x444441),mMod=M(0x5F5E5A),mHinge=M(0xD85A30),mWing=M(0x1D9E75,{roughness:0.45});
 const mRider=M(0xB4B2A9,{transparent:true,opacity:0.32,depthWrite:false});
@@ -122,14 +125,20 @@ tube(V(0.45,1.46,0.17),V(0.92,1.02,0.28),0.04,mRider,rider);tube(V(0.45,1.46,-0.
 tube(V(0.2,1.0,0.1),V(0.5,0.62,0.12),0.06,mRider,rider);tube(V(0.5,0.62,0.12),V(0.43,0.12,0.13),0.05,mRider,rider);
 tube(V(0.2,1.0,-0.1),V(0.52,0.82,-0.12),0.06,mRider,rider);tube(V(0.52,0.82,-0.12),V(0.43,0.42,-0.13),0.05,mRider,rider);
 rider.children.forEach(m=>{m.renderOrder=2;});
-const HY=0.25,HZ=0.09;
-tube(V(0,0.35,0.07),V(0,HY,HZ),0.012,mHinge,bike);
-tube(V(-0.13,HY,HZ),V(0.13,HY,HZ),0.012,mHinge,bike);
-[-0.1,0.1].forEach(x=>tube(V(x-0.025,HY,HZ),V(x+0.025,HY,HZ),0.032,mHinge,bike));
-const hingeLocal=V(0,HY,HZ);
-const MZ=1.0;
+/* Transmission à droite : plateau, cassette et chaîne */
+const ring1=new THREE.Mesh(new THREE.CylinderGeometry(0.095,0.095,0.006,32),mTire);ring1.rotation.x=Math.PI/2;ring1.position.set(0.43,0.27,0.06);bike.add(ring1);
+const cass=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.03,0.035,24),mTire);cass.rotation.x=-Math.PI/2;cass.position.set(0,0.35,0.0425);bike.add(cass);
+tube(V(0.43,0.365,0.06),V(0,0.405,0.045),0.004,mTire,bike);tube(V(0.43,0.175,0.06),V(0,0.295,0.045),0.004,mTire,bike);
+/* Biellettes de roulis : deux paires de biellettes (x = ±0,1 m) dont les axes se croisent au contact du pneu arrière au sol,
+   pivot virtuel du roulis. Pivots côté vélo LB et côté bras LA, en (z, y), du côté du module. */
+const LB=[[0.0749*SIDE,0.1371],[0.1220*SIDE,0.1000]],LA=[[0.2675*SIDE,0.4877],[0.4311*SIDE,0.3539]],LX=[-0.1,0.1];
+LB.forEach(b=>{tube(V(-0.13,b[1],b[0]),V(0.13,b[1],b[0]),0.012,mHinge,bike);LX.forEach(x=>tube(V(0,0.35,0.066*SIDE),V(x,b[1],b[0]),0.009,mHinge,bike));});
+tube(V(0.12,0.47,0.06*SIDE),V(0.1,LB[0][1],LB[0][0]),0.009,mHinge,bike);
+const MZ=1.0*SIDE;
 const nodeBox=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.07,0.1),mMod);nodeBox.position.set(-0.06,0.5,MZ);scene.add(nodeBox);
-const aka=tube(V(0,0,0),V(0,1,0),0.03,mMod);
+const akaEnd=V(-0.06,0.5,MZ-0.05*SIDE),root=V(0,(LA[0][1]+LA[1][1])/2,(LA[0][0]+LA[1][0])/2);
+LA.forEach(a=>tube(V(-0.13,a[1],a[0]),V(0.13,a[1],a[0]),0.012,mMod));LX.forEach(x=>tube(V(x,LA[0][1],LA[0][0]),V(x,LA[1][1],LA[1][0]),0.014,mMod));
+[-0.1,0.1].forEach(x=>tube(V(x,root.y,root.z),akaEnd,0.022,mMod));
 tube(V(-0.15,0.5,MZ),V(-0.15,0.62,MZ),0.03,mMod);
 [-0.045,0.045].forEach(dz=>tube(V(0,0.47,MZ+dz),V(0,0.2,MZ+dz),0.01,mMod));
 const amaT=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.03,10,32),mTire);amaT.position.set(0,0.2,MZ);scene.add(amaT);
@@ -150,7 +159,7 @@ const BY=2.8-0.62,balG=new THREE.Group();balG.position.set(0,BY,0);wingG.add(bal
 tube(V(0.38,0,0),V(-1.0,0,0),0.014,mMod,balG);
 const cw=new THREE.Mesh(new THREE.CylinderGeometry(0.042,0.042,0.06,16),mTire);cw.rotation.z=Math.PI/2;cw.position.set(0.35,0,0);balG.add(cw);
 const servo=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.045,0.035),mTire);servo.position.set(-0.88,0,0);balG.add(servo);
-const tailG=new THREE.Group();tailG.position.set(-1.0,0,0);tailG.rotation.y=9*Math.PI/180;balG.add(tailG);
+const tailG=new THREE.Group();tailG.position.set(-1.0,0,0);tailG.rotation.y=SIDE*9*Math.PI/180;balG.add(tailG);
 const tC=0.26,tS=0.775,tg=new THREE.ExtrudeGeometry(foilShape(tC,0.12,0.25*tC),{depth:tS,bevelEnabled:false});tg.rotateX(-Math.PI/2);tg.translate(0,-tS/2,0);
 tailG.add(new THREE.Mesh(tg,mWing));
 const ring=[];for(let i=0;i<=96;i++){const a=i/96*2*Math.PI;ring.push(V(-0.15+1.2*Math.cos(a),2.8,MZ+1.2*Math.sin(a)));}
@@ -160,36 +169,52 @@ const mBox=M(0x3E7CB1,{transparent:true,opacity:0.28,depthWrite:false,side:THREE
 const bL=0.68,bY0=0.19,bY1=0.55,bgeo=new THREE.ExtrudeGeometry(foilShape(bL,0.55,0.42*bL),{depth:bY1-bY0,bevelEnabled:false});bgeo.rotateX(-Math.PI/2);
 const coffre=new THREE.Mesh(bgeo,mBox);coffre.position.set(0,bY0,MZ);coffre.renderOrder=1;scene.add(coffre);
 const cEdge=new THREE.LineSegments(new THREE.EdgesGeometry(bgeo,25),new THREE.LineBasicMaterial({color:0x3E7CB1}));cEdge.position.copy(coffre.position);scene.add(cEdge);
-const batt=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.09,0.09),mTire);batt.position.set(0,0.245,MZ-0.12);scene.add(batt);
+const batt=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.09,0.09),mTire);batt.position.set(0,0.245,MZ-0.12*SIDE);scene.add(batt);
 const fG=new THREE.Group();scene.add(fG);
 const CO=0xD85A30;
-fG.add(new THREE.ArrowHelper(V(1,0,0),V(-0.15,1.9,MZ+0.14),0.7,CO,0.14,0.08));
-fG.add(new THREE.ArrowHelper(V(0,0,1),V(-0.2,1.9,MZ+0.1),0.55,CO,0.12,0.07));
-fG.add(new THREE.ArrowHelper(V(0,1,0),V(0,0,MZ+0.13),0.45,CO,0.1,0.06));
+fG.add(new THREE.ArrowHelper(V(1,0,0),V(-0.15,1.9,MZ+0.14*SIDE),0.7,CO,0.14,0.08));
+fG.add(new THREE.ArrowHelper(V(0,0,SIDE),V(-0.2,1.9,MZ+0.1*SIDE),0.55,CO,0.12,0.07));
+fG.add(new THREE.ArrowHelper(V(0,1,0),V(0,0,MZ+0.13*SIDE),0.45,CO,0.1,0.06));
 const aPush=new THREE.ArrowHelper(V(1,0,0),V(0,0,0),0.45,CO,0.1,0.06);fG.add(aPush);
-const hingeW=new THREE.Vector3(),akaEnd=V(-0.06,0.5,MZ-0.05),dTmp=new THREE.Vector3();
-function updAka(){bike.updateMatrixWorld(true);hingeW.copy(hingeLocal);bike.localToWorld(hingeW);
-  dTmp.subVectors(akaEnd,hingeW);aka.scale.y=dTmp.length();aka.position.copy(hingeW).addScaledVector(dTmp,0.5);aka.quaternion.setFromUnitVectors(UP,dTmp.normalize());
-  aPush.position.set(hingeW.x+0.02,hingeW.y,hingeW.z+0.07);}
+const LL=LB.map((b,i)=>Math.hypot(LA[i][0]-b[0],LA[i][1]-b[1]));
+const links=[];LB.forEach((b,i)=>LX.forEach(x=>links.push({m:tube(V(0,0,0),V(0,1,0),0.011,mHinge),b:V(x,b[1],b[0]),a:V(x,LA[i][1],LA[i][0]),w:new THREE.Vector3()})));
+function rotZY(th,z,y){const c=Math.cos(th),s=Math.sin(th);return [y*s+z*c,y*c-z*s];}
+let phi=Math.atan2(LB[0][1]-LA[0][1],LB[0][0]-LA[0][0]),thS=0;const dP={z:0,y:0};
+function solve1(th){const dB=rotZY(th,LB[1][0]-LB[0][0],LB[1][1]-LB[0][1]),Qz=LA[0][0]+dB[0]-LA[1][0],Qy=LA[0][1]+dB[1]-LA[1][1],nQ=Math.hypot(Qz,Qy),k=(LL[1]*LL[1]-nQ*nQ-LL[0]*LL[0])/(2*LL[0]);
+  if(!(Math.abs(k/nQ)<=1))return false;const ps=Math.atan2(Qy,Qz),a=Math.acos(k/nQ),dd=v=>Math.abs(((v-phi)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI);
+  phi=dd(ps+a)<dd(ps-a)?ps+a:ps-a;const r=rotZY(th,LB[0][0],LB[0][1]);dP.z=LA[0][0]+LL[0]*Math.cos(phi)-r[0];dP.y=LA[0][1]+LL[0]*Math.sin(phi)-r[1];return true;}
+function solveLinks(th){const n=Math.max(1,Math.ceil(Math.abs(th-thS)/0.015));for(let i=1;i<=n;i++){if(!solve1(thS+(th-thS)*i/n))break;}thS=th;}
+const icDot=new THREE.Mesh(new THREE.SphereGeometry(0.018,12,8),mHinge);scene.add(icDot);
+const icLine=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([V(0,0,0),V(0,0,0),V(0,0,0),V(0,0,0)]),new THREE.LineDashedMaterial({color:0xD85A30,dashSize:0.03,gapSize:0.025}));scene.add(icLine);
+const IC=new THREE.Vector3(),gapOut=document.getElementById('gapOut');let gapShown=-1;
+function updLinks(){bike.updateMatrixWorld(true);
+  links.forEach(l=>{l.w.copy(l.b);bike.localToWorld(l.w);dTmp.subVectors(l.a,l.w);l.m.scale.y=dTmp.length();l.m.position.copy(l.w).addScaledVector(dTmp,0.5);l.m.quaternion.setFromUnitVectors(UP,dTmp.normalize());});
+  const p1=links[0].w,a1=links[0].a,p2=links[2].w,a2=links[2].a,d1z=a1.z-p1.z,d1y=a1.y-p1.y,d2z=a2.z-p2.z,d2y=a2.y-p2.y,den=d1z*d2y-d1y*d2z;
+  if(Math.abs(den)>1e-9){const s=((p2.z-p1.z)*d2y-(p2.y-p1.y)*d2z)/den;IC.set(-0.13,p1.y+s*d1y,p1.z+s*d1z);icDot.position.copy(IC);
+    const g=icLine.geometry.attributes.position;g.setXYZ(0,-0.13,p1.y,p1.z);g.setXYZ(1,IC.x,IC.y,IC.z);g.setXYZ(2,-0.13,p2.y,p2.z);g.setXYZ(3,IC.x,IC.y,IC.z);g.needsUpdate=true;icLine.computeLineDistances();}
+  aPush.position.set(p1.x+0.12,p1.y,p1.z);
+  const gap=Math.round(1000*Math.hypot(dP.z,dP.y));if(gap!==gapShown){gapShown=gap;gapOut.textContent='contact du pneu décalé de '+gap+'\u00a0mm';}}
+const dTmp=new THREE.Vector3();
 const labels=[];
 function L(text,pos,force){const d=document.createElement('div');d.className='lbl';d.textContent=text;wrap.appendChild(d);labels.push({d:d,pos:pos,force:!!force});}
 const mid=new THREE.Vector3(),pp=new THREE.Vector3();
-L('charnière : roulis libre',()=>pp.set(hingeW.x-0.3,hingeW.y-0.2,hingeW.z));
-L('bras',()=>mid.copy(hingeW).lerp(akaEnd,0.5).add(V(0,0.18,0)));
-L('ama',()=>pp.set(0.35,0.02,MZ+0.25));
+L('biellettes',()=>mid.copy(links[0].w).lerp(links[0].a,0.5).add(V(-0.1,0.05,0.12*SIDE)));
+L('centre de roulis',()=>pp.set(IC.x-0.25,IC.y-0.08,IC.z));
+L('bras',()=>mid.copy(root).lerp(akaEnd,0.6).add(V(0,0.3,0)));
+L('ama',()=>pp.set(0.35,0.02,MZ+0.25*SIDE));
 L('mât-aile',()=>pp.set(-0.45,1.3,MZ));
 const lp=new THREE.Vector3();
 L('balancier',()=>wingG.localToWorld(lp.set(-0.75,BY+0.06,0)));
 L('queue',()=>wingG.localToWorld(lp.set(-1.0,BY+0.25,0)));
 L('contrepoids',()=>wingG.localToWorld(lp.set(0.45,BY-0.14,0)));
-L('coffre',()=>pp.set(0,0.3,MZ+0.45));
-L('poussée',()=>pp.set(0.62,2.0,MZ+0.14),true);
-L('effort latéral',()=>pp.set(-0.2,2.0,MZ+0.72),true);
+L('coffre',()=>pp.set(0,0.3,MZ+0.45*SIDE));
+L('poussée',()=>pp.set(0.62,2.0,MZ+0.14*SIDE),true);
+L('effort latéral',()=>pp.set(-0.2,2.0,MZ+0.72*SIDE),true);
 let showF=true;
 function placeLabels(){const w=W(),h=H();labels.forEach(o=>{if(o.force&&!showF){o.d.style.display='none';return;}
   const p=o.pos().clone().project(camera);if(p.z>1){o.d.style.display='none';return;}
   o.d.style.display='block';o.d.style.left=((p.x+1)/2*w)+'px';o.d.style.top=((1-p.y)/2*h)+'px';});}
-const target=V(0.3,1.5,0.45);let az=0.75,el=0.3,rad=6.6;
+const target=V(0.3,1.5,0.45*SIDE);let az=0.75*SIDE,el=0.3,rad=6.6;
 function setCam(){camera.position.set(target.x+rad*Math.cos(el)*Math.cos(az),target.y+rad*Math.sin(el),target.z+rad*Math.cos(el)*Math.sin(az));camera.lookAt(target);}
 setCam();
 const cv=renderer.domElement;let drag=null,pinch0=0,rad0=rad;const ptrs=new Map();
@@ -205,17 +230,17 @@ cv.addEventListener('wheel',e=>{e.preventDefault();rad=Math.max(3,Math.min(14,ra
 const leanEl=document.getElementById('lean'),leanOut=document.getElementById('leanOut'),wingEl=document.getElementById('wing'),wingOut=document.getElementById('wingOut'),animBtn=document.getElementById('anim');
 let lean=0,animOn=false;
 leanEl.addEventListener('input',()=>{animOn=false;animBtn.textContent='Animer le roulis';lean=+leanEl.value;leanOut.textContent=lean+'°';});
-function setWing(){wingOut.textContent=wingEl.value+'°';wingG.rotation.y=(+wingEl.value)*Math.PI/180;}
+function setWing(){wingOut.textContent=wingEl.value+'°';wingG.rotation.y=SIDE*(+wingEl.value)*Math.PI/180;}
 wingEl.addEventListener('input',setWing);setWing();
 animBtn.addEventListener('click',()=>{animOn=!animOn;animBtn.textContent=animOn?'Arrêter':'Animer le roulis';});
 document.getElementById('forces').addEventListener('change',e=>{showF=e.target.checked;fG.visible=showF;});
-const views={v34:[0.75,0.3,6.6],vback:[Math.PI,0.1,6.8],vtop:[Math.PI,1.45,5.6],vside:[Math.PI/2,0.12,6.8]};
+const views={v34:[0.75*SIDE,0.3,6.6],vback:[Math.PI,0.1,6.8],vtop:[Math.PI,1.45,5.6],vside:[SIDE*Math.PI/2,0.12,6.8]};
 Object.keys(views).forEach(id=>document.getElementById(id).addEventListener('click',()=>{az=views[id][0];el=views[id][1];rad=views[id][2];setCam();}));
 const ro=new ResizeObserver(()=>{renderer.setSize(W(),H());camera.aspect=W()/H();camera.updateProjectionMatrix();});
 ro.observe(wrap);
 const t0=performance.now();
 function frame(t){if(animOn){lean=18*Math.sin((t-t0)/1000*2*Math.PI/3);leanEl.value=Math.round(lean);leanOut.textContent=Math.round(lean)+'°';}
-  bike.rotation.x=lean*Math.PI/180;updAka();renderer.render(scene,camera);placeLabels();requestAnimationFrame(frame);}
+  const th=lean*Math.PI/180;solveLinks(th);bike.rotation.x=th;bike.position.set(0,dP.y,dP.z);updLinks();renderer.render(scene,camera);placeLabels();requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 }
 }
