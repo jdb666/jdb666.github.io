@@ -12,6 +12,8 @@ sail/*.pdf, sail/*.html       project documents, plans and 3D model pages
 sail/nacra580/                 Nacra 5.80 Rando: synthesis and rig analysis pages, mast foot drawings, CAD of the Nacra 5.8
 sail/p160/                     E’vva’a (HC16 Rando, platform 160): 3D model and drawings, from the cao_hc160 repository
 sail/vendor/                   three.js (r128 and 0.160) and fonts for the 3D pages, served locally
+bike/*.pdf, bike/*.html       Pacific prao sail bike module: project dossier, 3D model (velo-prao-3d.html) and calculators
+bike/vendor/                   three.js (r128) and fonts for the 3D model and the calculators, served locally
 404.html              page shown for unknown addresses (sends old addresses below tao/ to dao/)
 assets/site.css       styles (Alegreya, self-hosted in assets/fonts, SIL Open Font License)
 assets/cloud.js       point-cloud animation
