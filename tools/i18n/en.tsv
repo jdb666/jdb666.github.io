@@ -8,6 +8,7 @@
  km/h de vent apparent	 km/h of apparent wind
  km/h, moteur coupé	 km/h, motor off
  m devant le mât ; masse qui tourne 	 m ahead of the mast; rotating mass 
+ · sellette dans le puits	 · sliding seat in the well
 " text-anchor="middle">0° vent de face</text><text class="g-tick" x="	" text-anchor="middle">0° headwind</text><text class="g-tick" x="
 " text-anchor="middle">180° vent arrière</text>	" text-anchor="middle">180° tailwind</text>
 " text-anchor="middle">aucun vent ressenti</text>	" text-anchor="middle">no wind felt</text>
@@ -50,6 +51,7 @@ ${nomV[l.nom]} : ${l.g < 0 ? 'touche ' + l.obj : mm(l.g)}<small>${l.g < 0 ? l.qu
 ${nomV[l.nom]} : roulée<small>rien ne touche la capote</small>	${nomV[l.nom]}: furled<small>nothing touches the canopy</small>
 ${ouverte ? ' ; capote ouverte, relevées, leur tête (z ' + fmt(dHaut[2]) + ') ' + (sdD < 0 ? 'reste sous la toile' : 'sort de la toile') : ''} ; 	${ouverte ? '; canopy open, raised, their heads (z ' + fmt(dHaut[2]) + ') ' + (sdD < 0 ? 'stay under the fabric' : 'stick out of the fabric') : ''}; 
 ${ouverte ? 'capote ouverte : H 1,80 assis droit, dos au dossier, a la tête sous la toile ' + (xT.length ? 'de x ' + fmt(xT[0]) + ' à ' + fmt(xT[xT.length - 1]) : 'nulle part') + ' ; ' : ''}	${ouverte ? 'canopy open: M 1.80 sitting upright, back against the backrest, has the head under the fabric ' + (xT.length ? 'from x ' + fmt(xT[0]) + ' to ' + fmt(xT[xT.length - 1]) : 'nowhere') + '; ' : ''}
+${phase === 'propulsion' ? 'propulsion' : 'retour'} · aviron ${ang.toFixed(1).replace('.', ',')}° · hanche x ${Math.round(h.x)}	${phase === 'propulsion' ? 'drive' : 'recovery'} · oar ${ang.toFixed(1).replace('.', ',')}° · hip x ${Math.round(h.x)}
 ${qui} : ${dC.nom} dans ${dC.quoi}, de ${fmt(-dC.d)} mm	${qui}: ${dC.nom} into ${dC.quoi}, by ${fmt(-dC.d)} mm
 ${qui} : ${dOut.d < 0 ? dOut.nom + ' touche la capote' : 'hors de la capote, ' + dOut.nom + ' à ' + fmt(dOut.d) + ' mm'}	${qui}: ${dOut.d < 0 ? dOut.nom + ' touching the canopy' : 'outside the canopy, ' + dOut.nom + ' at ' + fmt(dOut.d) + ' mm'}
 ${qui} : ${l.g.d === Infinity ? '—' : mm(l.g.d)}<small>${cote} ; ${l.g.d < 0 ? l.g.nom + ' la touche' : l.g.nom + ' au plus près'}${c}</small>	${qui}: ${l.g.d === Infinity ? '—' : mm(l.g.d)}<small>${cote}; ${l.g.d < 0 ? l.g.nom + ' touching it' : l.g.nom + ' closest'}${c}</small>
@@ -58,17 +60,41 @@ ${qui} : sous la capote, ${dIn < 0 ? 'touche la toile' : dIn === Infinity ? 'sou
 ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvre au milieu sur ' + dec(lAR / 1000, 2) + ' m' : fmt(PAR_X[0] - xR) + ' devant la poutre AR'} ; sommet à z ${fmt(AB.zp + AB.c)}, ${dec((AB.zp + AB.c - ZT) / 1000, 2)} m au-dessus du trampoline ; 	${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' behind the rear beam, which it covers in the middle over ' + dec(lAR / 1000, 2) + ' m' : fmt(PAR_X[0] - xR) + ' ahead of the rear beam'}; top at z ${fmt(AB.zp + AB.c)}, ${dec((AB.zp + AB.c - ZT) / 1000, 2)} m above the trampoline; 
 (JD 15/10) Capote inchangée ; sa base reste au niveau du pont des coques et du coffre : pivots à x ${fmt(AB.xp)} (${fmt(AB.xp - PUITS[1])} derrière les puits de dérive), z ${fmt(AB.zp)}, ${fmt(AB.a - Y_COQUE)} à l'extérieur des coques, 	(JD 15/10) Canopy unchanged; its base stays level with the deck of the hulls and the locker: pivots at x ${fmt(AB.xp)} (${fmt(AB.xp - PUITS[1])} behind the daggerboard wells), z ${fmt(AB.zp)}, ${fmt(AB.a - Y_COQUE)} outboard of the hulls, 
 (JD 15/10) On s'assied sur les bancs latéraux, face à face, dos au dossier (flanc d'une coque de Nacra retournée), pieds sur le trampoline, derrière les dérives et les pivots de la capote. La garde à la toile se lit avec les tubes rehaussés de 0,35 m (bouton) ; l'assise et la place sur le banc se règlent dans « Capote, coffre et bancs » et ici. L'assiette compte le coffre avant (moteur, batterie 100 Ah, 20 kg d'affaires), les bancs et la capote.	(JD 15/10) We sit on the side benches, facing each other, backs against the backrest (the side of an upturned Nacra hull), feet on the trampoline, behind the daggerboards and the canopy pivots. The clearance to the sails is read with the tubes raised by 0.35 m (button); the seat and the place on the bench are set in “Canopy, locker and benches” and here. The trim counts the front locker (motor, 100 Ah battery, 20 kg of gear), the benches and the canopy.
+). Rechargez la page.	). Reload the page.
 , le reste vient de tes pédales.	, the rest comes from your pedals.
 , module au vent	, module to windward
 , module sous le vent	, module to leeward
 , moteur en recharge (	, motor regenerating (
 0 si la queue est hors du sillage, vers 0,5 derrière le milieu de l'aile.	0 if the tail is out of the wake, about 0.5 behind the middle of the wing.
+1 347, appui x 2 532	1,347, bearing x 2,532
+1,85 m (proportions de Drillis et Contini), pour vérifier les dégagements	1.85 m (Drillis and Contini proportions), to check the clearances
 100 %<small>référence : gréement d\\'origine (surface × hauteur du CV)</small>	100%<small>reference: original rig (area × height of the CE)</small>
 100 W : balade soutenue. 200 W : rythme sportif.	100 W: a brisk ride. 200 W: a sporty pace.
+1 362, posées z 439, +0,70°	1,362, laid at z 439, +0.70°
 2 × 11,1 m² ; guindant 6 040, bordure 2 879	2 × 11.1 m²; luff 6,040, foot 2,879
 2 × 7 300, Ø 60 ; pied à ${fmt(RA.mat.x)} au fond des coques, quête ${RA.mat.quete}°	2 × 7,300, Ø 60; foot at ${fmt(RA.mat.x)} at the bottom of the hulls, rake ${RA.mat.quete}°
+2,90 m · levier 880 · 60° → −40°	2.90 m · inboard 880 · 60° → −40°
+2,90 m, levier 880, pelle 470 × 190 ; rangé : poignée vers l’arrière, à l’horizontale le long de la paroi latérale, pelle à plat	2.90 m, inboard 880, blade 470 × 190; stowed: handle aft, horizontal along the side wall, blade flat
+23,2 kg sans époxy · avec verre et époxy 28,2 kg (v21 : 27,5) · CP : 11,6 kg de CP 12 (1 panneau) et 8,5 kg de CP 6 (1 ½ panneau), 2 500 × 1 220 · 4,6 m² de tissu de verre 300 g/m² et 2,1 m² de 200 g/m² (protection du dessus des planchers, v22)	23.2 kg without epoxy · with glass and epoxy 28.2 kg (v21: 27.5) · ply: 11.6 kg of 12 mm ply (1 sheet) and 8.5 kg of 6 mm ply (1½ sheets), 2,500 × 1,220 · 4.6 m² of 300 g/m² glass cloth and 2.1 m² of 200 g/m² (protection of the top of the floors, v22)
+3/4 avant	3/4 front
+300 × 260 × 50, sur les rails au ras du plancher, de x 2 319 (dégagé) à 3 139 (attaque) ; rangée dans le puits (« Ranger ») : en travers, à 15°, sous le plancher	300 × 260 × 50, on the rails flush with the floor, from x 2,319 (finish) to 3,139 (catch); stowed in the well (“Stow”): athwartships, at 15°, under the floor
+31 L + poche 8 L · couvercle bombé (flèche 25, z 775), CP 6 + 1 pli/face, à charnière piano inox sur la face extérieure de la paroi latérale (v21) : recouvrement, larmier de 10, feuillure CP 12 × 20 et joint EPDM 15 × 5, 2 loquets ; ouvert à 105° (rien ne touche jusqu’à 130°, fin du contrôle) · le reste plan · pan coupé à 45° au coin avant, bandeau vertical de 40 sur le biseau (pas d’angle aigu)	31 L + 8 L pocket · cambered lid (camber 25, z 775), 6 mm ply + 1 layer each side, on a stainless piano hinge on the outer face of the side wall (v21): overlap, 10 mm drip edge, 12 × 20 ply rebate and 15 × 5 EPDM seal, 2 latches; open at 105° (nothing touches up to 130°, end of the check) · the rest flat · cut-off corner at 45° at the front, vertical band of 40 on the bevel (no sharp angle)
+352 → 358 au-dessus de la sellette	352 → 358 above the sliding seat
+50 · dessus z 506 → 517 · x 2 319 → 3 139 (rails 2 262 → 3 145 : 6 de marge à l’attaque)	50 · top z 506 → 517 · x 2,319 → 3,139 (rails 2,262 → 3,145: 6 of margin at the catch)
 710 derrière la poutre AV	710 behind the front beam
 9 156 ; profil 127 × 76 ; quête 5°	9,156; section 127 × 76; rake 5°
+<1/> Arêtes	<1/> Edges
+<1/> Coffres transparents (parois et dessus ; paroi intérieure, joue et accroches visibles)	<1/> See-through chests (walls and top; inner wall, cheek and hangers visible)
+<1/> Coques de HC16 (couples Chevalier, pour situer)	<1/> HC16 hulls (Chevalier frames, for reference)
+<1/> Coupe dans l'axe, moitié bâbord retirée (barre de pieds, supports alu, puits)	<1/> Section on the centreline, port half removed (foot stretcher, aluminium supports, well)
+<1/> Coupe du pied de mât (paliers, bouchon, mât)	<1/> Section of the mast foot (bearings, plug, mast)
+<1/> Couvercles des coffres ouverts (charnière extérieure, 105°)	<1/> Chest lids open (outer hinge, 105°)
+<1/> Haubans de tête	<1/> Head shrouds
+<1/> Livarde rangée, le long de la paroi latérale bâbord	<1/> Sprit stowed, along the port side wall
+<1/> Nacelle CP (planchers, sièges, coffres, rails)	<1/> Plywood nacelle (floors, seats, chests, rails)
+<1/> Poutres, longerons, pièces d'angle	<1/> Beams, side rails, corner castings
+<1/> Rameur et avirons	<1/> Rower and oars
+<1/> Traverse transparente (tenons des pinces dans le tube)	<1/> See-through crossbar (tenons of the clamps in the tube)
 <1/><2><3>Moteur coupé</3><4>Tu pédales seul, l'aile aide.</4></2>	<1/><2><3>Motor off</3><4>You pedal alone, the wing helps.</4></2>
 <1/><2><3>Poussée maxi</3><4>Tu accélères (pédales et moteur) tant que la poussée monte.</4></2>	<1/><2><3>Max thrust</3><4>You speed up (pedals and motor) as long as the thrust rises.</4></2>
 <1/><2><3>Recharge maxi</3><4>La vitesse où le vent laisse le plus de surplus à récupérer.</4></2>	<1/><2><3>Max regen</3><4>The speed at which the wind leaves the most surplus to recover.</4></2>
@@ -117,6 +143,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 <1>Rendement de l'aile</1> = puissance qu'elle donne au vélo (poussée × vitesse) ÷ puissance du vent réel sur sa surface (½ ρ S V³). C'est le coefficient de puissance d'une éolienne. Il peut dépasser 1 : en avançant, l'aile balaie beaucoup plus d'air que sa propre surface, comme une pale.	<1>Wing efficiency</1> = power it gives the bike (thrust × speed) ÷ power of the true wind over its area (½ ρ S V³). It is the power coefficient of a wind turbine. It can exceed 1: moving forward, the wing sweeps far more air than its own area, like a blade.
 <1>Retour à la page voile</1>	<1>Back to sail</1>
 <1>Retour à la page vélo</1>	<1>Back to bike</1>
+<1>Survoler ou toucher une pièce pour son nom et sa matière.</1>	<1>Hover over or touch a part for its name and material.</1>
 <1>Vue arrière, puis « Animer le roulis ».</1> Le vélo penche autour du contact de son pneu au sol, et la charnière orange, à 25 cm de haut, le suit. Le module, rigide avec son bras, garde sa roue au sol : il s'incline d'au plus 3° et sa roue se décale de côté, d'environ 4 cm à 10° d'inclinaison et 9 cm à 20°. En roulant, les pneus absorbent ce décalage par une légère dérive, avec peu d'effort ; à l'arrêt, pencher le vélo oblige à traîner la roue d'ama.	<1>Rear view, then “Animate the roll”.</1> The bike leans about the contact of its tyre with the ground, and the orange hinge, 25 cm up, follows it. The module, rigid with its arm, keeps its wheel on the ground: it tilts by 3° at most and its wheel shifts sideways, by about 4 cm at 10° of lean and 9 cm at 20°. When riding, the tyres take up this shift by slipping slightly, with little force; at a standstill, leaning the bike drags the ama wheel.
 <1>Vue de dessus.</1> La poussée part du mât-aile, passe par le nœud, le bras et la charnière, puis pousse le vélo par son axe arrière.	<1>Top view.</1> The thrust starts from the wing mast, goes through the node, the arm and the hinge, then pushes the bike through its rear axle.
 <1>Vue</1>	<1>View</1>
@@ -151,12 +178,18 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 <tr><th></th><th>Surface</th><th>Point d\\'écoute</th><th>Écoute</th><th>Écart à la tire</th></tr>	<tr><th></th><th>Area</th><th>Clew</th><th>Sheet</th><th>Off the sheeting line</th></tr>
 <tr><th>foc</th><td class="n">${dec(O.Sf / 1e6, 2)} m²</td><td>point de tire, x ${fmt(O.fI[0])} · y ${fmt(O.fI[1])}<small>${O.surTramp ? 'sur le trampoline' : 'hors du trampoline'}, sur la tire idéale (milieu du guindant → point d'écoute)</small></td><td class="n">${dec(lf / 1000, 2)} m</td></tr>	<tr><th>jib</th><td class="n">${dec(O.Sf / 1e6, 2)} m²</td><td>sheeting point, x ${fmt(O.fI[0])} · y ${fmt(O.fI[1])}<small>${O.surTramp ? 'on the trampoline' : 'off the trampoline'}, on the ideal sheeting line (mid-luff → clew)</small></td><td class="n">${dec(lf / 1000, 2)} m</td></tr>
 <tr><th>grand-voile</th><td class="n">${dec(O.Sg / 1e6, 2)} m²</td><td>chariot sur la poutre AR, y ${fmt(O.gvE[1])}<small>sous le point d'écoute (rail ±${fmt(OR.ecoute_gv.y_max)})</small></td><td class="n">${dec(lg / 1000, 2)} m<small>${inclin(O.gvC, O.gvE)}</small></td></tr>	<tr><th>mainsail</th><td class="n">${dec(O.Sg / 1e6, 2)} m²</td><td>traveller car on the rear beam, y ${fmt(O.gvE[1])}<small>below the clew (track ±${fmt(OR.ecoute_gv.y_max)})</small></td><td class="n">${dec(lg / 1000, 2)} m<small>${inclin(O.gvC, O.gvE)}</small></td></tr>
+Accroches sur le longeron	Hangers on the side rail
 Accélérer ne fait pas monter la poussée : même point que moteur coupé.	Speeding up does not raise the thrust: same point as with the motor off.
+Affichage	Display
 Aile autoréglante du vélo	The bike’s self-trimming wing
+Alu AG45 découpé (2020)	AG45 aluminium, cut (2020)
+Angle de bascule du pied de mât	Tilt angle of the mast foot
 Angle de la queue	Tail angle
 Animer le roulis	Animate the roll
+Anneau de bascule	Tilting ring
 Assiette	Trim
 Assiette > 0 : l'arri\\u00e8re s'enfonce ; \\u00e9trave et tableau : hauteur de la flottaison au-dessus de celle du plan (n\\u00e9gative : il \\u00e9merge). Bateau de 177 kg r\\u00e9gl\\u00e9 \\u00e0 plat \\u00e0 vide ; \\u00e9quipage 80 + 60 kg. Assis : t\\u00eate \\u00e0 1,05 m au-dessus du trampoline sur un coussin, 1,40 m sur un banc de 0,40 m (H 1,80).	Trim > 0: the stern sinks; bow and transom: height of the waterline above the design waterline (negative: it comes out). Boat of 177 kg trimmed level when empty; crew 80 + 60 kg. Seated: head 1.05 m above the trampoline on a cushion, 1.40 m on a 0.40 m bench (M 1.80).
+Attaque	Catch
 Atteignable	Reachable
 Au choqué (${st.choc}°), aux amures, à la quête et au pied du moment, les deux voiles roulées d'autant. Voile pleine : la livarde tient la bordure, l'écoute part d'un chariot sur le rail de la poutre AR, sous le point d'écoute. 	At the easing (${st.choc}°), tack, rake and mast foot of the moment, both sails furled by the same amount. Full sail: the sprit holds the foot, the sheet runs from a car on the rear beam track, below the clew. 
 Au mouillage, capote ouverte, deux assis sous la capote, 20 kg d'affaires \\u00e0 3,5 m	At anchor, canopy open, two seated under the canopy, 20 kg of gear at 3.5 m
@@ -164,11 +197,52 @@ Au mouillage, sur les bancs face \\u00e0 face sous la capote ouverte ; coffre av
 Au-delà de l\\'adhérence de la roue d\\'ama (≈ 90 N).	Beyond the grip of the ama wheel (≈ 90 N).
 Au-delà des 350 W du moteur.	Beyond the motor’s 350 W.
 Au-dessus de ta ligne de pédales, le moteur complète. En dessous, il freine et recharge la batterie. Le creux de la courbe bleue est la vitesse de recharge maxi.	Above your pedalling line, the motor makes up the difference. Below it, the motor brakes and charges the battery. The low point of the blue curve is the speed of maximum regen.
+Aviron de couple	Scull
+Avirons	Oars
+Avirons rangés	Oars stowed
+Axe de bascule	Tilting axis
 Bancs	Benches
 Bancs (JD 15/10) : on s'assied sur les bancs latéraux. Leur enveloppe va de la poutre AV à la poutre AR ; elle est symétrique de la coque par rapport au pont (au bord du pont) : une autre coque de Nacra, découpée et retournée. 	Benches (JD 15/10): we sit on the side benches. Their shell runs from the front beam to the rear beam; it mirrors the hull about the deck (at the deck edge): another Nacra hull, cut and turned upside down. 
+Barre de pieds	Foot stretcher
+Bascule du pied de mât	Mast foot tilt
 Batterie	Battery
+Berceau	Cradle
+Biseau du coffre	Chest bevel
+Boulons de cornière	Angle bolts
+Boulons de traverse	Crossbar bolts
 Bras du contrepoids	Counterweight arm
 C'est ce que règle le câble ou le servo. Positif : l'aile porte vers la droite.	This is what the cable or the servo sets. Positive: the wing pulls to the right.
+CP 12 (v20 ; CP 6 + 2 plis de verre par face en v16–v19), dessus protégé par 1 pli de verre 200 g/m² posé en place (v22, non compté), sur l’aile des cornières, ±269, x 2 252 → 3 160 ; fentes des rails ; s’arrête au puits de la barre de pieds ; flèche 7,1 sous 1 kN	12 mm ply (v20; 6 mm ply + 2 layers of glass each side in v16–v19), top protected by 1 layer of 200 g/m² glass laid in place (v22, not counted), on the flange of the angles, ±269, x 2,252 → 3,160; slots for the rails; stops at the well of the foot stretcher; deflection 7.1 under 1 kN
+CP 12 (v20 ; CP 6 + 3 plis de verre par face en v17–v19), dessus protégé par 1 pli de 200 g/m² posé en place (v22, non compté), en V, du fond au dos du longeron (pente 13° → 10°, vrillé de 3,2° : ≈ 12 N au coin ; développé à plat dans le plan de découpe) ; s’arrête sous la proue ; posé sur ses quatre bords (sans piliers depuis la v17), accroché au longeron, posé sur le tasseau de la traverse ; flèche 7,2 sous 1 kN	12 mm ply (v20; 6 mm ply + 3 layers of glass each side in v17–v19), top protected by 1 layer of 200 g/m² laid in place (v22, not counted), in a V, from the floor to the back of the side rail (slope 13° → 10°, twisted by 3.2°: ≈ 12 N at the corner; developed flat in the cutting plan); stops under the bow; resting on its four edges (no pillars since v17), hooked on the side rail, resting on the batten of the crossbar; deflection 7.2 under 1 kN
+CP 12 (v20), dessus protégé par 1 pli de 200 g/m² (v22) : deux bandes, entre le puits et les cornières, jusqu’à la traverse	12 mm ply (v20), top protected by 1 layer of 200 g/m² (v22): two strips, between the well and the angles, up to the crossbar
+CP 12 (v20), dessus protégé par 1 pli de 200 g/m² (v22), en V, sans piliers, 13° → 10°, vrille 3,2° (≈ 12 N au coin) · taquets x 3 300, 3 480 · posés sur le tasseau de la traverse	12 mm ply (v20), top protected by 1 layer of 200 g/m² (v22), in a V, no pillars, 13° → 10°, twist 3.2° (≈ 12 N at the corner) · cleats x 3,300, 3,480 · resting on the batten of the crossbar
+CP 12 (v20), dessus protégé par 1 pli de verre 200 g/m² (v22), sur les cornières, z 456 → 472, ±269 · PC jusqu’au puits (x 3 160), deux bandes PD derrière	12 mm ply (v20), top protected by 1 layer of 200 g/m² glass (v22), on the angles, z 456 → 472, ±269 · front piece up to the well (x 3,160), two rear strips behind
+CP 12 d’une pièce (v20 ; 2 × CP 6 contrecollés en v16–v19), face des pieds protégée par 1 pli de 200 g/m² (v22), une planche de 270 × 310 à 45° : arête haute au ras du dessus de la traverse (z 540,6), bas biseauté posé sur le fond du puits ; posée sur la paroi du puits et sur le bord des deux supports alu, vissée (M6) : elle s’enlève	12 mm ply in one piece (v20; 2 × 6 mm ply laminated in v16–v19), foot face protected by 1 layer of 200 g/m² (v22), a 270 × 310 board at 45°: top edge flush with the top of the crossbar (z 540.6), bevelled bottom resting on the floor of the well; resting on the wall of the well and on the edge of the two aluminium supports, screwed (M6): it comes off
+CP 12 d’une pièce (v20), vissé sur la face avant de la traverse, dessus au biais du dessous du plancher latéral (y 340 → 646) ; le plancher y est posé, pas collé	12 mm ply in one piece (v20), screwed to the front face of the crossbar, top at the angle of the underside of the side floor (y 340 → 646); the floor rests on it, not glued
+CP 6 (×2, x 2 200 et 2 390) : découpe au profil du longeron + 2, ouverte vers le bas	6 mm ply (×2, x 2,200 and 2,390): cut to the profile of the side rail + 2, open at the bottom
+CP 6 + 1 pli de verre par face : rampant au biais des bras des supports de berceau (61°), d’un coffre à l’autre (±477) ; les planchers latéraux s’arrêtent dessous ; onglet avec la lèvre	6 mm ply + 1 layer of glass each side: sloping at the angle of the arms of the cradle supports (61°), from one chest to the other (±477); the side floors stop below it; mitred to the lip
+CP 6 + 1 pli de verre par face, caisson à fond plat (v19) : fond tangent aux talons (talonnière, z 347), face avant verticale 10 sous le bord du plancher (x 3 150), paroi à 45° sous la planche, seuil sous les pieds des supports (z 460), flancs à ±157 ; point bas z 341 (116 sous le fond) ; la sellette s’y range	6 mm ply + 1 layer of glass each side, flat-bottomed box (v19): bottom tangent to the heels (heel cup, z 347), vertical front face 10 below the edge of the floor (x 3,150), 45° wall under the board, sill under the feet of the supports (z 460), sides at ±157; low point z 341 (116 below the floor); the sliding seat stows in it
+CP 6 + 1 pli de verre par face, cintré, bombé en travers (flèche 25, R 838) comme le pont des coques ; à charnière piano inox sur la face extérieure de la paroi latérale (v21) : il passe par-dessus son haut (recouvrement), larmier de 10 côté intérieur, au ras devant et derrière (hauban à 8) ; posé sur la feuillure, joint EPDM ; s’ouvre vers l’extérieur à 105° (sangle d’arrêt ; rien ne touche jusqu’à 130°, fin du contrôle) ; compté plan, posé sur ses quatre bords : taux 0,97 debout	6 mm ply + 1 layer of glass each side, curved, cambered athwartships (camber 25, R 838) like the deck of the hulls; on a stainless piano hinge on the outer face of the side wall (v21): it passes over its top (overlap), 10 mm drip edge on the inner side, flush at the front and back (shroud at 8); resting on the rebate, EPDM seal; opens outwards to 105° (check strap; nothing touches up to 130°, end of the check); counted flat, resting on its four edges: ratio 0.97 standing
+CP 6 + 1 pli de verre par face, dans le prolongement du dossier : une plaque inclinée de 12° vers l’extérieur, du pan coupé du coffre (x 1 961) à l’arrière du banc (x 3 066) ; dessus z 750, abaissé sous le couvercle le long du coffre (recouvrement, v21) ; bord arrière en diagonale du haut du dossier au bas arrière du banc ; descend à l’extérieur du nez du longeron jusqu’à 15 sous son axe ; encoche pour le hauban ; l’aviron rangé la longe à 9	6 mm ply + 1 layer of glass each side, in line with the backrest: a plate leaning outwards at 12°, from the cut-off corner of the chest (x 1,961) to the back of the bench (x 3,066); top z 750, lowered under the lid along the chest (overlap, v21); rear edge running diagonally from the top of the backrest to the bottom rear of the bench; goes down outside the nose of the side rail to 15 below its axis; notch for the shroud; the stowed oar runs along it at 9
+CP 6 + 1 pli de verre par face, dessus z 576, de la paroi arrière du coffre (encoche autour du hauban) jusqu’à 45 de l’aviron au dégagé : profondeur 493 → 528 ; contre la paroi latérale (dossier)	6 mm ply + 1 layer of glass each side, top z 576, from the rear wall of the chest (notched around the shroud) to 45 from the oar at the finish: depth 493 → 528; against the side wall (backrest)
+CP 6 + 1 pli de verre par face, plane, y 477 : couple-demi-pince du biseau à la paroi arrière, découpé au profil de la poutre + 2, ouvert vers le bas ; c’est elle qui pose le coffre sur la poutre ; devant la cloison avant, elle ferme la poche (v14 : en arc, CP 6 cintré)	6 mm ply + 1 layer of glass each side, flat, y 477: half-clamp frame from the bevel to the rear wall, cut to the profile of the beam + 2, open at the bottom; it is what sets the chest on the beam; in front of the front bulkhead, it closes the pocket (v14: curved, bent 6 mm ply)
+CP 6 + 1 pli de verre par face, vertical, posé sur la tranche du biseau, de z 710 au bord bombé : ferme l’avant de la poche ; la paroi intérieure et le pan coupé y font un angle droit (plus de pointe à 61°)	6 mm ply + 1 layer of glass each side, vertical, resting on the edge of the bevel, from z 710 to the cambered edge: closes the front of the pocket; the inner wall and the cut-off corner meet it at a right angle (no more 61° point)
+CP 6 + 1 pli de verre par face, z 603 : toit du tunnel de la poutre AV ; au-dessus de la pièce d’angle, fond de la poche	6 mm ply + 1 layer of glass each side, z 603: roof of the front beam tunnel; above the corner casting, floor of the pocket
+CP 6 + 1 pli de verre par face, à 61°, comme les bras de berceau, haut en avant : du pied de la poche à 40 sous le dessus (z 710) ; l’avant du haut déborde de 180 devant la poutre	6 mm ply + 1 layer of glass each side, at 61°, like the cradle arms, top forward: from the foot of the pocket to 40 below the top (z 710); the front of the top overhangs the beam by 180
+CP 6 + 1 pli de verre par face, à plat sur la crête des supports de berceau (+ 2, dessus z 587), d’un coffre à l’autre ; encoches autour des mâchoires	6 mm ply + 1 layer of glass each side, flat on the crest of the cradle supports (+ 2, top z 587), from one chest to the other; notched around the jaws
+CP 6 + 1 pli/face au biais des bras (61°), lèvre z 587 · d’un coffre à l’autre (±477)	6 mm ply + 1 layer each side at the angle of the arms (61°), lip z 587 · from one chest to the other (±477)
+CP 6 + 1 pli/face à 12° · dossier 174, arrière en diagonale · encoche hauban	6 mm ply + 1 layer each side at 12° · backrest 174, rear edge diagonal · notch for the shroud
+CP 6 + 1 pli/face, z 576 · du coffre à l’aviron · prof. 493 → 528	6 mm ply + 1 layer each side, z 576 · from the chest to the oar · depth 493 → 528
+CP 6 plan, vertical, à 45° en plan, du fond haut au bord bombé, du bandeau à la paroi latérale (x 1 998) ; remplace l’arrondi cintré des v12–v14	flat 6 mm ply, vertical, at 45° in plan, from the upper floor to the cambered edge, from the band to the side wall (x 1,998); replaces the curved round corner of v12–v14
+CP 6 sous le bord extérieur, contre le flanc intérieur du longeron (x 3 300 et 3 480), 25 sous son axe	6 mm ply under the outer edge, against the inner side of the side rail (x 3,300 and 3,480), 25 below its axis
+CP 6 à x 1 998, devant le nez de la poutre AV, jusqu’au couvercle : paroi avant du tunnel (la poutre traverse le coffre, tunnel ouvert vers le bas) et paroi arrière de la poche	6 mm ply at x 1,998, in front of the nose of the front beam, up to the lid: front wall of the tunnel (the beam goes through the chest, tunnel open at the bottom) and rear wall of the pocket
+CP 6, au-dessus du longeron, porté par les accroches	6 mm ply, above the side rail, carried by the hangers
+CP 6, découpée au profil du longeron + 2 ; bute contre la paroi latérale	6 mm ply, cut to the profile of the side rail + 2; butts against the side wall
+CP 6, entre le pied du biseau et la cloison avant, incliné comme la martingale	6 mm ply, between the foot of the bevel and the front bulkhead, sloping like the dolphin striker
+CP 6, incliné comme la martingale : z 460 à la paroi intérieure → 511 au longeron	6 mm ply, sloping like the dolphin striker: z 460 at the inner wall → 511 at the side rail
+CP 6, verticale, 10 devant le hauban (en plan) ; le banc vient contre elle ; pleine (v21 : l’accès des v13–v20 est refermé, le couvercle s’ouvre)	6 mm ply, vertical, 10 in front of the shroud (in plan); the bench comes against it; solid (v21: the access of v13–v20 is closed again, the lid opens)
+CP 6, y 622 → 628 : ferme le bas de la poche sous le fond haut, au bord de la pièce d’angle (le couple-demi-pince du bord est supprimé)	6 mm ply, y 622 → 628: closes the bottom of the pocket under the upper floor, at the edge of the corner casting (the half-clamp frame at the edge is removed)
+CP : couples, accroches	Ply: frames, hangers
 CV des deux voiles	CE of both sails
 Cadènes des haubans	Shroud chainplates
 Calculateur vélo à mât-aile	Wing-mast bike calculator
@@ -185,24 +259,43 @@ Centre vélique	Centre of effort
 Centres véliques	Centres of effort
 Chaque ligne est calculée pour le vent et les pédales ci-dessus. Clique une ligne pour l'afficher. Le moteur change ta vitesse, donc le vent apparent, donc la poussée.	Each row is computed for the wind and the pedalling above. Click a row to show it. The motor changes your speed, so the apparent wind, so the thrust.
 Charge sur la queue	Load on the tail
+Chargement de la maquette (4,7 Mo)…	Loading the model (4.7 MB)…
+Charnière du couvercle	Lid hinge
+Charnière du couvercle (aile)	Lid hinge (leaf)
+Coffre	Chest
 Coffre (JD 15/10) : dessus au niveau du haut de la poutre AV, fond en V le long de la martingale, relevé à ${CF.av}° vers l'avant ; dedans, dans l'axe (solution B) : la batterie 24 V 100 Ah dans son bac, en travers contre C4, et le puits du moteur devant elle. 	Locker (JD 15/10): top level with the top of the front beam, V bottom along the dolphin striker, raised at ${CF.av}° towards the bow; inside, on the centreline (solution B): the 24 V 100 Ah battery in its tray, athwartships against C4, and the motor well in front of it. 
 Coffre avant	Front locker
 Coffre avant en coupe dans l'axe : A, puits du moteur contre C4 et batterie 100 Ah devant, moteur à relevage vertical ; B, puits devant la batterie, batterie contre C4 ; C, moteur basculant vers l'avant couché dans un museau qui prolonge le coffre de 0,8 m ; et vue de dessus du museau en demi-ellipse entre les mâts	Front locker in section on the centreline: A, motor well against C4 and 100 Ah battery in front, motor tilting up vertically; B, well in front of the battery, battery against C4; C, motor tilting forward, lying in a nose that extends the locker by 0.8 m; and top view of the half-ellipse nose between the masts
 Coffre, moteur, batterie	Locker, motor, battery
+Coffres	Chests
+Collier de l’aviron rangé	Clamp for the stowed oar
+Colliers de la livarde	Sprit clamps
 Commande	Control
 Commandes de la maquette	Model controls
 Comment lire	How to read it
+Contreplaqué okoumé	Okoume plywood
 Contrepoids à prévoir	Counterweight needed
 Contrôle sur ton plan	Check against your drawing
+Coques (pour situer)	Hulls (for reference)
 Coques transparentes	See-through hulls
+Cornière du berceau	Cradle angle
+Cornières	Angles
+Cotes (mm)	Dimensions (mm)
 Cotes et sources	Dimensions and sources
+Coucher le mât	Lower the mast
+Coup d'aviron	Rowing stroke
 Coupe d'un mât dans son tube PVC prolongé de 0,35 m au-dessus du pont, avec la cale de pied, les paliers et le manchon stratifié ; à droite, la bordure passe au-dessus de la tête d'un équipier de 1,80 m assis sur la coque, alors qu'avec les mâts du plan elle passe 0,27 m plus bas que le sommet de sa tête	Section of a mast in its PVC tube extended 0.35 m above the deck, with the foot chock, the bearings and the laminated sleeve; on the right, the foot of the sail passes above the head of a 1.80 m crew member seated on the hull, whereas with the masts of the drawing it passes 0.27 m below the top of his head
 Couple de chavirage	Heeling moment
 Courbes	Charts
 Courbes selon la vitesse du vélo	Charts against bike speed
+Couvercle du coffre	Chest lid
+Côté	Side
 D'origine	Original
+Dames de nage	Rowlocks
 De droite<1>module au vent</1>	From the right<1>module to windward</1>
 De gauche<1>module sous le vent</1>	From the left<1>module to leeward</1>
+Dessous	Underside
+Dessus	Top
 Deux équipiers sur les bancs	Two crew on the benches
 Devant le mât. Tube de queue compté à 0,25 kg/m.	Ahead of the mast. Tail boom counted at 0.25 kg/m.
 Direction choisie	Chosen direction
@@ -210,18 +303,36 @@ Direction du vent apparent (vue de dessus)	Apparent wind direction (top view)
 Direction du vent par rapport à la route	Wind direction relative to the road
 Direction étudiée	Direction studied
 Du mât au centre de poussée de la queue.	From the mast to the tail’s centre of pressure.
+Dégagé	Finish
 Dépôt cao_nacra580 : nacra58.yaml et greement.yaml (cotes), nacra58.py (maquette CadQuery), page/rig.py (données des gréements), etudes/cv_nacra.py (centres véliques et centre de dérive).	Repository cao_nacra580: nacra58.yaml and greement.yaml (dimensions), nacra58.py (CadQuery model), page/rig.py (rig data), etudes/cv_nacra.py (centres of effort and centre of lateral resistance).
 Dérives, safrans	Daggerboards, rudders
 Déviation de l'air par l'aile, à la queue	Downwash from the wing at the tail
+Eau	Water
 Effort latéral limité à 156 N module sous le vent, 84 N au vent (sans lest).	Side force limited to 156 N with the module to leeward, 84 N to windward (no ballast).
 En pourcentage de la corde (0,55 m) depuis le bord d'attaque.	As a percentage of the chord (0.55 m) from the leading edge.
+Ensemble	Whole
 Entraxe des coques	Hull spacing
+Ertalite, Ø56, collerette Ø60, alésage Ø21	Ertalite, Ø56, Ø60 collar, Ø21 bore
+Ertalite, Ø67 / 76, collerette Ø80	Ertalite, Ø67 / 76, Ø80 collar
+Face	Front
+Feuillure du couvercle	Lid rebate
+Fond	Floor
+Fond (plancher central), arrière	Floor (centre floor), rear
+Fond (plancher central), avant	Floor (centre floor), front
+Fond de la caisse basse	Floor of the lower box
+Fond de la poche	Floor of the pocket
+Fond haut du coffre	Upper floor of the chest
+Fourche de la dame de nage	Rowlock fork
 Garde à la toile	Clearance to the sails
 Glisser pour tourner · molette ou pincer pour zoomer · clic droit ou deux doigts pour déplacer	Drag to turn · scroll or pinch to zoom · right click or two fingers to move
 Gréement	Rig
 Gréement d'origine, approché : mât de 9 156 au milieu de la poutre AV (quête 5° estimée), grand-voile à lattes pleines autour du mât, foc sur l'étai, un peu plus bordé. Le point de tire du foc est sur la tire idéale, au niveau du trampoline.	Original rig, approximated: 9,156 mast in the middle of the front beam (rake 5°, estimated), fully battened mainsail around the mast, jib on the forestay, sheeted a little harder. The jib sheeting point is on the ideal sheeting line, at trampoline level.
 Gréement d’origine	Original rig
 Géométrie	Geometry
+HC16 recoupée à 1 494	HC16, cut down to 1,494
+HC16 recoupée à 1 494, cintrée (flèche 46,7)	HC16, cut down to 1,494, bent (camber 46.7)
+Hanche	Hip
+Haubans	Shrouds
 Hauteur de la queue	Tail height
 Hors de portée du moteur.	Out of the motor’s reach.
 Hypothèses	Assumptions
@@ -232,8 +343,11 @@ Incidence de l'aile	Wing angle of attack
 Incidence obtenue selon l'angle de la queue<1>L'équilibre ne dépend pas de la force du vent. Zone rouge : l'aile décroche.</1>	Angle of attack obtained against tail angle<1>The equilibrium does not depend on the strength of the wind. Red zone: the wing stalls.</1>
 Incidence selon l\\'angle de la queue	Angle of attack against tail angle
 Inclinaison du vélo	Bike lean
+Jeux mini	Minimum clearances
+Joue de la poche	Pocket cheek
 L'incidence est fixée par l'angle de la queue, quelle que soit la force du vent : c'est tout l'intérêt. Pour réduire l'effort latéral à grande vitesse, il suffit de réduire l'angle de la queue.	The angle of attack is set by the tail angle, whatever the strength of the wind: that is the whole point. To reduce the side force at high speed, reduce the tail angle.
 L\\'aile ne pousse pas à ces vitesses.	The wing gives no thrust at these speeds.
+La maquette n'a pas pu être chargée (	The model could not be loaded (
 La poussée maxi n'est pas le meilleur réglage : ce qui compte, c'est la puissance que tu dois fournir à la vitesse que tu veux.	Maximum thrust is not the best setting: what counts is the power you must put in at the speed you want.
 La queue balaie un grand cercle. Quand le vent vient de droite, elle passe au-dessus du vélo : monte-la au-dessus de la tête.	The tail sweeps a large circle. When the wind comes from the right it passes over the bike: raise it above head height.
 La vue 3D demande WebGL, indisponible dans ce navigateur.	The 3D view needs WebGL, which this browser does not offer.
@@ -248,15 +362,23 @@ Le pivot en avant du centre de poussée et la queue rendent l'aile stable comme 
 Le vent ne laisse aucun surplus : rien à recharger.	The wind leaves no surplus: nothing to recover.
 Le vélo est au centre, vers le haut. Un point indique la vitesse du vélo quand le vent vient de cette direction.	The bike is at the centre, pointing up. A point shows the speed of the bike when the wind comes from that direction.
 Lecture et hypothèses	Reading and assumptions
+Livarde	Sprit
 Longueur du tube de queue	Tail boom length
 Longueur hors-tout	Length overall
+Lèvre de la proue	Lip of the bow
+M8 : deux au travers du pied du support, un vertical au travers de la traverse	M8: two through the foot of the support, one vertical through the crossbar
+M8, deux par bout, au travers du tube et du tenon	M8, two at each end, through the tube and the tenon
 Maquette (mm)	Model (mm)
 Maquette 3D	3D model
+Maquette 3D de la plateforme, des structures et de la nacelle	3D model of the platform, the structures and the nacelle
 Maquette 3D du vélo et de son module latéral : le vélo penche, le module, le coffre et le mât-aile avec son balancier restent verticaux	3D model of the bike and its side module: the bike leans, while the module, the box and the wing mast with its balance beam stay upright
+Maquette Plateforme 160	Platform 160 model
 Maquette de principe, d'après le <1>dossier du kit</1> : la forme du coffre et la place de la batterie y sont indicatives.	Model of the principle, after the <1>kit dossier</1> (in French): the shape of the box and the place of the battery are indicative.
+Masse	Mass
 Masse de l'aile	Wing mass
 Masse de l'aile et des pièces à ajuster après pesée. C'est un premier dimensionnement, pas un plan.	Masses of the wing and parts to be adjusted after weighing. This is a first sizing, not a plan.
 Masses	Masses
+Matières	Materials
 Meilleur rendement atteignable	Best reachable efficiency
 Meilleur rendement de l'aile	Best wing efficiency
 Meilleur rendement à	Best efficiency at
@@ -269,16 +391,35 @@ Moteur réversible dans la roue d'ama : 350 W, adhérence ≈ 90 N, rendement 80
 Moteur réversible dans la roue d'ama : 350 W, adhérence ≈ 90 N.	Reversible motor in the ama wheel: 350 W, grip ≈ 90 N.
 Moteur, batterie	Motor, battery
 Mouvement de lacet seul, mât vertical. Amortissement dû à la queue seulement, ce qui le sous-estime un peu.	Yaw motion only, mast vertical. Damping from the tail only, which underestimates it a little.
+Mâchoire de la pince de dame de nage	Jaw of the rowlock clamp
+Mâchoire de la pince de traverse	Jaw of the crossbar clamp
 Mât-aile 0,55 × 2,6 m (1,43 m², allongement 4,7), CL maxi 1,1, CD ≈ 1,2 en travers, incidence optimale à chaque vitesse.	Wing mast 0.55 × 2.6 m (1.43 m², aspect ratio 4.7), maximum CL 1.1, CD ≈ 1.2 across the wind, best angle of attack at each speed.
 Mât-aile 0,55 × 2,6 m (allongement 4,7), profil symétrique, centre de poussée au quart avant de la corde, CL maxi 1,1. Centre de gravité de l'aile à 42 % de la corde.	Wing mast 0.55 × 2.6 m (aspect ratio 4.7), symmetrical section, centre of pressure at the forward quarter of the chord, maximum CL 1.1. Centre of gravity of the wing at 42% of the chord.
 Mâts : pied à z ${fmt(zPied(st.pied))} (${st.rehausse ? 'remonté de ' + fmt(st.rehausse) + ' dans son tube, sur une cale' : 'au fond des coques'}), tube Ø 80 du fond de la coque jusqu'à z ${fmt(zPont(st.pied) + st.rehausse)} (${st.rehausse ? fmt(st.rehausse) + ' au-dessus du pont, avec un manchon stratifié' : 'au ras du pont'}), ${fmt(baseP)} entre les paliers ; axe à x ${fmt(xPont)} au pont, ${fmt(xAv - xPont - r_m)} devant la poutre AV ; quête ${dec(st.quete)}°. 	Masts: foot at z ${fmt(zPied(st.pied))} (${st.rehausse ? 'raised by ' + fmt(st.rehausse) + ' in its tube, on a chock' : 'at the bottom of the hulls'}), Ø 80 tube from the bottom of the hull up to z ${fmt(zPont(st.pied) + st.rehausse)} (${st.rehausse ? fmt(st.rehausse) + ' above the deck, with a laminated sleeve' : 'flush with the deck'}), ${fmt(baseP)} between the bearings; axis at x ${fmt(xPont)} at deck level, ${fmt(xAv - xPont - r_m)} ahead of the front beam; rake ${dec(st.quete)}°. 
 Mâts, dérives, poutres	Masts, daggerboards, beams
 Même principe que les drones à voile Saildrone et le char à voile Greenbird avant eux : l'aile tourne librement sur le mât, et une petite queue portée par un tube règle son incidence. L'équilibre ne dépend pas de la force du vent : l'aile suit seule le vent apparent quand tu accélères ou qu'une rafale tourne. Ce modèle calcule l'incidence obtenue, la stabilité, le contrepoids, la réponse à une rafale et le passage de la queue autour de toi.	The same principle as the Saildrone sailing drones and the Greenbird land yacht before them: the wing turns freely on the mast, and a small tail carried on a boom sets its angle of attack. The equilibrium does not depend on the strength of the wind: the wing follows the apparent wind by itself when you speed up or a gust veers. This model computes the angle of attack obtained, the stability, the counterweight, the response to a gust and the sweep of the tail around you.
+Nacelle	Nacelle
+Nacelle en contreplaqué et poste de nage, sur les structures EVAA (pied de mât basculant, berceau, dames de nage concept 2) · variante p160 · 27/10/2026, v22 le 20/11 (dessus des planchers protégé par un pli de verre léger ; v21 : couvercle des coffres à charnière extérieure, recouvrement et joint ; v20 : planchers en CP 12 nu ; v19 : puits en caisson à fond plat, talonnière, sellette rangée dedans ; v18 : puits caréné ; v17 : sans piliers carbone) · coques aux couples Chevalier, flanc droit à l'extérieur	Plywood nacelle and rowing station, on the EVAA structures (tilting mast foot, cradle, concept 2 rowlocks) · p160 variant · 27/10/2026, v22 on 20/11 (top of the floors protected by a light layer of glass; v21: chest lids hinged on the outside, with overlap and seal; v20: floors in bare 12 mm ply; v19: well as a flat-bottomed box, heel cup, sliding seat stowed inside; v18: faired well; v17: no carbon pillars) · hulls with the Chevalier frames, straight side outboard
 Nacra 5.80 Rando	Nacra 5.80 Rando
 Nacra 5.80 Rando · gréements	Nacra 5.80 Rando · rigs
+Nager	Row
 Orientation de l'aile	Wing orientation
+Pan coupé du coin avant	Cut-off front corner
+Paroi arrière du coffre	Rear wall of the chest
+Paroi intérieure du coffre	Inner wall of the chest
+Paroi latérale	Side wall
 Pas de surplus de vent dans ces conditions.	No wind surplus in these conditions.
 Passage de la queue	Tail sweep
+Pied de mât	Mast foot
+Piliers	Pillars
+Pince de dame de nage (concept 2)	Rowlock clamp (concept 2)
+Pince support de poutre transversale	Cross-beam support clamp
+Pièce	Part
+Plancher latéral	Side floor
+Planchers latéraux	Side floors
+Plateforme 160	Platform 160
+Poche	Pocket
+Poignées	Handles
 Point d'écoute optimal	Best sheeting point
 Point sur la poutre AR, depuis l'axe du bateau	Point on the rear beam, from the boat’s centreline
 Point sur le rail de coque, x depuis l'étrave	Point on the hull track, x from the bow
@@ -286,7 +427,9 @@ Points d'écoute optimaux selon l'enroulement	Best sheeting points by furling
 Polaire : vitesse du vélo selon la direction du vent, à gauche vent venant de gauche, à droite vent venant de droite	Polar: bike speed by wind direction, wind from the left on the left side, wind from the right on the right side
 Polaire des vitesses	Speed polar
 Positif : le vent vient de gauche. Négatif : de droite, côté module.	Positive: the wind comes from the left. Negative: from the right, the module side.
+Position dans le coup, de l'attaque au dégagé	Position in the stroke, from catch to finish
 Position du pivot	Pivot position
+Poste de nage	Rowing station
 Pour chaque direction du vent par rapport à la route, la page cherche la vitesse du vélo à laquelle l'aile rend le mieux, et la compare à la vitesse que tu tiens avec tes seules pédales. Clique la polaire ou une ligne du tableau pour voir le détail.	For each wind direction relative to the road, the page looks for the bike speed at which the wing does best, and compares it with the speed you hold on your pedals alone. Click the polar or a row of the table to see the details.
 Pour le côté choisi, direction par direction. Clique une ligne pour la voir sur la polaire.	For the chosen side, direction by direction. Click a row to see it on the polar.
 Pour rouler à cette vitesse	To ride at this speed
@@ -299,15 +442,22 @@ Profil de la maquette sur ton plan redressé : coque en rouge, poutres en vert, 
 Profil de la maquette tracé en couleur sur le plan redressé de JD : la coque, les poutres, la dérive et le safran tombent sur les traits du plan	Profile of the model drawn in colour over JD’s straightened drawing: the hull, the beams, the daggerboard and the rudder fall on the lines of the drawing
 Profil des coques	Hull profile
 Protruar 2.0 24 V, ${MOT.releve ? 'relevé' : 'en marche'}<small>arbre dans l'axe à x ${fmt(xs)}, ${fmt(x1 - xs)} devant C4, devant la batterie (solution B) ; 	Protruar 2.0 24 V, ${MOT.releve ? 'tilted up' : 'down'}<small>shaft on the centreline at x ${fmt(xs)}, ${fmt(x1 - xs)} ahead of C4, in front of the battery (solution B); 
+Proue	Bow
 Puissance aux pédales	Power at the pedals
 Puissance à fournir pour y rouler	Power needed to ride there
 Puissance à fournir selon la vitesse	Power needed against speed
 Puissance à fournir selon la vitesse du vélo<1>Pédales plus moteur, aile réglée au mieux. Ce que coûte la vitesse de meilleur rendement.</1>	Power needed against bike speed<1>Pedals plus motor, wing at its best setting. What the speed of best efficiency costs.</1>
 Puissance à fournir selon la vitesse<1>Avec l'aile réglée au mieux à chaque vitesse. Là où la courbe croise ta ligne de pédales, c'est ta vitesse moteur coupé.</1>	Power needed against speed<1>With the wing at its best setting at each speed. Where the curve crosses your pedalling line is your speed with the motor off.</1>
+Puits	Well
+Puits de la barre de pieds	Foot stretcher well
 Queue d'allongement 3, CL maxi 1,0, réglée d'un bloc par rapport à l'aile. Déviation du sillage prise comme une fraction fixe de l'incidence.	Tail of aspect ratio 3, maximum CL 1.0, set as one piece relative to the wing. Downwash taken as a fixed fraction of the angle of attack.
 Queue et servo	Tail and servo
 Rafale	Gust
+Rails de la sellette	Sliding seat rails
+Rameur (pour situer)	Rower (for reference)
+Rameur de 1,85 m sur une sellette de 5 cm, rails au ras du plancher, talons posés sur le fond du puits de la barre de pieds (talonnière), genoux à 150° au dégagé ; avirons de couple de 2,90 m (levier 880), dames de nage excentrées de 30 : l'aviron passe derrière le tolet. Propulsion : jambes, buste, bras ; retour dans l'ordre inverse, pelles sorties et à plat. « Ranger » : poignées vers l'arrière, avirons à l'horizontale le long des parois latérales, tenus par un collier à l'avant du coffre ; la sellette va dans le puits (v19). La barre de pieds est une seule planche, posée sur deux supports alu (EVAA 2020) à cheval sur la traverse ; son bas descend dans un puits fixe à fond plat, où posent les talons (v19). La livarde se range à l'horizontale le long de la paroi latérale bâbord, au-dessus de l'aviron rangé, loin de la voile. Planchers en CP 12 nu (v20 : plus de verre sur les plus grandes pièces) ; le reste en CP 6, stratifié verre-époxy là où l'on marche ou s'assoit ; plus de piliers sous la nacelle (v17). Les coffres ont un couvercle bombé, sans barrots, à charnière piano sur la face extérieure de la paroi latérale : il passe par-dessus son haut (recouvrement), pose sur une feuillure avec un joint et s'ouvre vers l'extérieur (v21, case « Couvercles ouverts » ou vue « Coffre ») ; le reste en panneaux plans (pan coupé au coin avant, bandeau vertical en haut de l'avant : pas d'angle aigu).	A 1.85 m rower on a 5 cm sliding seat, rails flush with the floor, heels resting on the floor of the foot stretcher well (heel cup), knees at 150° at the finish; 2.90 m sculls (inboard 880), rowlocks offset by 30: the oar passes behind the pin. Drive: legs, back, arms; recovery in the reverse order, blades out and flat. “Stow”: handles aft, oars horizontal along the side walls, held by a clamp at the front of the chest; the sliding seat goes into the well (v19). The foot stretcher is a single board, resting on two aluminium supports (EVAA 2020) straddling the crossbar; its bottom goes down into a fixed flat-bottomed well, where the heels rest (v19). The sprit stows horizontally along the port side wall, above the stowed oar, away from the sail. Floors in bare 12 mm ply (v20: no more glass on the largest parts); the rest in 6 mm ply, glass-epoxy laminated where one walks or sits; no more pillars under the nacelle (v17). The chests have a cambered lid, without beams, on a piano hinge on the outer face of the side wall: it passes over its top (overlap), rests on a rebate with a seal and opens outwards (v21, “Lids open” box or “Chest” view); the rest in flat panels (cut-off front corner, vertical band at the top of the front: no sharp angle).
 Rando	Rando
+Ranger	Stow
 Rendement de l'aile selon la vitesse du vélo<1>La bande bleutée couvre les vitesses que tu peux tenir avec tes pédales et le moteur (350 W, adhérence de l'ama ≈ 90 N).</1>	Wing efficiency against bike speed<1>The blue band covers the speeds you can hold with your pedals and the motor (350 W, grip of the ama ≈ 90 N).</1>
 Rendement de l'aile selon le vent	Wing efficiency by wind direction
 Rendement de l\\'aile selon la vitesse	Wing efficiency against speed
@@ -329,14 +479,31 @@ Sans capote : un sur chaque coque, 20 kg d'affaires \\u00e0 3,5 m	No canopy: one
 Sans contrepoids, en virage	Without counterweight, in a turn
 Sans module, mêmes pédales	Without module, same pedalling
 Saut de direction de la rafale	Wind shift in the gust
+Sellette	Sliding seat
+Sellette rangée	Seat stowed
+Siège	Seat
 Source	Source
+Sous le plancher	Under the floor
 Stabilité en girouette	Weathervane stability
+Structures	Structures
+Support de berceau	Cradle support
 Support du point d'écoute	Clew support
+Supports de barre de pieds	Foot stretcher supports
 Sur la tire	On the sheeting line
 Surface de la queue	Tail area
 Surplus du vent : 	Wind surplus: 
 Tableau de préparation	Planning table
+Taquet du plancher latéral	Side floor cleat
+Tige de martingale	Dolphin striker rod
+Tolets	Rowlock pins
+Traverse	Crossbar
+Traverse AR	Rear crossbar
+Traverse arrière du berceau	Rear crossbar of the cradle
+Tube de pied de mât	Mast foot tube
+Tube Ø90 × 7	Tube Ø90 × 7
 Tubes rehaussés de 0,35 m (bouton « Tubes rehaussés, assis sur les coques ») : le mât monte de 0,35 m dans son tube, sur une cale ; la base entre les paliers reste ≈ 0,65 m.	Tubes raised by 0.35 m (button “Raised tubes, seated on the hulls”): the mast rises 0.35 m in its tube, on a chock; the base between the bearings stays ≈ 0.65 m.
+Tête du pied de mât	Mast foot head
+Tête vers l'arrière seulement. Couché, le tube passe à 10,2 au-dessus de la poutre ; haubans décrochés, pas de rameur.	Head aft only. Lowered, the tube passes 10.2 above the beam; shrouds unhooked, no rower.
 Vent	Wind
 Vent apparent	Apparent wind
 Vent arrière : l'aile en travers travaille en traînée, comme un moulin à coupelles. Son meilleur rendement est à un tiers de la vitesse du vent, et vaut 4/27 de son CD, environ 0,18.	Tailwind: the wing, across the wind, works by drag, like a cup anemometer. Its best efficiency comes at a third of the wind speed, and is 4/27 of its CD, about 0.18.
@@ -354,6 +521,7 @@ Voile pleine : point d'écoute à x ${fmt(plein.clew[0])}, poutre AR à x ${fmt(
 Voiles	Sails
 Voiles, centres véliques et écoutes	Sails, centres of effort and sheets
 Voilure	Sail area
+Vue	View
 Vue de dessus au réglage choisi, vélo vers le haut, aile tournée comme elle le serait vraiment. Triangle : vent réel (gris) + vent dû à ta vitesse (tirets) = vent apparent (bleu).	Top view at the chosen setting, bike pointing up, wing turned as it really would be. Triangle: true wind (grey) + wind from your speed (dashed) = apparent wind (blue).
 Vue de dessus du vélo, du module et de l'aile au réglage choisi	Top view of the bike, the module and the wing at the chosen setting
 Vue de dessus du vélo, du module, de l'aile, du tube de queue et du contrepoids	Top view of the bike, the module, the wing, the tail boom and the counterweight
@@ -366,6 +534,20 @@ Vélo, cycliste et module : 109,5 kg, Crr 0,0055, SCx 0,545 m². Vélo seul : 93
 aile décrochée : réduis l\\'angle de queue	wing stalled: reduce the tail angle
 aile en travers, effet parachute	wing across the wind, parachute effect
 air calme : l\\'aile ne peut que freiner	calm air: the wing can only brake
+alu 20 mm, 2 de jeu entre mâchoires serrées	20 mm aluminium, 2 of play between the clamped jaws
+alu 20 mm, oreilles Ø5 pour les haubans	20 mm aluminium, Ø5 lugs for the shrouds
+alu 20 mm, à ±245 (EVAA), bras en bas vers l'arrière	20 mm aluminium, at ±245 (EVAA), arms at the bottom pointing aft
+alu 20 mm, à ±84,9, bras vers l'avant, fente de 13	20 mm aluminium, at ±84.9, arms pointing forward, 13 slot
+alu 20, pièces EVAA 2020 (layout 20 mm) : fente 80 × 40 à cheval sur la traverse, bord à 45° où pose la planche ; y ±110, juste derrière les pieds	20 mm aluminium, EVAA 2020 parts (20 mm layout): 80 × 40 slot straddling the crossbar, 45° edge where the board rests; y ±110, just behind the feet
+alu 30 mm (dessin JD 2017), tenon 30 × 36 vers l’intérieur	30 mm aluminium (JD drawing 2017), 30 × 36 tenon pointing inwards
+alu 30 mm (dessin JD 2017), à x 3 102 (503 devant la traverse), bloc extérieur percé Ø13 pour le tolet	30 mm aluminium (JD drawing 2017), at x 3,102 (503 in front of the crossbar), outer block drilled Ø13 for the pin
+alu 30 mm, alésage Ø90, tenons percés	30 mm aluminium, Ø90 bore, drilled tenons
+alu 30 mm, encoche R45 ouverte vers l'avant, tiges sur les flancs	30 mm aluminium, R45 notch open forward, rods on the sides
+alu 30 mm, sur le longeron, bras vers le haut	30 mm aluminium, on the side rail, arms pointing up
+alu 30 mm, tenon 30 × 73 vers l’intérieur : le tube de la traverse le coiffe (41 d’emboîtement)	30 mm aluminium, 30 × 73 tenon pointing inwards: the crossbar tube caps it (41 of engagement)
+alu 50 × 50 × 5, 1 362, posée sur le pied du support AV et boulonnée, sous la traverse à l’arrière ; porte le fond	aluminium 50 × 50 × 5, 1,362, resting on the foot of the front support and bolted, under the crossbar at the back; carries the floor
+alu 5083, Ø76 × 20 et axe Ø20 × 50	5083 aluminium, Ø76 × 20 and Ø20 × 50 pin
+alu Ø90 × 7, longueur 630	aluminium Ø90 × 7, length 630
 angle de la queue (°)	tail angle (°)
 arceaux AV et AR couchés à z ${fmt(AB.zp)} : ${fmt(AB.zp - ZT)} au-dessus du trampoline, ${fmt(AB.zp - AB.rA - PAV_Z[1])} au-dessus de la poutre AV ${AB.zp - ZT < 250 ? '(posés dessus) : petite jupe le long du trampoline' : ': jupe à prévoir'}</small>	front and rear hoops lying at z ${fmt(AB.zp)}: ${fmt(AB.zp - ZT)} above the trampoline, ${fmt(AB.zp - AB.rA - PAV_Z[1])} above the front beam ${AB.zp - ZT < 250 ? '(resting on it): a small skirt along the trampoline' : ': a skirt is needed'}</small>
 arceaux de la capote ${dArc < 0 ? 'dans les bancs (x ' + fmt(xArc) + ')' : 'à ' + fmt(dArc) + ' mm des bancs'}</small>	canopy hoops ${dArc < 0 ? 'inside the benches (x ' + fmt(xArc) + ')' : 'at ' + fmt(dArc) + ' mm from the benches'}</small>
@@ -375,6 +557,7 @@ au bord du décrochage	on the edge of stall
 aucun vent ressenti	no wind felt
 aucune vitesse atteignable ne fait pousser l\\'aile	no reachable speed makes the wing push
 auto : au plus près de la tire idéale	auto: as close as possible to the ideal sheeting line
+avirons rangés · poignée vers l’arrière · collier à l’avant du coffre	oars stowed · handle aft · clamp at the front of the chest
 axe ${fmt(I.safran_axe)}, bas à −620	axis ${fmt(I.safran_axe)}, bottom at −620
 axe d'hélice à ${fmt(za)}, bas de pale ${fmt(zHel[0])} ; tête z ${fmt(zt0)} → ${fmt(zt0 + MOT.h)}, ${fmt(zt0 - zt)} au-dessus du couvercle	propeller axis at ${fmt(za)}, blade tip ${fmt(zHel[0])}; head z ${fmt(zt0)} → ${fmt(zt0 + MOT.h)}, ${fmt(zt0 - zt)} above the lid
 axes, depuis l'étrave	axes, from the bow
@@ -465,17 +648,21 @@ bike/velo-prao-3d.html::mât-aile	wing mast
 bike/velo-prao-3d.html::poussée	thrust
 bike/velo-prao-3d.html::queue	tail
 c\\'est le meilleur rendement lui-même	this is the best efficiency itself
+caisson à fond plat (v19) : fond z 347 tangent aux talons (talonnière), face avant x 3 150 (10 sous le bord du plancher), paroi à 45° sous la planche · point bas z 341, 116 sous le fond, garde à l’eau 211 · ouverture x 3 160 → 3 585 · ±163 · seuil z 460 · fardage 380 cm² de face (v19 : 380), 334 de côté (342)	flat-bottomed box (v19): floor z 347 tangent to the heels (heel cup), front face x 3,150 (10 below the edge of the floor), 45° wall under the board · low point z 341, 116 below the floor, clearance above the water 211 · opening x 3,160 → 3,585 · ±163 · sill z 460 · windage 380 cm² from the front (v19: 380), 334 from the side (342)
 carbone Ø 32 × 3 200 ; contre le mât à 2 060 du pied, le dépasse de ≈ 325 vers l’avant	carbon Ø 32 × 3,200; against the mast at 2,060 from the foot, sticking out ≈ 325 forward
 charnière : roulis libre	hinge: free in roll
 coffre avant (≈ ${fmt(CAPJ.coffre.masse_kg)} kg) avec le moteur (${dec(CAPJ.moteur.masse_kg, 1)} kg), la batterie dans son bac et sa caisse (${dec(CAPJ.batterie.masse_kg, 1)} kg) et 20 kg d'affaires, bancs (≈ ${fmt(CAPJ.bancs.masse_kg)} kg), capote (8 kg) ${ouvC ? 'ouverte' : 'repliée'} ; positive : l'arrière s'enfonce</small>	front locker (≈ ${fmt(CAPJ.coffre.masse_kg)} kg) with the motor (${dec(CAPJ.moteur.masse_kg, 1)} kg), the battery in its tray and its case (${dec(CAPJ.batterie.masse_kg, 1)} kg) and 20 kg of gear, benches (≈ ${fmt(CAPJ.bancs.masse_kg)} kg), canopy (8 kg) ${ouvC ? 'open' : 'folded'}; positive: the stern sinks</small>
 coffre de ${dec((x1 - CF.x0) / 1000, 2)} × ${dec(2 * CF.ym / 1000, 2)} m, ≈ ${fmt(V / 1e6)} l<small>de x ${fmt(CF.x0)} à la poutre AV (C4 à x ${fmt(x1)}), entre les coques (±${fmt(CF.ym)}) ; dessus au niveau du haut de la poutre AV (z ${fmt(zt)}) ; 	locker of ${dec((x1 - CF.x0) / 1000, 2)} × ${dec(2 * CF.ym / 1000, 2)} m, ≈ ${fmt(V / 1e6)} l<small>from x ${fmt(CF.x0)} to the front beam (C4 at x ${fmt(x1)}), between the hulls (±${fmt(CF.ym)}); top level with the top of the front beam (z ${fmt(zt)}); 
 coque (rail sur l'axe)	hull (track on the axis)
 d\\'écart d\\'incidence dans un virage à 3 m/s², à 	change in angle of attack in a 3 m/s² turn, at 
+dans le puits (v19), en travers, à 15° : avant sur le fond contre la face avant, arrière sur la planche · dessus 5 sous le plancher, 7 des flancs · bouton « Ranger »	in the well (v19), athwartships, at 15°: front on the floor against the front face, back on the board · top 5 below the floor, 7 from the sides · “Stow” button
 dans une caisse CP 6 dont le dessus (couvercle CP 9) est ${cB.z1 > zt ? 'à z ' + fmt(cB.z1) + ', ' + fmt(cB.z1 - zt) + ' au-dessus du couvercle du coffre' : 'sous le couvercle du coffre'} ; reste ≈ ${fmt(Vlibre / 1e6)} l de rangement de chaque côté et devant ; ≈ ${fmt(mC)} kg (bordé CP 4 + verre, C4 en CP 6).</small>	in a 6 mm ply case whose top (9 mm ply lid) is ${cB.z1 > zt ? 'at z ' + fmt(cB.z1) + ', ' + fmt(cB.z1 - zt) + ' above the locker lid' : 'below the locker lid'}; ≈ ${fmt(Vlibre / 1e6)} l of storage left on each side and in front; ≈ ${fmt(mC)} kg (4 mm ply skin + glass, C4 in 6 mm ply).</small>
 de moteur en plus de tes 	of motor on top of your 
 de quoi s'asseoir (H 1,80) : ${dec(A1 / 1e6, 1)} m² de trampoline sur un coussin, ${dec(A2 / 1e6, 1)} m² sur un banc de 0,40 m ; banc à y ±750 : ${xb === null ? 'jamais' : 'jusqu\\'à x ' + fmt(xb)} ; 	room to sit (M 1.80): ${dec(A1 / 1e6, 1)} m² of trampoline on a cushion, ${dec(A2 / 1e6, 1)} m² on a 0.40 m bench; bench at y ±750: ${xb === null ? 'never' : 'up to x ' + fmt(xb)}; 
 dedans, dans l'axe (solution B) : contre C4, en travers, la batterie dans son bac (${BAT.bac.join(' × ')}, x ${fmt(b.x0)} → ${fmt(b.x1)}, z ${fmt(b.z0)} → ${fmt(b.z1)} sur deux cales) ; devant elle, le puits du moteur (${2 * PUITSM.y} × ${fmt(PUITSM.x1() - PUITSM.x0())}, x ${fmt(PUITSM.x0())} → ${fmt(PUITSM.x1())}) ; batterie 	inside, on the centreline (solution B): against C4, athwartships, the battery in its tray (${BAT.bac.join(' × ')}, x ${fmt(b.x0)} → ${fmt(b.x1)}, z ${fmt(b.z0)} → ${fmt(b.z1)} on two chocks); in front of it, the motor well (${2 * PUITSM.y} × ${fmt(PUITSM.x1() - PUITSM.x0())}, x ${fmt(PUITSM.x0())} → ${fmt(PUITSM.x1())}); battery 
 demi-largeur maxi 195	maximum half-width 195
+deux colliers ouvrants inox Ø 44 (garniture), embase vissée sur la paroi latérale, x 2 100 et 2 850	two stainless opening clamps Ø 44 (sleeve), base screwed to the side wall, x 2,100 and 2,850
+données de la maquette absentes	model data missing
 dossier : flanc extérieur coupé à ${fmt(BC.dos)} au-dessus du bord du pont (z ${fmt(zdB(AB.xp) + BC.dos)}), haut à y ±${fmt(yH)}, ${yH < yS[1] + BC.ep ? fmt(yS[1] + BC.ep - yH) + ' en retrait du flanc au niveau de l\\'assise : il penche vers l\\'intérieur' : 'en dehors de l\\'aplomb du flanc à l\\'assise'} ; ≈ ${fmt(mB)} kg les deux (coque ≈ 4,5 kg/m², assise CP 12, cloisons CP 9)</small>	backrest: outer side cut ${fmt(BC.dos)} above the deck edge (z ${fmt(zdB(AB.xp) + BC.dos)}), top at y ±${fmt(yH)}, ${yH < yS[1] + BC.ep ? fmt(yS[1] + BC.ep - yH) + ' inboard of the side at seat level: it leans inwards' : 'outboard of the side at seat level'}; ≈ ${fmt(mB)} kg for both (hull ≈ 4.5 kg/m², 12 mm ply seat, 9 mm ply bulkheads)</small>
 décrochée pendant 	stalled for 
 dérives : puits de x ${fmt(PUITS[0])} à ${fmt(PUITS[1])}, ${fmt(AB.xp - PUITS[1])} devant les pivots${repliee ? ' ; capote repliée, dérives relevées ' + (libre ? 'à ' + fmt(dDer) + ' mm du paquet' : 'dans le paquet (' + fmt(-dDer) + ' mm)') : ''}	daggerboards: wells from x ${fmt(PUITS[0])} to ${fmt(PUITS[1])}, ${fmt(AB.xp - PUITS[1])} ahead of the pivots${repliee ? '; canopy folded, daggerboards raised ' + (libre ? 'at ' + fmt(dDer) + ' mm from the bundle' : 'inside the bundle (' + fmt(-dDer) + ' mm)') : ''}
@@ -484,6 +671,12 @@ fond en V le long de la martingale : plat sur ±${CF.plat} à z ${fmt(zFond(x1, 
 freinage au-delà de l\\'adhérence de l\\'ama	braking beyond the grip of the ama
 incidence de l\\'aile (°)	wing angle of attack (°)
 incidence réglée	set angle of attack
+inox Ø12 × 70, posé au fond de la fente	stainless Ø12 × 70, resting at the bottom of the slot
+inox Ø4, 1 347, appui sur le longeron à x 2 532	stainless Ø4, 1,347, bearing on the side rail at x 2,532
+inox Ø6, 657, de la butée à la pièce d’angle	stainless Ø6, 657, from the stop to the corner casting
+inox, excentrée : l’axe de l’aviron passe à 30 de l’axe du tolet (derrière en nage, le tolet sous la corne avant ; à l’extérieur une fois l’aviron rangé) ; fourche de 44, cornes de 30 ; elle tourne avec l’aviron	stainless, offset: the axis of the oar passes 30 from the axis of the pin (behind it when rowing, the pin under the front horn; outside once the oar is stowed); 44 fork, 30 horns; it turns with the oar
+inox, ouvrant, Ø40 (aviron Ø38 + garniture), 30 de large, x 2 035 → 2 065 : embase vissée sur la face extérieure de la paroi latérale, à l’avant du coffre au-dessus de la poutre AV ; tient l’avant de l’aviron rangé à l’horizontale	stainless, opening, Ø40 (Ø38 oar + sleeve), 30 wide, x 2,035 → 2,065: base screwed to the outer face of the side wall, at the front of the chest above the front beam; holds the front of the stowed oar horizontal
+inox, tolet Ø12,5 qui tourne dans le bloc de la pince, à ±859, monte jusqu’à la corne avant ; fond de fourche z 596	stainless, Ø12.5 pin turning in the block of the clamp, at ±859, rising to the front horn; bottom of the fork z 596
 instable : agrandis la queue ou avance le pivot	unstable: enlarge the tail or move the pivot forward
 l'hélice rentre dans le puits (z ${fmt(zHel[0])} → ${fmt(zHel[1])}, ${fmt(zt - zHel[1])} sous le couvercle), aileron ${fmt(zAil - zFond(xs, 0))} au-dessus du bas du puits ; tête z ${fmt(zt0)} → ${fmt(zt0 + MOT.h)}, barre repliée jusqu'à ${fmt(zt0 + MOT.h + MOT.barre[1])}	the propeller fits in the well (z ${fmt(zHel[0])} → ${fmt(zHel[1])}, ${fmt(zt - zHel[1])} below the lid), fin ${fmt(zAil - zFond(xs, 0))} above the bottom of the well; head z ${fmt(zt0)} → ${fmt(zt0 + MOT.h)}, tiller folded up to ${fmt(zt0 + MOT.h + MOT.barre[1])}
 l\\'aile ne donne rien dans cette direction	the wing gives nothing in this direction
@@ -498,7 +691,9 @@ livet, quille, étrave, tableau	sheer, keel, bow, transom
 là où sa base traverse les bancs (repliée, vers l'avant ; ouverte, vers l'arrière), une gorge les entaille jusqu'à z ${fmt(zGorge())}, plus bas que l'assise. Ouverte vers l'arrière, elle couvre l'avant des bancs ; repliée, elle repose à plat sur la poutre AV et le couvercle du coffre. 	where its base crosses the benches (folded, forward; open, aft), a groove cuts into them down to z ${fmt(zGorge())}, lower than the seat. Open aft, it covers the front of the benches; folded, it lies flat on the front beam and the locker lid. 
 meilleur rendement 	best efficiency 
 meilleur rendement : 	best efficiency: 
+mm · X vers l'arrière · Y bâbord · Z haut (repère HC16) · bâbord à gauche en regardant vers l'avant	mm · X aft · Y to port · Z up (HC16 axes) · port on the left looking forward
 module incliné de 	module tilted by 
+mollets–flancs du puits 12, mollets–plancher 13, talons posés sur le fond (1), aviron–paroi 54 (attaque), aviron en nage–livarde 42, hauban–coffre 8, hauban–plancher latéral 14, aviron rangé–paroi 9, sellette rangée–flancs 7, couvercle en s’ouvrant–colliers de la livarde 23	calves–sides of the well 12, calves–floor 13, heels resting on the floor (1), oar–wall 54 (catch), oar while rowing–sprit 42, shroud–chest 8, shroud–side floor 14, stowed oar–wall 9, stowed seat–sides 7, lid while opening–sprit clamps 23
 moteur ${MOT.releve ? 'relevé' : 'en marche'} ${dM < 0 ? 'dans le paquet (' + fmt(-dM) + ' mm)' : 'à ' + fmt(dM) + ' mm du paquet'} ; 	motor ${MOT.releve ? 'tilted up' : 'down'} ${dM < 0 ? 'inside the bundle (' + fmt(-dM) + ' mm)' : 'at ' + fmt(dM) + ' mm from the bundle'}; 
 m² ; deux mâts de 7 300 dans les coques	m²; two 7,300 masts in the hulls
 m² ; mât de 9 156 sur la poutre AV	m²; 9,156 mast on the front beam
@@ -513,13 +708,17 @@ pas d\\'équilibre stable	no stable equilibrium
 pas de vent apparent	no apparent wind
 passe au-dessus du vélo	passes over the bike
 peut heurter le cycliste : monte la queue au-dessus de 1,9 m	may hit the rider: raise the tail above 1.9 m
+piano inox 1,5 × 40 : aile vissée sur le couvercle, le long de son bord extérieur ; elle tourne avec lui	stainless piano hinge 1.5 × 40: leaf screwed to the lid, along its outer edge; it turns with it
+piano inox 1,5 × 40, nœud Ø 8, 540 de long, sur la face extérieure de la paroi latérale, au coin du couvercle (axe y 893,6, z 751,6)	stainless piano hinge 1.5 × 40, Ø 8 knuckle, 540 long, on the outer face of the side wall, at the corner of the lid (axis y 893.6, z 751.6)
 pleine puissance	full power
 posée sur la caisse de la batterie (son bord avant, z ${fmt(BATC.c.z1)}), nez ${fmt(jeuN)} au-dessus du couvercle du coffre	resting on the battery case (its front edge, z ${fmt(BATC.c.z1)}), nose ${fmt(jeuN)} above the locker lid
 posée sur le bord avant du couvercle du coffre, nez ${fmt(CF.x0 - xNz)} devant	resting on the front edge of the locker lid, nose ${fmt(CF.x0 - xNz)} ahead
 pour revenir à 2° près ; 	to settle within 2°; 
+pour situer : sections des couples du plan Chevalier (flanc extérieur presque droit, flanc intérieur bombé)	for reference: sections of the frames of the Chevalier drawing (outer side almost straight, inner side curved)
 poutre AR (rail)	rear beam (track)
 poutre AR, y ${fmt(p.pos)}	rear beam, y ${fmt(p.pos)}
 poutre AV : C4 contre sa face avant, ${fmt(AB.zp + (AB.xp - PAV_X[1]) * Math.tan(fA * D2R) - AB.rA - PAV_Z[1])} sous l'arceau AV ; ${ouverte ? 'poutre AR : la capote la dépasse de ' + fmt(xR - PAR_X[1]) + ', ' + fmt(AB.zp - BAR_Z[1]) + ' au-dessus de la barre d\\'accouplement ; ' : ''}	front beam: C4 against its front face, ${fmt(AB.zp + (AB.xp - PAV_X[1]) * Math.tan(fA * D2R) - AB.rA - PAV_Z[1])} below the front hoop; ${ouverte ? 'rear beam: the canopy reaches ' + fmt(xR - PAR_X[1]) + ' past it, ' + fmt(AB.zp - BAR_Z[1]) + ' above the tiller crossbar; ' : ''}
+profil en goutte Ø44, axe à ±800	teardrop section Ø44, axis at ±800
 puissance réduite	reduced power
 pédales + moteur à fond	pedals + motor flat out
 rail de coque, x ${fmt(p.pos)}	hull rail, x ${fmt(p.pos)}
@@ -668,11 +867,155 @@ sail/nacra-580-rando-3d.html::voiles⟦Gréement', '#3A4045'], [⟧	voiles
 sail/nacra-580-rando-3d.html::Écoutes⟦'#F7F3E7'], ['ecoutes', ⟧	Sheets
 sail/nacra-580-rando-3d.html::Équipage⟦e('rando'); maj(); pose(⟧	Équipage
 sail/nacra-580-rando-3d.html::Équipage⟦s', BLEU], ['equipage', ⟧	Crew
+sail/p160/maquette.html:: bâbord⟦e: /babord/.test(nom) ? ⟧	 port
+sail/p160/maquette.html:: tribord⟦: /tribord/.test(nom) ? ⟧	 starboard
+sail/p160/maquette.html::Arrêter⟦ }; nager.textContent = ⟧	Stop
+sail/p160/maquette.html::Avirons⟦5 }, aviron: { nom: ⟧	Oars
+sail/p160/maquette.html::Axe de bascule⟦'alu'], [/^pdm_axe_/, ⟧	Tilting pin
+sail/p160/maquette.html::Banc⟦ [/^nac_siege_assise_/, ⟧	Bench
+sail/p160/maquette.html::Bandeau avant⟦/^nac_coffre_bandeau_/, ⟧	Front band
+sail/p160/maquette.html::Barre de pieds⟦ [/^nac_barre_pieds$/, ⟧	Foot stretcher
+sail/p160/maquette.html::Bouchon à pivot⟦'], [/^pdm_bouchon$/, ⟧	Pivot plug
+sail/p160/maquette.html::Butée⟦ne'], [/^pdm_butee$/, ⟧	Stop
+sail/p160/maquette.html::Caoutchouc⟦}, caoutchouc: { nom: ⟧	Rubber
+sail/p160/maquette.html::Carbone⟦6 }, carbone: { nom: ⟧	Carbon
+sail/p160/maquette.html::Cloison avant⟦coffre_cloison_avant_/, ⟧	Front bulkhead
+sail/p160/maquette.html::Coque de HC16⟦'fonte'], [/^coque_/, ⟧	HC16 hull
+sail/p160/maquette.html::Coucher le mât⟦45 ? 'Relever le mât' : ⟧	Lower the mast
+sail/p160/maquette.html::Dame de nage⟦], [/^dame_de_nage_/, ⟧	Rowlock
+sail/p160/maquette.html::Ertalite⟦5 }, ertalite: { nom: ⟧	Ertalite
+sail/p160/maquette.html::Face du siège⟦ [/^nac_siege_face_/, ⟧	Seat front
+sail/p160/maquette.html::Hauban de tête⟦'], [/^hauban_tete_/, ⟧	Head shroud
+sail/p160/maquette.html::Inox⟦5 }, inox: { nom: ⟧	Stainless steel
+sail/p160/maquette.html::Livarde rangée⟦'], [/^nac_livarde$/, ⟧	Stowed sprit
+sail/p160/maquette.html::Longeron⟦c16'], [/^longeron_/, ⟧	Side rail
+sail/p160/maquette.html::Mâchoire⟦inox'], [/machoire_/, ⟧	Jaw
+sail/p160/maquette.html::Mât carbone⟦u'], [/^mat_carbone/, ⟧	Carbon mast
+sail/p160/maquette.html::Nager⟦ll; nager.textContent = ⟧	Row
+sail/p160/maquette.html::Palier bas⟦ [/^pdm_palier_bas$/, ⟧	Lower bearing
+sail/p160/maquette.html::Palier haut⟦ [/^pdm_palier_haut$/, ⟧	Upper bearing
+sail/p160/maquette.html::Paroi de coffre⟦ [/^nac_coffre_face_/, ⟧	Chest wall
+sail/p160/maquette.html::Paroi latérale⟦/^nac_paroi_laterale_/, ⟧	Side wall
+sail/p160/maquette.html::Pince jumelle⟦lle_(babord|tribord)$/, ⟧	Twin clamp
+sail/p160/maquette.html::Pièce d'angle⟦'], [/^piece_angle_/, ⟧	Corner casting
+sail/p160/maquette.html::Pièces d'angle⟦5 }, fonte: { nom: ⟧	Corner castings
+sail/p160/maquette.html::Plateforme HC16⟦5 }, hc16: { nom: ⟧	HC16 platform
+sail/p160/maquette.html::Poutre AR⟦16'], [/^poutre_ar$/, ⟧	Rear beam
+sail/p160/maquette.html::Poutre AV⟦ps'], [/^poutre_av$/, ⟧	Front beam
+sail/p160/maquette.html::Proue du fond⟦S = [ [/^nac_proue$/, ⟧	Bow of the floor
+sail/p160/maquette.html::Pylône⟦coque'], [/^pylone_/, ⟧	Pylon
+sail/p160/maquette.html::Rameur⟦, 'cp'], [/^rameur$/, ⟧	Rower
+sail/p160/maquette.html::Relever le mât⟦.textContent = a > 45 ? ⟧	Raise the mast
+sail/p160/maquette.html::Sangles⟦9 }, sangle: { nom: ⟧	Straps
+sail/p160/maquette.html::Sellette⟦iron'], [/^chariot$/, ⟧	Sliding seat
+sail/p160/maquette.html::Tasseau d’appui⟦/^nac_appui_traverse_/, ⟧	Support batten
+sail/p160/maquette.html::Tube alu⟦5 }, tube: { nom: ⟧	Aluminium tube
+sail/p160/maquette.html::alu⟦ 3 755, dans la voile', ⟧	alu
+sail/p160/maquette.html::alu⟦ l'avant, fente de 13", ⟧	alu
+sail/p160/maquette.html::alu⟦ tiges sur les flancs", ⟧	alu
+sail/p160/maquette.html::alu⟦ × 20 et axe Ø20 × 50', ⟧	alu
+sail/p160/maquette.html::alu⟦en bas vers l'arrière", ⟧	alu
+sail/p160/maquette.html::alu⟦fe (41 d’emboîtement)', ⟧	alu
+sail/p160/maquette.html::alu⟦ge Ø90, tenons percés', ⟧	alu
+sail/p160/maquette.html::alu⟦ollés dans les fentes', ⟧	alu
+sail/p160/maquette.html::alu⟦on, bras vers le haut', ⟧	alu
+sail/p160/maquette.html::alu⟦onst k of ['cp', 'cps', ⟧	alu
+sail/p160/maquette.html::alu⟦rcé Ø13 pour le tolet', ⟧	alu
+sail/p160/maquette.html::alu⟦s Ø5 pour les haubans', ⟧	alu
+sail/p160/maquette.html::alu⟦te derrière les pieds', ⟧	alu
+sail/p160/maquette.html::alu⟦tre mâchoires serrées', ⟧	alu
+sail/p160/maquette.html::alu⟦× 36 vers l’intérieur', ⟧	alu
+sail/p160/maquette.html::attaque⟦xtContent = s < 0.005 ? ⟧	catch
+sail/p160/maquette.html::aviron⟦R = M('rameur'), mA = M(⟧	aviron
+sail/p160/maquette.html::aviron⟦atérale, pelle à plat', ⟧	aviron
+sail/p160/maquette.html::aviron⟦te', 'coque', 'rameur', ⟧	aviron
+sail/p160/maquette.html::babord⟦ {}; for (const c of [⟧	babord
+sail/p160/maquette.html::babord⟦2]); for (const c of [⟧	babord
+sail/p160/maquette.html::babord⟦e(); for (const c of [⟧	babord
+sail/p160/maquette.html::babord⟦for (const [c, sg] of [[⟧	babord
+sail/p160/maquette.html::babord⟦}; for (const c of [⟧	babord
+sail/p160/maquette.html::caoutchouc⟦te', 'carbone', 'inox', ⟧	caoutchouc
+sail/p160/maquette.html::carbone⟦e', 'Ø67 / 56, amorce', ⟧	carbone
+sail/p160/maquette.html::carbone⟦u', 'tube', 'ertalite', ⟧	carbone
+sail/p160/maquette.html::chariot⟦, t = P('tete'), ch = P(⟧	chariot
+sail/p160/maquette.html::chariot⟦riot = maille(gBox, mC, ⟧	chariot
+sail/p160/maquette.html::cheville⟦; m.jambe(Q('genou'), Q(⟧	cheville
+sail/p160/maquette.html::coque⟦lanc intérieur bombé)", ⟧	coque
+sail/p160/maquette.html::coque⟦ngle', 'hc16', 'fonte', ⟧	coque
+sail/p160/maquette.html::coude⟦ Q('epaule'), coude = Q(⟧	coude
+sail/p160/maquette.html::cps⟦ en arc, CP 6 cintré)', ⟧	cps
+sail/p160/maquette.html::cps⟦ for (const k of ['cp', ⟧	cps
+sail/p160/maquette.html::cps⟦, ouverte vers le bas', ⟧	cps
+sail/p160/maquette.html::cps⟦15°, sous le plancher', ⟧	cps
+sail/p160/maquette.html::cps⟦480), 25 sous son axe', ⟧	cps
+sail/p160/maquette.html::cps⟦A = M('aviron'), mC = M(⟧	cps
+sail/p160/maquette.html::cps⟦y est posé, pas collé', ⟧	cps
+sail/p160/maquette.html::dégagé⟦'attaque' : s > 0.995 ? ⟧	finish
+sail/p160/maquette.html::epaules⟦ h = P('hanche'), e = P(⟧	epaules
+sail/p160/maquette.html::epaule⟦ const epaule = Q(⟧	epaule
+sail/p160/maquette.html::erreur réseau⟦e (" + (err?.message || ⟧	network error
+sail/p160/maquette.html::ertalite⟦ / 76, collerette Ø80', ⟧	ertalite
+sail/p160/maquette.html::ertalite⟦, 'cps', 'alu', 'tube', ⟧	ertalite
+sail/p160/maquette.html::ertalite⟦ette Ø60, alésage Ø21', ⟧	ertalite
+sail/p160/maquette.html::fonderie HC16⟦gle_/, "Pièce d'angle", ⟧	HC16 casting
+sail/p160/maquette.html::fonte⟦ngle", 'fonderie HC16', ⟧	fonte
+sail/p160/maquette.html::fonte⟦ouc', 'sangle', 'hc16', ⟧	fonte
+sail/p160/maquette.html::genou⟦ Q('genou')); m.jambe(Q(⟧	genou
+sail/p160/maquette.html::genou⟦m.cuisse(Q('hanche'), Q(⟧	genou
+sail/p160/maquette.html::hanche⟦rise); m.cuisse(Q(⟧	hanche
+sail/p160/maquette.html::hanche⟦y], f); const h = P(⟧	hanche
+sail/p160/maquette.html::inox⟦ 'ertalite', 'carbone', ⟧	inox
+sail/p160/maquette.html::inox⟦ elle tourne avec lui', ⟧	inox
+sail/p160/maquette.html::inox⟦ tourne avec l’aviron', ⟧	inox
+sail/p160/maquette.html::inox⟦ale, x 2 100 et 2 850', ⟧	inox
+sail/p160/maquette.html::inox⟦axe y 893,6, z 751,6)', ⟧	inox
+sail/p160/maquette.html::inox⟦fond de fourche z 596', ⟧	inox
+sail/p160/maquette.html::inox⟦le longeron à x 2 532', ⟧	inox
+sail/p160/maquette.html::inox⟦rangé à l’horizontale', ⟧	inox
+sail/p160/maquette.html::inox⟦ravers de la traverse', ⟧	inox
+sail/p160/maquette.html::inox⟦s du tube et du tenon', ⟧	inox
+sail/p160/maquette.html::inox⟦é au fond de la fente', ⟧	inox
+sail/p160/maquette.html::inox⟦ée à la pièce d’angle', ⟧	inox
+sail/p160/maquette.html::orteil⟦); m.pied(Q('talon'), Q(⟧	orteil
+sail/p160/maquette.html::pelle⟦ize(), Q('bout_ext'), Q(⟧	pelle
+sail/p160/maquette.html::prise⟦= Q('coude'), prise = Q(⟧	prise
+sail/p160/maquette.html::propulsion⟦ 1 / 3) * 1.5]; } poser(⟧	propulsion
+sail/p160/maquette.html::propulsion⟦) => { arreter(); poser(⟧	propulsion
+sail/p160/maquette.html::propulsion⟦; return u < 1 / 3 ? [⟧	propulsion
+sail/p160/maquette.html::rameur⟦ capsule(D.epaules, mR, ⟧	rameur
+sail/p160/maquette.html::rameur⟦: capsule(D.avbras, mR, ⟧	rameur
+sail/p160/maquette.html::rameur⟦: capsule(D.bassin, mR, ⟧	rameur
+sail/p160/maquette.html::rameur⟦: capsule(D.cuisse, mR, ⟧	rameur
+sail/p160/maquette.html::rameur⟦D: capsule(D.buste, mR, ⟧	rameur
+sail/p160/maquette.html::rameur⟦G: capsule(D.buste, mR, ⟧	rameur
+sail/p160/maquette.html::rameur⟦ain: sphere(D.main, mR, ⟧	rameur
+sail/p160/maquette.html::rameur⟦as: capsule(D.bras, mR, ⟧	rameur
+sail/p160/maquette.html::rameur⟦c16', 'fonte', 'coque', ⟧	rameur
+sail/p160/maquette.html::rameur⟦cou: capsule(D.cou, mR, ⟧	rameur
+sail/p160/maquette.html::rameur⟦e: capsule(D.jambe, mR, ⟧	rameur
+sail/p160/maquette.html::rameur⟦ed: capsule(D.pied, mR, ⟧	rameur
+sail/p160/maquette.html::rameur⟦ete: sphere(D.tete, mR, ⟧	rameur
+sail/p160/maquette.html::rameur⟦ifier les dégagements', ⟧	rameur
+sail/p160/maquette.html::rameur⟦k].r }); const mR = M(⟧	rameur
+sail/p160/maquette.html::rangés⟦ coupVal.textContent = ⟧	stowed
+sail/p160/maquette.html::retour⟦'propulsion', u * 3] : [⟧	retour
+sail/p160/maquette.html::sangle⟦, 'inox', 'caoutchouc', ⟧	sangle
+sail/p160/maquette.html::talon⟦('cheville')); m.pied(Q(⟧	talon
+sail/p160/maquette.html::tete⟦e = P('epaules'), t = P(⟧	tete
+sail/p160/maquette.html::three⟦ import * as THREE from ⟧	three
+sail/p160/maquette.html::tribord⟦ (const c of ['babord', ⟧	tribord
+sail/p160/maquette.html::tribord⟦sg] of [['babord', 1], [⟧	tribord
+sail/p160/maquette.html::tube⟦les tenons des pinces', ⟧	tube
+sail/p160/maquette.html::tube⟦of ['cp', 'cps', 'alu', ⟧	tube
+sail/p160/maquette.html::tube⟦rière ; porte le fond', ⟧	tube
+sail/p160/maquette.html::tube⟦Ø90 × 7, longueur 630', ⟧	tube
 stable de justesse	only just stable
 stick de ${dec((STK[1] - STK[0]) / 1000, 2)} m : ${STK[0] < x1 + 20 ? 'son bout entre de ' + fmt(x1 - STK[0]) + ' dans le coffre, le raccourcir à ' + dec((I.barre_x - x1 - 30) / 1000, 2) + ' m' : 'dégagé'}</small>	tiller extension of ${dec((STK[1] - STK[0]) / 1000, 2)} m: ${STK[0] < x1 + 20 ? 'its end goes ' + fmt(x1 - STK[0]) + ' into the locker, shorten it to ' + dec((I.barre_x - x1 - 30) / 1000, 2) + ' m' : 'clear'}</small>
+supprimés (v17) : les planchers latéraux portent sur leurs quatre bords (cornière, longeron, coffre, traverse) ; CP 12 nu (v20) : flèche 7,2 sous 1 kN (v17–v19, CP 6 + 3 plis/face : 8,8 ; v16 sur les piliers : 8,1)	removed (v17): the side floors bear on their four edges (angle, side rail, chest, crossbar); bare 12 mm ply (v20): deflection 7.2 under 1 kN (v17–v19, 6 mm ply + 3 layers each side: 8.8; v16 on the pillars: 8.1)
 sur les bancs latéraux, face à face<small>${eq.join(' ; ')}</small>	on the side benches, facing each other<small>${eq.join('; ')}</small>
 sur une ferrure boulonnée au bord du pont des coques ; 	on a fitting bolted to the edge of the hull deck; 
 sur une ferrure boulonnée sur le flanc extérieur des bancs ; 	on a fitting bolted to the outer side of the benches; 
+tasseaux CP 12 sur chant, 20 de haut, collés en haut des quatre parois, à l’intérieur : le couvercle y pose (appui de 18 avec la paroi), joint EPDM 15 × 5 dessus ; ils tiennent aussi le haut de la caisse	12 mm ply battens on edge, 20 high, glued at the top of the four walls, inside: the lid rests on them (18 of bearing with the wall), 15 × 5 EPDM seal on top; they also hold the top of the box
 tes pédales suffisent, moteur coupé	your pedals are enough, motor off
 tige 385 (≈ 220 sous la poutre), sangle 1 876	rod 385 (≈ 220 below the beam), strap 1,876
 translate(-50%, 16px)	translate(-50%, 16px)
@@ -681,6 +1024,9 @@ translate(14px, -8%)	translate(14px, -8%)
 translate(calc(-100% + 8px), -100%)	translate(calc(-100% + 8px), -100%)
 translate(calc(-100% - 14px), -92%)	translate(calc(-100% - 14px), -92%)
 très stable, peu sensible à la commande	very stable, slow to answer the control
+tube alu 40 × 80 × 3, 1 360, à 540 devant la poutre AR, emboîté sur les tenons des pinces	aluminium tube 40 × 80 × 3, 1,360, 540 in front of the rear beam, fitted over the tenons of the clamps
+tubes alu 30 × 20 × 2, écartement 190, x 2 262 → 3 145 : dessus au ras du plancher, collés dans les fentes	aluminium tubes 30 × 20 × 2, 190 apart, x 2,262 → 3,145: top flush with the floor, glued into the slots
+une planche, CP 12 d’une pièce (v20), face des pieds : 1 pli de 200 g/m² (v22) · 45° · 270 × 310 · z 350 → 541 (traverse), 120 sous le plancher · bas biseauté posé sur le fond du puits · sur 2 supports alu EVAA 2020 (y ±110)	one board, 12 mm ply in one piece (v20), foot face: 1 layer of 200 g/m² (v22) · 45° · 270 × 310 · z 350 → 541 (crossbar), 120 below the floor · bevelled bottom resting on the floor of the well · on 2 EVAA 2020 aluminium supports (y ±110)
 venant de droite (module au vent)	from the right (module to windward)
 venant de gauche (module sous le vent)	from the left (module to leeward)
 x ${fmt(CDX)} ; ${fmt(RG.centre_de_derive.sans_safrans)} sans les safrans	x ${fmt(CDX)}; ${fmt(RG.centre_de_derive.sans_safrans)} without the rudders
@@ -689,13 +1035,25 @@ x ${fmt(CDX)}<small>CV d'origine ${cdTxt(O.p[0])} ; ${fmt(RG.centre_de_derive.sa
 x ${fmt(CDX)}<small>CV d'origine ${cdTxt(O.p[0])}</small>	x ${fmt(CDX)}<small>original CE ${cdTxt(O.p[0])}</small>
 x ${fmt(O.p[0])} · z ${fmt(O.p[2])}<small>grand-voile x ${fmt(O.gv[0])}, foc x ${fmt(O.foc[0])} ; dans l'axe : x ${fmt(OR.cv_axe.x)} · z ${fmt(OR.cv_axe.z)}</small>	x ${fmt(O.p[0])} · z ${fmt(O.p[2])}<small>mainsail x ${fmt(O.gv[0])}, jib x ${fmt(O.foc[0])}; on the centreline: x ${fmt(OR.cv_axe.x)} · z ${fmt(OR.cv_axe.z)}</small>
 x ${fmt(pc[0])} · z ${fmt(pc[2])}<small>CV d'origine x ${fmt(O.p[0])} · z ${fmt(O.p[2])} : ${fmt(Math.abs(dx))} ${dx < 0 ? 'en avant' : 'en arrière'}, ${fmt(Math.abs(dz))} ${dz > 0 ? 'plus haut' : 'plus bas'}</small>	x ${fmt(pc[0])} · z ${fmt(pc[2])}<small>original CE x ${fmt(O.p[0])} · z ${fmt(O.p[2])}: ${fmt(Math.abs(dx))} ${dx < 0 ? 'further forward' : 'further aft'}, ${fmt(Math.abs(dz))} ${dz > 0 ? 'higher' : 'lower'}</small>
+x 1 967,5 · z 672,3	x 1,967.5 · z 672.3
+x 3 102 (503 devant la traverse) · fourche excentrée de 30	x 3,102 (503 in front of the crossbar) · fork offset by 30
+x 3 102 · ±859 · fourche z 596, excentrée de 30	x 3,102 · ±859 · fork z 596, offset by 30
+x 3 605 · z 461 → 541 · 1 360	x 3,605 · z 461 → 541 · 1,360
+x 3009 → 2489 · genoux 150° au dégagé	x 3009 → 2489 · knees 150° at the finish
 x depuis l'étrave : coque, dérive, safran	x from the bow: hull, daggerboard, rudder
+y ±245 (EVAA), pieds z 388	y ±245 (EVAA), feet z 388
+z 130 (≈ 400 kg)	z 130 (≈ 400 kg)
+z 357 → 987, jeu 10,0 au nez	z 357 → 987, 10.0 of play at the nose
+z 615 · à 9 de la paroi · collier x 2 035 → 2 065	z 615 · 9 from the wall · clamp x 2,035 → 2,065
 °, roue d\\'ama décalée de 	°, ama wheel shifted by 
 À vérifier sur le bateau	To check on the boat
 Écart	Offset
 Élément	Item
 Équipage	Crew
+Ø67 / 56, amorce	Ø67 / 56, stub
 à l\\'équilibre ; queue de 	at equilibrium; tail of 
+à l’horizontale le long de la face extérieure de la paroi latérale bâbord, au-dessus de l’aviron rangé (axe z 695) ; Rando 3,20 m montrée (x 875 → 4 075), EVAA 2,39 m ; v13 : debout dans la poche du coffre, jusqu’à z 3 755, dans la voile	horizontal along the outer face of the port side wall, above the stowed oar (axis z 695); Rando 3.20 m shown (x 875 → 4,075), EVAA 2.39 m; v13: standing in the pocket of the chest, up to z 3,755, into the sail
+à l’horizontale le long de la paroi bâbord, axe z 695, 12 de la paroi · colliers x 2 100 et 2 850 · x 875 → 4 075 (Rando 3,20 m) ou 1 280 → 3 670 (EVAA 2,39 m) · 41 au-dessus de l’aviron rangé	horizontal along the port wall, axis z 695, 12 from the wall · clamps x 2,100 and 2,850 · x 875 → 4,075 (Rando 3.20 m) or 1,280 → 3,670 (EVAA 2.39 m) · 41 above the stowed oar
 —<small>afficher l\\'équipage</small>	—<small>show the crew</small>
 —<small>gréement d\\'origine</small>	—<small>original rig</small>
 —<small>livarde posée : la tire ne compte pas ; ${inclin(o.clew, l.E)}</small>	—<small>sprit fitted: the sheeting line does not matter; ${inclin(o.clew, l.E)}</small>
