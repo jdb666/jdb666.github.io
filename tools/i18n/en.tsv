@@ -1,4 +1,7 @@
  : l\\'aile oscille	: the wing oscillates
+ ; batterie Dyness 24 V 100 Ah LiFePO4 (${BAT.L} × ${BAT.l} × ${BAT.h}, ${dec(BAT.kg, 1)} kg) dans son bac de ${BAT.bac.join(' × ')} : 2,56 kWh, ≈ 2 h 40 à 960 W, ≈ 8 h à 300 W</small>	; Dyness 24 V 100 Ah LiFePO4 battery (${BAT.L} × ${BAT.l} × ${BAT.h}, ${dec(BAT.kg, 1)} kg) in its ${BAT.bac.join(' × ')} tray: 2.56 kWh, ≈ 2 h 40 at 960 W, ≈ 8 h at 300 W</small>
+ ; voile au vent : contact à partir de ${l.c.deg}° de choqué (voile ${l.c.nom})	; windward sail: contact from ${l.c.deg}° of easing (${l.c.nom} sail)
+ ; voile au vent : jamais de contact de 0 à 90°	; windward sail: no contact from 0 to 90°
  W au total : hors de portée	 W in total: out of reach
  W aux pédales. Clique une ligne pour la voir sur la polaire.	 W at the pedals. Click a row to see it on the polar.
  km/h annoncés par la météo (10 m, terrain dégagé)	 km/h in the forecast (10 m, open ground)
@@ -13,12 +16,59 @@
 " text-anchor="start">cycliste</text>	" text-anchor="start">rider</text>
 " y="14" text-anchor="middle">avant</text>	" y="14" text-anchor="middle">forward</text>
 ">contrepoids</text><text class="s-atxt halo" x="	">counterweight</text><text class="s-atxt halo" x="
+${(a.assiette_deg >= 0 ? '+' : '−') + dec(Math.abs(a.assiette_deg))}°<small>étrave ${mm(a.etrave_mm)}, tableau ${mm(a.tableau_mm)} par rapport à la flottaison du plan ; 140 kg d'équipage assis à x ${fmt(CAPJ.equipage_x.bancs)}, 	${(a.assiette_deg >= 0 ? '+' : '−') + dec(Math.abs(a.assiette_deg))}°<small>bow ${mm(a.etrave_mm)}, transom ${mm(a.tableau_mm)} relative to the design waterline; 140 kg of crew seated at x ${fmt(CAPJ.equipage_x.bancs)}, 
+${Math.abs(Math.round(a))}° ${a >= 0 ? "vers l'arrière" : "vers l'avant"} de la verticale	${Math.abs(Math.round(a))}° ${a >= 0 ? "aft" : "forward"} of vertical
+${Math.round(100 * mom / (O.S * O.p[2]))} %<small>du gréement d'origine au même choqué (surface × hauteur du CV)</small>	${Math.round(100 * mom / (O.S * O.p[2]))}%<small>of the original rig at the same easing (area × height of the CE)</small>
+${Math.round(l.ecart)}°<small>${l.borde ? 'borde' : 'ne retient plus'} la voile, ${Math.round(l.hors)}° hors de son plan ; tire idéale ${l.I ? 'à x ' + fmt(l.I[0]) + ' à la hauteur du point' : 'au-dessus du point'} ; livarde démontée</small>	${Math.round(l.ecart)}°<small>${l.borde ? 'sheets in' : 'no longer holds'} the sail, ${Math.round(l.hors)}° out of its plane; ideal sheeting line ${l.I ? 'at x ' + fmt(l.I[0]) + ' at the height of the point' : 'above the point'}; sprit removed</small>
+${S.calc} surfaces sous la flottaison	${S.calc} areas below the waterline
+${S.est} surface totale annoncée 22,4 m² (sailboatdata)	${S.est} total area given as 22.4 m² (sailboatdata)
+${S.est} à relever	${S.est} to be measured
+${S.jauge} ${S.est} quête	${S.jauge} ${S.est} rake
+${S.jauge} 1 892 devant la poutre AV ; barre depuis 1995 (avant : fils de 1 180)	${S.jauge} 1,892 ahead of the front beam; bar since 1995 (before: wires of 1,180)
+${S.jauge} barre de patte d’oie 1 727 + 2 ferrures de 160 ; barre d’accouplement 1 880 à 1 990	${S.jauge} bridle bar 1,727 + 2 fittings of 160; tiller crossbar 1,880 to 1,990
+${S.jauge} la tige traverse la poutre jusqu’à la boule ; profondeur à relever	${S.jauge} the rod goes through the beam up to the ball; depth to be measured
+${S.plan} ${S.jauge} barre d’accouplement 1 990	${S.plan} ${S.jauge} tiller crossbar 1,990
+${S.plan} cote confirmée par JD	${S.plan} dimension confirmed by JD
+${S.plan} dessin de JD (2021) : palan en tête, croc inox au pied	${S.plan} JD’s drawing (2021): tackle at the head, stainless hook at the foot
+${S.plan} gréement du HC16 Rando	${S.plan} rig of the HC16 Rando
+${S.plan} rond de chute compris	${S.plan} roach included
+${S.plan} tirant d’eau publié 970	${S.plan} published draft 970
+${S.pub} ${S.est} rond	${S.pub} ${S.est} roach
+${S.pub} ${S.jauge} poutres 2 456 et 2 439	${S.pub} ${S.jauge} beams 2,456 and 2,439
+${S.pub} largeur (voilerie SLO) ; longueur entre poutres	${S.pub} width (SLO sail loft); length between beams
+${S.pub} plan : 5 875, ramené	${S.pub} drawing: 5,875, scaled
+${dC < Infinity && AB.appui !== 'caisse' ? ' ; caisse de la batterie ' + (dC < -2 ? 'dans le paquet (' + fmt(-dC) + ' mm)' : 'à ' + fmt(Math.max(0, dC)) + ' mm du paquet') : ''}</small>	${dC < Infinity && AB.appui !== 'caisse' ? '; battery case ' + (dC < -2 ? 'inside the bundle (' + fmt(-dC) + ' mm)' : 'at ' + fmt(Math.max(0, dC)) + ' mm from the bundle') : ''}</small>
+${dec(I.foc_m2)} m² ; amure à 350 sur l’étai, bordure 1 900	${dec(I.foc_m2)} m²; tack 350 up the forestay, foot 1,900
+${dec(I.grand_voile_m2)} m² ; guindant 8 780, bordure 2 320	${dec(I.grand_voile_m2)} m²; luff 8,780, foot 2,320
+${dec(O.S / 1e6)} m²<small>grand-voile ${dec(O.Sg / 1e6)} + foc ${dec(O.Sf / 1e6)} (voiles approchées)</small>	${dec(O.S / 1e6)} m²<small>mainsail ${dec(O.Sg / 1e6)} + jib ${dec(O.Sf / 1e6)} (approximate sails)</small>
+${dec(Ssum / 1e6)} m²<small>${Math.round(100 * Ssum / (2 * A0))} % des deux voiles pleines (${dec(2 * A0 / 1e6)} m²)</small>	${dec(Ssum / 1e6)} m²<small>${Math.round(100 * Ssum / (2 * A0))}% of the two full sails (${dec(2 * A0 / 1e6)} m²)</small>
+${fmt(I.derive[0])} à ${fmt(I.derive[1])}, bas à ${fmt(I.derive[2])}	${fmt(I.derive[0])} to ${fmt(I.derive[1])}, bottom at ${fmt(I.derive[2])}
+${fmt(Math.abs(x - CDX))} ${x > CDX ? 'derrière' : 'devant'}	${fmt(Math.abs(x - CDX))} ${x > CDX ? 'behind' : 'ahead'}
+${fmt(zPv - PAV_Z[1])} au-dessus de la poutre AV ; toile rabattue vers l'intérieur (bande de ${fmt(kb * AB.c)} au nez, ${fmt(kb * RHO_C)} dans l'axe des coques) et housse, sanglée sur le coffre	${fmt(zPv - PAV_Z[1])} above the front beam; fabric folded inwards (a band of ${fmt(kb * AB.c)} at the nose, ${fmt(kb * RHO_C)} on the hull axis) and cover, strapped onto the locker
+${l.deg0 === null ? 'au vent, jamais de contact de 0 à 90°' : l.deg0 === 0 ? 'voiles dans l\\'axe, elle touche déjà ' + l.obj0 : 'au vent, elle touche ' + l.obj0 + ' dès ' + l.deg0 + '° de choqué'}</small>	${l.deg0 === null ? 'windward, no contact from 0 to 90°' : l.deg0 === 0 ? 'sails on the centreline, it already touches ' + l.obj0 : 'windward, it touches ' + l.obj0 + ' from ' + l.deg0 + '° of easing'}</small>
+${nomV[l.nom]} : ${l.g < 0 ? 'touche ' + l.obj : mm(l.g)}<small>${l.g < 0 ? l.quoi + ' entre de ' + mm(-l.g) + ' dans ' + l.obj : l.quoi + ' au plus près de ' + l.obj} au choqué de ${st.choc}° ; 	${nomV[l.nom]}: ${l.g < 0 ? 'touches ' + l.obj : mm(l.g)}<small>${l.g < 0 ? l.quoi + ' goes ' + mm(-l.g) + ' into ' + l.obj : l.quoi + ' closest to ' + l.obj} at ${st.choc}° of easing; 
+${nomV[l.nom]} : roulée<small>rien ne touche la capote</small>	${nomV[l.nom]}: furled<small>nothing touches the canopy</small>
+${ouverte ? ' ; capote ouverte, relevées, leur tête (z ' + fmt(dHaut[2]) + ') ' + (sdD < 0 ? 'reste sous la toile' : 'sort de la toile') : ''} ; 	${ouverte ? '; canopy open, raised, their heads (z ' + fmt(dHaut[2]) + ') ' + (sdD < 0 ? 'stay under the fabric' : 'stick out of the fabric') : ''}; 
+${ouverte ? 'capote ouverte : H 1,80 assis droit, dos au dossier, a la tête sous la toile ' + (xT.length ? 'de x ' + fmt(xT[0]) + ' à ' + fmt(xT[xT.length - 1]) : 'nulle part') + ' ; ' : ''}	${ouverte ? 'canopy open: M 1.80 sitting upright, back against the backrest, has the head under the fabric ' + (xT.length ? 'from x ' + fmt(xT[0]) + ' to ' + fmt(xT[xT.length - 1]) : 'nowhere') + '; ' : ''}
+${qui} : ${dC.nom} dans ${dC.quoi}, de ${fmt(-dC.d)} mm	${qui}: ${dC.nom} into ${dC.quoi}, by ${fmt(-dC.d)} mm
+${qui} : ${dOut.d < 0 ? dOut.nom + ' touche la capote' : 'hors de la capote, ' + dOut.nom + ' à ' + fmt(dOut.d) + ' mm'}	${qui}: ${dOut.d < 0 ? dOut.nom + ' touching the canopy' : 'outside the canopy, ' + dOut.nom + ' at ' + fmt(dOut.d) + ' mm'}
+${qui} : ${l.g.d === Infinity ? '—' : mm(l.g.d)}<small>${cote} ; ${l.g.d < 0 ? l.g.nom + ' la touche' : l.g.nom + ' au plus près'}${c}</small>	${qui}: ${l.g.d === Infinity ? '—' : mm(l.g.d)}<small>${cote}; ${l.g.d < 0 ? l.g.nom + ' touching it' : l.g.nom + ' closest'}${c}</small>
+${qui} : la toile passe sur le corps (${[...new Set(hors)].join(', ')} dehors)	${qui}: the fabric passes over the body (${[...new Set(hors)].join(', ')} outside)
+${qui} : sous la capote, ${dIn < 0 ? 'touche la toile' : dIn === Infinity ? 'sous la moitié arrière' : 'à ' + fmt(dIn) + ' de la toile'}	${qui}: under the canopy, ${dIn < 0 ? 'touching the fabric' : dIn === Infinity ? 'under the rear half' : 'at ' + fmt(dIn) + ' from the fabric'}
+${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvre au milieu sur ' + dec(lAR / 1000, 2) + ' m' : fmt(PAR_X[0] - xR) + ' devant la poutre AR'} ; sommet à z ${fmt(AB.zp + AB.c)}, ${dec((AB.zp + AB.c - ZT) / 1000, 2)} m au-dessus du trampoline ; 	${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' behind the rear beam, which it covers in the middle over ' + dec(lAR / 1000, 2) + ' m' : fmt(PAR_X[0] - xR) + ' ahead of the rear beam'}; top at z ${fmt(AB.zp + AB.c)}, ${dec((AB.zp + AB.c - ZT) / 1000, 2)} m above the trampoline; 
+(JD 15/10) Capote inchangée ; sa base reste au niveau du pont des coques et du coffre : pivots à x ${fmt(AB.xp)} (${fmt(AB.xp - PUITS[1])} derrière les puits de dérive), z ${fmt(AB.zp)}, ${fmt(AB.a - Y_COQUE)} à l'extérieur des coques, 	(JD 15/10) Canopy unchanged; its base stays level with the deck of the hulls and the locker: pivots at x ${fmt(AB.xp)} (${fmt(AB.xp - PUITS[1])} behind the daggerboard wells), z ${fmt(AB.zp)}, ${fmt(AB.a - Y_COQUE)} outboard of the hulls, 
+(JD 15/10) On s'assied sur les bancs latéraux, face à face, dos au dossier (flanc d'une coque de Nacra retournée), pieds sur le trampoline, derrière les dérives et les pivots de la capote. La garde à la toile se lit avec les tubes rehaussés de 0,35 m (bouton) ; l'assise et la place sur le banc se règlent dans « Capote, coffre et bancs » et ici. L'assiette compte le coffre avant (moteur, batterie 100 Ah, 20 kg d'affaires), les bancs et la capote.	(JD 15/10) We sit on the side benches, facing each other, backs against the backrest (the side of an upturned Nacra hull), feet on the trampoline, behind the daggerboards and the canopy pivots. The clearance to the sails is read with the tubes raised by 0.35 m (button); the seat and the place on the bench are set in “Canopy, locker and benches” and here. The trim counts the front locker (motor, 100 Ah battery, 20 kg of gear), the benches and the canopy.
 , le reste vient de tes pédales.	, the rest comes from your pedals.
 , module au vent	, module to windward
 , module sous le vent	, module to leeward
 , moteur en recharge (	, motor regenerating (
 0 si la queue est hors du sillage, vers 0,5 derrière le milieu de l'aile.	0 if the tail is out of the wake, about 0.5 behind the middle of the wing.
+100 %<small>référence : gréement d\\'origine (surface × hauteur du CV)</small>	100%<small>reference: original rig (area × height of the CE)</small>
 100 W : balade soutenue. 200 W : rythme sportif.	100 W: a brisk ride. 200 W: a sporty pace.
+2 × 11,1 m² ; guindant 6 040, bordure 2 879	2 × 11.1 m²; luff 6,040, foot 2,879
+2 × 7 300, Ø 60 ; pied à ${fmt(RA.mat.x)} au fond des coques, quête ${RA.mat.quete}°	2 × 7,300, Ø 60; foot at ${fmt(RA.mat.x)} at the bottom of the hulls, rake ${RA.mat.quete}°
+710 derrière la poutre AV	710 behind the front beam
+9 156 ; profil 127 × 76 ; quête 5°	9,156; section 127 × 76; rake 5°
 <1/><2><3>Moteur coupé</3><4>Tu pédales seul, l'aile aide.</4></2>	<1/><2><3>Motor off</3><4>You pedal alone, the wing helps.</4></2>
 <1/><2><3>Poussée maxi</3><4>Tu accélères (pédales et moteur) tant que la poussée monte.</4></2>	<1/><2><3>Max thrust</3><4>You speed up (pedals and motor) as long as the thrust rises.</4></2>
 <1/><2><3>Recharge maxi</3><4>La vitesse où le vent laisse le plus de surplus à récupérer.</4></2>	<1/><2><3>Max regen</3><4>The speed at which the wind leaves the most surplus to recover.</4></2>
@@ -27,73 +77,157 @@
 <1/>Efforts	<1/>Forces
 <1/>Étiquettes	<1/>Labels
 <1>0° de face</1><2>90° de travers</2><3>180° arrière</3>	<1>0° headwind</1><2>90° crosswind</2><3>180° tailwind</3>
+<1></1><2><3>Réglage du plan : 3°, x 2 053, sans rehausse</3><4>Tubes rehaussés de 0,35 m</4></2>	<1></1><2><3>Drawing setting: 3°, x 2,053, no raise</3><4>Tubes raised by 0.35 m</4></2>
 <1><2>3/4</2><3>Arrière</3><4>Dessus</4><5>Côté</5></1>	<1><2>3/4</2><3>Rear</3><4>Top</4><5>Side</5></1>
 <1><2></2>avec module</1><3><4></4>vélo sans module</3><5><6></6>tes pédales</5>	<1><2></2>with module</1><3><4></4>bike without module</3><5><6></6>your pedals</5>
 <1><2></2>charnière et efforts</1><3><4></4>mât-aile et queue</3><5><6></6>module et balancier</5><7><8></8>coffre</7><9><10></10>cycliste</9>	<1><2></2>hinge and forces</1><3><4></4>wing mast and tail</3><5><6></6>module and balance beam</5><7><8></8>box</7><9><10></10>rider</9>
 <1><2></2>meilleur rendement de l'aile (pointillé : hors de portée)</1> <3><4></4>tes pédales, moteur coupé</3> <5><6></6>vitesses atteignables avec le moteur</5> <7><8></8>vélo sans module</7>	<1><2></2>best wing efficiency (dotted: out of reach)</1> <3><4></4>your pedals, motor off</3> <5><6></6>speeds reachable with the motor</5> <7><8></8>bike without module</7>
 <1><2></2>poussée de l'aile</1><3>limite d'effort latéral : 156 N module sous le vent, 84 N au vent</3>	<1><2></2>wing thrust</1><3>side force limit: 156 N with the module to leeward, 84 N to windward</3>
+<1><2>Au mouillage : capote ouverte</2> <3>À la voile : capote repliée</3></1>	<1><2>At anchor: canopy open</2> <3>Sailing: canopy folded</3></1>
+<1><2>Tubes rehaussés de 0,35 m</2> <3>Changer de bord</3></1>	<1><2>Tubes raised by 0.35 m</2> <3>Change sides</3></1>
+<1>Afficher</1>	<1>Show</1>
+<1>Amures</1><2><3><4/> tribord : voiles à bâbord</3><5><6/> bâbord : voiles à tribord</5></2>	<1>Tack</1><2><3><4/> starboard: sails to port</3><5><6/> port: sails to starboard</5></2>
+<1>Arceaux</1><2/><3/>	<1>Hoops</1><2/><3/>
+<1>Assise des bancs, au-dessus du pont</1><2/><3/>	<1>Bench seat, above the deck</1><2/><3/>
+<1>Axe des pivots</1><2/><3/>	<1>Pivot axis</1><2/><3/>
 <1>Balancier, en tête de mât vers 2,8 m.</1> La queue de 0,20 m², à 1 m derrière le mât, est braquée de 9° : l'aile prend environ 13° d'incidence, 1,44 fois l'angle de queue. Le contrepoids de 2,6 kg, à 0,35 m devant le mât, ramène le centre de gravité de l'aile sur son axe.	<1>Balance beam, at the masthead, about 2.8 m up.</1> The 0.20 m² tail, 1 m behind the mast, is deflected by 9°: the wing takes about 13° of angle of attack, 1.44 times the tail angle. The 2.6 kg counterweight, 0.35 m ahead of the mast, brings the centre of gravity of the wing back onto its axis.
+<1>Choqué</1><2/><3/>	<1>Easing</1><2/><3/>
 <1>Coffre, sur le nœud, au-dessus de la roue latérale.</1> Une coque en goutte d'eau d'environ 50 L, tout sous 0,55 m pour que l'aile tourne au-dessus, la batterie au fond, près du moyeu. Chaque kilo chargé ajoute environ 6 N de marge d'effort latéral, module au vent.	<1>Box, on the node, above the side wheel.</1> A teardrop shell of about 50 L, all below 0.55 m so that the wing turns above it, the battery at the bottom, near the hub. Each kilo loaded adds about 6 N of side force margin with the module to windward.
 <1>Côté d'où vient le vent</1>	<1>Side the wind comes from</1>
+<1>Dossier (coque découpée), au-dessus du bord du pont</1><2/><3/>	<1>Backrest (cut hull), above the deck edge</1><2/><3/>
 <1>Effort latéral.</1> Il pousse le module vers l'extérieur et l'ama encaisse le couple de chavirage. La charnière est à 25 cm du sol : le vélo ne reçoit presque pas de couple de roulis.	<1>Side force.</1> It pushes the module outwards and the ama takes the capsizing moment. The hinge is 25 cm off the ground: the bike gets almost no roll moment.
+<1>Enroulement bâbord</1><2/><3/>	<1>Port furling</1><2/><3/>
+<1>Enroulement tribord</1><2/><3/>	<1>Starboard furling</1><2/><3/>
+<1>Gréement d'origine</1> : quête du mât, foc et rond de la grand-voile ; ils fixent le CV de référence (±0,15 m environ).	<1>Original rig</1>: mast rake, jib and mainsail roach; they set the reference CE (about ±0.15 m).
+<1>Gréement</1>	<1>Rig</1>
+<1>Hauteur des pivots</1><2/><3/>	<1>Pivot height</1><2/><3/>
+<1>Largeur des coques</1> au pont et en plan, forme des sections : estimées ici à partir de la largeur hors-tout et des rails du trampoline.	<1>Width of the hulls</1> at deck level and in plan, shape of the sections: estimated here from the overall beam and the trampoline rails.
 <1>Module à gauche, transmission à droite.</1> La platine de la charnière se monte du côté sans dérailleur, et les pignons restent accessibles. Elle doit en revanche contourner l'étrier de frein à disque, souvent placé à gauche.	<1>Module on the left, drivetrain on the right.</1> The hinge plate mounts on the side without the derailleur, and the sprockets stay accessible. It must however clear the disc brake calliper, often on the left.
+<1>Moteur</1><2><3>Relevé</3> <4>En marche</4></2>	<1>Motor</1><2><3>Tilted up</3> <4>Down</4></2>
 <1>Orientation de l'aile.</1> Le mât-aile pivote sur son axe avec son balancier, comme lorsqu'il se règle sur le vent apparent. Vers −120°, la queue passe au-dessus du cycliste ; les tirets marquent le cercle de 1,2 m de rayon qu'elle balaie.	<1>Wing orientation.</1> The wing mast pivots on its axis with its balance beam, as when it trims itself to the apparent wind. Around −120°, the tail passes over the rider; the dashes mark the circle of 1.2 m radius it sweeps.
+<1>Ouverture de la capote</1><2/><3/>	<1>Canopy opening</1><2/><3/>
+<1>Pied des mâts</1><2/><3/>	<1>Mast foot</1><2/><3/>
+<1>Place sur les bancs (dos à x)</1><2/><3/>	<1>Place on the benches (back at x)</1><2/><3/>
+<1>Point d'écoute</1><2><3><4/> automatique : suit l'enroulement de chaque voile</3></2>	<1>Sheeting point</1><2><3><4/> automatic: follows the furling of each sail</3></2>
+<1>Point sur la poutre AR, depuis l'axe du bateau</1><2/><3/>	<1>Point on the rear beam, from the boat’s centreline</1><2/><3/>
+<1>Poutres</1> : profil et hauteur au-dessus du pont ; la maquette les dessine rondes, Ø 90.	<1>Beams</1>: section and height above the deck; the model draws them round, Ø 90.
+<1>Puits de dérive</1> : position, longueur, largeur.	<1>Daggerboard well</1>: position, length, width.
+<1>Quête des mâts</1><2/><3/>	<1>Mast rake</1><2/><3/>
+<1>Rehausse des mâts</1><2/><3/>	<1>Mast raise</1><2/><3/>
 <1>Rendement de l'aile</1> = puissance qu'elle donne au vélo (poussée × vitesse) ÷ puissance du vent réel sur sa surface (½ ρ S V³). C'est le coefficient de puissance d'une éolienne. Il peut dépasser 1 : en avançant, l'aile balaie beaucoup plus d'air que sa propre surface, comme une pale.	<1>Wing efficiency</1> = power it gives the bike (thrust × speed) ÷ power of the true wind over its area (½ ρ S V³). It is the power coefficient of a wind turbine. It can exceed 1: moving forward, the wing sweeps far more air than its own area, like a blade.
+<1>Retour à la page voile</1>	<1>Back to sail</1>
 <1>Retour à la page vélo</1>	<1>Back to bike</1>
 <1>Vue arrière, puis « Animer le roulis ».</1> Le vélo penche autour du contact de son pneu au sol, et la charnière orange, à 25 cm de haut, le suit. Le module, rigide avec son bras, garde sa roue au sol : il s'incline d'au plus 3° et sa roue se décale de côté, d'environ 4 cm à 10° d'inclinaison et 9 cm à 20°. En roulant, les pneus absorbent ce décalage par une légère dérive, avec peu d'effort ; à l'arrêt, pencher le vélo oblige à traîner la roue d'ama.	<1>Rear view, then “Animate the roll”.</1> The bike leans about the contact of its tyre with the ground, and the orange hinge, 25 cm up, follows it. The module, rigid with its arm, keeps its wheel on the ground: it tilts by 3° at most and its wheel shifts sideways, by about 4 cm at 10° of lean and 9 cm at 20°. When riding, the tyres take up this shift by slipping slightly, with little force; at a standstill, leaning the bike drags the ama wheel.
 <1>Vue de dessus.</1> La poussée part du mât-aile, passe par le nœud, le bras et la charnière, puis pousse le vélo par son axe arrière.	<1>Top view.</1> The thrust starts from the wing mast, goes through the node, the arm and the hinge, then pushes the bike through its rear axle.
+<1>Vue</1>	<1>View</1>
+<1>À la main</1>	<1>By hand</1>
+<b>CV Rando</b>x ${fmt(pc[0])} · z ${fmt(pc[2])}	<b>Rando CE</b>x ${fmt(pc[0])} · z ${fmt(pc[2])}
+<b>CV d'origine</b>x ${fmt(O.p[0])} · z ${fmt(O.p[2])}	<b>Original CE</b>x ${fmt(O.p[0])} · z ${fmt(O.p[2])}
+<b>Centre de dérive</b>x ${fmt(CDX)}	<b>CLR</b>x ${fmt(CDX)}
+<div class="nogl">La maquette 3D a besoin de WebGL, que ce navigateur ne fournit pas.</div>	<div class="nogl">The 3D model needs WebGL, which this browser does not offer.</div>
 <p class="hint" style="margin:40px 10px">Air calme : sans vent réel, le rendement de l\\'aile n\\'a pas de sens, elle ne peut que freiner.</p>	<p class="hint" style="margin:40px 10px">Calm air: without true wind, the efficiency of the wing means nothing; it can only brake.</p>
 <p class="hint" style="margin:40px 10px">Pas de réponse à calculer : l\\'aile n\\'a pas d\\'équilibre stable avec ces réglages.</p>	<p class="hint" style="margin:40px 10px">Nothing to compute: the wing has no stable equilibrium with these settings.</p>
 <small>% de corde</small>	<small>% of chord</small>
+<small>capote ouverte : ${dO > 0 ? 'le moteur ' + (MOT.releve ? 'relevé' : 'en marche') + ' dépasse de la toile de ' + fmt(dO) + ' mm' + (MOT.releve ? ' : au mouillage, moteur baissé ou barre démontée' : '') : 'le moteur reste sous la toile (' + fmt(-dO) + ' mm)'}</small>	<small>canopy open: ${dO > 0 ? 'the motor ' + (MOT.releve ? 'tilted up' : 'down') + ' sticks out of the fabric by ' + fmt(dO) + ' mm' + (MOT.releve ? ': at anchor, motor lowered or tiller removed' : '') : 'the motor stays under the fabric (' + fmt(-dO) + ' mm)'}</small>
+<small>gorge de la capote (fond à z ${fmt(zGorge())}, ${fmt(zs - zGorge())} sous l'assise) : devant, pour le paquet replié, ${plage(gx[0])} ; derrière, pour la capote ouverte, ${plage(gx[1])} ; 	<small>canopy groove (bottom at z ${fmt(zGorge())}, ${fmt(zs - zGorge())} below the seat): forward, for the folded bundle, ${plage(gx[0])}; aft, for the open canopy, ${plage(gx[1])}; 
 <small>m de rayon</small>	<small>m radius</small>
 <span class="no">non</span>	<span class="no">no</span>
 <span class="ok">oui</span>	<span class="ok">yes</span>
+<span class="src est">estimé</span>	<span class="src est">estimated</span>
+<span class="src jauge">jauge</span>	<span class="src jauge">class rules</span>
+<span class="src plan">calcul</span>	<span class="src plan">computed</span>
+<span class="src plan">plan</span>	<span class="src plan">drawing</span>
+<span class="src pub">publiée</span>	<span class="src pub">published</span>
+<td class="n">${dec(l.L / 1000, 2)} m<small>${Math.round(l.pente)}° sous l'horizontale</small></td><td>${ec}</td></tr>	<td class="n">${dec(l.L / 1000, 2)} m<small>${Math.round(l.pente)}° below horizontal</small></td><td>${ec}</td></tr>
+<td>${ptTxt(ch)}<small>${ch.liv ? 'livarde posée, chariot sous le point' : 'sur la tire'}</small></td><td class="n">${ch.liv ? '—' : Math.round(m.ecart) + '°'}</td></tr>	<td>${ptTxt(ch)}<small>${ch.liv ? 'sprit fitted, car below the clew' : 'on the sheeting line'}</small></td><td class="n">${ch.liv ? '—' : Math.round(m.ecart) + '°'}</td></tr>
 <text class="g-side" x="16" y="22">Vent venant de gauche</text><text class="g-tick" x="16" y="38">module sous le vent (156 N)</text>	<text class="g-side" x="16" y="22">Wind from the left</text><text class="g-tick" x="16" y="38">module to leeward (156 N)</text>
 <text class="g-side" x="624" y="22" text-anchor="end">Vent venant de droite</text><text class="g-tick" x="624" y="38" text-anchor="end">module au vent (84 N)</text>	<text class="g-side" x="624" y="22" text-anchor="end">Wind from the right</text><text class="g-tick" x="624" y="38" text-anchor="end">module to windward (84 N)</text>
 <text class="s-txt2" x="113" y="53">avant</text>	<text class="s-txt2" x="113" y="53">forward</text>
 <text class="s-txt2" x="8" y="14">triangle des vitesses</text>	<text class="s-txt2" x="8" y="14">velocity triangle</text>
+<tr${cour}><td class="n">${f} %</td><td class="n">${dec(2 * o.S / 1e6)} m²</td><td class="n">x ${fmt(o.ce[0])} · z ${fmt(o.ce[2])}<small>${fmt(Math.abs(dx))} ${dx < 0 ? 'devant' : 'derrière'} l'origine</small></td><td class="n">${pc_(partSaf(o.ce[0]))}<small>${barre(partSaf(o.ce[0]))}</small></td>	<tr${cour}><td class="n">${f}%</td><td class="n">${dec(2 * o.S / 1e6)} m²</td><td class="n">x ${fmt(o.ce[0])} · z ${fmt(o.ce[2])}<small>${fmt(Math.abs(dx))} ${dx < 0 ? 'ahead of' : 'behind'} the original</small></td><td class="n">${pc_(partSaf(o.ce[0]))}<small>${barre(partSaf(o.ce[0]))}</small></td>
+<tr><th>${nomV[l.nom]}</th><td class="n">${dec(o.S / 1e6, 2)} m²<small>${o.d ? 'roulé ' + fmt(o.d) : 'pleine'}</small></td><td>${ptTxt(l.ch)}<small>${sm}</small></td>	<tr><th>${nomV[l.nom]}</th><td class="n">${dec(o.S / 1e6, 2)} m²<small>${o.d ? 'furled ' + fmt(o.d) : 'full'}</small></td><td>${ptTxt(l.ch)}<small>${sm}</small></td>
+<tr><th>${nomV[l.nom]}</th><td>roulée</td><td>—</td><td>—</td><td>—<small>livarde démontée</small></td></tr>	<tr><th>${nomV[l.nom]}</th><td>furled</td><td>—</td><td>—</td><td>—<small>sprit removed</small></td></tr>
+<tr><th></th><th>Surface</th><th>Point d\\'écoute optimal</th><th>Écoute</th></tr>	<tr><th></th><th>Area</th><th>Best sheeting point</th><th>Sheet</th></tr>
+<tr><th></th><th>Surface</th><th>Point d\\'écoute</th><th>Écoute</th><th>Écart à la tire</th></tr>	<tr><th></th><th>Area</th><th>Clew</th><th>Sheet</th><th>Off the sheeting line</th></tr>
+<tr><th>foc</th><td class="n">${dec(O.Sf / 1e6, 2)} m²</td><td>point de tire, x ${fmt(O.fI[0])} · y ${fmt(O.fI[1])}<small>${O.surTramp ? 'sur le trampoline' : 'hors du trampoline'}, sur la tire idéale (milieu du guindant → point d'écoute)</small></td><td class="n">${dec(lf / 1000, 2)} m</td></tr>	<tr><th>jib</th><td class="n">${dec(O.Sf / 1e6, 2)} m²</td><td>sheeting point, x ${fmt(O.fI[0])} · y ${fmt(O.fI[1])}<small>${O.surTramp ? 'on the trampoline' : 'off the trampoline'}, on the ideal sheeting line (mid-luff → clew)</small></td><td class="n">${dec(lf / 1000, 2)} m</td></tr>
+<tr><th>grand-voile</th><td class="n">${dec(O.Sg / 1e6, 2)} m²</td><td>chariot sur la poutre AR, y ${fmt(O.gvE[1])}<small>sous le point d'écoute (rail ±${fmt(OR.ecoute_gv.y_max)})</small></td><td class="n">${dec(lg / 1000, 2)} m<small>${inclin(O.gvC, O.gvE)}</small></td></tr>	<tr><th>mainsail</th><td class="n">${dec(O.Sg / 1e6, 2)} m²</td><td>traveller car on the rear beam, y ${fmt(O.gvE[1])}<small>below the clew (track ±${fmt(OR.ecoute_gv.y_max)})</small></td><td class="n">${dec(lg / 1000, 2)} m<small>${inclin(O.gvC, O.gvE)}</small></td></tr>
 Accélérer ne fait pas monter la poussée : même point que moteur coupé.	Speeding up does not raise the thrust: same point as with the motor off.
 Aile autoréglante du vélo	The bike’s self-trimming wing
 Angle de la queue	Tail angle
 Animer le roulis	Animate the roll
+Assiette	Trim
+Assiette > 0 : l'arri\\u00e8re s'enfonce ; \\u00e9trave et tableau : hauteur de la flottaison au-dessus de celle du plan (n\\u00e9gative : il \\u00e9merge). Bateau de 177 kg r\\u00e9gl\\u00e9 \\u00e0 plat \\u00e0 vide ; \\u00e9quipage 80 + 60 kg. Assis : t\\u00eate \\u00e0 1,05 m au-dessus du trampoline sur un coussin, 1,40 m sur un banc de 0,40 m (H 1,80).	Trim > 0: the stern sinks; bow and transom: height of the waterline above the design waterline (negative: it comes out). Boat of 177 kg trimmed level when empty; crew 80 + 60 kg. Seated: head 1.05 m above the trampoline on a cushion, 1.40 m on a 0.40 m bench (M 1.80).
 Atteignable	Reachable
+Au choqué (${st.choc}°), aux amures, à la quête et au pied du moment, les deux voiles roulées d'autant. Voile pleine : la livarde tient la bordure, l'écoute part d'un chariot sur le rail de la poutre AR, sous le point d'écoute. 	At the easing (${st.choc}°), tack, rake and mast foot of the moment, both sails furled by the same amount. Full sail: the sprit holds the foot, the sheet runs from a car on the rear beam track, below the clew. 
+Au mouillage, capote ouverte, deux assis sous la capote, 20 kg d'affaires \\u00e0 3,5 m	At anchor, canopy open, two seated under the canopy, 20 kg of gear at 3.5 m
+Au mouillage, sur les bancs face \\u00e0 face sous la capote ouverte ; coffre avant avec moteur, batterie et 20 kg d'affaires, bancs	At anchor, on the benches facing each other under the open canopy; front locker with motor, battery and 20 kg of gear, benches
 Au-delà de l\\'adhérence de la roue d\\'ama (≈ 90 N).	Beyond the grip of the ama wheel (≈ 90 N).
 Au-delà des 350 W du moteur.	Beyond the motor’s 350 W.
 Au-dessus de ta ligne de pédales, le moteur complète. En dessous, il freine et recharge la batterie. Le creux de la courbe bleue est la vitesse de recharge maxi.	Above your pedalling line, the motor makes up the difference. Below it, the motor brakes and charges the battery. The low point of the blue curve is the speed of maximum regen.
+Bancs	Benches
+Bancs (JD 15/10) : on s'assied sur les bancs latéraux. Leur enveloppe va de la poutre AV à la poutre AR ; elle est symétrique de la coque par rapport au pont (au bord du pont) : une autre coque de Nacra, découpée et retournée. 	Benches (JD 15/10): we sit on the side benches. Their shell runs from the front beam to the rear beam; it mirrors the hull about the deck (at the deck edge): another Nacra hull, cut and turned upside down. 
 Batterie	Battery
 Bras du contrepoids	Counterweight arm
 C'est ce que règle le câble ou le servo. Positif : l'aile porte vers la droite.	This is what the cable or the servo sets. Positive: the wing pulls to the right.
+CV des deux voiles	CE of both sails
+Cadènes des haubans	Shroud chainplates
 Calculateur vélo à mât-aile	Wing-mast bike calculator
+Capote	Canopy
+Capote du type HideyHood 180 (Cave Innovations : 3,34 × 2,50 × 1,67, toile polyester 400D, 8 kg) : ses arceaux de fibre de verre sont des demi-ellipses identiques (1,25 × 1,67, ${dec(PER / 1000, 2)} m) dont les bouts se rejoignent sur un pivot de chaque côté ; 	Canopy of the HideyHood 180 type (Cave Innovations: 3.34 × 2.50 × 1.67, 400D polyester fabric, 8 kg): its fibreglass hoops are identical half-ellipses (1.25 × 1.67, ${dec(PER / 1000, 2)} m) whose ends meet on a pivot on each side; 
+Capote, coffre et bancs	Canopy, locker and benches
 Ce qu'il faut regarder	What to look at
 Ce que montre la physique	What the physics shows
 Ce que montre le modèle	What the model shows
 Ce qui est bon pour l'aile ne l'est pas forcément pour toi : au travers, la vitesse de meilleur rendement demande souvent plus que tes pédales et le moteur réunis.	What is good for the wing is not necessarily good for you: on a beam reach, the speed of best efficiency often takes more than your pedals and the motor together.
 Ce réglage n\\'existe pas dans ces conditions.	This setting does not exist in these conditions.
+Centre de dérive	Centre of lateral resistance
+Centre vélique	Centre of effort
+Centres véliques	Centres of effort
 Chaque ligne est calculée pour le vent et les pédales ci-dessus. Clique une ligne pour l'afficher. Le moteur change ta vitesse, donc le vent apparent, donc la poussée.	Each row is computed for the wind and the pedalling above. Click a row to show it. The motor changes your speed, so the apparent wind, so the thrust.
 Charge sur la queue	Load on the tail
+Coffre (JD 15/10) : dessus au niveau du haut de la poutre AV, fond en V le long de la martingale, relevé à ${CF.av}° vers l'avant ; dedans, dans l'axe (solution B) : la batterie 24 V 100 Ah dans son bac, en travers contre C4, et le puits du moteur devant elle. 	Locker (JD 15/10): top level with the top of the front beam, V bottom along the dolphin striker, raised at ${CF.av}° towards the bow; inside, on the centreline (solution B): the 24 V 100 Ah battery in its tray, athwartships against C4, and the motor well in front of it. 
+Coffre avant	Front locker
+Coffre avant en coupe dans l'axe : A, puits du moteur contre C4 et batterie 100 Ah devant, moteur à relevage vertical ; B, puits devant la batterie, batterie contre C4 ; C, moteur basculant vers l'avant couché dans un museau qui prolonge le coffre de 0,8 m ; et vue de dessus du museau en demi-ellipse entre les mâts	Front locker in section on the centreline: A, motor well against C4 and 100 Ah battery in front, motor tilting up vertically; B, well in front of the battery, battery against C4; C, motor tilting forward, lying in a nose that extends the locker by 0.8 m; and top view of the half-ellipse nose between the masts
+Coffre, moteur, batterie	Locker, motor, battery
 Commande	Control
 Commandes de la maquette	Model controls
 Comment lire	How to read it
 Contrepoids à prévoir	Counterweight needed
+Contrôle sur ton plan	Check against your drawing
+Coques transparentes	See-through hulls
+Cotes et sources	Dimensions and sources
+Coupe d'un mât dans son tube PVC prolongé de 0,35 m au-dessus du pont, avec la cale de pied, les paliers et le manchon stratifié ; à droite, la bordure passe au-dessus de la tête d'un équipier de 1,80 m assis sur la coque, alors qu'avec les mâts du plan elle passe 0,27 m plus bas que le sommet de sa tête	Section of a mast in its PVC tube extended 0.35 m above the deck, with the foot chock, the bearings and the laminated sleeve; on the right, the foot of the sail passes above the head of a 1.80 m crew member seated on the hull, whereas with the masts of the drawing it passes 0.27 m below the top of his head
+Couple de chavirage	Heeling moment
 Courbes	Charts
 Courbes selon la vitesse du vélo	Charts against bike speed
+D'origine	Original
 De droite<1>module au vent</1>	From the right<1>module to windward</1>
 De gauche<1>module sous le vent</1>	From the left<1>module to leeward</1>
+Deux équipiers sur les bancs	Two crew on the benches
 Devant le mât. Tube de queue compté à 0,25 kg/m.	Ahead of the mast. Tail boom counted at 0.25 kg/m.
 Direction choisie	Chosen direction
 Direction du vent apparent (vue de dessus)	Apparent wind direction (top view)
 Direction du vent par rapport à la route	Wind direction relative to the road
 Direction étudiée	Direction studied
 Du mât au centre de poussée de la queue.	From the mast to the tail’s centre of pressure.
+Dépôt cao_nacra580 : nacra58.yaml et greement.yaml (cotes), nacra58.py (maquette CadQuery), page/rig.py (données des gréements), etudes/cv_nacra.py (centres véliques et centre de dérive).	Repository cao_nacra580: nacra58.yaml and greement.yaml (dimensions), nacra58.py (CadQuery model), page/rig.py (rig data), etudes/cv_nacra.py (centres of effort and centre of lateral resistance).
+Dérives, safrans	Daggerboards, rudders
 Déviation de l'air par l'aile, à la queue	Downwash from the wing at the tail
 Effort latéral limité à 156 N module sous le vent, 84 N au vent (sans lest).	Side force limited to 156 N with the module to leeward, 84 N to windward (no ballast).
 En pourcentage de la corde (0,55 m) depuis le bord d'attaque.	As a percentage of the chord (0.55 m) from the leading edge.
+Entraxe des coques	Hull spacing
+Garde à la toile	Clearance to the sails
+Glisser pour tourner · molette ou pincer pour zoomer · clic droit ou deux doigts pour déplacer	Drag to turn · scroll or pinch to zoom · right click or two fingers to move
+Gréement	Rig
+Gréement d'origine, approché : mât de 9 156 au milieu de la poutre AV (quête 5° estimée), grand-voile à lattes pleines autour du mât, foc sur l'étai, un peu plus bordé. Le point de tire du foc est sur la tire idéale, au niveau du trampoline.	Original rig, approximated: 9,156 mast in the middle of the front beam (rake 5°, estimated), fully battened mainsail around the mast, jib on the forestay, sheeted a little harder. The jib sheeting point is on the ideal sheeting line, at trampoline level.
+Gréement d’origine	Original rig
 Géométrie	Geometry
 Hauteur de la queue	Tail height
 Hors de portée du moteur.	Out of the motor’s reach.
 Hypothèses	Assumptions
 Hypothèses du modèle	Model assumptions
 Ici, la vitesse n'est pas un réglage : elle sort de l'équilibre entre ce que tu fournis (pédales et moteur de la roue d'ama), la poussée de l'aile réglée au mieux et la résistance du vélo. Choisis le vent et ta puissance, puis un réglage du moteur.	Here speed is not a setting: it comes out of the balance between what you put in (pedals and the motor of the ama wheel), the thrust of the wing at its best setting and the resistance of the bike. Choose the wind and your power, then a motor setting.
+Idem \\u00e0 la voile, 60 kg d'affaires dans le coffre	Same, sailing, 60 kg of gear in the locker
 Incidence de l'aile	Wing angle of attack
 Incidence obtenue selon l'angle de la queue<1>L'équilibre ne dépend pas de la force du vent. Zone rouge : l'aile décroche.</1>	Angle of attack obtained against tail angle<1>The equilibrium does not depend on the strength of the wind. Red zone: the wing stalls.</1>
 Incidence selon l\\'angle de la queue	Angle of attack against tail angle
@@ -103,7 +237,11 @@ L\\'aile ne pousse pas à ces vitesses.	The wing gives no thrust at these speeds
 La poussée maxi n'est pas le meilleur réglage : ce qui compte, c'est la puissance que tu dois fournir à la vitesse que tu veux.	Maximum thrust is not the best setting: what counts is the power you must put in at the speed you want.
 La queue balaie un grand cercle. Quand le vent vient de droite, elle passe au-dessus du vélo : monte-la au-dessus de la tête.	The tail sweeps a large circle. When the wind comes from the right it passes over the bike: raise it above head height.
 La vue 3D demande WebGL, indisponible dans ce navigateur.	The 3D view needs WebGL, which this browser does not offer.
+Largeur en plan, sections	Width in plan, sections
+Largeur hors-tout	Beam overall
+Le Nacra 5.8 tiré de ton plan au 1/25, avec au choix le gréement Rando (un mât dans chaque coque, voiles sur enrouleur) ou le gréement d'origine. Les voiles Rando se roulent, la quête et le pied des mâts se règlent ; centres véliques, centre de dérive et points d'écoute sont calculés en direct.	The Nacra 5.8 taken from your 1/25 drawing, with either the Rando rig (one mast in each hull, sails on furlers) or the original rig. The Rando sails furl, the rake and the foot of the masts can be set; centres of effort, centre of lateral resistance and sheeting points are computed live.
 Le contrepoids n'est pas un détail : sans lui, l'accélération latérale d'un virage fait tourner l'aile de plusieurs degrés, voire la fait décrocher.	The counterweight is not a detail: without it, the side acceleration of a turn swings the wing by several degrees, and can even stall it.
+Le flanc extérieur fait le dossier, coupé à la hauteur réglable au-dessus du bord du pont ; le flanc intérieur est coupé sous l'assise CP ; rangement dessous ; cloisons CP contre les poutres ; le puits de dérive traverse l'assise.	The outer side makes the backrest, cut at an adjustable height above the deck edge; the inner side is cut under the plywood seat; storage underneath; plywood bulkheads against the beams; the daggerboard well goes through the seat.
 Le module latéral amovible, à gauche du vélo : charnière de roulis, bras, roue d'ama sous son coffre, mât-aile et balancier. Glisse pour tourner la maquette, molette ou pincement pour zoomer.	The removable side module, on the left of the bike: roll hinge, arm, ama wheel under its box, wing mast and balance beam. Drag to turn the model, scroll or pinch to zoom.
 Le moteur de la roue d'ama (350 W) sert ici à savoir quelles vitesses sont atteignables. Pour régler le moteur en détail, ouvre le <1>calculateur vélo à mât-aile</1>.	The motor of the ama wheel (350 W) is used here to know which speeds can be reached. To set the motor in detail, open the <1>wing-mast bike calculator</1>.
 Le pivot en avant du centre de poussée et la queue rendent l'aile stable comme une girouette. Une marge de 5 à 15 % de corde est un bon compromis : trop peu, elle flotte ; trop, il faut beaucoup d'angle de queue.	The pivot ahead of the centre of pressure and the tail make the wing stable, like a weathervane. A margin of 5 to 15% of the chord is a good compromise: too little and it floats; too much and it takes a lot of tail angle.
@@ -111,6 +249,9 @@ Le vent ne laisse aucun surplus : rien à recharger.	The wind leaves no surplus:
 Le vélo est au centre, vers le haut. Un point indique la vitesse du vélo quand le vent vient de cette direction.	The bike is at the centre, pointing up. A point shows the speed of the bike when the wind comes from that direction.
 Lecture et hypothèses	Reading and assumptions
 Longueur du tube de queue	Tail boom length
+Longueur hors-tout	Length overall
+Maquette (mm)	Model (mm)
+Maquette 3D	3D model
 Maquette 3D du vélo et de son module latéral : le vélo penche, le module, le coffre et le mât-aile avec son balancier restent verticaux	3D model of the bike and its side module: the bike leans, while the module, the box and the wing mast with its balance beam stay upright
 Maquette de principe, d'après le <1>dossier du kit</1> : la forme du coffre et la place de la batterie y sont indicatives.	Model of the principle, after the <1>kit dossier</1> (in French): the shape of the box and the place of the battery are indicative.
 Masse de l'aile	Wing mass
@@ -123,15 +264,25 @@ Moteur	Motor
 Moteur coupé	Motor off
 Moteur coupé, tes pédales seules	Motor off, your pedals alone
 Moteur de la roue d'ama	Ama wheel motor
+Moteur et batterie dans le coffre (JD 15/10) : B retenu (puits devant la batterie, batterie contre C4) ; A, version précédente ; C, moteur basculant vers l'avant dans un museau (etudes/moteur_coffre.py).	Motor and battery in the locker (JD 15/10): B chosen (well in front of the battery, battery against C4); A, previous version; C, motor tilting forward into a nose (etudes/moteur_coffre.py).
 Moteur réversible dans la roue d'ama : 350 W, adhérence ≈ 90 N, rendement 80 % en assistance, 70 % en recharge.	Reversible motor in the ama wheel: 350 W, grip ≈ 90 N, efficiency 80% when assisting, 70% when regenerating.
 Moteur réversible dans la roue d'ama : 350 W, adhérence ≈ 90 N.	Reversible motor in the ama wheel: 350 W, grip ≈ 90 N.
+Moteur, batterie	Motor, battery
 Mouvement de lacet seul, mât vertical. Amortissement dû à la queue seulement, ce qui le sous-estime un peu.	Yaw motion only, mast vertical. Damping from the tail only, which underestimates it a little.
 Mât-aile 0,55 × 2,6 m (1,43 m², allongement 4,7), CL maxi 1,1, CD ≈ 1,2 en travers, incidence optimale à chaque vitesse.	Wing mast 0.55 × 2.6 m (1.43 m², aspect ratio 4.7), maximum CL 1.1, CD ≈ 1.2 across the wind, best angle of attack at each speed.
 Mât-aile 0,55 × 2,6 m (allongement 4,7), profil symétrique, centre de poussée au quart avant de la corde, CL maxi 1,1. Centre de gravité de l'aile à 42 % de la corde.	Wing mast 0.55 × 2.6 m (aspect ratio 4.7), symmetrical section, centre of pressure at the forward quarter of the chord, maximum CL 1.1. Centre of gravity of the wing at 42% of the chord.
+Mâts : pied à z ${fmt(zPied(st.pied))} (${st.rehausse ? 'remonté de ' + fmt(st.rehausse) + ' dans son tube, sur une cale' : 'au fond des coques'}), tube Ø 80 du fond de la coque jusqu'à z ${fmt(zPont(st.pied) + st.rehausse)} (${st.rehausse ? fmt(st.rehausse) + ' au-dessus du pont, avec un manchon stratifié' : 'au ras du pont'}), ${fmt(baseP)} entre les paliers ; axe à x ${fmt(xPont)} au pont, ${fmt(xAv - xPont - r_m)} devant la poutre AV ; quête ${dec(st.quete)}°. 	Masts: foot at z ${fmt(zPied(st.pied))} (${st.rehausse ? 'raised by ' + fmt(st.rehausse) + ' in its tube, on a chock' : 'at the bottom of the hulls'}), Ø 80 tube from the bottom of the hull up to z ${fmt(zPont(st.pied) + st.rehausse)} (${st.rehausse ? fmt(st.rehausse) + ' above the deck, with a laminated sleeve' : 'flush with the deck'}), ${fmt(baseP)} between the bearings; axis at x ${fmt(xPont)} at deck level, ${fmt(xAv - xPont - r_m)} ahead of the front beam; rake ${dec(st.quete)}°. 
+Mâts, dérives, poutres	Masts, daggerboards, beams
 Même principe que les drones à voile Saildrone et le char à voile Greenbird avant eux : l'aile tourne librement sur le mât, et une petite queue portée par un tube règle son incidence. L'équilibre ne dépend pas de la force du vent : l'aile suit seule le vent apparent quand tu accélères ou qu'une rafale tourne. Ce modèle calcule l'incidence obtenue, la stabilité, le contrepoids, la réponse à une rafale et le passage de la queue autour de toi.	The same principle as the Saildrone sailing drones and the Greenbird land yacht before them: the wing turns freely on the mast, and a small tail carried on a boom sets its angle of attack. The equilibrium does not depend on the strength of the wind: the wing follows the apparent wind by itself when you speed up or a gust veers. This model computes the angle of attack obtained, the stability, the counterweight, the response to a gust and the sweep of the tail around you.
+Nacra 5.80 Rando	Nacra 5.80 Rando
+Nacra 5.80 Rando · gréements	Nacra 5.80 Rando · rigs
 Orientation de l'aile	Wing orientation
 Pas de surplus de vent dans ces conditions.	No wind surplus in these conditions.
 Passage de la queue	Tail sweep
+Point d'écoute optimal	Best sheeting point
+Point sur la poutre AR, depuis l'axe du bateau	Point on the rear beam, from the boat’s centreline
+Point sur le rail de coque, x depuis l'étrave	Point on the hull track, x from the bow
+Points d'écoute optimaux selon l'enroulement	Best sheeting points by furling
 Polaire : vitesse du vélo selon la direction du vent, à gauche vent venant de gauche, à droite vent venant de droite	Polar: bike speed by wind direction, wind from the left on the left side, wind from the right on the right side
 Polaire des vitesses	Speed polar
 Positif : le vent vient de gauche. Négatif : de droite, côté module.	Positive: the wind comes from the left. Negative: from the right, the module side.
@@ -143,6 +294,11 @@ Poussée	Thrust
 Poussée de l'aile	Wing thrust
 Poussée de l'aile selon la vitesse<1>Ce que l'aile pousse vers l'avant quand tu roules à cette vitesse, quelle que soit la façon dont tu la tiens.</1>	Wing thrust against speed<1>What the wing pushes forward when you ride at this speed, however you hold it.</1>
 Poussée de l\\'aile selon la vitesse	Wing thrust against speed
+Poutres, trampoline	Beams, trampoline
+Profil de la maquette sur ton plan redressé : coque en rouge, poutres en vert, dérive et safran en orange, gréement d'origine en violet.	Profile of the model on your straightened drawing: hull in red, beams in green, daggerboard and rudder in orange, original rig in purple.
+Profil de la maquette tracé en couleur sur le plan redressé de JD : la coque, les poutres, la dérive et le safran tombent sur les traits du plan	Profile of the model drawn in colour over JD’s straightened drawing: the hull, the beams, the daggerboard and the rudder fall on the lines of the drawing
+Profil des coques	Hull profile
+Protruar 2.0 24 V, ${MOT.releve ? 'relevé' : 'en marche'}<small>arbre dans l'axe à x ${fmt(xs)}, ${fmt(x1 - xs)} devant C4, devant la batterie (solution B) ; 	Protruar 2.0 24 V, ${MOT.releve ? 'tilted up' : 'down'}<small>shaft on the centreline at x ${fmt(xs)}, ${fmt(x1 - xs)} ahead of C4, in front of the battery (solution B); 
 Puissance aux pédales	Power at the pedals
 Puissance à fournir pour y rouler	Power needed to ride there
 Puissance à fournir selon la vitesse	Power needed against speed
@@ -151,11 +307,15 @@ Puissance à fournir selon la vitesse<1>Avec l'aile réglée au mieux à chaque 
 Queue d'allongement 3, CL maxi 1,0, réglée d'un bloc par rapport à l'aile. Déviation du sillage prise comme une fraction fixe de l'incidence.	Tail of aspect ratio 3, maximum CL 1.0, set as one piece relative to the wing. Downwash taken as a fixed fraction of the angle of attack.
 Queue et servo	Tail and servo
 Rafale	Gust
+Rando	Rando
 Rendement de l'aile selon la vitesse du vélo<1>La bande bleutée couvre les vitesses que tu peux tenir avec tes pédales et le moteur (350 W, adhérence de l'ama ≈ 90 N).</1>	Wing efficiency against bike speed<1>The blue band covers the speeds you can hold with your pedals and the motor (350 W, grip of the ama ≈ 90 N).</1>
 Rendement de l'aile selon le vent	Wing efficiency by wind direction
 Rendement de l\\'aile selon la vitesse	Wing efficiency against speed
 Rendement maxi	Maximum efficiency
 Rendement à cette vitesse	Efficiency at this speed
+Rouler / dérouler tout	Furl / unfurl all
+Roulé	Furled
+Roulée : point où l'écoute suit au mieux la tire idéale (du milieu du guindant par le point d'écoute), cherché tous les 5 mm sur le rail de la poutre AR (y ${fmt(YR0)} → ${fmt(YR1)}) et sur un rail dans l'axe des coques (x ${fmt(XR0)} → ${fmt(XR1)}, coupé par la poutre AR). Safrans : part de l'effort latéral qu'ils doivent prendre pour équilibrer le bateau (dérives et coque portant ensemble vers x ${fmt(XM)}) ; le Nacra d'origine en demande ≈ ${pc_(partSaf(O.p[0]))}.	Furled: the point where the sheet best follows the ideal sheeting line (from mid-luff through the clew), searched every 5 mm along the rear beam track (y ${fmt(YR0)} → ${fmt(YR1)}) and along a track on the hull axis (x ${fmt(XR0)} → ${fmt(XR1)}, cut by the rear beam). Rudders: share of the side force they must take to balance the boat (daggerboards and hull carrying together around x ${fmt(XM)}); the original Nacra asks ≈ ${pc_(partSaf(O.p[0]))} of them.
 Réglage	Setting
 Réglage du moteur	Motor setting
 Réglages	Settings
@@ -164,13 +324,19 @@ Réponse au vent apparent choisi	Response at the chosen apparent wind
 Réponse à une rafale	Response to a gust
 Réponse à une rafale qui tourne d'un coup<1>Incidence de l'aile après un saut brusque de la direction du vent, au vent apparent choisi. Une vraie rafale tourne moins vite, donc l'aile décroche moins longtemps.</1>	Response to a gust that veers all at once<1>Wing angle of attack after a sudden jump in wind direction, at the chosen apparent wind. A real gust veers more slowly, so the wing stalls for less time.</1>
 Résultat au réglage choisi	Result at the chosen setting
+Safrans	Rudders
+Sans capote : un sur chaque coque, 20 kg d'affaires \\u00e0 3,5 m	No canopy: one on each hull, 20 kg of gear at 3.5 m
 Sans contrepoids, en virage	Without counterweight, in a turn
 Sans module, mêmes pédales	Without module, same pedalling
 Saut de direction de la rafale	Wind shift in the gust
+Source	Source
 Stabilité en girouette	Weathervane stability
+Support du point d'écoute	Clew support
+Sur la tire	On the sheeting line
 Surface de la queue	Tail area
 Surplus du vent : 	Wind surplus: 
 Tableau de préparation	Planning table
+Tubes rehaussés de 0,35 m (bouton « Tubes rehaussés, assis sur les coques ») : le mât monte de 0,35 m dans son tube, sur une cale ; la base entre les paliers reste ≈ 0,65 m.	Tubes raised by 0.35 m (button “Raised tubes, seated on the hulls”): the mast rises 0.35 m in its tube, on a chock; the base between the bearings stays ≈ 0.65 m.
 Vent	Wind
 Vent apparent	Apparent wind
 Vent arrière : l'aile en travers travaille en traînée, comme un moulin à coupelles. Son meilleur rendement est à un tiers de la vitesse du vent, et vaut 4/27 de son CD, environ 0,18.	Tailwind: the wing, across the wind, works by drag, like a cup anemometer. Its best efficiency comes at a third of the wind speed, and is 4/27 of its CD, about 0.18.
@@ -184,6 +350,10 @@ Vent venant de	Wind from
 Vitesse	Speed
 Vitesse choisie	Chosen speed
 Vitesse du vélo	Bike speed
+Voile pleine : point d'écoute à x ${fmt(plein.clew[0])}, poutre AR à x ${fmt(RA.poutre_ar.x)} ; livarde Ø 32 × 3 200 (dessin de 2021). Les voiles se roulent autour du mât : la chute et le point d'écoute avancent de la largeur roulée ; roulée, même en partie, la voile n'a plus de livarde.	Full sail: clew at x ${fmt(plein.clew[0])}, rear beam at x ${fmt(RA.poutre_ar.x)}; sprit Ø 32 × 3,200 (2021 drawing). The sails furl around the mast: the leech and the clew move forward by the furled width; furled, even partly, the sail has no sprit.
+Voiles	Sails
+Voiles, centres véliques et écoutes	Sails, centres of effort and sheets
+Voilure	Sail area
 Vue de dessus au réglage choisi, vélo vers le haut, aile tournée comme elle le serait vraiment. Triangle : vent réel (gris) + vent dû à ta vitesse (tirets) = vent apparent (bleu).	Top view at the chosen setting, bike pointing up, wing turned as it really would be. Triangle: true wind (grey) + wind from your speed (dashed) = apparent wind (blue).
 Vue de dessus du vélo, du module et de l'aile au réglage choisi	Top view of the bike, the module and the wing at the chosen setting
 Vue de dessus du vélo, du module, de l'aile, du tube de queue et du contrepoids	Top view of the bike, the module, the wing, the tail boom and the counterweight
@@ -191,14 +361,25 @@ Vue de dessus, vélo vers le haut. Tiretés : cercle balayé par la queue quand 
 Vélo prao en 3D	The prao bike in 3D
 Vélo prao · module latéral à mât-aile	Pacific prao sail bike module · wing-mast side module
 Vélo, cycliste et module : 109,5 kg, Crr 0,0055, SCx 0,545 m². Vélo seul : 93 kg, Crr 0,005, SCx 0,50 m².	Bike, rider and module: 109.5 kg, Crr 0.0055, CdA 0.545 m². Bike alone: 93 kg, Crr 0.005, CdA 0.50 m².
+\\u00c0 la voile, capote repli\\u00e9e vers l'avant, un sur chaque coque, 20 kg d'affaires \\u00e0 3,5 m	Sailing, canopy folded forward, one on each hull, 20 kg of gear at 3.5 m
+\\u00c0 la voile, sur les bancs face \\u00e0 face ; coffre avant avec moteur, batterie et 20 kg d'affaires, bancs, capote repli\\u00e9e	Sailing, on the benches facing each other; front locker with motor, battery and 20 kg of gear, benches, canopy folded
 aile décrochée : réduis l\\'angle de queue	wing stalled: reduce the tail angle
 aile en travers, effet parachute	wing across the wind, parachute effect
 air calme : l\\'aile ne peut que freiner	calm air: the wing can only brake
 angle de la queue (°)	tail angle (°)
+arceaux AV et AR couchés à z ${fmt(AB.zp)} : ${fmt(AB.zp - ZT)} au-dessus du trampoline, ${fmt(AB.zp - AB.rA - PAV_Z[1])} au-dessus de la poutre AV ${AB.zp - ZT < 250 ? '(posés dessus) : petite jupe le long du trampoline' : ': jupe à prévoir'}</small>	front and rear hoops lying at z ${fmt(AB.zp)}: ${fmt(AB.zp - ZT)} above the trampoline, ${fmt(AB.zp - AB.rA - PAV_Z[1])} above the front beam ${AB.zp - ZT < 250 ? '(resting on it): a small skirt along the trampoline' : ': a skirt is needed'}</small>
+arceaux de la capote ${dArc < 0 ? 'dans les bancs (x ' + fmt(xArc) + ')' : 'à ' + fmt(dArc) + ' mm des bancs'}</small>	canopy hoops ${dArc < 0 ? 'inside the benches (x ' + fmt(xArc) + ')' : 'at ' + fmt(dArc) + ' mm from the benches'}</small>
+assise CP 12 de niveau à ${fmt(BC.h)} au-dessus du pont (z ${fmt(zs)}, ${fmt(zs - ZT)} au-dessus du trampoline), de y ±${fmt(yS[0])} à ±${fmt(yS[1])} (${fmt(yS[1] - yS[0])}) ; rangement dessous ≈ ${fmt(Vr / 1e6)} l par banc, hors puits de dérive (x ${fmt(xc[0])} → ${fmt(xc[1])}) ; 	12 mm ply seat, level, ${fmt(BC.h)} above the deck (z ${fmt(zs)}, ${fmt(zs - ZT)} above the trampoline), from y ±${fmt(yS[0])} to ±${fmt(yS[1])} (${fmt(yS[1] - yS[0])}); storage underneath ≈ ${fmt(Vr / 1e6)} l per bench, outside the daggerboard well (x ${fmt(xc[0])} → ${fmt(xc[1])}); 
 assistance · batterie −	assist · battery −
 au bord du décrochage	on the edge of stall
 aucun vent ressenti	no wind felt
 aucune vitesse atteignable ne fait pousser l\\'aile	no reachable speed makes the wing push
+auto : au plus près de la tire idéale	auto: as close as possible to the ideal sheeting line
+axe ${fmt(I.safran_axe)}, bas à −620	axis ${fmt(I.safran_axe)}, bottom at −620
+axe d'hélice à ${fmt(za)}, bas de pale ${fmt(zHel[0])} ; tête z ${fmt(zt0)} → ${fmt(zt0 + MOT.h)}, ${fmt(zt0 - zt)} au-dessus du couvercle	propeller axis at ${fmt(za)}, blade tip ${fmt(zHel[0])}; head z ${fmt(zt0)} → ${fmt(zt0 + MOT.h)}, ${fmt(zt0 - zt)} above the lid
+axes, depuis l'étrave	axes, from the bow
+bancs de ${dec((x1b - x0b) / 1000, 2)} m, de poutre à poutre<small>x ${fmt(x0b)} → ${fmt(x1b)} ; enveloppe symétrique de la coque par rapport au bord du pont : à x ${fmt(AB.xp)}, ${fmt(2 * wB(AB.xp, 0))} de large au pont, ${fmt(2 * wMax)} au plus large (${fmt(uMax)} au-dessus) ; 	benches of ${dec((x1b - x0b) / 1000, 2)} m, from beam to beam<small>x ${fmt(x0b)} → ${fmt(x1b)}; shell mirroring the hull about the deck edge: at x ${fmt(AB.xp)}, ${fmt(2 * wB(AB.xp, 0))} wide at deck level, ${fmt(2 * wMax)} at the widest (${fmt(uMax)} above); 
+barre de 1 727 entre les ferrures, à ${fmt(I.patte_oie[0][0])} de l’étrave ; étai au milieu	bar of 1,727 between the fittings, ${fmt(I.patte_oie[0][0])} from the bow; forestay in the middle
 bike/aile.html:: à 	 at 
 bike/aile.html::">queue</text>	">tail</text>
 bike/aile.html::aile en drapeau	wing feathered
@@ -284,38 +465,239 @@ bike/velo-prao-3d.html::mât-aile	wing mast
 bike/velo-prao-3d.html::poussée	thrust
 bike/velo-prao-3d.html::queue	tail
 c\\'est le meilleur rendement lui-même	this is the best efficiency itself
+carbone Ø 32 × 3 200 ; contre le mât à 2 060 du pied, le dépasse de ≈ 325 vers l’avant	carbon Ø 32 × 3,200; against the mast at 2,060 from the foot, sticking out ≈ 325 forward
 charnière : roulis libre	hinge: free in roll
+coffre avant (≈ ${fmt(CAPJ.coffre.masse_kg)} kg) avec le moteur (${dec(CAPJ.moteur.masse_kg, 1)} kg), la batterie dans son bac et sa caisse (${dec(CAPJ.batterie.masse_kg, 1)} kg) et 20 kg d'affaires, bancs (≈ ${fmt(CAPJ.bancs.masse_kg)} kg), capote (8 kg) ${ouvC ? 'ouverte' : 'repliée'} ; positive : l'arrière s'enfonce</small>	front locker (≈ ${fmt(CAPJ.coffre.masse_kg)} kg) with the motor (${dec(CAPJ.moteur.masse_kg, 1)} kg), the battery in its tray and its case (${dec(CAPJ.batterie.masse_kg, 1)} kg) and 20 kg of gear, benches (≈ ${fmt(CAPJ.bancs.masse_kg)} kg), canopy (8 kg) ${ouvC ? 'open' : 'folded'}; positive: the stern sinks</small>
+coffre de ${dec((x1 - CF.x0) / 1000, 2)} × ${dec(2 * CF.ym / 1000, 2)} m, ≈ ${fmt(V / 1e6)} l<small>de x ${fmt(CF.x0)} à la poutre AV (C4 à x ${fmt(x1)}), entre les coques (±${fmt(CF.ym)}) ; dessus au niveau du haut de la poutre AV (z ${fmt(zt)}) ; 	locker of ${dec((x1 - CF.x0) / 1000, 2)} × ${dec(2 * CF.ym / 1000, 2)} m, ≈ ${fmt(V / 1e6)} l<small>from x ${fmt(CF.x0)} to the front beam (C4 at x ${fmt(x1)}), between the hulls (±${fmt(CF.ym)}); top level with the top of the front beam (z ${fmt(zt)}); 
+coque (rail sur l'axe)	hull (track on the axis)
 d\\'écart d\\'incidence dans un virage à 3 m/s², à 	change in angle of attack in a 3 m/s² turn, at 
+dans une caisse CP 6 dont le dessus (couvercle CP 9) est ${cB.z1 > zt ? 'à z ' + fmt(cB.z1) + ', ' + fmt(cB.z1 - zt) + ' au-dessus du couvercle du coffre' : 'sous le couvercle du coffre'} ; reste ≈ ${fmt(Vlibre / 1e6)} l de rangement de chaque côté et devant ; ≈ ${fmt(mC)} kg (bordé CP 4 + verre, C4 en CP 6).</small>	in a 6 mm ply case whose top (9 mm ply lid) is ${cB.z1 > zt ? 'at z ' + fmt(cB.z1) + ', ' + fmt(cB.z1 - zt) + ' above the locker lid' : 'below the locker lid'}; ≈ ${fmt(Vlibre / 1e6)} l of storage left on each side and in front; ≈ ${fmt(mC)} kg (4 mm ply skin + glass, C4 in 6 mm ply).</small>
 de moteur en plus de tes 	of motor on top of your 
+de quoi s'asseoir (H 1,80) : ${dec(A1 / 1e6, 1)} m² de trampoline sur un coussin, ${dec(A2 / 1e6, 1)} m² sur un banc de 0,40 m ; banc à y ±750 : ${xb === null ? 'jamais' : 'jusqu\\'à x ' + fmt(xb)} ; 	room to sit (M 1.80): ${dec(A1 / 1e6, 1)} m² of trampoline on a cushion, ${dec(A2 / 1e6, 1)} m² on a 0.40 m bench; bench at y ±750: ${xb === null ? 'never' : 'up to x ' + fmt(xb)}; 
+dedans, dans l'axe (solution B) : contre C4, en travers, la batterie dans son bac (${BAT.bac.join(' × ')}, x ${fmt(b.x0)} → ${fmt(b.x1)}, z ${fmt(b.z0)} → ${fmt(b.z1)} sur deux cales) ; devant elle, le puits du moteur (${2 * PUITSM.y} × ${fmt(PUITSM.x1() - PUITSM.x0())}, x ${fmt(PUITSM.x0())} → ${fmt(PUITSM.x1())}) ; batterie 	inside, on the centreline (solution B): against C4, athwartships, the battery in its tray (${BAT.bac.join(' × ')}, x ${fmt(b.x0)} → ${fmt(b.x1)}, z ${fmt(b.z0)} → ${fmt(b.z1)} on two chocks); in front of it, the motor well (${2 * PUITSM.y} × ${fmt(PUITSM.x1() - PUITSM.x0())}, x ${fmt(PUITSM.x0())} → ${fmt(PUITSM.x1())}); battery 
+demi-largeur maxi 195	maximum half-width 195
+dossier : flanc extérieur coupé à ${fmt(BC.dos)} au-dessus du bord du pont (z ${fmt(zdB(AB.xp) + BC.dos)}), haut à y ±${fmt(yH)}, ${yH < yS[1] + BC.ep ? fmt(yS[1] + BC.ep - yH) + ' en retrait du flanc au niveau de l\\'assise : il penche vers l\\'intérieur' : 'en dehors de l\\'aplomb du flanc à l\\'assise'} ; ≈ ${fmt(mB)} kg les deux (coque ≈ 4,5 kg/m², assise CP 12, cloisons CP 9)</small>	backrest: outer side cut ${fmt(BC.dos)} above the deck edge (z ${fmt(zdB(AB.xp) + BC.dos)}), top at y ±${fmt(yH)}, ${yH < yS[1] + BC.ep ? fmt(yS[1] + BC.ep - yH) + ' inboard of the side at seat level: it leans inwards' : 'outboard of the side at seat level'}; ≈ ${fmt(mB)} kg for both (hull ≈ 4.5 kg/m², 12 mm ply seat, 9 mm ply bulkheads)</small>
 décrochée pendant 	stalled for 
+dérives : puits de x ${fmt(PUITS[0])} à ${fmt(PUITS[1])}, ${fmt(AB.xp - PUITS[1])} devant les pivots${repliee ? ' ; capote repliée, dérives relevées ' + (libre ? 'à ' + fmt(dDer) + ' mm du paquet' : 'dans le paquet (' + fmt(-dDer) + ' mm)') : ''}	daggerboards: wells from x ${fmt(PUITS[0])} to ${fmt(PUITS[1])}, ${fmt(AB.xp - PUITS[1])} ahead of the pivots${repliee ? '; canopy folded, daggerboards raised ' + (libre ? 'at ' + fmt(dDer) + ' mm from the bundle' : 'inside the bundle (' + fmt(-dDer) + ' mm)') : ''}
+entre poutres × entre rails	between beams × between rails
+fond en V le long de la martingale : plat sur ±${CF.plat} à z ${fmt(zFond(x1, 0))}, ${dec(Math.atan(tV) / D2R, 1)}° vers les coques (z ${fmt(zFond(x1, CF.ym))} contre elles : ${fmt(zt - zFond(x1, CF.ym))} de haut), relevé à ${CF.av}° vers l'avant depuis x ${fmt(CF.x25)} ; 	V bottom along the dolphin striker: flat over ±${CF.plat} at z ${fmt(zFond(x1, 0))}, ${dec(Math.atan(tV) / D2R, 1)}° towards the hulls (z ${fmt(zFond(x1, CF.ym))} against them: ${fmt(zt - zFond(x1, CF.ym))} high), raised at ${CF.av}° towards the bow from x ${fmt(CF.x25)}; 
 freinage au-delà de l\\'adhérence de l\\'ama	braking beyond the grip of the ama
 incidence de l\\'aile (°)	wing angle of attack (°)
 incidence réglée	set angle of attack
 instable : agrandis la queue ou avance le pivot	unstable: enlarge the tail or move the pivot forward
+l'hélice rentre dans le puits (z ${fmt(zHel[0])} → ${fmt(zHel[1])}, ${fmt(zt - zHel[1])} sous le couvercle), aileron ${fmt(zAil - zFond(xs, 0))} au-dessus du bas du puits ; tête z ${fmt(zt0)} → ${fmt(zt0 + MOT.h)}, barre repliée jusqu'à ${fmt(zt0 + MOT.h + MOT.barre[1])}	the propeller fits in the well (z ${fmt(zHel[0])} → ${fmt(zHel[1])}, ${fmt(zt - zHel[1])} below the lid), fin ${fmt(zAil - zFond(xs, 0))} above the bottom of the well; head z ${fmt(zt0)} → ${fmt(zt0 + MOT.h)}, tiller folded up to ${fmt(zt0 + MOT.h + MOT.barre[1])}
 l\\'aile ne donne rien dans cette direction	the wing gives nothing in this direction
+la voile tribord	the starboard sail
 le module fait gagner 	the module gains 
 le module fait perdre 	the module costs 
 le moteur freine et recharge	the motor brakes and regenerates
+le renfort de pont (Ø 220)	the deck reinforcement (Ø 220)
+le tube (Ø ${fmt(2 * R)})	the tube (Ø ${fmt(2 * R)})
+livarde posée : chariot sous le point d'écoute	sprit fitted: car below the clew
+livet, quille, étrave, tableau	sheer, keel, bow, transom
+là où sa base traverse les bancs (repliée, vers l'avant ; ouverte, vers l'arrière), une gorge les entaille jusqu'à z ${fmt(zGorge())}, plus bas que l'assise. Ouverte vers l'arrière, elle couvre l'avant des bancs ; repliée, elle repose à plat sur la poutre AV et le couvercle du coffre. 	where its base crosses the benches (folded, forward; open, aft), a groove cuts into them down to z ${fmt(zGorge())}, lower than the seat. Open aft, it covers the front of the benches; folded, it lies flat on the front beam and the locker lid. 
 meilleur rendement 	best efficiency 
 meilleur rendement : 	best efficiency: 
 module incliné de 	module tilted by 
+moteur ${MOT.releve ? 'relevé' : 'en marche'} ${dM < 0 ? 'dans le paquet (' + fmt(-dM) + ' mm)' : 'à ' + fmt(dM) + ' mm du paquet'} ; 	motor ${MOT.releve ? 'tilted up' : 'down'} ${dM < 0 ? 'inside the bundle (' + fmt(-dM) + ' mm)' : 'at ' + fmt(dM) + ' mm from the bundle'}; 
+m² ; deux mâts de 7 300 dans les coques	m²; two 7,300 masts in the hulls
+m² ; mât de 9 156 sur la poutre AV	m²; 9,156 mast on the front beam
+mâts : ${mt.d < 0 ? 'dans la capote' : fmt(mt.d) + ' mm'}<small>${mt.quoi} au plus près, à z ${fmt(mt.z)} ; 	masts: ${mt.d < 0 ? 'inside the canopy' : fmt(mt.d) + ' mm'}<small>closest: ${mt.quoi}, at z ${fmt(mt.z)}; 
 même vitesse qu\\'avec le module, moteur coupé	same speed as with the module, motor off
+nez ${fmt(jeuN)} au-dessus du couvercle du coffre : appui à prévoir	nose ${fmt(jeuN)} above the locker lid: a support is needed
+nez posé sur le couvercle du coffre (z ${fmt(cfZt())})	nose resting on the locker lid (z ${fmt(cfZt())})
+ouverte : ${dec(vol / 1e9, 1)} m³ sous la toile<small>de x ${fmt(xN)} (${dAV >= 0 ? fmt(dAV) + ' devant' : fmt(-dAV) + ' derrière'} la poutre AV) à x ${fmt(xR)} : 	open: ${dec(vol / 1e9, 1)} m³ under the fabric<small>from x ${fmt(xN)} (${dAV >= 0 ? fmt(dAV) + ' ahead of' : fmt(-dAV) + ' behind'} the front beam) to x ${fmt(xR)}: 
+ouverte à ${fmt(fR)}° : ${dec(vol / 1e9, 1)} m³ sous la toile<small>haut de l'arceau AR à x ${fmt(arr[0])}, z ${fmt(arr[2])} ; arceaux à ${ANG.map(v => fmt(v) + '°').join(', ')}</small>	open at ${fmt(fR)}°: ${dec(vol / 1e9, 1)} m³ under the fabric<small>top of the rear hoop at x ${fmt(arr[0])}, z ${fmt(arr[2])}; hoops at ${ANG.map(v => fmt(v) + '°').join(', ')}</small>
+ouverte, c'est un demi-ellipsoïde de révolution autour de l'axe des pivots (10 arceaux au moins d'après JD ; fuseaux de toile de ${dec(G, G % 1 ? 1 : 0)}°, l'arceau arrière tire les autres). 	open, it is a half-ellipsoid of revolution about the axis of the pivots (at least 10 hoops according to JD; fabric gores of ${dec(G, G % 1 ? 1 : 0)}°, the rear hoop pulls the others). 
 pas d\\'équilibre stable	no stable equilibrium
 pas de vent apparent	no apparent wind
 passe au-dessus du vélo	passes over the bike
 peut heurter le cycliste : monte la queue au-dessus de 1,9 m	may hit the rider: raise the tail above 1.9 m
 pleine puissance	full power
+posée sur la caisse de la batterie (son bord avant, z ${fmt(BATC.c.z1)}), nez ${fmt(jeuN)} au-dessus du couvercle du coffre	resting on the battery case (its front edge, z ${fmt(BATC.c.z1)}), nose ${fmt(jeuN)} above the locker lid
+posée sur le bord avant du couvercle du coffre, nez ${fmt(CF.x0 - xNz)} devant	resting on the front edge of the locker lid, nose ${fmt(CF.x0 - xNz)} ahead
 pour revenir à 2° près ; 	to settle within 2°; 
+poutre AR (rail)	rear beam (track)
+poutre AR, y ${fmt(p.pos)}	rear beam, y ${fmt(p.pos)}
+poutre AV : C4 contre sa face avant, ${fmt(AB.zp + (AB.xp - PAV_X[1]) * Math.tan(fA * D2R) - AB.rA - PAV_Z[1])} sous l'arceau AV ; ${ouverte ? 'poutre AR : la capote la dépasse de ' + fmt(xR - PAR_X[1]) + ', ' + fmt(AB.zp - BAR_Z[1]) + ' au-dessus de la barre d\\'accouplement ; ' : ''}	front beam: C4 against its front face, ${fmt(AB.zp + (AB.xp - PAV_X[1]) * Math.tan(fA * D2R) - AB.rA - PAV_Z[1])} below the front hoop; ${ouverte ? 'rear beam: the canopy reaches ' + fmt(xR - PAR_X[1]) + ' past it, ' + fmt(AB.zp - BAR_Z[1]) + ' above the tiller crossbar; ' : ''}
 puissance réduite	reduced power
 pédales + moteur à fond	pedals + motor flat out
+rail de coque, x ${fmt(p.pos)}	hull rail, x ${fmt(p.pos)}
 recharge · batterie +	regen · battery +
 rendement de l\\'aile	wing efficiency
+repliée vers l'avant${Math.abs(fA) < .5 ? ', à plat' : ', basculée de ' + dec(-fA, 1) + '°'} : ${pose}<small>nez à x ${fmt(xNz)}, ${fmt(PAV_X[0] - xNz)} devant la poutre AV ; ${AB.n} arceaux empilés (≈ ${fmt(AB.e)} mm par arceau au nez) : ${fmt(hN)} d'épaisseur au nez, dessus à z ${fmt(zC)} dans l'axe des coques ; 	folded forward${Math.abs(fA) < .5 ? ', flat' : ', tilted by ' + dec(-fA, 1) + '°'}: ${pose}<small>nose at x ${fmt(xNz)}, ${fmt(PAV_X[0] - xNz)} ahead of the front beam; ${AB.n} hoops stacked (≈ ${fmt(AB.e)} mm per hoop at the nose): ${fmt(hN)} thick at the nose, top at z ${fmt(zC)} on the hull axis; 
 reste à l\\'écart du vélo	stays clear of the bike
+sail/nacra-580-rando-3d.html::! %	%
+sail/nacra-580-rando-3d.html::!2 × 11,1	2 × 11.1
+sail/nacra-580-rando-3d.html::!3/4 arrière	3/4 rear
+sail/nacra-580-rando-3d.html::!3/4 avant	3/4 front
+sail/nacra-580-rando-3d.html::!Abri	Shelter
+sail/nacra-580-rando-3d.html::!Dessus	Top
+sail/nacra-580-rando-3d.html::!F 1,60	W 1.60
+sail/nacra-580-rando-3d.html::!F · 1,60 m	W · 1.60 m
+sail/nacra-580-rando-3d.html::!Face	Front
+sail/nacra-580-rando-3d.html::!H 1,80	M 1.80
+sail/nacra-580-rando-3d.html::!H · 1,80 m	M · 1.80 m
+sail/nacra-580-rando-3d.html::!Profil	Side
+sail/nacra-580-rando-3d.html::!Écoutes	Sheets
+sail/nacra-580-rando-3d.html::!Équipage	Crew
+sail/nacra-580-rando-3d.html::, de la capote⟦ < dC ? ', du coffre' : ⟧	 to the canopy
+sail/nacra-580-rando-3d.html::, du coffre⟦ 'le mât') + (dF < dC ? ⟧	 to the locker
+sail/nacra-580-rando-3d.html::3/4 avant⟦me'] }); fond(); pose(⟧	3/4 avant
+sail/nacra-580-rando-3d.html::Abri⟦e('rando'); maj(); pose(⟧	Abri
+sail/nacra-580-rando-3d.html::Bancs⟦, '#7E878D'], ['bancs', ⟧	Benches
+sail/nacra-580-rando-3d.html::Capote⟦ '#2F4B66'], ['capote', ⟧	Canopy
+sail/nacra-580-rando-3d.html::Coques⟦t COUCHES = [['coques', ⟧	Hulls
+sail/nacra-580-rando-3d.html::Dérives⟦eur entre poutres`], [⟧	Daggerboards
+sail/nacra-580-rando-3d.html::Flottaison⟦3414A'], ['flottaison', ⟧	Waterline
+sail/nacra-580-rando-3d.html::Foc⟦ub} ${S.est} rond`], [⟧	Jib
+sail/nacra-580-rando-3d.html::Grand-voile⟦ : fils de 1 180)`], [⟧	Mainsail
+sail/nacra-580-rando-3d.html::Gréement Rando⟦res × entre rails'], [⟧	Rando rig
+sail/nacra-580-rando-3d.html::Gréement⟦ ['greement', ⟧	Rig
+sail/nacra-580-rando-3d.html::Largeur⟦ur), 'hors-tout, mm'], [⟧	Beam
+sail/nacra-580-rando-3d.html::Livardes⟦ de chute compris`], [⟧	Sprits
+sail/nacra-580-rando-3d.html::Longueur⟦s const CHIFFRES = [ [⟧	Length
+sail/nacra-580-rando-3d.html::Martingale⟦ar_x), `${S.plan}`], [⟧	Dolphin striker
+sail/nacra-580-rando-3d.html::Mât d’origine⟦croc inox au pied`], [⟧	Original mast
+sail/nacra-580-rando-3d.html::Mâts Rando⟦ous la flottaison`], [⟧	Rando masts
+sail/nacra-580-rando-3d.html::Patte d’oie⟦ AV', `${S.jauge}`], [⟧	Bridle
+sail/nacra-580-rando-3d.html::Poutre AR, axe⟦ confirmée par JD`], [⟧	Rear beam, axis
+sail/nacra-580-rando-3d.html::Poutre AV, axe⟦{S.est} à relever`], [⟧	Front beam, axis
+sail/nacra-580-rando-3d.html::Poutres AV · AR⟦raxe), 'axe à axe'], [⟧	Beams, front · rear
+sail/nacra-580-rando-3d.html::Safrans⟦ d’eau publié 970`], [⟧	Rudders
+sail/nacra-580-rando-3d.html::Trampoline⟦, depuis l'étrave"], [⟧	Trampoline
+sail/nacra-580-rando-3d.html::Trampoline⟦fondeur à relever`], [⟧	Trampoline
+sail/nacra-580-rando-3d.html::Voiles Rando⟦ent du HC16 Rando`], [⟧	Rando sails
+sail/nacra-580-rando-3d.html::Voiles⟦ '#3A4045'], ['voiles', ⟧	Sails
+sail/nacra-580-rando-3d.html::appendices⟦'coques', 'plateforme', ⟧	appendices
+sail/nacra-580-rando-3d.html::appendices⟦ampoline', '#9AA3A8'], [⟧	appendices
+sail/nacra-580-rando-3d.html::ardent⟦ barre = v => v > .04 ? ⟧	weather helm
+sail/nacra-580-rando-3d.html::axe à axe⟦oques', fmt(I.entraxe), ⟧	centre to centre
+sail/nacra-580-rando-3d.html::babord⟦ const o = calcul(⟧	babord
+sail/nacra-580-rando-3d.html::babord⟦ const plein = calcul(⟧	babord
+sail/nacra-580-rando-3d.html::babord⟦d) const o = calcul(⟧	babord
+sail/nacra-580-rando-3d.html::babord⟦r (const [nom, sg] of [[⟧	babord
+sail/nacra-580-rando-3d.html::bancs⟦ 'Capote', '#7E878D'], [⟧	bancs
+sail/nacra-580-rando-3d.html::bancs⟦ (const k of ['capote', ⟧	bancs
+sail/nacra-580-rando-3d.html::bancs⟦; const eqs = { disp: ⟧	bancs
+sail/nacra-580-rando-3d.html::bancs⟦rp('capote'), bcG = grp(⟧	bancs
+sail/nacra-580-rando-3d.html::beforeend⟦ vue.insertAdjacentHTML(⟧	beforeend
+sail/nacra-580-rando-3d.html::bord⟦B.appui = nez ? 'nez' : ⟧	bord
+sail/nacra-580-rando-3d.html::bâbord⟦ = { deg, nom: sg > 0 ? ⟧	port
+sail/nacra-580-rando-3d.html::bâbord⟦ const nomV = { babord: ⟧	port
+sail/nacra-580-rando-3d.html::bâbord⟦ cote = l.p.P0[1] > 0 ? ⟧	port
+sail/nacra-580-rando-3d.html::bâbord⟦livarde ' + (o.sg > 0 ? ⟧	port
+sail/nacra-580-rando-3d.html::caisse⟦)) { f = fc; AB.appui = ⟧	caisse
+sail/nacra-580-rando-3d.html::capote⟦ nez const capG = grp(⟧	capote
+sail/nacra-580-rando-3d.html::capote⟦v => { for (const k of [⟧	capote
+sail/nacra-580-rando-3d.html::capote⟦Équipage', '#2F4B66'], [⟧	capote
+sail/nacra-580-rando-3d.html::coffre⟦ of ['capote', 'bancs', ⟧	coffre
+sail/nacra-580-rando-3d.html::coffre⟦, 'Bancs', '#C9B48A'], [⟧	coffre
+sail/nacra-580-rando-3d.html::coffre⟦grp('bancs'), cfG = grp(⟧	coffre
+sail/nacra-580-rando-3d.html::coques⟦ { for (const k of [⟧	coques
+sail/nacra-580-rando-3d.html::coques⟦); const COUCHES = [[⟧	coques
+sail/nacra-580-rando-3d.html::coque⟦< XA0 || v > XA1) essai(⟧	coque
+sail/nacra-580-rando-3d.html::deux⟦[1] + b[1]) / 2; mode = ⟧	deux
+sail/nacra-580-rando-3d.html::ecoutes⟦ 'Voiles', '#F7F3E7'], [⟧	ecoutes
+sail/nacra-580-rando-3d.html::eco⟦e_r', 'voi_r', 'voi_o', ⟧	eco
+sail/nacra-580-rando-3d.html::equipage⟦tres véliques', BLEU], [⟧	equipage
+sail/nacra-580-rando-3d.html::equ⟦, 'voi_o', 'eco', 'cv', ⟧	equ
+sail/nacra-580-rando-3d.html::equ⟦inv: false }, eqG = grp(⟧	equ
+sail/nacra-580-rando-3d.html::equ⟦quette('#2F4B66', 'hg', ⟧	equ
+sail/nacra-580-rando-3d.html::equ⟦quette('#B4543E', 'hd', ⟧	equ
+sail/nacra-580-rando-3d.html::flottaison⟦batterie', '#33414A'], [⟧	flottaison
+sail/nacra-580-rando-3d.html::flottaison⟦on.set(2900, 0, 0); grp(⟧	flottaison
+sail/nacra-580-rando-3d.html::flottaison⟦teforme', 'appendices', ⟧	flottaison
+sail/nacra-580-rando-3d.html::greement⟦'], [⟧	greement
+sail/nacra-580-rando-3d.html::hors-tout, mm⟦rgeur', fmt(I.largeur), ⟧	overall, mm
+sail/nacra-580-rando-3d.html::hors-tout, mm⟦ueur', fmt(I.longueur), ⟧	overall, mm
+sail/nacra-580-rando-3d.html::la capote⟦Tout = p => [[sdCap(p), ⟧	the canopy
+sail/nacra-580-rando-3d.html::la grand-voile⟦ obs: [{ nom: ⟧	the mainsail
+sail/nacra-580-rando-3d.html::la livarde ⟦varde(o); L.push({ nom: ⟧	the sprit to 
+sail/nacra-580-rando-3d.html::la livarde⟦(d < g) { g = d; quoi = ⟧	the sprit
+sail/nacra-580-rando-3d.html::la tête⟦ Math.max(...trL), nom: ⟧	head
+sail/nacra-580-rando-3d.html::la voile bâbord⟦ const nom = o.sg > 0 ? ⟧	the port sail
+sail/nacra-580-rando-3d.html::la voile roulée⟦(2 * R)})` : o.fr > 0 ? ⟧	the furled sail
+sail/nacra-580-rando-3d.html::la voile⟦(d < g) { g = d; quoi = ⟧	the sail
+sail/nacra-580-rando-3d.html::le bassin⟦ * H), r: .07 * H, nom: ⟧	pelvis
+sail/nacra-580-rando-3d.html::le buste⟦* H), r: .065 * H, nom: ⟧	torso
+sail/nacra-580-rando-3d.html::le coffre⟦la capote'], [sdCof(p), ⟧	the locker
+sail/nacra-580-rando-3d.html::le coffre⟦q.nom, quoi: cf <= bc ? ⟧	the locker
+sail/nacra-580-rando-3d.html::le foc⟦ => P6(u, w)) }, { nom: ⟧	the jib
+sail/nacra-580-rando-3d.html::le moteur⟦n banc'], [sdMoteur(p), ⟧	the motor
+sail/nacra-580-rando-3d.html::le mât⟦0 ? 'la voile roulée' : ⟧	the mast
+sail/nacra-580-rando-3d.html::les genoux⟦: kn, r: .033 * H, nom: ⟧	knees
+sail/nacra-580-rando-3d.html::les hanches⟦ hip, r: .046 * H, nom: ⟧	hips
+sail/nacra-580-rando-3d.html::les jambes⟦ an), r: .026 * H, nom: ⟧	legs
+sail/nacra-580-rando-3d.html::les jambes⟦, kn), r: .04 * H, nom: ⟧	legs
+sail/nacra-580-rando-3d.html::les pieds⟦: an, r: .021 * H, nom: ⟧	feet
+sail/nacra-580-rando-3d.html::les pieds⟦alon, r: .025 * H, nom: ⟧	feet
+sail/nacra-580-rando-3d.html::les pieds⟦bout, r: .019 * H, nom: ⟧	feet
+sail/nacra-580-rando-3d.html::les épaules⟦: sh, r: .045 * H, nom: ⟧	shoulders
+sail/nacra-580-rando-3d.html::martingale⟦ => { const z = etendue(⟧	martingale
+sail/nacra-580-rando-3d.html::martingale⟦ngale', 2), y = etendue(⟧	martingale
+sail/nacra-580-rando-3d.html::mou⟦? 'ardent' : v < -.02 ? ⟧	lee helm
+sail/nacra-580-rando-3d.html::nez⟦.x0)); AB.appui = nez ? ⟧	nez
+sail/nacra-580-rando-3d.html::nulle part⟦ fmt(L[L.length - 1]) : ⟧	nowhere
+sail/nacra-580-rando-3d.html::ouv⟦(); }); lieA('r-cap', ⟧	ouv
+sail/nacra-580-rando-3d.html::pan⟦ === 2 || e.shiftKey) ? ⟧	pan
+sail/nacra-580-rando-3d.html::plateforme⟦ (const k of ['coques', ⟧	plateforme
+sail/nacra-580-rando-3d.html::plateforme⟦parentes', '#DCE3E6'], [⟧	plateforme
+sail/nacra-580-rando-3d.html::poutre⟦ return best || { typ: ⟧	poutre
+sail/nacra-580-rando-3d.html::poutre⟦.mat.x, auto: true, pt: ⟧	poutre
+sail/nacra-580-rando-3d.html::poutre⟦1 + 1e-6; v += 5) essai(⟧	poutre
+sail/nacra-580-rando-3d.html::poutre⟦fr === 0) return { typ: ⟧	poutre
+sail/nacra-580-rando-3d.html::presque neutre⟦t' : v < -.02 ? 'mou' : ⟧	nearly neutral
+sail/nacra-580-rando-3d.html::rando⟦); const st = { rig: ⟧	rando
+sail/nacra-580-rando-3d.html::rando⟦e(); bornes(); choixGre(⟧	rando
+sail/nacra-580-rando-3d.html::rando⟦g !== 'rando') choixGre(⟧	rando
+sail/nacra-580-rando-3d.html::repliée⟦cap').value = repliee ? ⟧	folded
+sail/nacra-580-rando-3d.html::rot⟦ts.size === 1) { mode = ⟧	rot
+sail/nacra-580-rando-3d.html::rot⟦| e.shiftKey) ? 'pan' : ⟧	rot
+sail/nacra-580-rando-3d.html::réglé à la main⟦ d'écoute" : !st.auto ? ⟧	set by hand
+sail/nacra-580-rando-3d.html::stick⟦ent', 2), STK = etendue(⟧	stick
+sail/nacra-580-rando-3d.html::transparence⟦ 'Coques', '#F4F1EA'], [⟧	transparence
+sail/nacra-580-rando-3d.html::tribord⟦ (o.sg > 0 ? 'bâbord' : ⟧	starboard
+sail/nacra-580-rando-3d.html::tribord⟦.P0[1] > 0 ? 'bâbord' : ⟧	starboard
+sail/nacra-580-rando-3d.html::tribord⟦om: sg > 0 ? 'bâbord' : ⟧	starboard
+sail/nacra-580-rando-3d.html::tribord⟦ord: 'bâbord', tribord: ⟧	starboard
+sail/nacra-580-rando-3d.html::tribord⟦sg] of [['babord', 1], [⟧	tribord
+sail/nacra-580-rando-3d.html::un banc⟦ coffre'], [sdBancs(p), ⟧	a bench
+sail/nacra-580-rando-3d.html::un banc⟦f <= bc ? 'le coffre' : ⟧	a bench
+sail/nacra-580-rando-3d.html::voiles⟦Gréement', '#3A4045'], [⟧	voiles
+sail/nacra-580-rando-3d.html::Écoutes⟦'#F7F3E7'], ['ecoutes', ⟧	Sheets
+sail/nacra-580-rando-3d.html::Équipage⟦e('rando'); maj(); pose(⟧	Équipage
+sail/nacra-580-rando-3d.html::Équipage⟦s', BLEU], ['equipage', ⟧	Crew
 stable de justesse	only just stable
+stick de ${dec((STK[1] - STK[0]) / 1000, 2)} m : ${STK[0] < x1 + 20 ? 'son bout entre de ' + fmt(x1 - STK[0]) + ' dans le coffre, le raccourcir à ' + dec((I.barre_x - x1 - 30) / 1000, 2) + ' m' : 'dégagé'}</small>	tiller extension of ${dec((STK[1] - STK[0]) / 1000, 2)} m: ${STK[0] < x1 + 20 ? 'its end goes ' + fmt(x1 - STK[0]) + ' into the locker, shorten it to ' + dec((I.barre_x - x1 - 30) / 1000, 2) + ' m' : 'clear'}</small>
+sur les bancs latéraux, face à face<small>${eq.join(' ; ')}</small>	on the side benches, facing each other<small>${eq.join('; ')}</small>
+sur une ferrure boulonnée au bord du pont des coques ; 	on a fitting bolted to the edge of the hull deck; 
+sur une ferrure boulonnée sur le flanc extérieur des bancs ; 	on a fitting bolted to the outer side of the benches; 
 tes pédales suffisent, moteur coupé	your pedals are enough, motor off
+tige 385 (≈ 220 sous la poutre), sangle 1 876	rod 385 (≈ 220 below the beam), strap 1,876
+translate(-50%, 16px)	translate(-50%, 16px)
+translate(-8px, -100%)	translate(-8px, -100%)
+translate(14px, -8%)	translate(14px, -8%)
+translate(calc(-100% + 8px), -100%)	translate(calc(-100% + 8px), -100%)
+translate(calc(-100% - 14px), -92%)	translate(calc(-100% - 14px), -92%)
 très stable, peu sensible à la commande	very stable, slow to answer the control
 venant de droite (module au vent)	from the right (module to windward)
 venant de gauche (module sous le vent)	from the left (module to leeward)
+x ${fmt(CDX)} ; ${fmt(RG.centre_de_derive.sans_safrans)} sans les safrans	x ${fmt(CDX)}; ${fmt(RG.centre_de_derive.sans_safrans)} without the rudders
+x ${fmt(CDX)}<small>CV Rando ${cdTxt(pc[0])}, CV d'origine ${cdTxt(O.p[0])}. Safrans ≈ ${pc_(partSaf(pc[0]))} de l'effort latéral : ${barre(partSaf(pc[0]))} (d'origine ≈ ${pc_(partSaf(O.p[0]))})</small>	x ${fmt(CDX)}<small>Rando CE ${cdTxt(pc[0])}, original CE ${cdTxt(O.p[0])}. Rudders ≈ ${pc_(partSaf(pc[0]))} of the side force: ${barre(partSaf(pc[0]))} (original ≈ ${pc_(partSaf(O.p[0]))})</small>
+x ${fmt(CDX)}<small>CV d'origine ${cdTxt(O.p[0])} ; ${fmt(RG.centre_de_derive.sans_safrans)} sans les safrans. Safrans ≈ ${pc_(partSaf(O.p[0]))} de l'effort latéral : ${barre(partSaf(O.p[0]))}</small>	x ${fmt(CDX)}<small>original CE ${cdTxt(O.p[0])}; ${fmt(RG.centre_de_derive.sans_safrans)} without the rudders. Rudders ≈ ${pc_(partSaf(O.p[0]))} of the side force: ${barre(partSaf(O.p[0]))}</small>
+x ${fmt(CDX)}<small>CV d'origine ${cdTxt(O.p[0])}</small>	x ${fmt(CDX)}<small>original CE ${cdTxt(O.p[0])}</small>
+x ${fmt(O.p[0])} · z ${fmt(O.p[2])}<small>grand-voile x ${fmt(O.gv[0])}, foc x ${fmt(O.foc[0])} ; dans l'axe : x ${fmt(OR.cv_axe.x)} · z ${fmt(OR.cv_axe.z)}</small>	x ${fmt(O.p[0])} · z ${fmt(O.p[2])}<small>mainsail x ${fmt(O.gv[0])}, jib x ${fmt(O.foc[0])}; on the centreline: x ${fmt(OR.cv_axe.x)} · z ${fmt(OR.cv_axe.z)}</small>
+x ${fmt(pc[0])} · z ${fmt(pc[2])}<small>CV d'origine x ${fmt(O.p[0])} · z ${fmt(O.p[2])} : ${fmt(Math.abs(dx))} ${dx < 0 ? 'en avant' : 'en arrière'}, ${fmt(Math.abs(dz))} ${dz > 0 ? 'plus haut' : 'plus bas'}</small>	x ${fmt(pc[0])} · z ${fmt(pc[2])}<small>original CE x ${fmt(O.p[0])} · z ${fmt(O.p[2])}: ${fmt(Math.abs(dx))} ${dx < 0 ? 'further forward' : 'further aft'}, ${fmt(Math.abs(dz))} ${dz > 0 ? 'higher' : 'lower'}</small>
+x depuis l'étrave : coque, dérive, safran	x from the bow: hull, daggerboard, rudder
 °, roue d\\'ama décalée de 	°, ama wheel shifted by 
+À vérifier sur le bateau	To check on the boat
+Écart	Offset
+Élément	Item
+Équipage	Crew
 à l\\'équilibre ; queue de 	at equilibrium; tail of 
+—<small>afficher l\\'équipage</small>	—<small>show the crew</small>
+—<small>gréement d\\'origine</small>	—<small>original rig</small>
+—<small>livarde posée : la tire ne compte pas ; ${inclin(o.clew, l.E)}</small>	—<small>sprit fitted: the sheeting line does not matter; ${inclin(o.clew, l.E)}</small>
+—<small>voiles roulées</small>	—<small>sails furled</small>
 ≈ 21 km/h annoncés par la météo (10 m, terrain dégagé)	≈ 21 km/h in the forecast (10 m, open ground)
