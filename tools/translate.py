@@ -4,6 +4,7 @@
     python3 tools/translate.py todo  PAGE.html [OUT.tsv]  # segments not in the memory yet: id, French
     python3 tools/translate.py learn PAGE.html IN.tsv     # add translations (id, English) to the memory
     python3 tools/translate.py build PAGE.html            # write en/PAGE.html, then run tools/lang.py
+    python3 tools/translate.py force PAGE.html FR EN      # a script string too short to be found
 
 PAGE is a French page (sail/nacra580/synthese.html). A segment is the text of a paragraph, heading,
 list item, table cell, caption, label or button, its inline markup replaced by numbered tags: <1>…</1>
@@ -284,7 +285,9 @@ def is_text(content, before, after):
         return False  # a key: {'dl': …}
     if re.search(r"(===?|!==?|case)\s*$", before[-12:]) or re.match(r"\s*(===?|!==?)", after):
         return False
-    words = re.sub(r"&[a-z#0-9]+;|\$\{[^}]*\}", " ", visible(content))
+    # in a template, the strings inside ${…} count too: `${o.d ? 'roulé ' + x : 'pleine'}`
+    inner = " ".join(m.group(2) for m in re.finditer(r"(['\"])((?:\\.|(?!\1).)*)\1", " ".join(re.findall(r"\$\{(.*?)\}", content))))
+    words = re.sub(r"&[a-z#0-9]+;|\$\{[^}]*\}", " ", visible(content)) + " " + inner
     if not re.search(r"[A-Za-zÀ-ÖØ-öø-ÿŒœ]{3}", words):
         # short French words joined to numbers: 'à '+x+' m'
         return bool(re.search(r"(^|[\s(])(à|de|du|des|et|en|le|la|les|au|aux|un|une|par|sur|ou|d'|l')(\s|$)", words))
@@ -306,14 +309,17 @@ def script_blocks(text):
 
 
 def js_segments(text):
-    """(absolute start, end, content, context) of the script strings to translate."""
+    """(absolute start, end, content, context, signature) of the script strings to translate; the
+    signature, the code just before the string, tells apart equal short strings ('tribord' shown to
+    people, 'tribord' as a key)."""
     out = []
     for a, b in script_blocks(text):
         code = text[a:b]
         for s, e, q, content in js_strings(code):
             if is_text(content, code[max(0, s - 80):s], code[e:e + 20]):
                 ctx = WS.sub(" ", code[max(0, s - 60):s] + "⟦" + q + content + q + "⟧" + code[e:e + 40])
-                out.append((a + s + 1, a + e - 1, content, ctx))
+                sig = WS.sub(" ", code[max(0, s - 24):s])
+                out.append((a + s + 1, a + e - 1, content, ctx, sig))
     return out
 
 
@@ -323,17 +329,24 @@ def french_text(rel):
     return lang.strip_blocks((ROOT / rel).read_text(encoding="utf-8"))
 
 
-def js_key(rel, content):
+def js_key(rel, content, sig=None):
     """Memory key of a script string: short fragments ('à ', ' et ') are joined to numbers in a sentence
-    of their own page, so their key names the page."""
-    return f"{rel}::{content}" if len(content.strip()) <= 15 else content
+    of their own page, so their key names the page, and the code before them."""
+    if len(content.strip()) > 15:
+        return content
+    return f"{rel}::{content}" + (f"⟦{sig}⟧" if sig is not None else "")
+
+
+def js_text(key):
+    """The French string of a script key."""
+    return key.split("::", 1)[1].rsplit("⟦", 1)[0] if "::" in key else key
 
 
 def all_segments(text, rel):
     """id, French key, context (script strings only), in page order."""
     out = []
-    for k, (_, _, content, ctx) in enumerate(js_segments(text), 1):
-        out.append((f"j{k}", js_key(rel, content), ctx))
+    for k, (_, _, content, ctx, sig) in enumerate(js_segments(text), 1):
+        out.append((f"j{k}", js_key(rel, content, sig), ctx))
     soup = BeautifulSoup(text, "html.parser")
     for k, (_, _, v) in enumerate(attr_segments(soup), 1):
         out.append((f"a{k}", WS.sub(" ", v).strip(), None))
@@ -346,7 +359,7 @@ def todo(rel, out_path=None):
     mem = load_memory()
     seen, lines = set(), []
     for sid, key, ctx in all_segments(french_text(rel), rel):
-        if key in mem or key in seen:
+        if key in mem or key in seen or (sid.startswith("j") and js_key(rel, js_text(key)) in mem):
             continue
         seen.add(key)
         lines.append(f"{sid}\t{esc(key)}" + (f"\t# {ctx}" if ctx else ""))
@@ -390,7 +403,7 @@ def learn(rel, in_path):
             problems.append(f"{sid}: unknown id")
             continue
         fr = keys[sid]
-        text_fr = fr.split("::", 1)[1] if sid.startswith("j") and "::" in fr else fr
+        text_fr = js_text(fr) if sid.startswith("j") else fr
         if en.strip() == "=":
             en = text_fr
         # editors drop the spaces that end a line: a fragment keeps the French one ('masse qui tourne ' + x)
@@ -400,7 +413,7 @@ def learn(rel, in_path):
         if tags_of(en) != tags_of(fr):
             problems.append(f"{sid}: tags differ: {tags_of(fr)} vs {tags_of(en)}")
             continue
-        if sid.startswith("j") and exprs(fr) != exprs(en):
+        if sid.startswith("j") and exprs(text_fr) != exprs(en):
             problems.append(f"{sid}: ${{…}} expressions differ")
             continue
         mem[fr] = en
@@ -421,14 +434,21 @@ def build(rel):
     missing = []
 
     # script strings, from the end so that the offsets stay right
-    for start, end, content, ctx in reversed(js_segments(text)):
-        key = js_key(rel, content)
+    for start, end, content, ctx, sig in reversed(js_segments(text)):
+        key = js_key(rel, content, sig)
+        if key not in mem:
+            key = js_key(rel, content)
         if key in mem:
             text = text[:start] + mem[key] + text[end:]
         else:
             missing.append(content)
+    # strings too short to be found, given by hand: translate.py force PAGE 'H 1,80' 'M 1.80'
+    forced = {k.split("::!", 1)[1]: v for k, v in mem.items() if k.startswith(f"{rel}::!")}
     for a, b in reversed(list(script_blocks(text))):
-        code = re.sub(r"(['\"])fr(-FR)?\1", "'en-GB'", text[a:b])
+        code = text[a:b]
+        for fr, en in forced.items():
+            code = re.sub(r"(['\"`])" + re.escape(fr) + r"\1", lambda m: m.group(1) + en + m.group(1), code)
+        code = re.sub(r"(['\"])fr(-FR)?\1", "'en-GB'", code)
         code = re.sub(r"\.replace\(\s*(['\"])\.\1\s*,\s*(['\"]),\2\s*\)", "", code)  # decimal commas
         text = text[:a] + code + text[b:]
 
@@ -459,6 +479,10 @@ def main(argv):
         todo(argv[1], argv[2] if len(argv) > 2 else None)
     elif len(argv) == 3 and argv[0] == "learn":
         return 0 if learn(argv[1], argv[2]) else 1
+    elif len(argv) == 4 and argv[0] == "force":
+        mem = load_memory()
+        mem[f"{argv[1]}::!{argv[2]}"] = argv[3]
+        save_memory(mem)
     elif len(argv) == 2 and argv[0] == "build":
         for m in build(argv[1])[:20]:
             print("  still French:", m[:100])
