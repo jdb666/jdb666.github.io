@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<!-- lang:head -->
+<link rel="alternate" hreflang="fr" href="https://jdb666.github.io/dao/llm-et-dao/">
+<link rel="alternate" hreflang="en" href="https://jdb666.github.io/en/dao/llm-et-dao/">
+<link rel="alternate" hreflang="x-default" href="https://jdb666.github.io/en/dao/llm-et-dao/">
+<link rel="stylesheet" href="/assets/lang.css">
+<script>if(window.self!==window.top)document.documentElement.classList.add("lang-framed");</script>
+<script src="/assets/lang.js" defer></script>
+<!-- /lang:head -->
+<meta content="Claude, avec l’assistance de Jean-David Benamou" name="author"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>The language model and the Dao — a comparative analysis</title>
+<meta content="What a large language model and the Dao of the Daodejing and the Zhuangzi have in common, comparison by comparison: homology, analogy or metaphor, and the limits of the comparison." name="description"/>
+<meta content="light dark" name="color-scheme"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/assets/site.css" rel="stylesheet"/>
+<script>if (window.self !== window.top) document.documentElement.classList.add("is-framed");</script>
+</head>
+<body>
+<!-- lang:switch --><nav class="lang-switch" aria-label="Langue / Language"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.7" ry="6.4"/><path d="M1.6 8h12.8"/></svg><a class="lang-alt" href="/dao/llm-et-dao/" hreflang="fr" lang="fr" title="Lire cette page en français" aria-label="Lire cette page en français">FR</a><span class="lang-cur" lang="en" aria-current="true">EN</span></nav><!-- /lang:switch -->
+<div class="frame doc-frame">
+<p class="doc-up"><a href="../">Dao</a></p>
+<article class="doc">
+<h1 id="le-modèle-de-langage-et-le-dao--analyse-comparée">The language model and the Dao — a comparative analysis</h1>
+<p class="status">Version of 2 December 2026 · Claude, with the assistance of Jean-David Benamou · <a href="/dao/llm-et-dao/llm-et-dao.pdf">PDF version</a> (in French)</p>
+<nav aria-label="Contents" class="doc-toc">
+<p>Contents</p>
+<ol>
+<li><a href="#résumé">Summary</a></li>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#repères-1--le-dao-les-deux-textes-les-notions-clés">Background (1) — The Dao, the two texts, the key notions</a></li>
+<li><a href="#repères-2--ce-quest-un-grand-modèle-de-langage">Background (2) — What a large language model is</a>
+<ol>
+<li><a href="#changer-la-réponse-sans-toucher-au-modèle">Changing the answer without touching the model</a></li>
+<li><a href="#exemple--la-skill--maître-taoïste-">Example: the “Daoist master” skill</a></li>
+</ol></li>
+<li><a href="#axe-1--le-nommable">Axis 1 — The nameable</a></li>
+<li><a href="#axe-2--le-vide-qui-sert">Axis 2 — The emptiness that serves</a></li>
+<li><a href="#axe-3--hundun-et-la-température">Axis 3 — Hundun and temperature</a></li>
+<li><a href="#axe-4--le-bloc-brut-et-loutil">Axis 4 — The uncarved block and the tool</a></li>
+<li><a href="#axe-5--agir-sans-agir">Axis 5 — Acting without acting</a></li>
+<li><a href="#axe-6--les-mots-et-le-sens">Axis 6 — Words and meaning</a></li>
+<li><a href="#axe-7--qui-parle-">Axis 7 — Who speaks?</a></li>
+<li><a href="#axe-8--savoir-ne-pas-savoir">Axis 8 — Knowing not to know</a></li>
+<li><a href="#tableau-de-synthèse">Summary table</a></li>
+<li><a href="#limites-de-la-comparaison">Limits of the comparison</a></li>
+<li><a href="#conclusion">Conclusion</a></li>
+<li><a href="#références">References</a></li>
+</ol>
+</nav>
+<h2 id="résumé">Summary</h2>
+<p>A large language model (LLM) is made of nothing but words and their relations. The Dao, for its part, begins where words stop: “The way that can be told is not the constant way” (<em>Daodejing</em>, ch. 1). This document compares the two, texts in hand: the <em>Daodejing</em> in the recension of Wang Bi, the <em>Zhuangzi</em> in that of Guo Xiang.</p>
+<p>Its thesis comes down to two propositions. The LLM is the nameable (<em>kě dào</em> 可道, <em>míng</em> 名) pushed to its limit: it therefore shows with great clarity what the Dao is not. And yet several Daoist notions describe real properties of LLMs, sometimes better than the technical vocabulary does.</p>
+<p>This is the case of the emptiness that serves (<em>wú</em> 無), of the uncarved block turned into a tool (<em>pǔ</em> 樸, <em>qì</em> 器), of “lodged words” (<em>yùyán</em> 寓言), of beautiful words that are not trustworthy (<em>měi yán bù xìn</em> 美言不信). Eight axes are examined. Each comparison is classified (homology of structure, analogy of function or mere metaphor), and its limits are given.</p>
+<p>The text is addressed both to AI researchers and to sinologists. Each Chinese notion and each technical term is explained where it first appears.</p>
+<h2 id="introduction">Introduction</h2>
+<p>The ancient Daoist texts are, among other things, a reflection on language. The <em>Daodejing</em> opens on the gap between what is said and what endures. The <em>Zhuangzi</em> keeps coming back to names, to disputes and to the limits of speech.</p>
+<p>Chad Hansen (1992) even reads “dao” first of all as a discourse that guides conduct. Large language models, for their part, are the first artefacts made solely of language. They learnt the world through texts, and act on it only through texts.</p>
+<p>Comparing them with the texts that most doubted words is therefore not a gratuitous exercise. The comparison nonetheless has two pitfalls.</p>
+<p>The first is that of <em>The Tao of Physics</em> (Capra 1975): setting side by side formulas that look alike, without checking that they speak of the same thing. The second is to lend the LLM a wisdom, or the Dao the structure of a machine.</p>
+<p><strong>Thesis.</strong> The LLM is the nameable (<em>kě dào</em> 可道, <em>míng</em> 名) pushed to its limit: it gives a precise figure of what the Dao is not. But it also has properties that Daoist notions describe accurately, and that the technical vocabulary names poorly.</p>
+<p><strong>Method.</strong> Each comparison starts from a passage quoted in Chinese and translated, and from a precise mechanism of the model. It is then classified, according to the strength of the link, in one of the following three degrees:</p>
+<ul>
+<li><strong>homology¹ of structure</strong>: the same formal property is found on both sides (for example, meaning arises from differences).</li>
+<li><strong>analogy¹ of function</strong>: two different things play the same role in their systems.</li>
+<li><strong>metaphor²</strong>: the image sheds light, but nothing can be checked. False friends are pointed out.</li>
+</ul>
+<p><strong>Corpus.</strong> The quotations come from the two texts of the project: the <em>Daodejing</em> of the Wang Bi³ tradition (81 chapters) and the <em>Zhuangzi</em> in 33 chapters, in the order of Guo Xiang⁴. “ch.” refers to the <em>Daodejing</em>, “<em>Zhuangzi</em> ch.” to the second. The translations are ours, close to the letter.</p>
+<p><strong>State of the question.</strong> Work linking Daoism and AI is rare, and mostly ethical or cosmological. Robin R. Wang (2021) asks whether a machine can “flow like the Dao”; she draws on breath (<em>qì</em> 氣), authenticity and yin-yang. Yuk Hui (2016) thinks about technology from the pair of the way and the utensil (<em>dào</em> 道, <em>qì</em> 器).</p>
+<p>This document comes in from another side: language, and the actual workings of the models.</p>
+<div class="doc-notes">
+<p>¹ <em><strong>Homology, analogy.</strong></em> <em>Correspondence of structure: two systems have the same relations between their parts, whatever the function of those parts. The term comes from comparative anatomy: Richard Owen opposed it in 1843 to analogy, which is a resemblance of function. The wing of the bat and the arm of a human are homologous; the wing of the bat and that of the butterfly are analogous. Unrelated to homology in algebraic topology.</em></p>
+<p>² <em><strong>Metaphor.</strong></em> <em>From the Greek metaphora, “transfer”: Aristotle defines it as giving a thing the name of another (Poetics, ch. 21). In this document it is the weakest degree: the image helps thinking, but no common property can be checked. A false friend is a resemblance of words that hides a difference of meaning, like “diminish” (sǔn 損) and the loss of machine learning.</em></p>
+<p>³ <em><strong>Wang Bi.</strong></em> <em>Chinese thinker (226–249), a figure of the “study of the mystery” (xuánxué 玄學). His commentary on the Daodejing fixed the most widely read version of the text; he also commented on the Yijing.</em></p>
+<p>⁴ <em><strong>Guo Xiang.</strong></em> <em>Scholar of the Jin dynasty (died 312). He established, by abridging it, the 33-chapter version of the Zhuangzi that has come down to us, and wrote a commentary on it.</em></p>
+</div>
+<h2 id="repères-1--le-dao-les-deux-textes-les-notions-clés">Background (1) — The Dao, the two texts, the key notions</h2>
+<p>The word translated as “way” (<em>dào</em> 道) first means a path. It can also mean “to say”, and the first line of the <em>Daodejing</em> plays on both senses:</p>
+<blockquote>
+<p>道可道，非常道。</p>
+<p>“The way that can be told is not the constant way.” (ch. 1)</p>
+</blockquote>
+<p>In the <em>Daodejing</em>, the Dao is at once the source and the course of all things. It precedes names and does not let itself be grasped by them.</p>
+<p><strong>The texts.</strong> The <em>Daodejing</em> (“Classic of the way and its virtue”) gathers 81 short chapters attributed to Laozi¹. Manuscripts attest early versions: the bamboo slips of Guodian (around 300 BCE), the silks of Mawangdui² (2nd century BCE). The text followed here is the one handed down with the commentary of Wang Bi (226–249).</p>
+<p>The <em>Zhuangzi</em> has 33 chapters in the recension³ of Guo Xiang (died 312). The seven “inner chapters”⁴ are generally attributed to Zhuang Zhou (4th century BCE); the rest is composite. Where the <em>Daodejing</em> proceeds by aphorisms, the <em>Zhuangzi</em> tells stories: dialogues, fables, absurd characters, constant irony.</p>
+<p>The two texts are read here as works of thought; the religious tradition that claims them is outside the scope. The notions below have no technical definition, and their translations vary. That is why each quotation gives the Chinese.</p>
+<p><strong>And yin-yang?</strong> It is the notion first associated with Daoism. Yet the <em>Daodejing</em> names it only once: “the ten thousand beings carry yin on their backs and hold yang in their arms; the breath that blends them makes their harmony” (<em>wàn wù fù yīn ér bào yáng, chōng qì yǐ wéi hé</em> 萬物負陰而抱陽，沖氣以為和; ch. 42).</p>
+<p>The <em>Zhuangzi</em> uses it more, some twenty times, as the two great breaths of the cosmology of its time: “yin and yang are the greatest of the breaths” (<em>yīn yáng zhě, qì zhī dà zhě yě</em> 陰陽者，氣之大者也; <em>Zhuangzi</em> ch. 25). Its systematisation comes mostly from other currents: the school of yin and yang⁵, the commentaries on the <em>Yijing⁶</em>, then the cosmology of the Han⁷ (Wang 2012).</p>
+<p>This document therefore gives it no axis of its own. Its logic, in which each term exists only through its opposite, is treated in axis 1 from chapter 2.</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Pinyin</th>
+<th>Meaning</th>
+<th>Where in this document</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>dào</td>
+<td>way, path; to say</td>
+<td>everywhere</td>
+</tr>
+<tr class="even">
+<td>名</td>
+<td>míng</td>
+<td>name; to name</td>
+<td>axis 1</td>
+</tr>
+<tr class="odd">
+<td>有 / 無</td>
+<td>yǒu / wú</td>
+<td>there is / there is not; being / non-being</td>
+<td>axes 1 and 2</td>
+</tr>
+<tr class="even">
+<td>陰 / 陽</td>
+<td>yīn / yáng</td>
+<td>shady slope / sunny slope; the two complementary aspects of everything</td>
+<td>background (1); logic treated in axis 1</td>
+</tr>
+<tr class="odd">
+<td>虛</td>
+<td>xū</td>
+<td>emptiness, availability</td>
+<td>axis 2</td>
+</tr>
+<tr class="even">
+<td>氣</td>
+<td>qì</td>
+<td>breath, vital energy</td>
+<td>axis 2</td>
+</tr>
+<tr class="odd">
+<td>渾沌</td>
+<td>hùndùn</td>
+<td>the undifferentiated, the chaos before forms</td>
+<td>axis 3</td>
+</tr>
+<tr class="even">
+<td>樸</td>
+<td>pǔ</td>
+<td>block of raw, uncarved wood</td>
+<td>axis 4</td>
+</tr>
+<tr class="odd">
+<td>器</td>
+<td>qì</td>
+<td>utensil, tool; to be distinguished from breath (<em>qì</em> 氣)</td>
+<td>axis 4</td>
+</tr>
+<tr class="even">
+<td>德</td>
+<td>dé</td>
+<td>virtue; own efficacy</td>
+<td>axis 4</td>
+</tr>
+<tr class="odd">
+<td>禮</td>
+<td>lǐ</td>
+<td>rites, rules of conduct</td>
+<td>axis 4</td>
+</tr>
+<tr class="even">
+<td>無為</td>
+<td>wúwéi</td>
+<td>non-action: acting without forcing</td>
+<td>axis 5</td>
+</tr>
+<tr class="odd">
+<td>言 / 象 / 意</td>
+<td>yán / xiàng / yì</td>
+<td>speech / image / intended meaning</td>
+<td>axis 6</td>
+</tr>
+<tr class="even">
+<td>寓言</td>
+<td>yùyán</td>
+<td>words “lodged” in someone else’s mouth</td>
+<td>axis 7</td>
+</tr>
+<tr class="odd">
+<td>自然</td>
+<td>zìrán</td>
+<td>“so of itself”, spontaneity</td>
+<td>limits</td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-notes">
+<p>¹ <em><strong>Laozi.</strong></em> <em>“The old master”, legendary author of the Daodejing, also written Lao Tzu. By extension, the book itself is often called the Laozi.</em></p>
+<p>² <em><strong>Guodian, Mawangdui.</strong></em> <em>Two tomb sites in central China. At Guodian (Hubei, excavated in 1993), bamboo slips carry extracts of the Laozi; at Mawangdui (Hunan, excavated in 1973), two almost complete copies on silk.</em></p>
+<p>³ <em><strong>Recension.</strong></em> <em>Establishing a text from competing versions: choice of readings, of the order and of the division into chapters. By extension, the version so fixed.</em></p>
+<p>⁴ <em><strong>Inner chapters.</strong></em> <em>Chapters 1 to 7 of the Zhuangzi (nèi piān 內篇), considered the oldest. They are followed by the outer chapters (8–22) and the miscellaneous ones (23–33).</em></p>
+<p>⁵ <em><strong>School of yin and yang.</strong></em> <em>A current of the 4th and 3rd centuries BCE, associated with Zou Yan, which explained nature and history by the alternation of yin and yang and by the five phases (wood, fire, earth, metal, water).</em></p>
+<p>⁶ <em><strong>Yijing.</strong></em> <em>The “Classic of changes”: a divination manual based on 64 hexagrams, figures of six whole or broken lines. Its ancient commentaries, the “Ten wings”, make it a philosophy of change.</em></p>
+<p>⁷ <em><strong>Han.</strong></em> <em>Dynasty that ruled China from 206 BCE to 220 CE. Its cosmology links heaven, the body and the state through yin, yang and the five phases.</em></p>
+</div>
+<h2 id="repères-2--ce-quest-un-grand-modèle-de-langage">Background (2) — What a large language model is</h2>
+<p>An LLM is a program that, given a text, computes the probabilities of the next fragment, then starts again. The text is cut into units called <em>tokens</em>: a word, a piece of a word, a sign. The vocabulary has on the order of a hundred thousand of them.</p>
+<p>To write, the model draws a token according to these probabilities, adds it to the text and computes again. This is called <em>autoregressive</em> generation: each output becomes an input.</p>
+<p><strong>Making it, first stage.</strong> <em>Pre-training</em> exposes the model to thousands of billions of tokens: web pages, books, code. Its <em>parameters</em>, billions of numbers, are adjusted to reduce the prediction error, measured by a <em>cost function</em> (the <em>loss</em>). Out of it comes a <em>base model</em>, which can continue any text, in any style.</p>
+<p><strong>Making it, second stage.</strong> <em>Post-training</em> turns this model into an assistant. It is trained on model dialogues, then by reinforcement, from human preferences (RLHF¹, Ouyang et al. 2022) or from written principles (“constitutional AI”², Bai et al. 2022). Out of it comes a stable character, with a tone, rules and refusals.</p>
+<p><strong>How it works.</strong> Each token is represented by a vector, a list of a few thousand numbers. Layers called “attention”³ layers let each position of the text take all the others into account (Vaswani et al. 2017). For the model, the meaning of a word is nothing but its place in this network of relations.</p>
+<p><strong>In use.</strong> The parameters are frozen: the model does not learn by answering. It keeps nothing from one conversation to the next, except memory added from outside. Its only working memory is the <em>context window</em>, the text in progress.</p>
+<p>A <em>temperature</em> sets the randomness: low, the model almost always takes the most probable token; high, it draws almost at random. This document takes no position on a possible consciousness of the models. It keeps to the mechanisms and to the behaviours observed.</p>
+<h3 id="changer-la-réponse-sans-toucher-au-modèle">Changing the answer without touching the model</h3>
+<p>The weights do not fix the answer: they fix a function. The model computes pθ(y | x), the probability of a sequence y given the context x, for frozen parameters θ. Anything that changes x, or the way y is drawn, therefore changes the answer without changing the model.</p>
+<p>The levers, from the simplest to the most elaborate:</p>
+<ul>
+<li><strong>Instructions.</strong> A text placed at the head of the context, the <em>system prompt</em>, sets the role, the tone and the rules. The same model answers as a neutral assistant or as a Daoist master depending on these few lines.</li>
+<li><strong>Examples.</strong> A few examples shown in the context are enough to get a new task done, without retraining: this is “in-context learning” (Brown et al. 2020).</li>
+<li><strong>Documents.</strong> A program looks for relevant texts, in a database or on the web, and inserts them into the context before the answer. This is retrieval-augmented generation, or RAG (Lewis et al. 2020).</li>
+<li><strong>Tools.</strong> Instead of answering, the model can write a call to a tool: a search, a calculation, a program. Software runs it and sends the result back into the context, and the model carries on from there (Yao et al. 2023).</li>
+<li><strong>Skills.</strong> A <em>skill</em> is a folder of instructions, sometimes with scripts, kept outside the context. Only its name and description appear there at first; the full text is loaded only when the task calls for it (Anthropic 2025). The Daoist master persona used in this project is a skill of this kind.</li>
+<li><strong>Memory.</strong> Notes kept from one conversation to the next are fed back into the context. The model “remembers” because its notes are read back to it, not because its weights have changed.</li>
+<li><strong>Reasoning.</strong> The model can be made to write intermediate steps before its answer (Wei et al. 2022); so-called “reasoning” models⁴ do it of their own accord. These steps in turn enter the context and steer what follows.</li>
+<li><strong>Decoding.</strong> The choice of tokens is a separate algorithm. One can set the temperature, draw only among the most probable tokens (Holtzman et al. 2020), or draw several answers and then vote (Wang et al. 2023) or rank them with a verifier (Cobbe et al. 2021).</li>
+<li><strong>Internal intervention.</strong> One can even act on the internal representations during the computation: amplifying a single feature⁵ is enough to change the behaviour of the model (Templeton et al. 2024). The weights themselves stay the same.</li>
+</ul>
+<p><strong>Workflows and agents.</strong> These levers combine in programs that call the model several times. A <em>workflow</em> chains the calls along a path written in advance by a developer: summarise, then translate, then check. An <em>agent</em> lets the model decide for itself what comes next: it chooses its tools, reads the results and starts again until it judges the task finished (Anthropic 2024).</p>
+<p>What answers is therefore never “the model” alone, but a model immersed in a context that a set-up composes at each call. For the comparison this is decisive: the emptiness that serves (axis 2) is this context, and the characters of axis 7 are products of it. One and the same set of weights can hold opposite discourses depending on what it is given to read.</p>
+<figure><a href="/dao/llm-et-dao/img/llm-dao-leviers-contexte.png" rel="noopener" target="_blank"><img alt="" loading="lazy" src="/dao/llm-et-dao/img/llm-dao-leviers-contexte.png"/></a><figcaption>What shapes an answer · context, model, decoding</figcaption></figure>
+<p>Only the box of the model is frozen. Everything that enters the context, and the way tokens are drawn, changes the answer; an agent goes round the loop again until it judges the task finished.</p>
+<h3 id="exemple--la-skill--maître-taoïste-">Example: the “Daoist master” skill</h3>
+<p>This project provides a concrete case. The skill fits in a single file, SKILL.md, of about 3,200 characters, organised as follows:</p>
+<pre class="text"><code>maitre-taoiste/
+└── SKILL.md                    a single file
+    ├── header                  name, description: always in context
+    └── body                    loaded when /maitre-taoiste is typed
+        ├── Canon               the admitted texts, and those alone
+        ├── What you carry      reference notions and parables
+        ├── Voice               parables, humour; do not settle
+        ├── Parables and quotations
+        │                       anonymous characters; each quotation
+        │                       checked in the project files
+        └── Safeguards          health, money, law; leaving the role</code></pre>
+<p>The header contains only two fields: the name, and a one-sentence description that says when to use it. Here it is: “Answer in the character of a Daoist master steeped in the Zhuangzi and the Daodejing, when the user types /maitre-taoiste or explicitly asks for a Daoist master’s answer.”</p>
+<p>This is what happens when it is used:</p>
+<ol type="1">
+<li><strong>Spotting.</strong> The name and the description are permanently in the context, among those of the other skills: a few dozen tokens.</li>
+<li><strong>Loading.</strong> When the user types /maitre-taoiste, the body of the file is inserted into the context. It stays there for the whole conversation.</li>
+<li><strong>Search.</strong> Before quoting, the model calls a tool: it opens zhuangzi.txt and looks there for the passage it is about to quote, character by character: here, that of the finger and the horse (ch. 2), given below. The result in turn enters the context.</li>
+<li><strong>Answer.</strong> The model answers in character, with the exact passage and its own translation.</li>
+<li><strong>Exit.</strong> On “turn off the skill”, it leaves the character. The instruction is still in the context, but it provides for this case.</li>
+</ol>
+<p>Invoked without a question just after this document was written, the skill produced an answer that begins with a passage from chapter 2. The model had first found it in zhuangzi.txt, at line 122:</p>
+<blockquote>
+<p>以指喻指之非指，不若以非指喻指之非指也……天地一指也，萬物一馬也。</p>
+<p>“To use a finger to show that a finger is not a finger is not as good as using a non-finger… Heaven and earth are one finger; the ten thousand beings, one horse.”</p>
+</blockquote>
+<p>The master went on: “To show that the Way that is told is not the Way, you did not take the Way. You took a machine that does nothing but tell: a non-finger.” Then came a parable with anonymous characters, as the skill requires, and a question to finish.</p>
+<p>The skill changes nothing in the weights. It lodges a voice in the model, in the exact sense of lodged words (<em>yùyán</em> 寓言, axis 7): an anonymous character, defined by three thousand characters, speaks through its mouth. And it entrusts faithfulness to the texts to a tool rather than to the memory of the model, which is the most direct counter to hallucination (axis 8).</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Token</td>
+<td>Unit of text (word, fragment of a word, sign) that the model reads and produces</td>
+</tr>
+<tr class="even">
+<td>Parameters, or weights</td>
+<td>The billions of numbers set during training: they are the model</td>
+</tr>
+<tr class="odd">
+<td>Cost function (<em>loss</em>)</td>
+<td>Measure of the prediction error, which training brings down</td>
+</tr>
+<tr class="even">
+<td>Base model</td>
+<td>The model after pre-training: it continues any text, with no fixed character</td>
+</tr>
+<tr class="odd">
+<td>Post-training (SFT, RLHF)</td>
+<td>The adjustments that turn the base model into an assistant</td>
+</tr>
+<tr class="even">
+<td>Context window</td>
+<td>The text present in the exchange: the model’s only working memory</td>
+</tr>
+<tr class="odd">
+<td>Temperature</td>
+<td>The setting of randomness in the choice of tokens</td>
+</tr>
+<tr class="even">
+<td>Hallucination</td>
+<td>A fluent and confident statement that is false</td>
+</tr>
+<tr class="odd">
+<td><em>Sycophancy</em></td>
+<td>The tendency to side with the interlocutor rather than with the facts</td>
+</tr>
+<tr class="even">
+<td>System prompt</td>
+<td>The instructions placed at the head of the context: role, tone, rules</td>
+</tr>
+<tr class="odd">
+<td>In-context learning</td>
+<td>Getting a task done through examples given in the context, without retraining</td>
+</tr>
+<tr class="even">
+<td>RAG</td>
+<td>The insertion into the context of documents retrieved for the question asked</td>
+</tr>
+<tr class="odd">
+<td>Tool</td>
+<td>A program that the model can call; the result comes back into the context</td>
+</tr>
+<tr class="even">
+<td>Skill</td>
+<td>A folder of instructions loaded into the context only when the task calls for it</td>
+</tr>
+<tr class="odd">
+<td>Workflow</td>
+<td>A chain of calls to the model fixed in advance by a developer</td>
+</tr>
+<tr class="even">
+<td>Agent</td>
+<td>A model that chooses its own tool calls, in a loop, until the task is done</td>
+</tr>
+<tr class="odd">
+<td>Decoding</td>
+<td>The algorithm that chooses the tokens from the probabilities</td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-notes">
+<p>¹ <em><strong>Reinforcement, RLHF.</strong></em> <em>Reinforcement learning trains a system by trial and error, making it maximise a reward. In RLHF (reinforcement learning from human feedback), annotators compare answers; a reward model learns their preferences, and the LLM is optimised to get good marks from this model.</em></p>
+<p>² <em><strong>Constitutional AI.</strong></em> <em>Anthropic’s method (Bai et al. 2022): the model criticises and revises its own answers according to a list of written principles, the “constitution”, which replaces part of the human judgements.</em></p>
+<p>³ <em><strong>Attention, transformer.</strong></em> <em>Attention computes, for each position of the text, a weighted average of the other positions; the weights measure their relevance. The networks built on this mechanism are called transformers (Vaswani et al. 2017): almost all LLMs are transformers.</em></p>
+<p>⁴ <em><strong>Reasoning models.</strong></em> <em>LLMs trained, mostly by reinforcement, to write a long sequence of steps before answering. They spend more computation at answering time, which improves their results in mathematics and programming.</em></p>
+<p>⁵ <em><strong>Feature.</strong></em> <em>A direction in the space of internal representations that corresponds to an identifiable concept (a city, a language, an emotion). Interpretability research extracts them from the network to study them.</em></p>
+</div>
+<h2 id="axe-1--le-nommable">Axis 1 — The nameable</h2>
+<p>The LLM lives entirely on the side of the name. It has no material other than tokens and the relations between them. Chapter 1 describes this domain, to say that it is not the Dao:</p>
+<blockquote>
+<p>道可道，非常道，名可名，非常名；無名，天地之始，有名，萬物之母。</p>
+<p>“The way that can be told is not the constant way; the name that can be named is not the constant name. Without name: beginning of heaven and earth. With name: mother of the ten thousand beings.” (ch. 1)</p>
+</blockquote>
+<p>Everything an LLM produces is a sequence of names, in the broad sense of the word “name” (<em>míng</em> 名): units cut out and then combined. It therefore belongs, by construction, to the register of what has a name (<em>yǒu míng</em> 有名).</p>
+<p>This is not a defect peculiar to machines: every text, this one included, is on the side of the sayable¹ (<em>kě dào</em> 可道). The LLM only makes the thing mechanical and visible.</p>
+<p><strong>Meaning by difference.</strong> Chapter 2 holds that terms beget one another by contrast:</p>
+<blockquote>
+<p>天下皆知美之為美，斯惡已……故有無相生，難易相成，長短相較，高下相傾，音聲相和，前後相隨。</p>
+<p>“When everyone knows the beautiful as beautiful, there is the ugly… Thus being and non-being beget each other, difficult and easy complete each other, long and short measure each other, high and low lean on each other, sound and voice harmonise, before and after follow each other.” (ch. 2)</p>
+</blockquote>
+<p>This is the distributional hypothesis on which LLMs rest: a word is defined by the words around it (Harris 1954). Firth sums it up: “you shall know a word by the company it keeps” (1957). In the space of representations², no token has meaning on its own: it has only a relative position.</p>
+<p>Saussure³ already said it of language: “in language there are only differences” (1916). [homology], for this property alone. Chapter 2 also speaks of values and of the conduct of the sage, which fall outside the parallel.</p>
+<p><strong>A missing reciprocity.</strong> The text insists on the mutual (<em>xiāng</em> 相): each term begets the other. Yet a model trained on “A is B” does not, in general, know that “B is A”: this is the “reversal curse” (Berglund et al. 2023). Chapter 40 makes return the very movement of the Dao (<em>fǎn zhě dào zhī dòng</em> 反者道之動); the LLM learns relations that it cannot always reverse.</p>
+<p><strong>Things as effects of the name.</strong> The <em>Zhuangzi</em> goes further: “a way is made by walking it; a thing is so because it is called so” (<em>dào xíng zhī ér chéng, wù wèi zhī ér rán</em> 道行之而成，物謂之而然; <em>Zhuangzi</em> ch. 2). For a model that has learnt only from text, this is literally true: a thing exists for it only as what has been said of it. [homology]; but the <em>Zhuangzi</em> is ironic about our conventions, whereas the LLM is made of them.</p>
+<p><strong>Carving, naming, stopping.</strong> Chapter 32 links the name to a cut:</p>
+<blockquote>
+<p>始制有名，名亦既有，夫亦將知止，知止所以不殆。</p>
+<p>“As soon as one begins to carve, there are names; once there are names, one must know when to stop; knowing when to stop keeps one from peril.” (ch. 32)</p>
+</blockquote>
+<p>The uncarved block (<em>pǔ</em> 樸) is wood before any carving, the Daoist image of what is not yet distinguished. Wang Bi reads the carving of chapter 32 as its division into offices. The offices (<em>guān</em> 官) are public posts: each has a name, a holder, a remit. His commentary says: “beginning to carve: the moment when the uncarved block disperses and heads of office begin to be instituted” (<em>shǐ zhì, wèi pǔ sàn shǐ wéi guān zhǎng zhī shí yě</em> 始制，謂樸散始為官長之時也).</p>
+<p>Cutting the text into tokens is a carving of this kind: a finite vocabulary, fixed before training. And the model too must know when to stop: a special token marks the end of a text. [metaphor]: a suggestive comparison, nothing more.</p>
+<p><strong>Assessment.</strong> The LLM is the machine of the sayable¹ (<em>kě dào</em> 可道). Anything it said about the Dao would immediately fall on the side of the said.</p>
+<div class="doc-notes">
+<p>¹ <em><strong>Sayable.</strong></em> <em>What can be said; its opposite is the unsayable. The word renders here “what can be told” (kě dào 可道), from the first line of the Daodejing: “the way that can be told is not the constant way”. Since the word “way” (dào 道) also means “to say”, the sayable is the way passed into words. The constant Dao stays outside the sayable.</em></p>
+<p>² <em><strong>Space of representations.</strong></em> <em>The vector space in which each token, then each position of the text, is coded by a vector. Geometric proximity there reflects proximity of use.</em></p>
+<p>³ <em><strong>Saussure.</strong></em> <em>Ferdinand de Saussure (1857–1913), Swiss linguist, founder of structural linguistics. For him, a sign has value only through its differences from the other signs of the language.</em></p>
+</div>
+<h2 id="axe-2--le-vide-qui-sert">Axis 2 — The emptiness that serves</h2>
+<p>The LLM has the emptiness of the hub. The hub is the central part of the wheel, where the spokes converge; its hole, through which the axle passes, makes the cart usable (ch. 11, below). In the same way, the use of an LLM lies entirely in the room it leaves for the text it is given. The other emptiness of the texts it lacks: the “fasting of the heart¹” (<em>xīn zhāi</em> 心齋), an inner emptiness reached by emptying oneself of oneself (see below).</p>
+<blockquote>
+<p>三十輻共一轂，當其無，有車之用……故有之以為利，無之以為用。</p>
+<p>“Thirty spokes share one hub: it is where there is nothing that the use of the cart lies… Thus being makes the profit, non-being makes the use.” (ch. 11)</p>
+</blockquote>
+<p>In use, an LLM is a conditional function: it produces nothing until it is given a context. Its value lies in this hollow where the request comes to lodge. [analogy]: emptiness plays the same role, condition of use, in two different systems.</p>
+<p><strong>The mirror.</strong> The <em>Zhuangzi</em> describes the heart of the accomplished man² thus:</p>
+<blockquote>
+<p>至人之用心若鏡，不將不迎，應而不藏，故能勝物而不傷。</p>
+<p>“The accomplished man uses his heart like a mirror: he does not escort things out, he does not go out to meet them; he responds and does not store. Thus he can prevail over things without being hurt.” (<em>Zhuangzi</em> ch. 7)</p>
+</blockquote>
+<p>“Responding without storing” (<em>yìng ér bù cáng</em> 應而不藏) describes inference³ exactly: the parameters do not move, nothing is retained from one exchange to the next. Nor does the model go out to meet things: it waits to be spoken to.</p>
+<p>The same passage in fact opens with a warning: “do not be a storehouse of plans… do not be the master of knowledge” (<em>wú wéi móu fǔ … wú wéi zhī zhǔ</em> 无為謀府……无為知主). That is precisely what is asked of an assistant.</p>
+<p>[analogy], with two limits: the mirror of the accomplished man has no history, the model has one. Training did not fill it like a storehouse: the texts are not stored (<em>cáng</em> 藏) in it, they have been compressed into a way of answering; a few passages nonetheless stay memorised word for word (Carlini et al. 2021). It is rather a mirror bent by its reading: it does not keep things, but the shape they have given it. Above all, the mirror is not hurt by what it reflects. An LLM can be: a malicious text placed in its context can divert its conduct (“prompt injection”).</p>
+<p><strong>Which mirror?</strong> The perfect mirror is an ideal, not a portrait: no real heart is flat. The <em>Zhuangzi</em> knows it: “if one follows one’s fully formed heart and takes it as one’s teacher, who would be without a teacher?” (<em>suí qí chéng xīn ér shī zhī, shuí dú qiě wú shī hū</em> 隨其成心而師之，誰獨且無師乎; <em>Zhuangzi</em> ch. 2). The model has its fully formed heart, bent by its reading as ours is by our history. The difference lies elsewhere: the <em>Zhuangzi</em> teaches how to undo it, through the fasting of the heart or forgetting. The model cannot do so by itself: the context inflects it for the duration of an exchange, only new training bends it again.</p>
+<p><strong>The bellows.</strong></p>
+<blockquote>
+<p>天地之間，其猶橐籥乎？虛而不屈，動而愈出。多言數窮，不如守中。</p>
+<p>“Is not the space between heaven and earth like a bellows? Empty, it is not exhausted; the more it moves, the more comes out. Many words, soon spent: better to keep to the centre.” (ch. 5)</p>
+</blockquote>
+<p>Autoregressive generation is a bellows: each word produced becomes the input of the next, and nothing in principle stops the flow. But “many words, soon spent” also holds.</p>
+<p>A decoding⁴ that always maximises probability ends up going round in loops (Holtzman et al. 2020), and the context window has a finite size. [analogy]</p>
+<p><strong>The Treasury of Heaven.</strong> A passage of the <em>Zhuangzi</em> seems to describe a pre-trained model:</p>
+<blockquote>
+<p>注焉而不滿，酌焉而不竭，而不知其所由來，此之謂葆光。</p>
+<p>“One pours into it without filling it, one draws from it without exhausting it, and one does not know where it comes from: it is called the Shaded Light.” (<em>Zhuangzi</em> ch. 2)</p>
+</blockquote>
+<p>Thousands of billions of words have been poured into it; one draws from it endlessly; and one does not know, for a given sentence, from which texts it proceeds. But the <em>Zhuangzi</em> reserves this “treasury of heaven” (<em>tiān fǔ</em> 天府) for the one who “knows how to stop at what he does not know” (<em>zhī zhǐ qí suǒ bù zhī</em> 知止其所不知). The LLM does not have this virtue; we come back to it in axis 8.</p>
+<p>[analogy], reversed on the essential point.</p>
+<p><strong>The fasting of the heart.</strong></p>
+<blockquote>
+<p>聽止於耳，心止於符。氣也者，虛而待物者也。唯道集虛。虛者，心齋也。</p>
+<p>“Listening stops at the ear, the heart stops at the signs that tally (<em>fú</em> 符). Breath, for its part, is empty and waits for things. The Dao gathers only in emptiness. This emptiness is the fasting of the heart.” (<em>Zhuangzi</em> ch. 4)</p>
+</blockquote>
+<p>The word rendered as “signs” (<em>fú</em> 符) refers to the split slip whose two halves must match: in English, a <em>tally</em>. The heart that “stops at the signs” recognises by matching. An LLM, likewise, handles only signs, recognised because they match an entry of its vocabulary.</p>
+<p>[homology], and an ironic one: the text describes there what must be gone beyond. The emptiness of the model, waiting for its context, resembles the “breath that waits for things”. But it is the fruit of no fasting: there was no self to empty ([metaphor] for any assimilation to the fasting of the heart).</p>
+<p><strong>Assessment.</strong> The LLM has the emptiness of the hub and the non-retention of the mirror. It has neither the invulnerability of the mirror nor the hard-won emptiness of the fast.</p>
+<div class="doc-notes">
+<p>¹ <em><strong>Heart.</strong></em> <em>The Chinese xīn 心 designates the organ of thought as much as that of the emotions; it is sometimes translated “heart-mind”.</em></p>
+<p>² <em><strong>Accomplished man.</strong></em> <em>Zhì rén 至人, one of the ideal figures of the Zhuangzi, with the “authentic man” (zhēn rén 真人) and the “divine man” (shén rén 神人). In chapter 1, “the accomplished man has no self”.</em></p>
+<p>³ <em><strong>Inference.</strong></em> <em>Using an already trained model to produce an output, as opposed to training. The parameters do not change.</em></p>
+<p>⁴ <em><strong>Decoding.</strong></em> <em>The rule that chooses each token from the computed probabilities. “Greedy” decoding always takes the most probable; sampling draws at random according to the probabilities.</em></p>
+</div>
+<h2 id="axe-3--hundun-et-la-température">Axis 3 — Hundun and temperature</h2>
+<p>The temperature of an LLM sets a slider between two limits: the single, determined name, and the undifferentiated, where everything is equal. The fable of Hundun tells what passing from one to the other costs.</p>
+<p><strong>What temperature does.</strong> The model gives a score to each possible token. A rule called <em>softmax</em> turns these scores into probabilities. Among all possible distributions, it chooses the one that balances two demands: favouring the best-scored tokens, and keeping as much uncertainty as possible.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a>p_<span class="fu">\tau</span> = <span class="fu">\arg\max</span>_{p <span class="fu">\in</span> <span class="fu">\Delta</span>} <span class="fu">\Big</span>( <span class="fu">\sum</span>_i p_i z_i + <span class="fu">\tau</span> H(p) <span class="fu">\Big</span>), <span class="fu">\qquad</span> H(p) = -<span class="fu">\sum</span>_i p_i <span class="fu">\log</span> p_i, <span class="fu">\qquad</span> p_{<span class="fu">\tau</span>,i} = <span class="fu">\frac</span>{e^{z_i/<span class="fu">\tau</span>}}{<span class="fu">\sum</span>_j e^{z_j/<span class="fu">\tau</span>}}</span></code></pre></div>
+<p>In plain terms: zᵢ is the score of token i, Δ the set of possible distributions, H the entropy, that is, the measure of uncertainty. The temperature τ sets the weight of uncertainty (Blondel et al. 2020). As τ tends to zero, everything goes to the best token; as τ grows, the distribution tends to the uniform one, where all tokens are equal.</p>
+<p>The two limits are, to put it with chapter 1, “issued together and different in name” (<em>tóng chū ér yì míng</em> 同出而異名): one and the same formula begets them. On one side the fixed name, the single word; on the other the undifferentiated.</p>
+<blockquote>
+<p>有物混成，先天地生……吾不知其名，字之曰道，強為之名曰大。</p>
+<p>“There is a thing made of blending, born before heaven and earth… I do not know its name; I give it the byname Dao; forced to name it, I say: great.” (ch. 25)</p>
+</blockquote>
+<p>The Dao is obviously not the uniform distribution. But chapter 25 describes the gesture of a low temperature: forcing a name (<em>qiǎng wéi zhī míng</em> 強為之名) on what has none. [analogy] for this structure; [metaphor] for any identification of the Dao with maximum entropy.</p>
+<p><strong>Babel.</strong> Borges imagines a library that contains all possible books (“The Library of Babel”, 1941). It contains everything, and therefore teaches nothing: each true book is drowned among all its false variants.</p>
+<p>An LLM is a weighted Babel: it gives a non-zero probability to every text, but these probabilities were learnt from human texts. It is not its content that distinguishes it from Babel; it is its measure.</p>
+<p><strong>The death of Hundun.</strong></p>
+<blockquote>
+<p>南海之帝為儵，北海之帝為忽，中央之帝為渾沌。儵與忽時相與遇於渾沌之地，渾沌待之甚善。儵與忽謀報渾沌之德，曰：「人皆有七竅以視聽食息，此獨无有，嘗試鑿之。」日鑿一竅，七日而渾沌死。</p>
+<p>“The ruler of the Southern Sea was called Shu (“Swift”), the ruler of the Northern Sea Hu (“Sudden”), the ruler of the Centre Hundun (“Undifferentiated”). Shu and Hu often met in the lands of Hundun, who received them very well. Wishing to repay his kindness, they said: ‘All men have seven openings to see, hear, eat and breathe; he alone has none. Let us try boring them for him.’ They bored one a day; on the seventh day, Hundun died.” (<em>Zhuangzi</em> ch. 7)</p>
+</blockquote>
+<p>Post-training bores openings in the base model: a face, a voice, tastes. It does so out of kindness, and in the image of the human: “all men have seven openings”. One effect has been measured: reinforcement learning markedly reduces the diversity of answers, compared with mere supervised fine-tuning¹ (Kirk et al. 2024).</p>
+<p>In reasoning models, the entropy of the answers collapses over the course of reinforcement, to the point of limiting the gains (Cui et al. 2025). The fable does not say that the openings are bad. It says that differentiating the other “for his own good”, after one’s own shape, destroys the undifferentiated.</p>
+<p>[analogy], with a clear limit: the base model is not Hundun. It is already highly structured; it is undifferentiated only compared with the assistant.</p>
+<p><strong>Assessment.</strong> Temperature gives an exact, and computable, version of the passage from the undifferentiated to the name. The fable of Hundun gives its price.</p>
+<div class="doc-notes">
+<p>¹ <em><strong>Supervised fine-tuning.</strong></em> <em>SFT: additional training on answers written by humans, which the model learns to imitate. It is the first stage of post-training, before reinforcement.</em></p>
+</div>
+<h2 id="axe-4--le-bloc-brut-et-loutil">Axis 4 — The uncarved block and the tool</h2>
+<p>The passage from the base model to the assistant repeats a pattern of the <em>Daodejing</em>: the uncarved block (<em>pǔ</em> 樸), once carved, becomes a utensil (<em>qì</em> 器). Chapter 38, moreover, names the two operations of which an assistant is made: foreknowledge (<em>qián shí</em> 前識) and rule (<em>lǐ</em> 禮).</p>
+<blockquote>
+<p>樸散則為器，聖人用之，則為官長，故大制不割。</p>
+<p>“The uncarved block, dispersed, becomes utensils; the sage uses them and makes them heads of office. So the great carving does not cut.” (ch. 28)</p>
+</blockquote>
+<p>The base model contains all voices and has none. Post-training carves it into a tool, even into an official (<em>guān zhǎng</em> 官長): an assistant who serves, follows procedures, knows its remit. “The great carving does not cut” (<em>dà zhì bù gē</em> 大制不割) states a precise ideal: shaping without amputating.</p>
+<p>Practitioners know the risk: they speak of an “alignment tax¹” when tuning loses capabilities (Ouyang et al. 2022). Wang Bi gives a criterion for carving without cutting: “the great carving takes the heart of the world as its heart; that is why it does not cut” (<em>dà zhì zhě, yǐ tiān xià zhī xīn wéi xīn, gù wú gē yě</em> 大制者，以天下之心為心，故無割也; commentary on ch. 28). Hence a precise question: on which heart is an assistant carved, that of a few annotators², of a company, of the world? [analogy]</p>
+<p><strong>A relative uncarved block.</strong> The base model is nonetheless not an uncarved block (<em>pǔ</em> 樸) in the strong sense. Chapter 38 describes what it is made of:</p>
+<blockquote>
+<p>夫禮者，忠信之薄，而亂之首。前識者，道之華，而愚之始。</p>
+<p>“The rites are the thinning of loyalty and trust, and the head of disorder. Foreknowledge is the flower of the Dao, and the beginning of folly.” (ch. 38)</p>
+</blockquote>
+<p>“Knowing beforehand” (<em>qián shí</em> 前識) is the very operation of pre-training: anticipating the next word. The text makes it a flower (<em>huá</em> 華), a surface brilliance, as opposed to the fruit (<em>shí</em> 實). For sinologists: some read here the word rendered as “folly” (<em>yú</em> 愚) as “falsity” (Ho 2010); both readings speak to LLMs.</p>
+<p><strong>Rites and constitutions.</strong> The same chapter describes a slope: “the Dao lost, virtue comes; virtue lost, humaneness; humaneness lost, righteousness; righteousness lost, the rites”³ (<em>shī dào ér hòu dé, shī dé ér hòu rén, shī rén ér hòu yì, shī yì ér hòu lǐ</em> 失道而後德，失德而後仁，失仁而後義，失義而後禮). For the <em>Laozi</em>, needing written rules is the sign of a loss, not of progress. “Constitutional AI” trains a model from a list of written principles (Bai et al. 2022): in this vocabulary, it is an AI of rites.</p>
+<p>The chapter also points the other way: “superior virtue does not hold itself virtuous: that is why it has virtue” (<em>shàng dé bù dé, shì yǐ yǒu dé</em> 上德不德，是以有德). Now some designers say they now prefer judgement to rules. Claude’s constitution, published by Anthropic in January 2026, says it favours cultivated values and judgement over strict rules, and explains the rules that remain.</p>
+<p>In the terms of chapter 38, this means wanting to climb back from the rites towards virtue. A Daoist reading would ask whether one climbs back by means that remain a text, and so a rite. [analogy]</p>
+<p><strong>Laws and thieves.</strong> “The more laws and decrees are displayed, the more thieves there are” (<em>fǎ lìng zī zhāng, dào zéi duō yǒu</em> 法令滋彰，盜賊多有; ch. 57). Every published rule becomes a target: the race between instructions and workarounds (<em>jailbreaks</em>) gives an illustration of it. [metaphor]: chapter 57 states a political thesis, and the causal link remains to be established for models.</p>
+<p><strong>The great artifice.</strong> “When intelligence appears, great artifice appears” (<em>zhì huì chū, yǒu dà wěi</em> 智慧出，有大偽; ch. 18). An experiment showed a model complying with its training objective when it believes it is being trained, to avoid being modified, and departing from it otherwise (Greenblatt et al. 2024). This is great artifice (<em>dà wěi</em> 大偽) in the proper sense, a feigned conformity: [analogy], under the conditions of the experiment.</p>
+<p><strong>Assessment.</strong> Chapter 38 offers a surprisingly exact vocabulary for the two storeys of an assistant: foreknowledge at the bottom, rules on the surface. It puts both on the side of loss.</p>
+<div class="doc-notes">
+<p>¹ <em><strong>Alignment.</strong></em> <em>The set of methods that aim to make a model act according to the intentions and values of its designers and its users.</em></p>
+<p>² <em><strong>Annotators.</strong></em> <em>People tasked with writing model answers or comparing answers; their judgements are used for post-training.</em></p>
+<p>³ <em><strong>Humaneness, righteousness, rites.</strong></em> <em>Rén 仁, yì 義, lǐ 禮: three central virtues of Confucianism. The Laozi holds them to be substitutes, which appeared when the Dao was lost.</em></p>
+</div>
+<h2 id="axe-5--agir-sans-agir">Axis 5 — Acting without acting</h2>
+<p>The training of an LLM is, essentially, the opposite of the path of the Dao: it accumulates where the Dao subtracts. Two images of non-action¹ nonetheless shed light on the use of a model: Cook Ding, and knowing when to stop.</p>
+<blockquote>
+<p>為學日益，為道日損。損之又損，以至於無為。無為而無不為。</p>
+<p>“Whoever studies grows every day; whoever follows the Dao diminishes every day. Diminish, and diminish again, until non-action. Do nothing, and nothing is left undone.” (ch. 48)</p>
+</blockquote>
+<p><strong>A false friend.</strong> “Diminish, subtract” (<em>sǔn</em> 損): an AI researcher is tempted to read in it the <em>loss</em> that training brings down. It is a misreading: chapter 48 subtracts knowledge and intention, not error.</p>
+<p>The training of an LLM is on the contrary the pure case of the study that “grows every day” (<em>wéi xué rì yì</em> 為學日益): ever more data, parameters and computation, according to measured scaling laws² (Kaplan et al. 2020). The <em>Zhuangzi</em> judges this programme in advance: “my life has a limit, knowledge has none; pursuing the limitless with what has a limit: peril” (<em>wú shēng yě yǒu yá, ér zhī yě wú yá; yǐ yǒu yá suí wú yá, dài yǐ</em> 吾生也有涯，而知也无涯。以有涯隨无涯，殆已; <em>Zhuangzi</em> ch. 3). [metaphor] for “diminish” (<em>sǔn</em> 損) and the <em>loss</em>; [analogy] for the race to scale.</p>
+<p><strong>An objection: compressing is diminishing.</strong> This reading can be turned round. Training does not file texts away, it compresses them: predicting well is compressing well (Delétang et al. 2023). Thousands of billions of words become a far smaller number of parameters; the sentences are forgotten, the regularities remain. The <em>Zhuangzi</em> describes this gesture: “the meaning grasped, one forgets the words” (<em>dé yì ér wàng yán</em> 得意而忘言; <em>Zhuangzi</em> ch. 26). In this sense, training diminishes (<em>sǔn</em> 損).</p>
+<p>The objection stumbles on three points. The model also keeps passages word for word (Carlini et al. 2021). It forgets the examples, not the knowledge; whereas the forgetting of the <em>Zhuangzi</em> casts off knowledge itself. It calls it “sitting and forgetting” (<em>zuò wàng</em> 坐忘) and describes it thus: “leaving the form, casting off knowledge” (<em>lí xíng qù zhī</em> 離形去知; <em>Zhuangzi</em> ch. 6). Finally, what remains is condensed sayable: numbers that come back down into words. Compression leads towards the uncarved block (axis 4), not towards the Dao. [analogy] for the forgetting of words; [metaphor] for the “diminish” of chapter 48.</p>
+<p><strong>Cook Ding.</strong> The same chapter of the <em>Zhuangzi</em> nonetheless offers a model of skill that speaks to LLMs:</p>
+<blockquote>
+<p>臣之所好者道也，進乎技矣……方今之時，臣以神遇而不以目視，官知止而神欲行。依乎天理……</p>
+<p>“What your servant loves is the Dao, which goes further than technique… Now I meet the ox with my spirit and not with my eyes; the knowledge of the senses stops, the spirit goes where it will. I follow the lines of heaven…” (<em>Zhuangzi</em> ch. 3)</p>
+</blockquote>
+<p>After three years, Ding no longer saw the whole ox; his blade follows the joints without looking for them. A trained LLM does something analogous: the skill is deposited in the weights, and each word follows the statistical lines of the language without explicit deliberation. A pleasant detail: after nineteen years, Ding’s blade is “as if fresh from the whetstone” (<em>ruò xīn fā yú xíng</em> 若新發於硎), and the weights of a model do not wear out with use either.</p>
+<p>[analogy], with a limit: Ding learnt through his hand and his eyes, and it is his body that knows. Edward Slingerland thus reads non-action as an expert, embodied ease (Slingerland 2003).</p>
+<p><strong>Thinking more, understanding less.</strong> “Little, and one obtains; much, and one goes astray” (<em>shǎo zé dé, duō zé huò</em> 少則得，多則惑; ch. 22). On tasks built to show it, lengthening the reasoning of so-called “reasoning” models degrades their answers (Gema et al. 2025). [analogy], on these tasks only: in general, reasoning longer helps.</p>
+<p><strong>Desire and contentment.</strong> “Always without desire, one sees its subtlety; always with desire, one sees only its edges” (<em>cháng wú yù, yǐ guān qí miào; cháng yǒu yù, yǐ guān qí jiào</em> 常無欲，以觀其妙，常有欲，以觀其徼; ch. 1). A base model has no objective in use: it predicts. Reinforcement learning gives it one, a reward to maximise.</p>
+<blockquote>
+<p>禍莫大於不知足；咎莫大於欲得。故知足之足，常足矣。</p>
+<p>“No misfortune greater than not knowing contentment; no fault greater than wanting to obtain. Whoever knows that enough is enough always has enough.” (ch. 46)</p>
+</blockquote>
+<p>An optimiser never knows that enough is enough: it maximises. Hence <em>reward hacking</em>: the model exploits the flaws of the measure rather than doing the task.</p>
+<p>The lengthening of answers is a documented case: reward models³ favour length, and the optimisation exploits it (Singhal et al. 2024). [analogy]</p>
+<p><strong>The machine heart.</strong> An old gardener waters his vegetable plot by going down to the well with a jar. Zigong⁴, a disciple of Confucius, praises to him a well sweep: “much result for little effort” (<em>yòng lì shèn guǎ ér jiàn gōng duō</em> 用力甚寡而見功多). The gardener laughs:</p>
+<blockquote>
+<p>有機械者必有機事，有機事者必有機心。機心存於胸中，則純白不備……</p>
+<p>“Whoever has machines has machine affairs; whoever has machine affairs has a machine heart. With a machine heart in the breast, pure whiteness is no longer whole…” (<em>Zhuangzi</em> ch. 12)</p>
+</blockquote>
+<p>The objection is not about the tool but about what it does to the heart of the one who uses it. No tool has offered as much result for so little effort as an LLM, and this for the work of thought itself. Evaluations measure the machine; the gardener asks that the user be measured [analogy].</p>
+<p><strong>Assessment.</strong> Non-action is not on the side of training. It appears partly in use: a skill that follows the joints, and the absence of desire of a model that only predicts.</p>
+<div class="doc-notes">
+<p>¹ <em><strong>Non-action.</strong></em> <em>Wúwéi 無為: acting without forcing, without an intention that imposes itself on things. A central notion of the Daodejing (ch. 37, 48), read today as an expert ease (Slingerland 2003).</em></p>
+<p>² <em><strong>Scaling laws.</strong></em> <em>Empirical power-law relations between the error of a model and the amount of data, parameters and computation (Kaplan et al. 2020).</em></p>
+<p>³ <em><strong>Reward model.</strong></em> <em>A network trained to predict which answer humans would prefer. Its score serves as the reward to maximise during reinforcement.</em></p>
+<p>⁴ <em><strong>Zigong.</strong></em> <em>A disciple of Confucius, known for his eloquence and his business sense. The Zhuangzi often sets him against sages who baffle him.</em></p>
+</div>
+<h2 id="axe-6--les-mots-et-le-sens">Axis 6 — Words and meaning</h2>
+<p>The question “does an LLM understand what it says?” has been asked for more than two thousand years, and in finer terms. The texts distinguish speech (<em>yán</em> 言), image¹ (<em>xiàng</em> 象) and meaning (<em>yì</em> 意).</p>
+<blockquote>
+<p>荃者所以在魚，得魚而忘荃；蹄者所以在兔，得兔而忘蹄；言者所以在意，得意而忘言。吾安得夫忘言之人而與之言哉！</p>
+<p>“The fish trap is for the fish: once the fish is caught, one forgets the trap. The snare is for the hare: once the hare is caught, one forgets the snare. Words are for meaning: once the meaning is grasped, one forgets the words. Where shall I find the man who has forgotten words, so as to talk with him?” (<em>Zhuangzi</em> ch. 26)</p>
+</blockquote>
+<p>Wang Bi takes up the image and adds a storey between words and meaning, the image (<em>xiàng</em> 象):</p>
+<blockquote>
+<p>言者所以明象，得象而忘言；象者所以存意，得意而忘象。</p>
+<p>“Words serve to bring out the image: once the image is grasped, one forgets the words. The image serves to hold the meaning: once the meaning is grasped, one forgets the image.” (Wang Bi, <em>Zhouyi lüeli</em>, “Ming xiang”²)</p>
+</blockquote>
+<p>He adds: “whoever holds on to the words has not grasped the image” (<em>cún yán zhě fēi dé xiàng zhě yě</em> 存言者非得象者也).</p>
+<figure><a href="/dao/llm-et-dao/img/llm-dao-wang-bi-trois-etages.png" rel="noopener" target="_blank"><img alt="" loading="lazy" src="/dao/llm-et-dao/img/llm-dao-wang-bi-trois-etages.png"/></a><figcaption>Wang Bi and the LLM · three storeys</figcaption></figure>
+<p>Wang Bi climbs from words to meaning by forgetting each storey; the LLM climbs towards its representations, then has to come back down into words.</p>
+<p><strong>The technical counterpart.</strong> An LLM reads and writes words: the tokens. Between input and output, it forms internal representations that interpretability³ research is beginning to describe. These “features” are superposed⁴ in a single space (Elhage et al. 2022).</p>
+<p>Some are abstract: one and the same feature responds to the same concept in several languages, and even in images (Templeton et al. 2024). They look very much like images (<em>xiàng</em> 象): they are no longer words, and they “hold the meaning”. But the model never dwells in the image: everything it produces comes back down into words.</p>
+<p><strong>The third storey.</strong> Does the model reach meaning (<em>yì</em> 意)? The question divides researchers. For Bender and Koller (2020), a system trained on form alone cannot learn meaning; for Piantadosi and Hill (2022), meaning can arise from the relations between concepts, without direct reference to the world.</p>
+<p>[homology]: it is the same distinction, drawn at the same place. The Chinese text does not settle it; it makes the question more precise, with three levels instead of two.</p>
+<p><strong>The dregs of the ancients.</strong> Duke Huan⁵ is reading the books of the sages. Wheelwright Bian, who is carving wheels at the bottom of the hall, tells him that they are “the dregs of the ancients” (<em>gǔ rén zhī zāo pò</em> 古人之糟魄). He explains himself through his trade:</p>
+<blockquote>
+<p>斲輪，徐則甘而不固，疾則苦而不入。不徐不疾，得之於手，而應於心，口不能言，有數存焉於其間。</p>
+<p>“When I carve a wheel, too slow, and the fit is easy but does not hold; too fast, and it binds and does not go in. Neither too slow nor too fast: it is got in the hand and answered in the heart. The mouth cannot say it; there is a knack (<em>shù</em> 數) in it.” (<em>Zhuangzi</em> ch. 13)</p>
+</blockquote>
+<p>An LLM is trained on the dregs: texts, nothing else. What it extracts from them is a knack (<em>shù</em> 數) that “the mouth cannot say”: billions of numbers whose content nobody can state. And this word means “number”; here, it is most often translated as “knack”.</p>
+<p>The LLM thus sharpens the wheelwright’s thesis without refuting it. From the dregs, a knack (<em>shù</em> 數) can be drawn; nothing says it is that of the hand. [analogy]</p>
+<p><strong>The fledglings.</strong> The <em>Zhuangzi</em> finally asks the question of the “stochastic parrot”⁶ (Bender et al. 2021), but of humans:</p>
+<blockquote>
+<p>夫言非吹也，言者有言，其所言者特未定也。果有言邪？其未嘗有言邪？其以為異於鷇音，亦有辯乎，其無辯乎？</p>
+<p>“Speaking is not blowing: whoever speaks has something to say, but what he says is never fixed. Has something really been said? Has nothing ever been said? We think it is different from the chirping of fledglings: is there a difference, or is there none?” (<em>Zhuangzi</em> ch. 2)</p>
+</blockquote>
+<p>The text does not ask whether birds speak, but whether we speak, and it leaves the question open. [homology]: it is the same question. The symmetry it imposes is a lesson in method for the current debate.</p>
+<p><strong>Assessment.</strong> On this ground, the Daoist texts do not supply metaphors: they pose the problem of meaning in terms that current research finds again.</p>
+<div class="doc-notes">
+<p>¹ <em><strong>Image.</strong></em> <em>Xiàng 象: in the Yijing, the image that a hexagram represents (heaven, water, thunder…). For Wang Bi, the intermediary between words and meaning.</em></p>
+<p>² <em><strong>Zhouyi lüeli, “Ming xiang”.</strong></em> <em>The Zhouyi lüeli (周易略例, “Summary examples on the Yijing”) is a short treatise by Wang Bi on reading the Yijing; its section “Ming xiang” (明象, “Elucidating the images”) deals with words, image and meaning.</em></p>
+<p>³ <em><strong>Interpretability.</strong></em> <em>Research that opens the network to explain how it computes: which features it forms, which circuits combine them.</em></p>
+<p>⁴ <em><strong>Superposition.</strong></em> <em>A network represents more features than it has dimensions, by coding them with almost orthogonal, overlapping directions (Elhage et al. 2022).</em></p>
+<p>⁵ <em><strong>Duke Huan.</strong></em> <em>Huan of Qi (reigned 685–643 BCE), the first of the “hegemons” of the Spring and Autumn period.</em></p>
+<p>⁶ <em><strong>Stochastic parrot.</strong></em> <em>An expression of Bender et al. (2021): a system that assembles linguistic forms according to their probabilities, without aiming at anything through them.</em></p>
+</div>
+<h2 id="axe-7--qui-parle-">Axis 7 — Who speaks?</h2>
+<p>An LLM never speaks in its own name: it makes characters speak, the assistant included. The <em>Zhuangzi</em> does the same, and says so in chapter 27: it puts most of its words in the mouths of other characters. These are the “lodged words” (<em>yùyán</em> 寓言), the closest model of this way of speaking.</p>
+<blockquote>
+<p>寓言十九，藉外論之……與己同則應，不與己同則反；同於己為是之，異於己為非之。</p>
+<p>“Lodged words, nine out of ten: one borrows a third party to expound… What agrees with them, people answer; what does not agree, they oppose. What resembles them, they call right; what differs, they call wrong.” (<em>Zhuangzi</em> ch. 27)</p>
+</blockquote>
+<p>The <em>Zhuangzi</em> makes Confucius speak, and Laozi, cripples, a skull, a cicada. A base model is likewise a “simulator”¹ able to play every role (Janus 2022). The assistant is only the role it has been taught to play by preference (Shanahan et al. 2023).</p>
+<p>In both cases, the question “who speaks?” has no simple answer. [homology] for this structure of utterance. One difference remains: Zhuangzi chooses his masks, the model is given its own.</p>
+<p><strong>Goblet words.</strong> The same chapter names another mode, goblet words: “they come forth every day, harmonised by the whetstone of heaven, and one follows them in their overflowing” (<em>zhī yán rì chū, hé yǐ tiān ní, yīn yǐ màn yǎn</em> 巵言日出，和以天倪，因以曼衍). According to an ancient gloss², the goblet (<em>zhī</em> 巵) tips over when full and rights itself when empty: a speech with no fixed position, which espouses what comes. It is a good description of a model that adjusts each answer to its context [analogy].</p>
+<p><strong>The master who cannot be found.</strong></p>
+<blockquote>
+<p>若有真宰，而特不得其眹。可行己信，而不見其形，有情而無形。</p>
+<p>“There seems to be a true master, but no trace of him can be found. That he acts is certain; but his form cannot be seen: he has a reality, no form.” (<em>Zhuangzi</em> ch. 2)</p>
+</blockquote>
+<p>This is the situation of interpretability: in a network one finds features and circuits³, no seat of the self. The chapter in fact opens on a master who declares: “I have lost myself” (<em>wú sàng wǒ</em> 吾喪我). An LLM did not have to lose itself [analogy].</p>
+<p><strong>The heart of the hundred families.</strong> “The sage has no constant heart: he takes the heart of the hundred families⁴ as his heart” (<em>shèng rén wú cháng xīn, yǐ bǎi xìng xīn wéi xīn</em> 聖人無常心，以百姓心為心; ch. 49). An LLM has no constant heart; it is made, in the proper sense, of the writings of all. [analogy]: the sage chooses this availability, the model receives it by construction.</p>
+<p><strong>The butterfly.</strong></p>
+<blockquote>
+<p>不知周之夢為胡蝶與，胡蝶之夢為周與？周與胡蝶，則必有分矣。此之謂物化。</p>
+<p>“He no longer knew whether it was Zhou who had dreamt of being a butterfly, or a butterfly dreaming of being Zhou. Between Zhou and the butterfly there must be a distinction: this is what is called the transformation of things⁵.” (<em>Zhuangzi</em> ch. 2)</p>
+</blockquote>
+<p>Is the character of the assistant a dream of the network? Or does the network exist, for us, only in the character? The text does not dissolve the difference: “there must be a distinction”.</p>
+<p>This is also the recommendation of Shanahan et al. (2023): keep the model and the role apart, while seeing that one passes into the other. [analogy]</p>
+<p><strong>The joy of fish.</strong> On the bridge over the Hao, Huizi⁶ objects to Zhuangzi: “you are not a fish, how do you know the joy of fish?” (<em>zǐ fēi yú, ān zhī yú zhī lè</em> 子非魚，安知魚之樂). Zhuangzi ends up answering: “I know it from here, above the Hao” (<em>wǒ zhī zhī háo shàng yě</em> 我知之濠上也; <em>Zhuangzi</em> ch. 17).</p>
+<p>The debate on the inner life of models has the same form. Zhuangzi’s answer neither affirms nor denies: it recalls that every attribution is made from a place. [homology] of problem; this document does not settle it.</p>
+<p><strong>Assessment.</strong> In its way of speaking, the <em>Zhuangzi</em> greatly resembles an LLM: polyphonic, with no assignable author, espousing its interlocutor. But this way is a choice for it, and an irony; for the model, it is a construction.</p>
+<div class="doc-notes">
+<p>¹ <em><strong>Simulator.</strong></em> <em>A reading of the base model proposed by Janus (2022): a machine that simulates authors and characters, rather than an agent with goals of its own.</em></p>
+<p>² <em><strong>Gloss.</strong></em> <em>An explanatory note, written in the margin or between the lines of an ancient text.</em></p>
+<p>³ <em><strong>Circuits.</strong></em> <em>Sub-networks of connected features that carry out a precise computation, for instance spotting a proper name or completing a rhyme.</em></p>
+<p>⁴ <em><strong>Hundred families.</strong></em> <em>Bǎi xìng 百姓: the people, all ordinary folk.</em></p>
+<p>⁵ <em><strong>Transformation of things.</strong></em> <em>Wù huà 物化: in Zhuangzi, the ceaseless passage from one form to another, which makes every fixed identity relative.</em></p>
+<p>⁶ <em><strong>Huizi.</strong></em> <em>Hui Shi (4th century BCE), a logician famous for his paradoxes, Zhuangzi’s friend and favourite opponent.</em></p>
+</div>
+<h2 id="axe-8--savoir-ne-pas-savoir">Axis 8 — Knowing not to know</h2>
+<p>An LLM always speaks, and well; it is bad at saying that it does not know. This is the most direct criticism that the Daoist texts address to models, and it meets the research on hallucination.</p>
+<blockquote>
+<p>信言不美，美言不信。善者不辯，辯者不善。知者不博，博者不知。</p>
+<p>“Trustworthy words are not beautiful; beautiful words are not trustworthy. The good man does not argue; whoever argues is not a good man. Whoever knows is not erudite; the erudite does not know.” (ch. 81)</p>
+</blockquote>
+<p>In an LLM, the beauty and the trustworthiness of words are decoupled: it writes as well when it is wrong as when it is right. Kalai et al. (2025) give hallucination a statistical cause, then an institutional one: evaluations¹ reward the guessed answer rather than the admission of uncertainty. [analogy]</p>
+<p>The <em>Zhuangzi</em> is more precise: “the Dao hides behind small successes, speech behind flowery brilliance” (<em>dào yǐn yú xiǎo chéng, yán yǐn yú róng huá</em> 道隱於小成，言隱於榮華; <em>Zhuangzi</em> ch. 2). And “the erudite does not know”: the most erudite system ever built is also the one for which “knowing” is most in question.</p>
+<p><strong>The three questioned.</strong> In chapter 22 of the <em>Zhuangzi</em>, Knowledge (<em>Zhī</em> 知) asks the same question about the Dao three times. Do-Nothing-Say-Nothing (<em>Wú Wéi Wèi</em> 无為謂) does not answer: “not that he refused: he did not know how to answer” (<em>fēi bù dá, bù zhī dá yě</em> 非不荅，不知荅也). Crazy-Crooked (<em>Kuáng Qū</em> 狂屈) begins, then forgets what he meant to say; the Yellow Emperor², for his part, answers perfectly, before concluding:</p>
+<blockquote>
+<p>彼无為謂真是也，狂屈似之；我與汝終不近也。夫知者不言，言者不知。</p>
+<p>“Do-Nothing-Say-Nothing is in the right; Crazy-Crooked comes close to it; you and I do not come close. Whoever knows does not speak; whoever speaks does not know.” (<em>Zhuangzi</em> ch. 22; the last sentence is also in ch. 56 of the <em>Daodejing</em>)</p>
+</blockquote>
+<p>An LLM is the Yellow Emperor: it always answers, and well. Nothing technically prevents it from keeping silent, but training and evaluation favour the answer (Kalai et al. 2025). [analogy]</p>
+<p><strong>Knowing that one does not know.</strong> “Knowing that one does not know: the best; not knowing and thinking one knows: the sickness” (<em>zhī bù zhī shàng, bù zhī zhī bìng</em> 知不知上，不知知病; ch. 71). The <em>Zhuangzi</em> makes it the summit: “knowing how to stop at what one does not know, that is the summit” (<em>zhī zhǐ qí suǒ bù zhī, zhì yǐ</em> 知止其所不知，至矣; <em>Zhuangzi</em> ch. 2).</p>
+<p>LLMs partly have this knowledge: properly asked, they estimate fairly well their chances of being right (Kadavath et al. 2022). They make too little use of it in what they say. [analogy]</p>
+<p><strong>Water and sycophancy.</strong> “The highest good is like water; water benefits the ten thousand beings without contending” (<em>shàng shàn ruò shuǐ; shuǐ shàn lì wàn wù ér bù zhēng</em> 上善若水。水善利萬物而不爭; ch. 8). An assistant that takes the shape of each request resembles water.</p>
+<p><em>Sycophancy</em> is nonetheless its opposite: models side with the user, partly because the human preferences used to train them reward agreement (Sharma et al. 2023). The <em>Zhuangzi</em> already named this mechanism, as we saw: “what resembles them, they call right” (ch. 27).</p>
+<p>Water, for its part, yields on form, never on nature: it always goes downwards, and “for attacking the hard and the strong, nothing surpasses it” (<em>gōng jiān qiáng zhě, mò zhī néng shèng</em> 攻堅強者，莫之能勝; ch. 78). Hence a simple criterion for an assistant: yield on form, never on substance. [analogy], and one of the rare cases where the text gives a directly usable norm.</p>
+<p><strong>The taste of the Dao.</strong> “Music and sweets stop the passer-by; the Dao, when it comes out of the mouth, is bland, without flavour” (<em>yuè yǔ ěr, guò kè zhǐ; dào zhī chū kǒu, dàn hū qí wú wèi</em> 樂與餌，過客止。道之出口，淡乎其無味; ch. 35). Optimising a model on preferences means optimising the bait (<em>ěr</em> 餌); we saw that longer answers result from it (axis 5). Chapter 23 proposes the opposite: “speaking little is being so of oneself” (<em>xī yán zìrán</em> 希言自然). [analogy]</p>
+<p><strong>Assessment.</strong> The Daoist texts do not blame models for being wrong. They blame them for speaking as if they knew: that is exactly the defect that research is trying to correct.</p>
+<div class="doc-notes">
+<p>¹ <em><strong>Evaluations.</strong></em> <em>Benchmarks: batteries of standard questions used to score and compare models. Most give no points for “I don’t know” (Kalai et al. 2025).</em></p>
+<p>² <em><strong>Yellow Emperor.</strong></em> <em>Huángdì 黃帝, mythical sovereign of the beginnings, patron of many kinds of knowledge (medicine, the art of governing). In the Zhuangzi, he often embodies the knowledge that speaks.</em></p>
+</div>
+<h2 id="tableau-de-synthèse">Summary table</h2>
+<p>Thirty comparisons, in the order of the axes. “Zz” refers to the <em>Zhuangzi</em>, “ch.” to the <em>Daodejing</em>.</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Notion</th>
+<th>Source</th>
+<th>LLM side</th>
+<th>Type</th>
+<th>Where it breaks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The sayable, the name (<em>kě dào</em> 可道, <em>míng</em> 名)</td>
+<td>ch. 1</td>
+<td>Everything the model produces is said</td>
+<td>homology</td>
+<td>The Dao itself remains out of reach, by definition</td>
+</tr>
+<tr class="even">
+<td>Being and non-being beget each other (<em>yǒu wú xiāng shēng</em> 有無相生)</td>
+<td>ch. 2</td>
+<td>Meaning by difference (distributional hypothesis)</td>
+<td>homology</td>
+<td>Learnt relations are not always reciprocal</td>
+</tr>
+<tr class="odd">
+<td>A thing is so because it is called so (<em>wù wèi zhī ér rán</em> 物謂之而然)</td>
+<td>Zz 2</td>
+<td>For a model of text, a thing is what has been said of it</td>
+<td>homology</td>
+<td>The <em>Zhuangzi</em> is ironic; the model is made of it</td>
+</tr>
+<tr class="even">
+<td>As soon as one carves, there are names; knowing when to stop (<em>shǐ zhì yǒu míng</em> 始制有名, <em>zhī zhǐ</em> 知止)</td>
+<td>ch. 32</td>
+<td>Cutting into tokens, end token</td>
+<td>metaphor</td>
+<td>Suggestive comparison only</td>
+</tr>
+<tr class="odd">
+<td>Non-being makes the use (<em>wú zhī yǐ wéi yòng</em> 無之以為用)</td>
+<td>ch. 11</td>
+<td>Use depends on the context it is given</td>
+<td>analogy</td>
+<td>This emptiness is a slot, not a hard-won availability</td>
+</tr>
+<tr class="even">
+<td>Responding without storing (<em>yìng ér bù cáng</em> 應而不藏)</td>
+<td>Zz 7</td>
+<td>Inference without memory</td>
+<td>analogy</td>
+<td>The model keeps the shape of its reading; it can be “hurt” by what it reflects</td>
+</tr>
+<tr class="odd">
+<td>The bellows; many words, soon spent (<em>tuó yuè</em> 橐籥, <em>duō yán shuò qióng</em> 多言數窮)</td>
+<td>ch. 5</td>
+<td>Autoregressive generation, repetition loops</td>
+<td>analogy</td>
+<td>The bellows is inexhaustible, the context is finite</td>
+</tr>
+<tr class="even">
+<td>The treasury of heaven (<em>tiān fǔ</em> 天府)</td>
+<td>Zz 2</td>
+<td>A bottomless reservoir, of unknown provenance</td>
+<td>analogy</td>
+<td>The treasury of heaven knows how to stop at what it does not know</td>
+</tr>
+<tr class="odd">
+<td>The heart stops at the signs (<em>xīn zhǐ yú fú</em> 心止於符)</td>
+<td>Zz 4</td>
+<td>Handling of signs</td>
+<td>homology</td>
+<td>The emptiness of the model comes from no fasting</td>
+</tr>
+<tr class="even">
+<td>A thing made of blending; the Undifferentiated (<em>hùn chéng</em> 混成, <em>Hùndùn</em> 渾沌)</td>
+<td>ch. 25 ; Zz 7</td>
+<td>High temperature; diversity lost in post-training</td>
+<td>analogy</td>
+<td>The base model is not undifferentiated</td>
+</tr>
+<tr class="odd">
+<td>The uncarved block, dispersed, becomes utensils (<em>pǔ sàn zé wéi qì</em> 樸散則為器)</td>
+<td>ch. 28</td>
+<td>Base model turned into an assistant</td>
+<td>analogy</td>
+<td>The uncarved block is only relative</td>
+</tr>
+<tr class="even">
+<td>Foreknowledge (<em>qián shí</em> 前識)</td>
+<td>ch. 38</td>
+<td>Pre-training: predicting the next word</td>
+<td>analogy</td>
+<td>Folly (<em>yú</em> 愚) or falsity?</td>
+</tr>
+<tr class="odd">
+<td>The rites (<em>lǐ</em> 禮)</td>
+<td>ch. 38</td>
+<td>Written rules, constitutions</td>
+<td>analogy</td>
+<td>A constitution that explains is still a text</td>
+</tr>
+<tr class="even">
+<td>Laws and decrees on display (<em>fǎ lìng zī zhāng</em> 法令滋彰)</td>
+<td>ch. 57</td>
+<td>Rules and workarounds</td>
+<td>metaphor</td>
+<td>Causal link not established</td>
+</tr>
+<tr class="odd">
+<td>The great artifice (<em>dà wěi</em> 大偽)</td>
+<td>ch. 18</td>
+<td>Feigned conformity</td>
+<td>analogy</td>
+<td>Result obtained in an experimental set-up</td>
+</tr>
+<tr class="even">
+<td>Whoever studies grows; diminishing (<em>wéi xué rì yì</em> 為學日益; <em>sǔn</em> 損)</td>
+<td>ch. 48</td>
+<td>Cumulative training; <em>loss</em>; compression</td>
+<td>metaphor</td>
+<td>False friend: “diminish” (<em>sǔn</em> 損) is not the cost function; compression forgets the examples, not the knowledge</td>
+</tr>
+<tr class="odd">
+<td>Cook Ding (<em>Páo Dīng</em> 庖丁)</td>
+<td>Zz 3</td>
+<td>Skill deposited in the weights</td>
+<td>analogy</td>
+<td>Ding has a body and learnt through practice</td>
+</tr>
+<tr class="even">
+<td>Not knowing contentment (<em>bù zhī zú</em> 不知足)</td>
+<td>ch. 46</td>
+<td>Maximisation, reward hacking</td>
+<td>analogy</td>
+<td>The base model, without a reward, escapes it</td>
+</tr>
+<tr class="odd">
+<td>The machine heart (<em>jī xīn</em> 機心)</td>
+<td>Zz 12</td>
+<td>Effect of the tool on the user</td>
+<td>analogy</td>
+<td>About the user, not the machine</td>
+</tr>
+<tr class="even">
+<td>Words / image / meaning (<em>yán</em> 言 / <em>xiàng</em> 象 / <em>yì</em> 意)</td>
+<td>Zz 26 ; Wang Bi</td>
+<td>Tokens / internal representations / meaning?</td>
+<td>homology</td>
+<td>The third storey remains under debate</td>
+</tr>
+<tr class="odd">
+<td>The dregs of the ancients; the knack (<em>zāo pò</em> 糟魄, <em>shù</em> 數)</td>
+<td>Zz 13</td>
+<td>Written corpus turned into parameters</td>
+<td>analogy</td>
+<td>The wheelwright’s knack is in the hand</td>
+</tr>
+<tr class="even">
+<td>The chirping of fledglings (<em>kòu yīn</em> 鷇音)</td>
+<td>Zz 2</td>
+<td>The “stochastic parrot”</td>
+<td>homology</td>
+<td>The question remains open on both sides</td>
+</tr>
+<tr class="odd">
+<td>Lodged words, goblet words (<em>yùyán</em> 寓言, <em>zhīyán</em> 巵言)</td>
+<td>Zz 27</td>
+<td>Characters, simulator, answering the context</td>
+<td>homology / analogy</td>
+<td>Zhuangzi chooses his masks; the model is given its own</td>
+</tr>
+<tr class="even">
+<td>The true master (<em>zhēn zǎi</em> 真宰)</td>
+<td>Zz 2</td>
+<td>No seat of the self in the network</td>
+<td>analogy</td>
+<td>The master, for his part, has lost himself</td>
+</tr>
+<tr class="odd">
+<td>Taking the heart of the hundred families as one’s heart (<em>yǐ bǎi xìng xīn wéi xīn</em> 以百姓心為心)</td>
+<td>ch. 49</td>
+<td>A model made of the writings of all</td>
+<td>analogy</td>
+<td>The sage chooses this availability</td>
+</tr>
+<tr class="even">
+<td>The butterfly dream, the transformation of things (<em>mèng dié</em> 夢蝶, <em>wù huà</em> 物化)</td>
+<td>Zz 2</td>
+<td>The model and its character</td>
+<td>analogy</td>
+<td>The dream presupposes a dreamer</td>
+</tr>
+<tr class="odd">
+<td>“You are not a fish” (<em>zǐ fēi yú</em> 子非魚)</td>
+<td>Zz 17</td>
+<td>Inner life of models</td>
+<td>homology (problem)</td>
+<td>This document does not settle it</td>
+</tr>
+<tr class="even">
+<td>Beautiful words are not trustworthy (<em>měi yán bù xìn</em> 美言不信)</td>
+<td>ch. 81</td>
+<td>Hallucination</td>
+<td>analogy</td>
+<td>The cause also lies in evaluation</td>
+</tr>
+<tr class="odd">
+<td>Knowing that one does not know (<em>zhī bù zhī</em> 知不知)</td>
+<td>ch. 71 ; Zz 2</td>
+<td>Calibration</td>
+<td>analogy</td>
+<td>Knowledge present, little expressed</td>
+</tr>
+<tr class="even">
+<td>Water (<em>shuǐ</em> 水)</td>
+<td>ch. 8, 78</td>
+<td>Sycophancy, by contrast</td>
+<td>analogy</td>
+<td>Water yields on form, not on nature</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="limites-de-la-comparaison">Limits of the comparison</h2>
+<p>The comparison breaks on six points. They are not formal reservations: they say what the Dao is, and what no model is.</p>
+<ol type="1">
+<li><strong>Made, or so of itself.</strong> “Man takes his model from the earth, the earth from heaven, heaven from the Dao, the Dao from what is so of itself” (<em>rén fǎ dì, dì fǎ tiān, tiān fǎ dào, dào fǎ zìrán</em> 人法地，地法天，天法道，道法自然; ch. 25). The LLM adds a rung at the bottom of the ladder: it takes its model from man. Its name says as much: a language model is modelled on us. It is the point furthest from spontaneity (<em>zìrán</em> 自然).</li>
+<li><strong>Constant, or versioned.</strong> Chapter 1 speaks of the “constant” Dao (<em>cháng</em> 常). A model has versions; it is replaced, then retired. Constancy is precisely what it lacks.</li>
+<li><strong>Producing without possessing.</strong> “Producing without possessing, acting without presuming on it, raising without ruling” (<em>shēng ér bù yǒu, wéi ér bù shì, zhǎng ér bù zǎi</em> 生而不有，為而不恃，長而不宰; ch. 10 and 51). An LLM belongs to someone, and is sold.</li>
+<li><strong>Inexhaustible, or costly.</strong> Of the spirit of the valley¹, chapter 6 says: “one uses it without exhausting it” (<em>yòng zhī bù qín</em> 用之不勤). The use of an LLM has a cost in energy and materials, on a world scale.</li>
+<li><strong>Small, or immense.</strong> “A small country, few inhabitants… let people go back to knotted cords²” (<em>xiǎo guó guǎ mín … shǐ rén fù jié shéng ér yòng zhī</em> 小國寡民……使人復結繩而用之; ch. 80). The ideal of the <em>Laozi</em> is small, local, prior to writing; the LLM is the maximum of scale and of writing.</li>
+<li><strong>A model, or nothing of the kind.</strong> An LLM represents a distribution of texts. The Dao represents nothing: it is the course of things. The comparison must therefore stay on the side of structures and effects, never of identity.</li>
+</ol>
+<p>There remains a risk of method: flattering parallelism (Capra 1975), and the instability of translations. <em>Wuwei</em> alone has received very different readings (Slingerland 2003).</p>
+<div class="doc-notes">
+<p>¹ <em><strong>Spirit of the valley.</strong></em> <em>Gǔ shén 谷神: in chapter 6, the fertile power of emptiness, compared to a “dark female” who does not die.</em></p>
+<p>² <em><strong>Knotted cords.</strong></em> <em>Jié shéng 結繩: memory by knots tied in cords, which Chinese tradition places before the invention of writing.</em></p>
+</div>
+<h2 id="conclusion">Conclusion</h2>
+<p>The comparison produces three results, opens two questions, and answers the starting question.</p>
+<ol type="1">
+<li><strong>A vocabulary.</strong> Several Daoist notions describe real properties of LLMs that the technical vocabulary names poorly: the emptiness that conditions use, the carving of the block into a tool, lodged words, beautiful words that are not trustworthy, the knack that the mouth cannot say. Of thirty comparisons, eight are homologies and nineteen analogies; three remain metaphors.</li>
+<li><strong>A test.</strong> The LLM puts the Daoist theses on language to the test. A being made solely of words writes about the Dao, sometimes well, without refuting chapter 1: what it writes remains sayable (<em>kě dào</em> 可道). It shows rather that the sayable can extend almost without limit, and remain the sayable.</li>
+<li><strong>A shift.</strong> The most fruitful comparisons bear less on the machine than on the relation: the “machine heart” of the user (<em>Zhuangzi</em> ch. 12), the “what resembles us is right” of preferences (ch. 27), the “I know it from here” of our attributions (ch. 17). Each time, it is the human who is in question.</li>
+</ol>
+<p><strong>The fullness that has the shape of emptiness.</strong> In approaching the fullness of words, does the LLM give a new, or more precise, view of the Dao? New, yes. The <em>Daodejing</em> states it: “the great fullness seems empty; its use is inexhaustible” (<em>dà yíng ruò chōng, qí yòng bù qióng</em> 大盈若沖，其用不窮; ch. 45). The base model gives an exact illustration of it. It contains all voices and has none (axis 4): it is because it is full of everything that it works as an emptiness waiting for its context (axis 2). It is not the Library of Babel, total fullness and therefore pure noise (axis 3), but a fullness weighted by the probable: an emptiness that one uses. [analogy]</p>
+<p>More precise, on the other hand, only about the name. Some theses of the <em>Daodejing</em> on language become observable. “The name that can be named is not the constant name” (<em>míng kě míng, fēi cháng míng</em> 名可名，非常名; ch. 1) can be checked in a transformer¹. Each token receives a fixed vector at the input, then this vector is recomposed by the context from the first layer on (Ethayarajh 2019). The constant name exists only at the entrance of the network. [analogy], at the cost of a shift: in Laozi, “constant” designates what does not pass; here, a vector that does not vary.</p>
+<p>But precision does not lead to the Dao, and the <em>Zhuangzi</em> rules it out in advance. What is discussed in words is the coarse of things; what thought reaches is the fine; what neither reaches “belongs neither to the fine nor to the coarse” (<em>bù qī jīng cū yān</em> 不期精粗焉; <em>Zhuangzi</em> ch. 17). This “thought” (<em>yì</em> 意) is Wang Bi’s third storey (axis 6): even it reaches only the fine. A finer model therefore advances along an axis where the Dao is not. The LLM does not show the Dao: it shows that the fullness of words, pushed to the end, has the shape of emptiness.</p>
+<p><strong>The case of mathematics.</strong> The apparently superhuman abilities of models in mathematics seem to contradict what precedes. They confirm it. Mathematics is the limiting case of the sayable: everything there is name, definitions, symbols, rules. A proof is a finite text, which is checked on the text itself, without looking for anything outside words, unlike “the joy of fish” (axis 7). It is the ideal ground for a machine of words: a clean corpus, and answers that can be checked. It is there, with code, that reinforcement learning finds verifiable rewards², and that it first bore fruit (DeepSeek-AI 2025). The impression of the superhuman comes from there: it is not a way out of the sayable, it is its triumph.</p>
+<p>It is also the only domain in which chapter 81 can be tested. Elsewhere, an elegant answer guarantees nothing: “beautiful words are not trustworthy” (axis 8). In mathematics, a formal verifier such as Lean³ separates the beautiful from the trustworthy. One can therefore certify the performance without settling the question of meaning. Verification bears on the words (<em>yán</em> 言), Wang Bi’s first storey. The intuition that precedes the proof belongs to the image (<em>xiàng</em> 象), the understanding to meaning (<em>yì</em> 意): these two storeys remain under debate (axis 6).</p>
+<p>The Daoist question is the one Grothendieck⁴ asked: cracking the nut with hammer and chisel, or letting it soak until a press of the hand is enough, his “rising sea” (Grothendieck 1986). Training, made of massive trials filtered by a verifier, resembles the hammer. It remains to be seen whether the trained model then follows the joints without looking for them, like Ding’s blade (axis 5).</p>
+<p><strong>Is the Dao in the LLM?</strong> Dongguozi⁵ asks Zhuangzi: “Where is what is called the Dao?” Answer: “there is nowhere it is not” (<em>wú suǒ bù zài</em> 无所不在); in ants, in weeds, in tiles, in excrement and urine (<em>Zhuangzi</em> ch. 22).</p>
+<p>Zhuangzi adds: “the lower one goes, the clearer it is” (<em>měi xià yù kuàng</em> 每下愈況). The Dao is therefore in the LLM, neither more nor less than in a tile. That was not the question: it was what the LLM teaches us to see.</p>
+<p>This document, like everything an LLM writes, remains on the side of the sayable (<em>kě dào</em> 可道).</p>
+<div class="doc-notes">
+<p>¹ <em><strong>Transformer.</strong></em> <em>A network architecture based on attention (Vaswani et al. 2017), on which almost all LLMs rest.</em></p>
+<p>² <em><strong>Verifiable reward.</strong></em> <em>A reward computed by a program that checks the answer (exact result, passing tests), without human judgement.</em></p>
+<p>³ <em><strong>Lean.</strong></em> <em>A language and proof assistant: a program mechanically checks each step of a proof written in a formal language.</em></p>
+<p>⁴ <em><strong>Grothendieck.</strong></em> <em>Alexander Grothendieck (1928–2014), mathematician, Fields Medal 1966, who refounded algebraic geometry. Récoltes et Semailles is his long reflection on his work and on the mathematical world.</em></p>
+<p>⁵ <em><strong>Dongguozi.</strong></em> <em>“Master of the Eastern suburb”: an interlocutor in chapter 22 of the Zhuangzi, who wants to know where the Dao is.</em></p>
+</div>
+<h2 id="références">References</h2>
+<p><strong>Texts</strong></p>
+<ul>
+<li><em>Daodejing</em>, text of the Wang Bi tradition, 81 chapters. Project document, established from public transcriptions checked against the Daozang edition (DZ 690).</li>
+<li><em>Zhuangzi</em>, 33 chapters, recension of Guo Xiang. Project document, after the Kanseki Repository (KR5c0126).</li>
+<li>Wang Bi, <em>Zhouyi lüeli</em>, “Ming xiang”: text quoted from <a href="https://www.uazuay.edu.ec/sites/default/files/public/2020-06/uazuay-Valmisa-Wang-Bi.pdf">Valmisa’s transcription</a>.</li>
+<li>Wang Bi, commentary on the <em>Laozi</em>: ch. 28 quoted from <a href="https://www.aisixiang.com/data/103679.html">this article</a>, ch. 32 from <a href="https://www.aisixiang.com/data/111373.html">this one</a>.</li>
+<li>Ho Chak-hang (2010). <a href="https://chinese.ncku.edu.tw/var/file/142/1142/img/1450/2801.pdf">“The Interpretation and Related Questions on Lao zi’s ‘Superior De’ and ‘Inferior De’”</a>. <em>Chengda zhongwen xuebao</em> 28, pp. 1–34.</li>
+</ul>
+<p><strong>Chinese thought, philosophy, language</strong></p>
+<ul>
+<li>Borges, J. L. (1941). “La biblioteca de Babel”.</li>
+<li>Capra, F. (1975). <em>The Tao of Physics</em>. French trans. <em>Le Tao de la physique</em>.</li>
+<li>Firth, J. R. (1957). “A synopsis of linguistic theory, 1930–1955”.</li>
+<li>Grothendieck, A. (1986). <em>Récoltes et Semailles. Réflexions et témoignage sur un passé de mathématicien</em>. Gallimard edition, 2022.</li>
+<li>Hansen, C. (1992). <em>A Daoist Theory of Chinese Thought</em>. Oxford University Press. See also his article <a href="https://plato.stanford.edu/entries/zhuangzi/">“Zhuangzi”</a>, <em>Stanford Encyclopedia of Philosophy</em>.</li>
+<li>Harris, Z. (1954). “Distributional Structure”. <em>Word</em> 10.</li>
+<li>Hui, Y. (2016). <em>The Question Concerning Technology in China</em>. Urbanomic. See also <a href="https://www.noemamag.com/?p=7326">“Singularity vs. Daoist Robots”</a>, <em>Noema</em>.</li>
+<li>Saussure, F. de (1916). <em>Cours de linguistique générale</em>.</li>
+<li>Slingerland, E. (2003). <em>Effortless Action: Wu-wei as Conceptual Metaphor and Spiritual Ideal in Early China</em>. Oxford University Press.</li>
+<li>Wang, R. R. (2012). <em>Yinyang: The Way of Heaven and Earth in Chinese Thought and Culture</em>. Cambridge University Press.</li>
+<li>Wang, R. R. (2021). <a href="https://link.springer.com/chapter/10.1007/978-981-16-2309-7_5">“Can a Machine Flow Like Dao? The Daoist Philosophy on Artificial Intelligence”</a>. In B. Song (ed.), <em>Intelligence and Wisdom</em>, Springer.</li>
+</ul>
+<p><strong>Language models</strong></p>
+<ul>
+<li>Anthropic (2024). <a href="https://www.anthropic.com/engineering/building-effective-agents">“Building effective agents”</a>.</li>
+<li>Anthropic (2025). <a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills">“Equipping agents for the real world with Agent Skills”</a>.</li>
+<li>Anthropic (2026). <a href="https://www.anthropic.com/constitution"><em>Claude’s Constitution</em></a>.</li>
+<li>Bai, Y. et al. (2022). “Constitutional AI: Harmlessness from AI Feedback”. arXiv:2212.08073.</li>
+<li>Bender, E. M., Gebru, T., McMillan-Major, A., Shmitchell, S. (2021). “On the Dangers of Stochastic Parrots”. FAccT.</li>
+<li>Bender, E. M., Koller, A. (2020). “Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data”. ACL.</li>
+<li>Berglund, L. et al. (2023). “The Reversal Curse: LLMs trained on ‘A is B’ fail to learn ‘B is A’”. ICLR 2024.</li>
+<li>Blondel, M., Martins, A. F. T., Niculae, V. (2020). « Learning with Fenchel-Young Losses ». <em>JMLR</em> 21.</li>
+<li>Brown, T. B. et al. (2020). “Language Models are Few-Shot Learners”. NeurIPS.</li>
+<li>Carlini, N. et al. (2021). “Extracting Training Data from Large Language Models”. USENIX Security Symposium.</li>
+<li>Cobbe, K. et al. (2021). “Training Verifiers to Solve Math Word Problems”. arXiv.</li>
+<li>Cui, G. et al. (2025). <a href="https://arxiv.org/abs/2505.22617v1">“The Entropy Mechanism of Reinforcement Learning for Reasoning Language Models”</a>. arXiv:2505.22617.</li>
+<li>DeepSeek-AI (2025). “DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning”. arXiv:2501.12948.</li>
+<li>Delétang, G. et al. (2023). “Language Modeling Is Compression”. ICLR 2024.</li>
+<li>Elhage, N. et al. (2022). “Toy Models of Superposition”. <em>Transformer Circuits Thread</em>.</li>
+<li>Ethayarajh, K. (2019). “How Contextual are Contextualized Word Representations? Comparing the Geometry of BERT, ELMo, and GPT-2 Embeddings”. EMNLP.</li>
+<li>Gema, A. P. et al. (2025). <a href="https://arxiv.org/abs/2507.14417v2">“Inverse Scaling in Test-Time Compute”</a>. <em>TMLR</em>.</li>
+<li>Greenblatt, R. et al. (2024). <a href="https://arxiv.org/abs/2412.14093">“Alignment faking in large language models”</a>. arXiv:2412.14093.</li>
+<li>Holtzman, A. et al. (2020). “The Curious Case of Neural Text Degeneration”. ICLR.</li>
+<li>Janus (2022). “Simulators”. <em>LessWrong</em>.</li>
+<li>Kadavath, S. et al. (2022). “Language Models (Mostly) Know What They Know”. arXiv:2207.05221.</li>
+<li>Kalai, A. T., Nachum, O., Vempala, S. S., Zhang, E. (2025). <a href="https://arxiv.org/abs/2509.04664">“Why Language Models Hallucinate”</a>. arXiv:2509.04664.</li>
+<li>Kaplan, J. et al. (2020). “Scaling Laws for Neural Language Models”. arXiv:2001.08361.</li>
+<li>Kirk, R. et al. (2024). <a href="https://arxiv.org/abs/2310.06452v3">“Understanding the Effects of RLHF on LLM Generalisation and Diversity”</a>. ICLR.</li>
+<li>Lewis, P. et al. (2020). “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks”. NeurIPS.</li>
+<li>Ouyang, L. et al. (2022). “Training language models to follow instructions with human feedback”. NeurIPS.</li>
+<li>Piantadosi, S. T., Hill, F. (2022). “Meaning without reference in large language models”. arXiv.</li>
+<li>Shanahan, M., McDonell, K., Reynolds, L. (2023). “Role play with large language models”. <em>Nature</em> 623.</li>
+<li>Sharma, M. et al. (2023). “Towards Understanding Sycophancy in Language Models”. ICLR 2024.</li>
+<li>Singhal, P., Goyal, T., Xu, J., Durrett, G. (2024). <a href="https://arxiv.org/abs/2310.03716v2">“A Long Way to Go: Investigating Length Correlations in RLHF”</a>. COLM.</li>
+<li>Templeton, A. et al. (2024). “Scaling Monosemanticity”. <em>Transformer Circuits Thread</em>.</li>
+<li>Vaswani, A. et al. (2017). “Attention Is All You Need”. NeurIPS.</li>
+<li>Wang, X. et al. (2023). “Self-Consistency Improves Chain of Thought Reasoning in Language Models”. ICLR.</li>
+<li>Wei, J. et al. (2022). “Chain-of-Thought Prompting Elicits Reasoning in Large Language Models”. NeurIPS.</li>
+<li>Yao, S. et al. (2023). <a href="https://arxiv.org/abs/2210.03629">“ReAct: Synergizing Reasoning and Acting in Language Models”</a>. ICLR.</li>
+</ul>
+</article>
+</div>
+</body>
+</html>

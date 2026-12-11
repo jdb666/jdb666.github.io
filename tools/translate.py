@@ -134,7 +134,23 @@ class Segment:
             node.extract()
 
 
+class PreSegment:
+    """A block of preformatted text that is not code (a file tree with comments): its text as it
+    stands, spaces and line breaks included."""
+    def __init__(self, el):
+        self.el = el.code if el.code is not None else el
+        self.key = self.el.get_text()
+
+    def apply(self, en):
+        self.el.clear()
+        self.el.append(NavigableString(en))
+
+
 def walk(el, out):
+    if el.name == "pre" and "sourceCode" not in " ".join(el.get("class") or []) and LETTERS.search(el.get_text()) \
+            and "file" not in (el.get("class") or []):
+        out.append(PreSegment(el))
+        return
     if el.name in SKIP:
         return
     if el.name == "svg":
