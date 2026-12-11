@@ -3,8 +3,28 @@
 Personal site: math, sail, bike, Dao, whistling (deep thoughts stays online at deep-thoughts/, but is no longer linked). Plain HTML and CSS with no build step, served by GitHub Pages
 (`.nojekyll` turns Jekyll off).
 
+## Two languages
+
+The site is in French at the root and in English under `en/`: the English version of `X.html` is
+`en/X.html`, the same page with its text translated. Images, PDFs, scripts and styles exist once, at
+the root; the English pages reach them by root paths (`/sail/img/…`). The PDFs are in French only.
+
+Every page carries an FR | EN switch at the top right (`assets/lang.css`, `assets/lang.js`). The French
+home page sends visitors who arrive from another site to `/en/` when the language they chose with the
+switch, or else their browser's, is not French. `tools/lang.py` writes the switch, the hreflang links
+and `<html lang>` on every page, and points the links of the English pages at English pages:
+
 ```
-index.html            home page
+python3 tools/lang.py              # after adding or editing a page
+python3 tools/lang.py --check      # pages without their other version
+python3 tools/lang.py copy X.html  # start en/X.html from X.html, addresses rewritten, then translate it
+```
+
+To change a page, change both versions. The generated pages (tools/make_*.py) are French; their English
+versions under `en/` are translations, to be updated by hand when the French page is rebuilt.
+
+```
+index.html            home page (French); en/index.html, the English one
 math/ sail/ bike/ dao/ deep-thoughts/ whistling/   one folder per section (index.html); deep-thoughts/ is in no menu; ideas/, videos/ and tao/ redirect
 dao/maitre-taoiste/            the Daoist master skill (SKILL.md) and its ZIP, rebuilt by tools/make_tao.py
 dao/llm-et-dao/                the essay « Le modèle de langage et le Dao » (page, diagrams, PDF), built by tools/make_llm_dao.py
@@ -27,8 +47,9 @@ tools/make_llm_dao.py builds dao/llm-et-dao/ from the docs/ folder of a checkout
 
 ## Editing
 
-Edit the HTML files directly. To add a section, copy one of the section folders, then add
-its link to the list on `index.html` and to the menu of each section page.
+Edit the HTML files directly, in both languages. To add a section, copy one of the section folders
+(and its English twin under `en/`), then add its link to the list on `index.html` and `en/index.html`
+and to the menu of each section page, then run `python3 tools/lang.py`.
 
 ## The point cloud
 

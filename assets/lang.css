@@ -1,0 +1,78 @@
+/* FR | EN switch: the same pill at the top right of every page, in both languages.
+   Self-contained (the calculators and 3D pages do not load site.css). */
+
+.lang-switch {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #a9b9c2;
+  border-radius: 999px;
+  background: #f7f9fa;
+  box-shadow: 0 1px 5px rgba(20, 34, 44, 0.2);
+  font: 700 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.lang-switch svg {
+  width: 17px;
+  height: 17px;
+  margin: 0 3px 0 6px;
+  fill: none;
+  stroke: #1b5873;
+  stroke-width: 1.3;
+}
+
+.lang-switch a,
+.lang-switch span {
+  padding: 7px 11px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.lang-switch .lang-cur {
+  background: #1b5873;
+  color: #ffffff;
+}
+
+.lang-switch a {
+  color: #1b5873;
+}
+
+.lang-switch a:hover,
+.lang-switch a:focus-visible {
+  background: #d6e6ee;
+  outline: none;
+}
+
+.lang-switch .lang-off {
+  color: #93a3ad;
+  cursor: help;
+}
+
+@media (prefers-color-scheme: dark) {
+  .lang-switch {
+    border-color: #3c5160;
+    background: #182a35;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  }
+  .lang-switch svg { stroke: #8cc5de; }
+  .lang-switch .lang-cur { background: #8cc5de; color: #10202a; }
+  .lang-switch a { color: #8cc5de; }
+  .lang-switch a:hover,
+  .lang-switch a:focus-visible { background: #24404f; }
+  .lang-switch .lang-off { color: #62737e; }
+}
+
+/* inside the viewer pane of the math, sail and bike pages, the page around it has the switch */
+.lang-framed .lang-switch {
+  display: none;
+}
+
+@media print {
+  .lang-switch { display: none; }
+}
