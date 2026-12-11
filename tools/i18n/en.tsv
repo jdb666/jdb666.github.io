@@ -1,0 +1,321 @@
+ : l\\'aile oscille	: the wing oscillates
+ W au total : hors de portée	 W in total: out of reach
+ W aux pédales. Clique une ligne pour la voir sur la polaire.	 W at the pedals. Click a row to see it on the polar.
+ km/h annoncés par la météo (10 m, terrain dégagé)	 km/h in the forecast (10 m, open ground)
+ km/h de vent apparent	 km/h of apparent wind
+ km/h, moteur coupé	 km/h, motor off
+ m devant le mât ; masse qui tourne 	 m ahead of the mast; rotating mass 
+" text-anchor="middle">0° vent de face</text><text class="g-tick" x="	" text-anchor="middle">0° headwind</text><text class="g-tick" x="
+" text-anchor="middle">180° vent arrière</text>	" text-anchor="middle">180° tailwind</text>
+" text-anchor="middle">aucun vent ressenti</text>	" text-anchor="middle">no wind felt</text>
+" text-anchor="middle">vent apparent</text>	" text-anchor="middle">apparent wind</text>
+" text-anchor="middle">vitesse du vélo (km/h)</text>	" text-anchor="middle">bike speed (km/h)</text>
+" text-anchor="start">cycliste</text>	" text-anchor="start">rider</text>
+" y="14" text-anchor="middle">avant</text>	" y="14" text-anchor="middle">forward</text>
+">contrepoids</text><text class="s-atxt halo" x="	">counterweight</text><text class="s-atxt halo" x="
+, le reste vient de tes pédales.	, the rest comes from your pedals.
+, module au vent	, module to windward
+, module sous le vent	, module to leeward
+, moteur en recharge (	, motor regenerating (
+0 si la queue est hors du sillage, vers 0,5 derrière le milieu de l'aile.	0 if the tail is out of the wake, about 0.5 behind the middle of the wing.
+100 W : balade soutenue. 200 W : rythme sportif.	100 W: a brisk ride. 200 W: a sporty pace.
+<1/><2><3>Moteur coupé</3><4>Tu pédales seul, l'aile aide.</4></2>	<1/><2><3>Motor off</3><4>You pedal alone, the wing helps.</4></2>
+<1/><2><3>Poussée maxi</3><4>Tu accélères (pédales et moteur) tant que la poussée monte.</4></2>	<1/><2><3>Max thrust</3><4>You speed up (pedals and motor) as long as the thrust rises.</4></2>
+<1/><2><3>Recharge maxi</3><4>La vitesse où le vent laisse le plus de surplus à récupérer.</4></2>	<1/><2><3>Max regen</3><4>The speed at which the wind leaves the most surplus to recover.</4></2>
+<1/><2><3>Vitesse choisie</3><4>Le moteur aide ou freine pour tenir cette vitesse.</4></2>	<1/><2><3>Chosen speed</3><4>The motor helps or brakes to hold this speed.</4></2>
+<1/><2><3>Vitesse maxi</3><4>Moteur à fond (350 W, limité par l'adhérence de l'ama).</4></2>	<1/><2><3>Top speed</3><4>Motor flat out (350 W, limited by the grip of the ama wheel).</4></2>
+<1/>Efforts	<1/>Forces
+<1/>Étiquettes	<1/>Labels
+<1>0° de face</1><2>90° de travers</2><3>180° arrière</3>	<1>0° headwind</1><2>90° crosswind</2><3>180° tailwind</3>
+<1><2>3/4</2><3>Arrière</3><4>Dessus</4><5>Côté</5></1>	<1><2>3/4</2><3>Rear</3><4>Top</4><5>Side</5></1>
+<1><2></2>avec module</1><3><4></4>vélo sans module</3><5><6></6>tes pédales</5>	<1><2></2>with module</1><3><4></4>bike without module</3><5><6></6>your pedals</5>
+<1><2></2>charnière et efforts</1><3><4></4>mât-aile et queue</3><5><6></6>module et balancier</5><7><8></8>coffre</7><9><10></10>cycliste</9>	<1><2></2>hinge and forces</1><3><4></4>wing mast and tail</3><5><6></6>module and balance beam</5><7><8></8>box</7><9><10></10>rider</9>
+<1><2></2>meilleur rendement de l'aile (pointillé : hors de portée)</1> <3><4></4>tes pédales, moteur coupé</3> <5><6></6>vitesses atteignables avec le moteur</5> <7><8></8>vélo sans module</7>	<1><2></2>best wing efficiency (dotted: out of reach)</1> <3><4></4>your pedals, motor off</3> <5><6></6>speeds reachable with the motor</5> <7><8></8>bike without module</7>
+<1><2></2>poussée de l'aile</1><3>limite d'effort latéral : 156 N module sous le vent, 84 N au vent</3>	<1><2></2>wing thrust</1><3>side force limit: 156 N with the module to leeward, 84 N to windward</3>
+<1>Balancier, en tête de mât vers 2,8 m.</1> La queue de 0,20 m², à 1 m derrière le mât, est braquée de 9° : l'aile prend environ 13° d'incidence, 1,44 fois l'angle de queue. Le contrepoids de 2,6 kg, à 0,35 m devant le mât, ramène le centre de gravité de l'aile sur son axe.	<1>Balance beam, at the masthead, about 2.8 m up.</1> The 0.20 m² tail, 1 m behind the mast, is deflected by 9°: the wing takes about 13° of angle of attack, 1.44 times the tail angle. The 2.6 kg counterweight, 0.35 m ahead of the mast, brings the centre of gravity of the wing back onto its axis.
+<1>Coffre, sur le nœud, au-dessus de la roue latérale.</1> Une coque en goutte d'eau d'environ 50 L, tout sous 0,55 m pour que l'aile tourne au-dessus, la batterie au fond, près du moyeu. Chaque kilo chargé ajoute environ 6 N de marge d'effort latéral, module au vent.	<1>Box, on the node, above the side wheel.</1> A teardrop shell of about 50 L, all below 0.55 m so that the wing turns above it, the battery at the bottom, near the hub. Each kilo loaded adds about 6 N of side force margin with the module to windward.
+<1>Côté d'où vient le vent</1>	<1>Side the wind comes from</1>
+<1>Effort latéral.</1> Il pousse le module vers l'extérieur et l'ama encaisse le couple de chavirage. La charnière est à 25 cm du sol : le vélo ne reçoit presque pas de couple de roulis.	<1>Side force.</1> It pushes the module outwards and the ama takes the capsizing moment. The hinge is 25 cm off the ground: the bike gets almost no roll moment.
+<1>Module à gauche, transmission à droite.</1> La platine de la charnière se monte du côté sans dérailleur, et les pignons restent accessibles. Elle doit en revanche contourner l'étrier de frein à disque, souvent placé à gauche.	<1>Module on the left, drivetrain on the right.</1> The hinge plate mounts on the side without the derailleur, and the sprockets stay accessible. It must however clear the disc brake calliper, often on the left.
+<1>Orientation de l'aile.</1> Le mât-aile pivote sur son axe avec son balancier, comme lorsqu'il se règle sur le vent apparent. Vers −120°, la queue passe au-dessus du cycliste ; les tirets marquent le cercle de 1,2 m de rayon qu'elle balaie.	<1>Wing orientation.</1> The wing mast pivots on its axis with its balance beam, as when it trims itself to the apparent wind. Around −120°, the tail passes over the rider; the dashes mark the circle of 1.2 m radius it sweeps.
+<1>Rendement de l'aile</1> = puissance qu'elle donne au vélo (poussée × vitesse) ÷ puissance du vent réel sur sa surface (½ ρ S V³). C'est le coefficient de puissance d'une éolienne. Il peut dépasser 1 : en avançant, l'aile balaie beaucoup plus d'air que sa propre surface, comme une pale.	<1>Wing efficiency</1> = power it gives the bike (thrust × speed) ÷ power of the true wind over its area (½ ρ S V³). It is the power coefficient of a wind turbine. It can exceed 1: moving forward, the wing sweeps far more air than its own area, like a blade.
+<1>Retour à la page vélo</1>	<1>Back to bike</1>
+<1>Vue arrière, puis « Animer le roulis ».</1> Le vélo penche autour du contact de son pneu au sol, et la charnière orange, à 25 cm de haut, le suit. Le module, rigide avec son bras, garde sa roue au sol : il s'incline d'au plus 3° et sa roue se décale de côté, d'environ 4 cm à 10° d'inclinaison et 9 cm à 20°. En roulant, les pneus absorbent ce décalage par une légère dérive, avec peu d'effort ; à l'arrêt, pencher le vélo oblige à traîner la roue d'ama.	<1>Rear view, then “Animate the roll”.</1> The bike leans about the contact of its tyre with the ground, and the orange hinge, 25 cm up, follows it. The module, rigid with its arm, keeps its wheel on the ground: it tilts by 3° at most and its wheel shifts sideways, by about 4 cm at 10° of lean and 9 cm at 20°. When riding, the tyres take up this shift by slipping slightly, with little force; at a standstill, leaning the bike drags the ama wheel.
+<1>Vue de dessus.</1> La poussée part du mât-aile, passe par le nœud, le bras et la charnière, puis pousse le vélo par son axe arrière.	<1>Top view.</1> The thrust starts from the wing mast, goes through the node, the arm and the hinge, then pushes the bike through its rear axle.
+<p class="hint" style="margin:40px 10px">Air calme : sans vent réel, le rendement de l\\'aile n\\'a pas de sens, elle ne peut que freiner.</p>	<p class="hint" style="margin:40px 10px">Calm air: without true wind, the efficiency of the wing means nothing; it can only brake.</p>
+<p class="hint" style="margin:40px 10px">Pas de réponse à calculer : l\\'aile n\\'a pas d\\'équilibre stable avec ces réglages.</p>	<p class="hint" style="margin:40px 10px">Nothing to compute: the wing has no stable equilibrium with these settings.</p>
+<small>% de corde</small>	<small>% of chord</small>
+<small>m de rayon</small>	<small>m radius</small>
+<span class="no">non</span>	<span class="no">no</span>
+<span class="ok">oui</span>	<span class="ok">yes</span>
+<text class="g-side" x="16" y="22">Vent venant de gauche</text><text class="g-tick" x="16" y="38">module sous le vent (156 N)</text>	<text class="g-side" x="16" y="22">Wind from the left</text><text class="g-tick" x="16" y="38">module to leeward (156 N)</text>
+<text class="g-side" x="624" y="22" text-anchor="end">Vent venant de droite</text><text class="g-tick" x="624" y="38" text-anchor="end">module au vent (84 N)</text>	<text class="g-side" x="624" y="22" text-anchor="end">Wind from the right</text><text class="g-tick" x="624" y="38" text-anchor="end">module to windward (84 N)</text>
+<text class="s-txt2" x="113" y="53">avant</text>	<text class="s-txt2" x="113" y="53">forward</text>
+<text class="s-txt2" x="8" y="14">triangle des vitesses</text>	<text class="s-txt2" x="8" y="14">velocity triangle</text>
+Accélérer ne fait pas monter la poussée : même point que moteur coupé.	Speeding up does not raise the thrust: same point as with the motor off.
+Aile autoréglante du vélo	The bike’s self-trimming wing
+Angle de la queue	Tail angle
+Animer le roulis	Animate the roll
+Atteignable	Reachable
+Au-delà de l\\'adhérence de la roue d\\'ama (≈ 90 N).	Beyond the grip of the ama wheel (≈ 90 N).
+Au-delà des 350 W du moteur.	Beyond the motor’s 350 W.
+Au-dessus de ta ligne de pédales, le moteur complète. En dessous, il freine et recharge la batterie. Le creux de la courbe bleue est la vitesse de recharge maxi.	Above your pedalling line, the motor makes up the difference. Below it, the motor brakes and charges the battery. The low point of the blue curve is the speed of maximum regen.
+Batterie	Battery
+Bras du contrepoids	Counterweight arm
+C'est ce que règle le câble ou le servo. Positif : l'aile porte vers la droite.	This is what the cable or the servo sets. Positive: the wing pulls to the right.
+Calculateur vélo à mât-aile	Wing-mast bike calculator
+Ce qu'il faut regarder	What to look at
+Ce que montre la physique	What the physics shows
+Ce que montre le modèle	What the model shows
+Ce qui est bon pour l'aile ne l'est pas forcément pour toi : au travers, la vitesse de meilleur rendement demande souvent plus que tes pédales et le moteur réunis.	What is good for the wing is not necessarily good for you: on a beam reach, the speed of best efficiency often takes more than your pedals and the motor together.
+Ce réglage n\\'existe pas dans ces conditions.	This setting does not exist in these conditions.
+Chaque ligne est calculée pour le vent et les pédales ci-dessus. Clique une ligne pour l'afficher. Le moteur change ta vitesse, donc le vent apparent, donc la poussée.	Each row is computed for the wind and the pedalling above. Click a row to show it. The motor changes your speed, so the apparent wind, so the thrust.
+Charge sur la queue	Load on the tail
+Commande	Control
+Commandes de la maquette	Model controls
+Comment lire	How to read it
+Contrepoids à prévoir	Counterweight needed
+Courbes	Charts
+Courbes selon la vitesse du vélo	Charts against bike speed
+De droite<1>module au vent</1>	From the right<1>module to windward</1>
+De gauche<1>module sous le vent</1>	From the left<1>module to leeward</1>
+Devant le mât. Tube de queue compté à 0,25 kg/m.	Ahead of the mast. Tail boom counted at 0.25 kg/m.
+Direction choisie	Chosen direction
+Direction du vent apparent (vue de dessus)	Apparent wind direction (top view)
+Direction du vent par rapport à la route	Wind direction relative to the road
+Direction étudiée	Direction studied
+Du mât au centre de poussée de la queue.	From the mast to the tail’s centre of pressure.
+Déviation de l'air par l'aile, à la queue	Downwash from the wing at the tail
+Effort latéral limité à 156 N module sous le vent, 84 N au vent (sans lest).	Side force limited to 156 N with the module to leeward, 84 N to windward (no ballast).
+En pourcentage de la corde (0,55 m) depuis le bord d'attaque.	As a percentage of the chord (0.55 m) from the leading edge.
+Géométrie	Geometry
+Hauteur de la queue	Tail height
+Hors de portée du moteur.	Out of the motor’s reach.
+Hypothèses	Assumptions
+Hypothèses du modèle	Model assumptions
+Ici, la vitesse n'est pas un réglage : elle sort de l'équilibre entre ce que tu fournis (pédales et moteur de la roue d'ama), la poussée de l'aile réglée au mieux et la résistance du vélo. Choisis le vent et ta puissance, puis un réglage du moteur.	Here speed is not a setting: it comes out of the balance between what you put in (pedals and the motor of the ama wheel), the thrust of the wing at its best setting and the resistance of the bike. Choose the wind and your power, then a motor setting.
+Incidence de l'aile	Wing angle of attack
+Incidence obtenue selon l'angle de la queue<1>L'équilibre ne dépend pas de la force du vent. Zone rouge : l'aile décroche.</1>	Angle of attack obtained against tail angle<1>The equilibrium does not depend on the strength of the wind. Red zone: the wing stalls.</1>
+Incidence selon l\\'angle de la queue	Angle of attack against tail angle
+Inclinaison du vélo	Bike lean
+L'incidence est fixée par l'angle de la queue, quelle que soit la force du vent : c'est tout l'intérêt. Pour réduire l'effort latéral à grande vitesse, il suffit de réduire l'angle de la queue.	The angle of attack is set by the tail angle, whatever the strength of the wind: that is the whole point. To reduce the side force at high speed, reduce the tail angle.
+L\\'aile ne pousse pas à ces vitesses.	The wing gives no thrust at these speeds.
+La poussée maxi n'est pas le meilleur réglage : ce qui compte, c'est la puissance que tu dois fournir à la vitesse que tu veux.	Maximum thrust is not the best setting: what counts is the power you must put in at the speed you want.
+La queue balaie un grand cercle. Quand le vent vient de droite, elle passe au-dessus du vélo : monte-la au-dessus de la tête.	The tail sweeps a large circle. When the wind comes from the right it passes over the bike: raise it above head height.
+La vue 3D demande WebGL, indisponible dans ce navigateur.	The 3D view needs WebGL, which this browser does not offer.
+Le contrepoids n'est pas un détail : sans lui, l'accélération latérale d'un virage fait tourner l'aile de plusieurs degrés, voire la fait décrocher.	The counterweight is not a detail: without it, the side acceleration of a turn swings the wing by several degrees, and can even stall it.
+Le module latéral amovible, à gauche du vélo : charnière de roulis, bras, roue d'ama sous son coffre, mât-aile et balancier. Glisse pour tourner la maquette, molette ou pincement pour zoomer.	The removable side module, on the left of the bike: roll hinge, arm, ama wheel under its box, wing mast and balance beam. Drag to turn the model, scroll or pinch to zoom.
+Le moteur de la roue d'ama (350 W) sert ici à savoir quelles vitesses sont atteignables. Pour régler le moteur en détail, ouvre le <1>calculateur vélo à mât-aile</1>.	The motor of the ama wheel (350 W) is used here to know which speeds can be reached. To set the motor in detail, open the <1>wing-mast bike calculator</1>.
+Le pivot en avant du centre de poussée et la queue rendent l'aile stable comme une girouette. Une marge de 5 à 15 % de corde est un bon compromis : trop peu, elle flotte ; trop, il faut beaucoup d'angle de queue.	The pivot ahead of the centre of pressure and the tail make the wing stable, like a weathervane. A margin of 5 to 15% of the chord is a good compromise: too little and it floats; too much and it takes a lot of tail angle.
+Le vent ne laisse aucun surplus : rien à recharger.	The wind leaves no surplus: nothing to recover.
+Le vélo est au centre, vers le haut. Un point indique la vitesse du vélo quand le vent vient de cette direction.	The bike is at the centre, pointing up. A point shows the speed of the bike when the wind comes from that direction.
+Lecture et hypothèses	Reading and assumptions
+Longueur du tube de queue	Tail boom length
+Maquette 3D du vélo et de son module latéral : le vélo penche, le module, le coffre et le mât-aile avec son balancier restent verticaux	3D model of the bike and its side module: the bike leans, while the module, the box and the wing mast with its balance beam stay upright
+Maquette de principe, d'après le <1>dossier du kit</1> : la forme du coffre et la place de la batterie y sont indicatives.	Model of the principle, after the <1>kit dossier</1> (in French): the shape of the box and the place of the battery are indicative.
+Masse de l'aile	Wing mass
+Masse de l'aile et des pièces à ajuster après pesée. C'est un premier dimensionnement, pas un plan.	Masses of the wing and parts to be adjusted after weighing. This is a first sizing, not a plan.
+Masses	Masses
+Meilleur rendement atteignable	Best reachable efficiency
+Meilleur rendement de l'aile	Best wing efficiency
+Meilleur rendement à	Best efficiency at
+Moteur	Motor
+Moteur coupé	Motor off
+Moteur coupé, tes pédales seules	Motor off, your pedals alone
+Moteur de la roue d'ama	Ama wheel motor
+Moteur réversible dans la roue d'ama : 350 W, adhérence ≈ 90 N, rendement 80 % en assistance, 70 % en recharge.	Reversible motor in the ama wheel: 350 W, grip ≈ 90 N, efficiency 80% when assisting, 70% when regenerating.
+Moteur réversible dans la roue d'ama : 350 W, adhérence ≈ 90 N.	Reversible motor in the ama wheel: 350 W, grip ≈ 90 N.
+Mouvement de lacet seul, mât vertical. Amortissement dû à la queue seulement, ce qui le sous-estime un peu.	Yaw motion only, mast vertical. Damping from the tail only, which underestimates it a little.
+Mât-aile 0,55 × 2,6 m (1,43 m², allongement 4,7), CL maxi 1,1, CD ≈ 1,2 en travers, incidence optimale à chaque vitesse.	Wing mast 0.55 × 2.6 m (1.43 m², aspect ratio 4.7), maximum CL 1.1, CD ≈ 1.2 across the wind, best angle of attack at each speed.
+Mât-aile 0,55 × 2,6 m (allongement 4,7), profil symétrique, centre de poussée au quart avant de la corde, CL maxi 1,1. Centre de gravité de l'aile à 42 % de la corde.	Wing mast 0.55 × 2.6 m (aspect ratio 4.7), symmetrical section, centre of pressure at the forward quarter of the chord, maximum CL 1.1. Centre of gravity of the wing at 42% of the chord.
+Même principe que les drones à voile Saildrone et le char à voile Greenbird avant eux : l'aile tourne librement sur le mât, et une petite queue portée par un tube règle son incidence. L'équilibre ne dépend pas de la force du vent : l'aile suit seule le vent apparent quand tu accélères ou qu'une rafale tourne. Ce modèle calcule l'incidence obtenue, la stabilité, le contrepoids, la réponse à une rafale et le passage de la queue autour de toi.	The same principle as the Saildrone sailing drones and the Greenbird land yacht before them: the wing turns freely on the mast, and a small tail carried on a boom sets its angle of attack. The equilibrium does not depend on the strength of the wind: the wing follows the apparent wind by itself when you speed up or a gust veers. This model computes the angle of attack obtained, the stability, the counterweight, the response to a gust and the sweep of the tail around you.
+Orientation de l'aile	Wing orientation
+Pas de surplus de vent dans ces conditions.	No wind surplus in these conditions.
+Passage de la queue	Tail sweep
+Polaire : vitesse du vélo selon la direction du vent, à gauche vent venant de gauche, à droite vent venant de droite	Polar: bike speed by wind direction, wind from the left on the left side, wind from the right on the right side
+Polaire des vitesses	Speed polar
+Positif : le vent vient de gauche. Négatif : de droite, côté module.	Positive: the wind comes from the left. Negative: from the right, the module side.
+Position du pivot	Pivot position
+Pour chaque direction du vent par rapport à la route, la page cherche la vitesse du vélo à laquelle l'aile rend le mieux, et la compare à la vitesse que tu tiens avec tes seules pédales. Clique la polaire ou une ligne du tableau pour voir le détail.	For each wind direction relative to the road, the page looks for the bike speed at which the wing does best, and compares it with the speed you hold on your pedals alone. Click the polar or a row of the table to see the details.
+Pour le côté choisi, direction par direction. Clique une ligne pour la voir sur la polaire.	For the chosen side, direction by direction. Click a row to see it on the polar.
+Pour rouler à cette vitesse	To ride at this speed
+Poussée	Thrust
+Poussée de l'aile	Wing thrust
+Poussée de l'aile selon la vitesse<1>Ce que l'aile pousse vers l'avant quand tu roules à cette vitesse, quelle que soit la façon dont tu la tiens.</1>	Wing thrust against speed<1>What the wing pushes forward when you ride at this speed, however you hold it.</1>
+Poussée de l\\'aile selon la vitesse	Wing thrust against speed
+Puissance aux pédales	Power at the pedals
+Puissance à fournir pour y rouler	Power needed to ride there
+Puissance à fournir selon la vitesse	Power needed against speed
+Puissance à fournir selon la vitesse du vélo<1>Pédales plus moteur, aile réglée au mieux. Ce que coûte la vitesse de meilleur rendement.</1>	Power needed against bike speed<1>Pedals plus motor, wing at its best setting. What the speed of best efficiency costs.</1>
+Puissance à fournir selon la vitesse<1>Avec l'aile réglée au mieux à chaque vitesse. Là où la courbe croise ta ligne de pédales, c'est ta vitesse moteur coupé.</1>	Power needed against speed<1>With the wing at its best setting at each speed. Where the curve crosses your pedalling line is your speed with the motor off.</1>
+Queue d'allongement 3, CL maxi 1,0, réglée d'un bloc par rapport à l'aile. Déviation du sillage prise comme une fraction fixe de l'incidence.	Tail of aspect ratio 3, maximum CL 1.0, set as one piece relative to the wing. Downwash taken as a fixed fraction of the angle of attack.
+Queue et servo	Tail and servo
+Rafale	Gust
+Rendement de l'aile selon la vitesse du vélo<1>La bande bleutée couvre les vitesses que tu peux tenir avec tes pédales et le moteur (350 W, adhérence de l'ama ≈ 90 N).</1>	Wing efficiency against bike speed<1>The blue band covers the speeds you can hold with your pedals and the motor (350 W, grip of the ama ≈ 90 N).</1>
+Rendement de l'aile selon le vent	Wing efficiency by wind direction
+Rendement de l\\'aile selon la vitesse	Wing efficiency against speed
+Rendement maxi	Maximum efficiency
+Rendement à cette vitesse	Efficiency at this speed
+Réglage	Setting
+Réglage du moteur	Motor setting
+Réglages	Settings
+Régler pour 13° d'incidence	Set for 13° of angle of attack
+Réponse au vent apparent choisi	Response at the chosen apparent wind
+Réponse à une rafale	Response to a gust
+Réponse à une rafale qui tourne d'un coup<1>Incidence de l'aile après un saut brusque de la direction du vent, au vent apparent choisi. Une vraie rafale tourne moins vite, donc l'aile décroche moins longtemps.</1>	Response to a gust that veers all at once<1>Wing angle of attack after a sudden jump in wind direction, at the chosen apparent wind. A real gust veers more slowly, so the wing stalls for less time.</1>
+Résultat au réglage choisi	Result at the chosen setting
+Sans contrepoids, en virage	Without counterweight, in a turn
+Sans module, mêmes pédales	Without module, same pedalling
+Saut de direction de la rafale	Wind shift in the gust
+Stabilité en girouette	Weathervane stability
+Surface de la queue	Tail area
+Surplus du vent : 	Wind surplus: 
+Tableau de préparation	Planning table
+Vent	Wind
+Vent apparent	Apparent wind
+Vent arrière : l'aile en travers travaille en traînée, comme un moulin à coupelles. Son meilleur rendement est à un tiers de la vitesse du vent, et vaut 4/27 de son CD, environ 0,18.	Tailwind: the wing, across the wind, works by drag, like a cup anemometer. Its best efficiency comes at a third of the wind speed, and is 4/27 of its CD, about 0.18.
+Vent arrière : rouler plus vite que le vent fait passer le vent apparent sur l'avant. L'aile se met alors en drapeau et le module ne fait que peser.	Tailwind: riding faster than the wind brings the apparent wind ahead. The wing then feathers and the module is just weight.
+Vent de face ou très serré : le rendement reste faible ou nul, quelle que soit la vitesse.	Headwind or close-hauled: the efficiency stays low or nil, whatever the speed.
+Vent de travers : accélérer ne coûte presque rien, car le vent apparent qui monte paie la traînée en plus. La courbe bleue reste plate pendant que la grise grimpe.	Crosswind: speeding up costs almost nothing, because the rising apparent wind pays for the extra drag. The blue curve stays flat while the grey one climbs.
+Vent de travers et largue : l'aile travaille en portance, comme une pale d'éolienne. Son rendement monte avec la vitesse du vélo, jusqu'à ce que l'effort latéral atteigne la limite de l'ama (156 N module sous le vent, 84 N au vent). C'est cette limite qui fixe la vitesse de meilleur rendement.	Crosswind and broad reach: the wing works by lift, like a wind turbine blade. Its efficiency rises with the speed of the bike, until the side force reaches the limit of the ama (156 N with the module to leeward, 84 N to windward). That limit sets the speed of best efficiency.
+Vent réel à hauteur d'aile	True wind at wing height
+Vent régulier à hauteur d'aile, route plate, ni rafales ni abri : les chiffres sont optimistes.	Steady wind at wing height, flat road, no gusts and no shelter: the figures are optimistic.
+Vent venant de	Wind from
+Vitesse	Speed
+Vitesse choisie	Chosen speed
+Vitesse du vélo	Bike speed
+Vue de dessus au réglage choisi, vélo vers le haut, aile tournée comme elle le serait vraiment. Triangle : vent réel (gris) + vent dû à ta vitesse (tirets) = vent apparent (bleu).	Top view at the chosen setting, bike pointing up, wing turned as it really would be. Triangle: true wind (grey) + wind from your speed (dashed) = apparent wind (blue).
+Vue de dessus du vélo, du module et de l'aile au réglage choisi	Top view of the bike, the module and the wing at the chosen setting
+Vue de dessus du vélo, du module, de l'aile, du tube de queue et du contrepoids	Top view of the bike, the module, the wing, the tail boom and the counterweight
+Vue de dessus, vélo vers le haut. Tiretés : cercle balayé par la queue quand l'aile tourne, et zone du cycliste.	Top view, bike pointing up. Dashed: circle swept by the tail when the wing turns, and the rider’s zone.
+Vélo prao en 3D	The prao bike in 3D
+Vélo prao · module latéral à mât-aile	Pacific prao sail bike module · wing-mast side module
+Vélo, cycliste et module : 109,5 kg, Crr 0,0055, SCx 0,545 m². Vélo seul : 93 kg, Crr 0,005, SCx 0,50 m².	Bike, rider and module: 109.5 kg, Crr 0.0055, CdA 0.545 m². Bike alone: 93 kg, Crr 0.005, CdA 0.50 m².
+aile décrochée : réduis l\\'angle de queue	wing stalled: reduce the tail angle
+aile en travers, effet parachute	wing across the wind, parachute effect
+air calme : l\\'aile ne peut que freiner	calm air: the wing can only brake
+angle de la queue (°)	tail angle (°)
+assistance · batterie −	assist · battery −
+au bord du décrochage	on the edge of stall
+aucun vent ressenti	no wind felt
+aucune vitesse atteignable ne fait pousser l\\'aile	no reachable speed makes the wing push
+bike/aile.html:: à 	 at 
+bike/aile.html::">queue</text>	">tail</text>
+bike/aile.html::aile en drapeau	wing feathered
+bike/aile.html::amortissement 	damping 
+bike/aile.html::arrière	from behind
+bike/aile.html::de face	head-on
+bike/aile.html::droite	right
+bike/aile.html::décrochage	stall
+bike/aile.html::gauche	left
+bike/aile.html::sans décrocher	without stalling
+bike/aile.html::stable	stable
+bike/aile.html::temps (s)	time (s)
+bike/aile.html::à 	
+bike/calculateur.html:: N à 	 N at 
+bike/calculateur.html:: W aux pédales	 W at the pedals
+bike/calculateur.html:: W de moteur	 W from the motor
+bike/calculateur.html:: de l\\'avant	 off the bow
+bike/calculateur.html:: et 	 and 
+bike/calculateur.html:: · hors limites	 · beyond the limits
+bike/calculateur.html:: · latéral 	 · side force 
+bike/calculateur.html::">module</text>	">module</text>
+bike/calculateur.html::">poussée 	">thrust 
+bike/calculateur.html::">vent apparent 	">apparent wind 
+bike/calculateur.html::Moteur coupé	Motor off
+bike/calculateur.html::Poussée maxi	Max thrust
+bike/calculateur.html::Recharge maxi	Max regen
+bike/calculateur.html::Vitesse choisie	Chosen speed
+bike/calculateur.html::Vitesse maxi	Top speed
+bike/calculateur.html::aile en drapeau	wing feathered
+bike/calculateur.html::air calme	calm air
+bike/calculateur.html::avec 	with 
+bike/calculateur.html::coupé	off
+bike/calculateur.html::incidence 	angle of attack 
+bike/calculateur.html::max	max
+bike/calculateur.html::moteur +	motor +
+bike/calculateur.html::moteur coupé	motor off
+bike/calculateur.html::poussée (N)	thrust (N)
+bike/calculateur.html::poussée maxi	max thrust
+bike/calculateur.html::puissance (W)	power (W)
+bike/calculateur.html::recharge 	regen 
+bike/calculateur.html::recharge maxi	max regen
+bike/calculateur.html::reg	reg
+bike/calculateur.html::sans module	without module
+bike/calculateur.html::set	set
+bike/calculateur.html::tes pédales : 	your pedals: 
+bike/calculateur.html::thr	thr
+bike/calculateur.html::vient de 	from 
+bike/rendement.html:: % du maxi	% of the maximum
+bike/rendement.html:: (arrière)	 (tailwind)
+bike/rendement.html:: (de face)	 (headwind)
+bike/rendement.html:: (travers)	 (crosswind)
+bike/rendement.html:: N · latéral 	 N · side force 
+bike/rendement.html:: W aux pédales.	 W at the pedals.
+bike/rendement.html:: · poussée 	 · thrust 
+bike/rendement.html:: à 	 at 
+bike/rendement.html::, soit 	, i.e. 
+bike/rendement.html::Vent réel de 	True wind of 
+bike/rendement.html::air calme	calm air
+bike/rendement.html::atteignable	reachable
+bike/rendement.html::cpw	cpw
+bike/rendement.html::droite	right
+bike/rendement.html::gauche	left
+bike/rendement.html::il faudrait 	it would take 
+bike/rendement.html::m-labA	m-labA
+bike/rendement.html::m-labW	m-labW
+bike/rendement.html::moteur coupé	motor off
+bike/rendement.html::poussée 	thrust 
+bike/rendement.html::puissance (W)	power (W)
+bike/rendement.html::rendement 	efficiency 
+bike/rendement.html::tes pédales : 	your pedals: 
+bike/rendement.html::vent arrière	tailwind
+bike/rendement.html::vent de face	headwind
+bike/rendement.html::vent venant de 	wind from the 
+bike/rendement.html::° de l\\'avant	° off the bow
+bike/velo-prao-3d.html::Arrêter	Stop
+bike/velo-prao-3d.html::ama	ama
+bike/velo-prao-3d.html::balancier	balance beam
+bike/velo-prao-3d.html::bras	arm
+bike/velo-prao-3d.html::coffre	box
+bike/velo-prao-3d.html::contrepoids	counterweight
+bike/velo-prao-3d.html::effort latéral	side force
+bike/velo-prao-3d.html::mât-aile	wing mast
+bike/velo-prao-3d.html::poussée	thrust
+bike/velo-prao-3d.html::queue	tail
+c\\'est le meilleur rendement lui-même	this is the best efficiency itself
+charnière : roulis libre	hinge: free in roll
+d\\'écart d\\'incidence dans un virage à 3 m/s², à 	change in angle of attack in a 3 m/s² turn, at 
+de moteur en plus de tes 	of motor on top of your 
+décrochée pendant 	stalled for 
+freinage au-delà de l\\'adhérence de l\\'ama	braking beyond the grip of the ama
+incidence de l\\'aile (°)	wing angle of attack (°)
+incidence réglée	set angle of attack
+instable : agrandis la queue ou avance le pivot	unstable: enlarge the tail or move the pivot forward
+l\\'aile ne donne rien dans cette direction	the wing gives nothing in this direction
+le module fait gagner 	the module gains 
+le module fait perdre 	the module costs 
+le moteur freine et recharge	the motor brakes and regenerates
+meilleur rendement 	best efficiency 
+meilleur rendement : 	best efficiency: 
+module incliné de 	module tilted by 
+même vitesse qu\\'avec le module, moteur coupé	same speed as with the module, motor off
+pas d\\'équilibre stable	no stable equilibrium
+pas de vent apparent	no apparent wind
+passe au-dessus du vélo	passes over the bike
+peut heurter le cycliste : monte la queue au-dessus de 1,9 m	may hit the rider: raise the tail above 1.9 m
+pleine puissance	full power
+pour revenir à 2° près ; 	to settle within 2°; 
+puissance réduite	reduced power
+pédales + moteur à fond	pedals + motor flat out
+recharge · batterie +	regen · battery +
+rendement de l\\'aile	wing efficiency
+reste à l\\'écart du vélo	stays clear of the bike
+stable de justesse	only just stable
+tes pédales suffisent, moteur coupé	your pedals are enough, motor off
+très stable, peu sensible à la commande	very stable, slow to answer the control
+venant de droite (module au vent)	from the right (module to windward)
+venant de gauche (module sous le vent)	from the left (module to leeward)
+°, roue d\\'ama décalée de 	°, ama wheel shifted by 
+à l\\'équilibre ; queue de 	at equilibrium; tail of 
+≈ 21 km/h annoncés par la météo (10 m, terrain dégagé)	≈ 21 km/h in the forecast (10 m, open ground)

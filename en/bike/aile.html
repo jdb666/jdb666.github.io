@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<!-- lang:head -->
+<link rel="alternate" hreflang="fr" href="https://jdb666.github.io/bike/aile.html">
+<link rel="alternate" hreflang="en" href="https://jdb666.github.io/en/bike/aile.html">
+<link rel="alternate" hreflang="x-default" href="https://jdb666.github.io/en/bike/aile.html">
+<link rel="stylesheet" href="/assets/lang.css">
+<script>if(window.self!==window.top)document.documentElement.classList.add("lang-framed");</script>
+<script src="/assets/lang.js" defer></script>
+<!-- /lang:head -->
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>The bike’s self-trimming wing</title>
+<link href="/bike/vendor/fonts.css" rel="stylesheet"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<style>
+:root{
+  /* Plan : réglages à gauche, vue de dessus et chiffres clés à droite, puis deux courbes (équilibre, rafale) et les notes ; une colonne au téléphone. */
+  --bg:#F2F4F6;
+  --surface:#FFFFFF;
+  --ink:#13202A;
+  --muted:#586874;
+  --line:#D5DCE2;
+  --wind:#0B7480;
+  --accent:#C94A17;
+  --good:#2D7A4C;
+  --warn:#9A5F0C;
+  --bad:#B0372B;
+  --soft:#E7ECF0;
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D141A;--surface:#15202A;--ink:#E3EBF0;--muted:#93A3AF;--line:#283742;--wind:#3FB3BE;--accent:#F07848;--good:#5DBE85;--warn:#E2A548;--bad:#EF7568;--soft:#1C2933;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D141A;--surface:#15202A;--ink:#E3EBF0;--muted:#93A3AF;--line:#283742;--wind:#3FB3BE;--accent:#F07848;--good:#5DBE85;--warn:#E2A548;--bad:#EF7568;--soft:#1C2933;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-body);-webkit-text-size-adjust:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 20px 48px;display:grid;gap:22px}
+.wrap>*,.top>*,.right>*,.res>*,.charts>*,.notes>*{min-width:0}
+.right{display:grid;gap:18px}
+h1,h2{font-family:var(--font-display);text-wrap:balance;margin:0}
+h1{font-weight:600;font-size:30px;line-height:1.12}
+.lead{margin:8px 0 0;color:var(--muted);max-width:72ch}
+.kicker{font:600 12.5px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.top{display:grid;grid-template-columns:minmax(270px,320px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:900px){.top{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:14px}
+.grp{display:grid;gap:10px}
+.grp+.grp{border-top:1px solid var(--line);padding-top:12px}
+.field{display:grid;gap:3px}
+.field .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.field label{font-weight:500;font-size:14px}
+.val{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;font-size:14px}
+.hint{font-size:12px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--wind);margin:0}
+input:focus-visible,button:focus-visible{outline:2px solid var(--wind);outline-offset:2px}
+.btn{font:500 13px/1 var(--font-body);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:7px 10px;cursor:pointer;justify-self:start}
+.res{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+@media (max-width:1060px){.res{grid-template-columns:1fr}}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:1fr 1fr}
+.cell{padding:12px 16px;display:grid;gap:3px;align-content:start;border-top:1px solid var(--line)}
+.cell:nth-child(-n+2){border-top:0}
+.cell:nth-child(even){border-left:1px solid var(--line)}
+.k{font-size:12.5px;color:var(--muted)}
+.n{font:600 26px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.n small{font-size:.55em;font-weight:500;margin-left:3px;color:var(--muted)}
+.s{font-size:12.5px;color:var(--muted)}
+.pill{display:inline-block;font:600 12px/1 var(--font-body);padding:4px 8px;border-radius:99px;justify-self:start}
+.pill.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.pill.warn{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.pill.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.scheme{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 8px 10px}
+.scheme svg{display:block;width:100%;height:auto}
+.cap{font-size:12px;color:var(--muted);margin:4px 6px 0}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:900px){.charts{grid-template-columns:1fr}}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 14px 8px}
+figcaption{font:600 16px/1.25 var(--font-display);margin-bottom:2px}
+figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--muted);margin-top:2px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:900px){.notes{grid-template-columns:1fr}}
+.notes ul{margin:6px 0 0;padding-left:18px;display:grid;gap:6px;max-width:68ch}
+.notes h2{font-size:17px}
+.g-grid{stroke:var(--line);stroke-width:1;fill:none}
+.g-zero{stroke:var(--muted);stroke-width:1}
+.g-tick{fill:var(--muted);font:11.5px var(--font-body);font-variant-numeric:tabular-nums}
+.g-title{fill:var(--muted);font:12px var(--font-body)}
+.c-main{fill:none;stroke:var(--wind);stroke-width:2.6;stroke-linejoin:round}
+.c-stall{fill:color-mix(in srgb,var(--bad) 9%,transparent);stroke:none}
+.c-ref{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3}
+.m-dot{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.m-lab{fill:var(--ink);font:600 12px var(--font-body);font-variant-numeric:tabular-nums}
+.m-lab2{fill:var(--muted);font:12px var(--font-body)}
+.m-bad{fill:var(--bad);font:12px var(--font-body)}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.s-bike{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.s-wheel{fill:var(--soft);stroke:var(--ink);stroke-width:1.4}
+.s-rider{fill:var(--soft);stroke:var(--muted);stroke-width:1.2}
+.s-zone{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.s-zonebad{fill:color-mix(in srgb,var(--bad) 14%,transparent);stroke:var(--bad);stroke-width:1.2}
+.s-arm{stroke:var(--muted);stroke-width:3;stroke-linecap:round}
+.s-wing{fill:color-mix(in srgb,var(--wind) 70%,var(--surface));stroke:var(--wind);stroke-width:1.2}
+.s-boom{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.s-tail{fill:color-mix(in srgb,var(--accent) 55%,var(--surface));stroke:var(--accent);stroke-width:1.2}
+.s-cw{fill:var(--ink)}
+.s-sweep{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4}
+.s-sweepbad{fill:none;stroke:var(--bad);stroke-width:1.4;stroke-dasharray:5 4}
+.s-wind{stroke:var(--wind);fill:var(--wind)}
+.s-txt{fill:var(--muted);font:11.5px var(--font-body)}
+.s-wtxt{fill:var(--wind);font:600 12px var(--font-body)}
+.s-atxt{fill:var(--accent);font:600 12px var(--font-body)}
+@media (max-width:620px){.chart .g-tick,.chart .g-title,.chart .m-lab,.chart .m-lab2,.chart .m-bad{font-size:17px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<!-- lang:switch --><nav class="lang-switch" aria-label="Langue / Language"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.7" ry="6.4"/><path d="M1.6 8h12.8"/></svg><a class="lang-alt" href="/bike/aile.html" hreflang="fr" lang="fr" title="Lire cette page en français" aria-label="Lire cette page en français">FR</a><span class="lang-cur" lang="en" aria-current="true">EN</span></nav><!-- /lang:switch -->
+<main class="wrap">
+<header>
+<div class="kicker">Pacific prao sail bike module · wing-mast side module</div>
+<h1>The bike’s self-trimming wing</h1>
+<p class="lead">The same principle as the Saildrone sailing drones and the Greenbird land yacht before them: the wing turns freely on the mast, and a small tail carried on a boom sets its angle of attack. The equilibrium does not depend on the strength of the wind: the wing follows the apparent wind by itself when you speed up or a gust veers. This model computes the angle of attack obtained, the stability, the counterweight, the response to a gust and the sweep of the tail around you.</p>
+</header>
+<div class="top">
+<section aria-label="Settings" class="panel">
+<div class="grp">
+<div class="kicker">Control</div>
+<div class="field"><div class="row"><label for="dl">Tail angle</label><output class="val" id="dlO">9,5°</output></div><input id="dl" max="15" min="-15" step="0.5" type="range" value="9.5"/><div class="hint">This is what the cable or the servo sets. Positive: the wing pulls to the right.</div></div>
+<button class="btn" id="full" type="button">Set for 13° of angle of attack</button>
+</div>
+<div class="grp">
+<div class="kicker">Geometry</div>
+<div class="field"><div class="row"><label for="h">Pivot position</label><output class="val" id="hO">22 %</output></div><input id="h" max="35" min="10" step="1" type="range" value="22"/><div class="hint">As a percentage of the chord (0.55 m) from the leading edge.</div></div>
+<div class="field"><div class="row"><label for="st">Tail area</label><output class="val" id="stO">0,20 m²</output></div><input id="st" max="0.40" min="0.05" step="0.01" type="range" value="0.20"/></div>
+<div class="field"><div class="row"><label for="lt">Tail boom length</label><output class="val" id="ltO">1,00 m</output></div><input id="lt" max="1.6" min="0.4" step="0.05" type="range" value="1.0"/><div class="hint">From the mast to the tail’s centre of pressure.</div></div>
+<div class="field"><div class="row"><label for="ht">Tail height</label><output class="val" id="htO">2,8 m</output></div><input id="ht" max="3.2" min="0.8" step="0.1" type="range" value="2.8"/></div>
+<div class="field"><div class="row"><label for="ep">Downwash from the wing at the tail</label><output class="val" id="epO">0,45</output></div><input id="ep" max="0.7" min="0" step="0.05" type="range" value="0.45"/><div class="hint">0 if the tail is out of the wake, about 0.5 behind the middle of the wing.</div></div>
+</div>
+<div class="grp">
+<div class="kicker">Masses</div>
+<div class="field"><div class="row"><label for="mw">Wing mass</label><output class="val" id="mwO">3,0 kg</output></div><input id="mw" max="6" min="1.5" step="0.1" type="range" value="3.0"/></div>
+<div class="field"><div class="row"><label for="mt">Tail and servo</label><output class="val" id="mtO">0,45 kg</output></div><input id="mt" max="1.2" min="0.2" step="0.05" type="range" value="0.45"/></div>
+<div class="field"><div class="row"><label for="dc">Counterweight arm</label><output class="val" id="dcO">0,35 m</output></div><input id="dc" max="0.7" min="0.15" step="0.05" type="range" value="0.35"/><div class="hint">Ahead of the mast. Tail boom counted at 0.25 kg/m.</div></div>
+</div>
+<div class="grp">
+<div class="kicker">Wind</div>
+<div class="field"><div class="row"><label for="va">Apparent wind</label><output class="val" id="vaO">25 km/h</output></div><input id="va" max="45" min="5" step="1" type="range" value="25"/></div>
+<div class="field"><div class="row"><label for="gs">Wind shift in the gust</label><output class="val" id="gsO">15°</output></div><input id="gs" max="30" min="5" step="1" type="range" value="15"/></div>
+<div class="field"><div class="row"><label for="dir">Apparent wind direction (top view)</label><output class="val" id="dirO">37° gauche</output></div><input id="dir" max="180" min="-180" step="1" type="range" value="37"/><div class="hint">Positive: the wind comes from the left. Negative: from the right, the module side.</div></div>
+</div>
+</section>
+<div class="right">
+<div class="res">
+<div class="readout">
+<div class="cell"><div class="k">Wing angle of attack</div><div class="n" id="rA">–</div><span class="pill" id="rA2"></span></div>
+<div class="cell"><div class="k">Weathervane stability</div><div class="n" id="rS">–</div><span class="pill" id="rS2"></span></div>
+<div class="cell"><div class="k">Counterweight needed</div><div class="n" id="rC">–</div><div class="s" id="rC2"></div></div>
+<div class="cell"><div class="k">Response at the chosen apparent wind</div><div class="n" id="rD">–</div><div class="s" id="rD2"></div></div>
+<div class="cell"><div class="k">Gust</div><div class="n" id="rG">–</div><div class="s" id="rG2"></div></div>
+<div class="cell"><div class="k">Without counterweight, in a turn</div><div class="n" id="rT">–</div><div class="s" id="rT2"></div></div>
+<div class="cell"><div class="k">Load on the tail</div><div class="n" id="rL">–</div><div class="s" id="rL2"></div></div>
+<div class="cell"><div class="k">Tail sweep</div><div class="n" id="rP">–</div><span class="pill" id="rP2"></span></div>
+</div>
+<div class="scheme">
+<svg aria-label="Top view of the bike, the module, the wing, the tail boom and the counterweight" id="scheme" role="img" viewbox="0 0 330 360"></svg>
+<p class="cap">Top view, bike pointing up. Dashed: circle swept by the tail when the wing turns, and the rider’s zone.</p>
+</div>
+</div>
+<section aria-label="Charts" class="charts">
+<figure>
+<figcaption>Angle of attack obtained against tail angle<span>The equilibrium does not depend on the strength of the wind. Red zone: the wing stalls.</span></figcaption>
+<div class="chart" id="chA"></div>
+</figure>
+<figure>
+<figcaption>Response to a gust that veers all at once<span>Wing angle of attack after a sudden jump in wind direction, at the chosen apparent wind. A real gust veers more slowly, so the wing stalls for less time.</span></figcaption>
+<div class="chart" id="chG"></div>
+</figure>
+</section>
+</div>
+</div>
+<section aria-label="Reading and assumptions" class="notes">
+<div>
+<h2>What the model shows</h2>
+<ul>
+<li>The angle of attack is set by the tail angle, whatever the strength of the wind: that is the whole point. To reduce the side force at high speed, reduce the tail angle.</li>
+<li>The pivot ahead of the centre of pressure and the tail make the wing stable, like a weathervane. A margin of 5 to 15% of the chord is a good compromise: too little and it floats; too much and it takes a lot of tail angle.</li>
+<li>The counterweight is not a detail: without it, the side acceleration of a turn swings the wing by several degrees, and can even stall it.</li>
+<li>The tail sweeps a large circle. When the wind comes from the right it passes over the bike: raise it above head height.</li>
+</ul>
+</div>
+<div>
+<h2>Assumptions</h2>
+<ul>
+<li>Wing mast 0.55 × 2.6 m (aspect ratio 4.7), symmetrical section, centre of pressure at the forward quarter of the chord, maximum CL 1.1. Centre of gravity of the wing at 42% of the chord.</li>
+<li>Tail of aspect ratio 3, maximum CL 1.0, set as one piece relative to the wing. Downwash taken as a fixed fraction of the angle of attack.</li>
+<li>Yaw motion only, mast vertical. Damping from the tail only, which underestimates it a little.</li>
+<li>Masses of the wing and parts to be adjusted after weighing. This is a first sizing, not a plan.</li>
+</ul>
+</div>
+</section>
+</main>
+<script id="model">
+var WS=(function(){
+  var RHO=1.225,C=0.55,B=2.6,SW=C*B,ARW=B/C,CD0=0.022,EO=0.85,CLM=1.1,ART=3,CLMT=1.0;
+  function slope(ar){return 2*Math.PI*ar/(2+Math.sqrt(ar*ar+4));}
+  var AW=slope(ARW),KI=1/(Math.PI*EO*ARW),AT=slope(ART),AS=CLM/AW,AST=CLMT/AT;
+  function wing(a){var s=a<0?-1:1,x=Math.abs(a),CL,CD,cp,st=false;
+    if(AW*x<=CLM){CL=AW*x;CD=CD0+KI*CL*CL;cp=0.25;}else{st=true;var CN=1.2*Math.sin(x);CL=CN*Math.cos(x);CD=CD0+CN*Math.sin(x);cp=0.25+0.25*Math.min(1,(x-AS)/(Math.PI/2-AS));}
+    return {CN:s*(CL*Math.cos(x)+CD*Math.sin(x)),CL:s*CL,cp:cp,stall:st};}
+  function tail(a){var s=a<0?-1:1,x=Math.abs(a);if(AT*x<=CLMT)return s*AT*x*Math.cos(x);return s*1.2*Math.sin(x);}
+  function derived(p){var ct=Math.sqrt(p.St/ART),xcg=0.42;
+    var aft=p.mw*(xcg-p.h)*C+p.mb*p.lt*p.lt/2+p.mt*p.lt,mcw=Math.max(0,aft/p.dcw);
+    var I=p.mw*(Math.pow(0.28*C,2)+Math.pow((xcg-p.h)*C,2))+p.mb*p.lt*p.lt*p.lt/3+p.mt*p.lt*p.lt+mcw*p.dcw*p.dcw;
+    var K=SW*AW*(0.25-p.h)*C+p.St*AT*(1-p.eps)*p.lt,SM=K/(SW*AW*C),G=K>0?p.St*AT*p.lt/K:0;
+    return {ct:ct,bt:p.St/ct,aft:aft,mcw:mcw,mtot:p.mw+p.mt+p.mb*p.lt+mcw,I:I,K:K,SM:SM,G:G,rtip:p.lt+0.75*ct};}
+  function moment(p,a,rate,Va){var w=wing(a),at=(1-p.eps)*a-p.delta-(Va>0.1?rate*p.lt/Va:0);return SW*w.CN*(w.cp-p.h)*C+p.St*tail(at)*p.lt;}
+  function tailAlpha(p,a){return (1-p.eps)*a-p.delta;}
+  function equilibrium(p){var f=function(a){return moment(p,a,0,1);},d=derived(p),guess=d.K>0?d.G*p.delta:0,best=null;
+    for(var a=-0.8;a<0.8;a+=0.005){var f1=f(a),f2=f(a+0.005);if(f1<=0&&f2>0){var x=a,y=a+0.005;for(var k=0;k<40;k++){var m=(x+y)/2;if(f(m)<=0)x=m;else y=m;}var r=(x+y)/2;if(best==null||Math.abs(r-guess)<Math.abs(best-guess))best=r;}}
+    return best;}
+  function dynamics(p,Va){var d=derived(p),q=0.5*RHO*Va*Va,k=q*d.K,c=q*p.St*AT*p.lt*p.lt/Va,wn=Math.sqrt(Math.max(0,k)/d.I);
+    return {k:k,c:c,wn:wn,f:wn/(2*Math.PI),zeta:k>0?c/(2*Math.sqrt(k*d.I)):0};}
+  function gust(p,Va,dphi,T){var d=derived(p),q=0.5*RHO*Va*Va,a0=equilibrium(p);if(a0==null||d.K<=0)return null;
+    var dt=0.002,psi=0,om=0,out=[],t=0,i;
+    function acc(ps,o,ph){return q*moment(p,ph-ps,o,Va)/d.I;}
+    for(i=0;t<=T+1e-9;i++){t=i*dt;var ph=t>=0.2?a0+dphi:a0;if(i%10===0)out.push([t,ph-psi]);
+      var k1v=om,k1a=acc(psi,om,ph),k2v=om+0.5*dt*k1a,k2a=acc(psi+0.5*dt*k1v,om+0.5*dt*k1a,ph),k3v=om+0.5*dt*k2a,k3a=acc(psi+0.5*dt*k2v,om+0.5*dt*k2a,ph),k4v=om+dt*k3a,k4a=acc(psi+dt*k3v,om+dt*k3a,ph);
+      psi+=dt*(k1v+2*k2v+2*k3v+k4v)/6;om+=dt*(k1a+2*k2a+2*k3a+k4a)/6;}
+    var tst=0,tset=0;out.forEach(function(q2){if(q2[0]>=0.2&&Math.abs(q2[1])>AS)tst+=0.02;});
+    for(i=out.length-1;i>=0;i--){if(Math.abs(out[i][1]-a0)>2*Math.PI/180){tset=out[i][0]-0.2;break;}}
+    return {a0:a0,pts:out,stallTime:tst,settle:tset};}
+  function turnError(p,Va,ay){var d=derived(p),q=0.5*RHO*Va*Va;return d.K>0?d.aft*ay/(q*d.K):Infinity;}
+  function tailLoad(p,Va,a){return 0.5*RHO*Va*Va*p.St*tail(tailAlpha(p,a));}
+  return {derived:derived,equilibrium:equilibrium,dynamics:dynamics,gust:gust,turnError:turnError,tailLoad:tailLoad,AS:AS,C:C};
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);},D=180/Math.PI;
+  var nf0=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1}),nf2=new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function r0(x){var v=Math.round(x);return v===0?0:v;}
+  var st={dl:9.5,h:22,st:0.20,lt:1.0,ht:2.8,ep:0.45,mw:3.0,mt:0.45,dc:0.35,va:25,gs:15,dir:37};
+  function P(){return {h:st.h/100,St:st.st,lt:st.lt,eps:st.ep,mw:st.mw,mt:st.mt,mb:0.25,dcw:st.dc,delta:st.dl/D,ht:st.ht};}
+  function labels(){$('dlO').textContent=nf1.format(st.dl)+'°';$('hO').textContent=st.h+' %';$('stO').textContent=nf2.format(st.st)+' m²';$('ltO').textContent=nf2.format(st.lt)+' m';
+    $('htO').textContent=nf1.format(st.ht)+' m';$('epO').textContent=nf2.format(st.ep);$('mwO').textContent=nf1.format(st.mw)+' kg';$('mtO').textContent=nf2.format(st.mt)+' kg';$('dcO').textContent=nf2.format(st.dc)+' m';
+    $('vaO').textContent=st.va+' km/h';$('gsO').textContent=st.gs+'°';$('dirO').textContent=st.dir===0?'head-on':Math.abs(st.dir)===180?'from behind':Math.abs(st.dir)+'° '+(st.dir>0?'left':'right');}
+  function pill(el,txt,cls){el.textContent=txt;el.className='pill '+cls;}
+
+  function niceStep(span,n){var raw=span/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return (f<1.5?1:f<3.5?2:f<7.5?5:10)*p;}
+  function chart(el,cfg){
+    var Wd=560,Ht=300,m={l:50,r:18,t:14,b:40},iw=Wd-m.l-m.r,ih=Ht-m.t-m.b;
+    var X=function(v){return m.l+(v-cfg.x0)/(cfg.x1-cfg.x0)*iw;},Y=function(y){return m.t+(cfg.y1-y)/(cfg.y1-cfg.y0)*ih;},cy=function(y){return Math.max(m.t,Math.min(m.t+ih,Y(y)));};
+    var s='<svg viewBox="0 0 '+Wd+' '+Ht+'" role="img" aria-label="'+cfg.aria+'"><defs><clipPath id="'+cfg.id+'c"><rect x="'+m.l+'" y="'+m.t+'" width="'+iw+'" height="'+ih+'"/></clipPath></defs>';
+    (cfg.bands||[]).forEach(function(b){var y1=cy(b[1]),y0=cy(b[0]);s+='<rect class="c-stall" x="'+m.l+'" y="'+Math.min(y0,y1).toFixed(1)+'" width="'+iw+'" height="'+Math.abs(y0-y1).toFixed(1)+'"/>';});
+    var t;for(t=Math.ceil(cfg.y0/cfg.ys)*cfg.ys;t<=cfg.y1+1e-9;t+=cfg.ys){var yy=Y(t).toFixed(1);s+='<line class="'+(Math.abs(t)<1e-9?'g-zero':'g-grid')+'" x1="'+m.l+'" x2="'+(Wd-m.r)+'" y1="'+yy+'" y2="'+yy+'"/><text class="g-tick" x="'+(m.l-7)+'" y="'+(+yy+4)+'" text-anchor="end">'+nf0.format(r0(t))+'</text>';}
+    for(t=Math.ceil(cfg.x0/cfg.xs)*cfg.xs;t<=cfg.x1+1e-9;t+=cfg.xs){var xx=X(t).toFixed(1);s+='<line class="g-grid" x1="'+xx+'" x2="'+xx+'" y1="'+m.t+'" y2="'+(Ht-m.b)+'" opacity=".55"/><text class="g-tick" x="'+xx+'" y="'+(Ht-m.b+16)+'" text-anchor="middle">'+cfg.xf(t)+'</text>';}
+    s+='<text class="g-title" x="'+(m.l+iw/2)+'" y="'+(Ht-6)+'" text-anchor="middle">'+cfg.xlab+'</text><text class="g-title" transform="translate(13 '+(m.t+ih/2)+') rotate(-90)" text-anchor="middle">'+cfg.ylab+'</text>';
+    s+='<g clip-path="url(#'+cfg.id+'c)">';
+    (cfg.hl||[]).forEach(function(h){s+='<line class="c-ref" x1="'+m.l+'" x2="'+(Wd-m.r)+'" y1="'+Y(h.y).toFixed(1)+'" y2="'+Y(h.y).toFixed(1)+'"/>';});
+    var d='';cfg.pts.forEach(function(q,i){d+=(i?'L':'M')+X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1);});s+='<path class="c-main" d="'+d+'"/></g>';
+    (cfg.hl||[]).forEach(function(h){if(h.y>cfg.y0&&h.y<cfg.y1)s+='<text class="'+(h.cls||'m-lab2')+' halo" x="'+(Wd-m.r-4)+'" y="'+(Y(h.y)+(h.below?15:-6)).toFixed(1)+'" text-anchor="end">'+h.label+'</text>';});
+    (cfg.marks||[]).forEach(function(k){var x=X(k.x),y=Y(k.y);if(y<m.t||y>m.t+ih)return;s+='<circle class="m-dot" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5.5"/>';
+      var right=x>m.l+iw*0.6;s+='<text class="m-lab halo" x="'+(right?x-10:x+10).toFixed(1)+'" y="'+Math.max(m.t+12,Math.min(m.t+ih-6,y+(k.dy||-10))).toFixed(1)+'" text-anchor="'+(right?'end':'start')+'">'+k.label+'</text>';});
+    el.innerHTML=s+'</svg>';
+  }
+
+  function arrow(x0,y0,x1,y1,cls,w){var L=Math.hypot(x1-x0,y1-y0);if(L<3)return '';var a=Math.atan2(y1-y0,x1-x0),h=Math.min(9,L*0.45);
+    return '<line class="'+cls+'" x1="'+x0.toFixed(1)+'" y1="'+y0.toFixed(1)+'" x2="'+(x1-0.6*h*Math.cos(a)).toFixed(1)+'" y2="'+(y1-0.6*h*Math.sin(a)).toFixed(1)+'" stroke-width="'+w+'"/><path class="'+cls+'" stroke-width="0" d="M'+x1.toFixed(1)+','+y1.toFixed(1)+'L'+(x1-h*Math.cos(a-0.42)).toFixed(1)+','+(y1-h*Math.sin(a-0.42)).toFixed(1)+'L'+(x1-h*Math.cos(a+0.42)).toFixed(1)+','+(y1-h*Math.sin(a+0.42)).toFixed(1)+'Z"/>';}
+  var FOIL=(function(){var pts=[],n=26,i,x;for(i=0;i<=n;i++){x=(1-Math.cos(Math.PI*i/n))/2;pts.push([x,5*0.18*(0.2969*Math.sqrt(x)-0.126*x-0.3516*x*x+0.2843*x*x*x-0.1015*x*x*x*x)]);}
+    return pts.concat(pts.slice().reverse().map(function(p){return [p[0],-p[1]];}));})();
+  function foilPath(cx,cy,ux,uy,chord,piv,thick){var d='';FOIL.forEach(function(q,i){var a=(piv-q[0])*chord,b=q[1]*chord*(thick||1),X=cx+a*ux-b*uy,Y=cy+a*uy+b*ux;d+=(i?'L':'M')+X.toFixed(1)+','+Y.toFixed(1);});return d+'Z';}
+
+  function drawScheme(p,d,a0){
+    var S=80,bx=82,yR=214,mx=bx+S*1.0,my=yR+S*0.15,s='';
+    var head=1.9,zone={x0:bx-0.3*S,x1:bx+0.3*S,y0:yR-1.35*S,y1:yR+0.1*S};
+    var reach=Math.max(0,mx-zone.x1)/S<d.rtip,low=st.ht<head,bad=reach&&low;
+    s+='<rect class="'+(bad?'s-zonebad':'s-zone')+'" x="'+zone.x0+'" y="'+zone.y0+'" width="'+(zone.x1-zone.x0)+'" height="'+(zone.y1-zone.y0)+'" rx="6"/>';
+    s+='<text class="s-txt" x="'+(zone.x0-4)+'" y="'+(zone.y0-6)+'" text-anchor="start">rider</text>';
+    s+='<rect class="s-wheel" x="'+(bx-5)+'" y="'+(yR-150)+'" width="10" height="46" rx="5"/><rect class="s-wheel" x="'+(bx-5)+'" y="'+(yR-23)+'" width="10" height="46" rx="5"/>';
+    s+='<line class="s-bike" x1="'+bx+'" y1="'+(yR-127)+'" x2="'+bx+'" y2="'+yR+'"/><line class="s-bike" x1="'+(bx-15)+'" y1="'+(yR-112)+'" x2="'+(bx+15)+'" y2="'+(yR-112)+'"/><ellipse class="s-rider" cx="'+bx+'" cy="'+(yR-62)+'" rx="15" ry="22"/>';
+    s+='<line class="s-arm" x1="'+(bx+6)+'" y1="'+yR+'" x2="'+mx+'" y2="'+yR+'"/><rect class="s-wheel" x="'+(mx-4)+'" y="'+(yR-17)+'" width="8" height="34" rx="4"/>';
+    s+='<circle class="'+(bad?'s-sweepbad':'s-sweep')+'" cx="'+mx+'" cy="'+my+'" r="'+(d.rtip*S).toFixed(1)+'"/>';
+    var b=st.dir*Math.PI/180,sg=st.dir>=0?1:-1,al=a0==null?0:a0,th=b-sg*Math.abs(al);
+    var ux=-Math.sin(th),uy=-Math.cos(th);
+    var tx=mx-ux*p.lt*S,ty=my-uy*p.lt*S;s+='<line class="s-boom" x1="'+mx+'" y1="'+my+'" x2="'+tx.toFixed(1)+'" y2="'+ty.toFixed(1)+'"/>';
+    var dt=-sg*p.delta,tux=ux*Math.cos(dt)-uy*Math.sin(dt),tuy=ux*Math.sin(dt)+uy*Math.cos(dt);
+    s+='<path class="s-tail" d="'+foilPath(tx,ty,tux,tuy,d.ct*S,0.25,0.7)+'"/>';
+    var cwx=mx+ux*p.dcw*S,cwy=my+uy*p.dcw*S;s+='<line class="s-boom" x1="'+mx+'" y1="'+my+'" x2="'+cwx.toFixed(1)+'" y2="'+cwy.toFixed(1)+'"/><circle class="s-cw" cx="'+cwx.toFixed(1)+'" cy="'+cwy.toFixed(1)+'" r="'+(4+Math.min(5,d.mcw)).toFixed(1)+'"/>';
+    s+='<path class="s-wing" d="'+foilPath(mx,my,ux,uy,WS.C*S,p.h)+'"/>';
+    s+='<circle cx="'+mx+'" cy="'+my+'" r="3" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>';
+    var wx=-Math.sin(b),wy=-Math.cos(b),ix=272,iy=62;
+    s+='<circle cx="'+ix+'" cy="'+iy+'" r="34" fill="none" stroke="var(--line)"/>'+arrow(ix+wx*34,iy+wy*34,ix-wx*26,iy-wy*26,'s-wind',2.6);
+    s+='<text class="s-wtxt" x="'+ix+'" y="'+(iy+50)+'" text-anchor="middle">apparent wind</text>';
+    s+='<text class="s-txt" x="'+(cwx+8).toFixed(1)+'" y="'+(cwy-8).toFixed(1)+'">counterweight</text><text class="s-atxt halo" x="'+(tx+(tx>mx?10:-10)).toFixed(1)+'" y="'+(ty+4).toFixed(1)+'" text-anchor="'+(tx>mx?'start':'end')+'">tail</text>';
+    s+='<text class="s-txt" x="'+bx+'" y="14" text-anchor="middle">forward</text>'+arrow(bx,34,bx,20,'s-wind',1.2).replace(/s-wind/g,'s-boom');
+    $('scheme').innerHTML=s;
+    return {bad:bad,reach:reach};
+  }
+
+  function render(){
+    labels();var p=P(),d=WS.derived(p),a0=WS.equilibrium(p),va=st.va/3.6,dy=WS.dynamics(p,va),stable=d.K>0;
+    if(!stable||a0==null){$('rA').textContent='–';pill($('rA2'),'no stable equilibrium','bad');}
+    else{$('rA').innerHTML=nf1.format(a0*D)+'<small>°</small>';var aa=Math.abs(a0);
+      if(aa>WS.AS)pill($('rA2'),'wing stalled: reduce the tail angle','bad');else if(aa>WS.AS*0.93)pill($('rA2'),'on the edge of stall','warn');else if(aa>9/D)pill($('rA2'),'full power','good');else if(aa<1/D)pill($('rA2'),'wing feathered','good');else pill($('rA2'),'reduced power','good');}
+    $('rS').innerHTML=nf0.format(r0(d.SM*100))+'<small>% of chord</small>';
+    if(!stable)pill($('rS2'),'unstable: enlarge the tail or move the pivot forward','bad');else if(d.SM<0.04)pill($('rS2'),'only just stable','warn');else if(d.SM>0.25)pill($('rS2'),'very stable, slow to answer the control','warn');else pill($('rS2'),'stable','good');
+    $('rC').innerHTML=nf1.format(d.mcw)+'<small>kg</small>';$('rC2').textContent=''+nf2.format(st.dc)+' m ahead of the mast; rotating mass '+nf1.format(d.mtot)+' kg';
+    if(stable){$('rD').innerHTML=nf2.format(dy.f)+'<small>Hz</small>';$('rD2').textContent='damping '+nf2.format(dy.zeta)+' at '+st.va+' km/h of apparent wind'+(dy.zeta<0.3?': the wing oscillates':'');}
+    else{$('rD').textContent='–';$('rD2').textContent='';}
+    var g=stable?WS.gust(p,va,st.gs/D,4):null;
+    if(g){$('rG').innerHTML=nf1.format(g.settle)+'<small>s</small>';$('rG2').textContent='to settle within 2°; '+(g.stallTime>0?'stalled for '+nf1.format(g.stallTime)+' s':'without stalling');}
+    else{$('rG').textContent='–';$('rG2').textContent='';}
+    var te=stable&&a0!=null?WS.turnError(p,va,3)*D:Infinity;$('rT').innerHTML=isFinite(te)?nf0.format(r0(te))+'<small>°</small>':'–';$('rT2').textContent='change in angle of attack in a 3 m/s² turn, at '+st.va+' km/h of apparent wind';
+    if(a0!=null){var tl=WS.tailLoad(p,va,a0);$('rL').innerHTML=nf0.format(r0(Math.abs(tl)))+'<small>N</small>';$('rL2').textContent='at equilibrium; tail of '+nf2.format(d.ct)+' × '+nf2.format(d.bt)+' m';}
+    else{$('rL').textContent='–';$('rL2').textContent='';}
+    var sc=drawScheme(p,d,a0);
+    $('rP').innerHTML=nf2.format(d.rtip)+'<small>m radius</small>';
+    if(sc.bad)pill($('rP2'),'may hit the rider: raise the tail above 1.9 m','bad');else if(sc.reach)pill($('rP2'),'passes over the bike','good');else pill($('rP2'),'stays clear of the bike','good');
+    var pts=[],dd;for(dd=-15;dd<=15.0001;dd+=0.25){var pp=P();pp.delta=dd/D;var e=WS.equilibrium(pp);if(e!=null)pts.push([dd,e*D]);}
+    var as=WS.AS*D;
+    chart($('chA'),{id:'ca',aria:'Angle of attack against tail angle',x0:-15,x1:15,xs:5,xf:function(t){return nf0.format(t)+'°';},y0:-40,y1:40,ys:10,xlab:'tail angle (°)',ylab:'wing angle of attack (°)',
+      pts:pts,bands:[[as,40],[-40,-as]],hl:[{y:as,label:'stall',cls:'m-bad'}],marks:a0!=null&&stable?[{x:st.dl,y:a0*D,label:nf1.format(a0*D)+'°',dy:-12}]:[]});
+    if(g){var gp=g.pts.map(function(q){return [q[0],q[1]*D];}),ymax=Math.max(as+5,Math.max.apply(null,gp.map(function(q){return q[1];}))+3),ymin=Math.min(0,Math.min.apply(null,gp.map(function(q){return q[1];}))-3);
+      chart($('chG'),{id:'cg',aria:'Response to a gust',x0:0,x1:4,xs:1,xf:function(t){return nf0.format(t)+' s';},y0:ymin,y1:ymax,ys:niceStep(ymax-ymin,6),xlab:'time (s)',ylab:'wing angle of attack (°)',
+        pts:gp,bands:[[as,ymax+50]],hl:[{y:as,label:'stall',cls:'m-bad'},{y:g.a0*D,label:'set angle of attack',below:true}]});}
+    else $('chG').innerHTML='<p class="hint" style="margin:40px 10px">Nothing to compute: the wing has no stable equilibrium with these settings.</p>';
+  }
+  var pend=false;function schedule(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;render();});}
+  ['dl','h','st','lt','ht','ep','mw','mt','dc','va','gs','dir'].forEach(function(id){$(id).addEventListener('input',function(e){st[id]=+e.target.value;schedule();});});
+  $('full').addEventListener('click',function(){var best=null;for(var dd=0;dd<=15;dd+=0.5){var pp=P();pp.delta=dd/D;var e=WS.equilibrium(pp);if(e!=null&&e*D<=13.05&&(best==null||dd>best))best=dd;}
+    if(best!=null){st.dl=best;$('dl').value=best;schedule();}});
+  render();
+})();
+</script>
+<a href="./" id="back-to-bike" style="position:fixed;right:14px;bottom:14px;z-index:9999;padding:6px 12px;border-radius:4px;background:#14222c;color:#f0f3f4;font:500 14px/1.2 'IBM Plex Sans',sans-serif;text-decoration:none;opacity:.88">Back to bike</a>
+<script>if(window.self!==window.top){var b=document.getElementById("back-to-bike");if(b)b.remove();}</script>
+</body>
+</html>
