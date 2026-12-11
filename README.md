@@ -20,13 +20,28 @@ python3 tools/lang.py --check      # pages without their other version
 python3 tools/lang.py copy X.html  # start en/X.html from X.html, addresses rewritten, then translate it
 ```
 
-To change a page, change both versions. The generated pages (tools/make_*.py) are French; their English
-versions under `en/` are translations, to be updated by hand when the French page is rebuilt.
+To change a page, change both versions. The pages written by hand (home page, section pages,
+`sail/evaa-photos.html`, `404.html`) are edited in both languages. The other English pages are built from
+their French page by `tools/translate.py` and a translation memory, `tools/i18n/en.tsv` (one paragraph,
+heading, table cell, label or script string per line: French, tab, English):
+
+```
+python3 tools/translate.py todo  sail/nacra580/synthese.html new.tsv  # what the memory lacks: id, French
+# in new.tsv, replace each French text by its English (same numbered tags <1>…</1>, <2/>; "=" keeps it)
+python3 tools/translate.py learn sail/nacra580/synthese.html new.tsv
+python3 tools/translate.py build sail/nacra580/synthese.html          # writes en/sail/nacra580/synthese.html
+```
+
+Built this way: `en/bike/` aile, calculateur, rendement and velo-prao-3d; `en/sail/` nacra-580-rando-3d,
+hc16-rando-nacelle, p160/maquette, nacra580/synthese and nacra580/greement; `en/dao/llm-et-dao/`.
+tools/make_nacra.py and tools/make_llm_dao.py run `build` themselves: a paragraph that is new or changed
+in the French source stays in French on the English page until it goes through `todo` and `learn`.
 
 ```
 index.html            home page (French); en/index.html, the English one
 math/ sail/ bike/ dao/ deep-thoughts/ whistling/   one folder per section (index.html); deep-thoughts/ is in no menu; ideas/, videos/ and tao/ redirect
 dao/maitre-taoiste/            the Daoist master skill (SKILL.md) and its ZIP, rebuilt by tools/make_tao.py
+en/dao/daoist-master/          its English version (the master answers in English), same script
 dao/llm-et-dao/                the essay « Le modèle de langage et le Dao » (page, diagrams, PDF), built by tools/make_llm_dao.py
 sail/*.pdf, sail/*.html       project documents, plans and 3D model pages
 sail/nacra580/                 Nacra 5.80 Rando: synthesis and rig analysis pages, mast foot drawings, CAD of the Nacra 5.8
@@ -40,7 +55,9 @@ assets/cloud.js       point-cloud animation
 assets/viewer.js      menu + viewer of the math and sail pages (content shown on hover)
 assets/cloud-data.js  generated data for the animation (do not edit by hand)
 tools/make_cloud.py   generator for assets/cloud-data.js
-tools/make_tao.py     rebuilds dao/maitre-taoiste.zip and the copy of SKILL.md on the Dao page
+tools/make_tao.py     rebuilds the two skill ZIPs and the copy of each SKILL.md on the two Dao pages
+tools/lang.py         FR | EN switch, hreflang links, links of the English pages
+tools/translate.py    builds an English page from its French page and tools/i18n/en.tsv
 tools/make_nacra.py   builds sail/nacra580/ (synthesis, rig analysis, mast foot drawings, CAD) from a checkout of cao_nacra580
 tools/make_llm_dao.py builds dao/llm-et-dao/ from the docs/ folder of a checkout of D-AI-O
 ```

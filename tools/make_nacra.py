@@ -127,8 +127,12 @@ def main():
     subprocess.run(["pdfunite", *[str(repo / d) for d in DRAWINGS], str(OUT / "plans-pied-de-mat.pdf")], check=True)
     shutil.copyfile(repo / "nacra58.step", OUT / "nacra58.step")
     print("wrote", ", ".join(sorted(p.name for p in OUT.iterdir())))
-    # the FR | EN switch and the links between the two versions (the English page is not rebuilt)
+    # the FR | EN switch and the links between the two versions
     subprocess.run([sys.executable, str(ROOT / "tools" / "lang.py")], check=True)
+    # the English pages, from the translation memory: new or changed paragraphs stay in French
+    # until they are translated (tools/translate.py todo / learn, see the README)
+    for page in ("sail/nacra580/synthese.html", "sail/nacra580/greement.html"):
+        subprocess.run([sys.executable, str(ROOT / "tools" / "translate.py"), "build", page], check=True)
 
 
 if __name__ == "__main__":

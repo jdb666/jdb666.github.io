@@ -119,8 +119,11 @@ def main():
 
     (OUT / "index.html").write_text(PAGE.format(title=TITLE, description=DESCRIPTION, body=body), encoding="utf-8")
     print("wrote", ", ".join(sorted(p.name for p in OUT.iterdir())))
-    # the FR | EN switch and the links between the two versions (the English page is not rebuilt)
+    # the FR | EN switch and the links between the two versions
     subprocess.run([sys.executable, str(ROOT / "tools" / "lang.py")], check=True)
+    # the English page, from the translation memory: new or changed paragraphs stay in French
+    # until they are translated (tools/translate.py todo / learn, see the README)
+    subprocess.run([sys.executable, str(ROOT / "tools" / "translate.py"), "build", "dao/llm-et-dao/index.html"], check=True)
 
 
 if __name__ == "__main__":
