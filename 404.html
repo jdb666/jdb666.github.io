@@ -1,12 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="author" content="Jean-David Benamou">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>jdb666: page not found</title>
+  <title>jdb666 : page introuvable · page not found</title>
   <!-- the Dao section moved from tao/ to dao/: old addresses below tao/ (the skill's ZIP, SKILL.md) follow it -->
   <script>if (location.pathname.startsWith("/tao/")) location.replace("/dao/" + location.pathname.slice(5) + location.search + location.hash);</script>
+  <!-- one page for both languages: the English text below /en/, the French one elsewhere -->
+  <script>if (location.pathname.startsWith("/en/")) document.documentElement.lang = "en";</script>
+  <style>html[lang="fr"] [lang="en"], html[lang="en"] [lang="fr"] { display: none; }</style>
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.css">
@@ -15,13 +18,15 @@
   <div class="frame">
     <header class="masthead">
       <div class="identity">
-        <a class="wordmark" href="/">jdb666</a>
+        <a class="wordmark" href="/" lang="fr">jdb666</a>
+        <a class="wordmark" href="/en/" lang="en">jdb666</a>
         <p class="whoami">Jean-David Benamou<br><a class="email" data-u="jean-david.benamou" data-d="inria.fr">jean-david.benamou [at] inria.fr</a><br><a href="https://github.com/jdb666">github.com/jdb666</a></p>
       </div>
     </header>
     <main class="section">
-      <h1 class="section-title">lost</h1>
-      <p class="lead">This page does not exist. The <a href="/">home page</a> lists everything on this site.</p>
+      <h1 class="section-title"><span lang="fr">perdu</span><span lang="en">lost</span></h1>
+      <p class="lead" lang="fr">Cette page n’existe pas. La <a href="/">page d’accueil</a> présente tout le site.</p>
+      <p class="lead" lang="en">This page does not exist. The <a href="/en/">home page</a> lists everything on this site.</p>
     </main>
   </div>
   <script src="/assets/contact.js" defer></script>

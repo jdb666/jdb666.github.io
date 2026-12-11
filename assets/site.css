@@ -158,6 +158,18 @@ main {
   color: var(--ink);
 }
 
+/* Room for the FR | EN switch (assets/lang.css), fixed at the top right of the window: once the
+   section menu sits beside the identity, it stops short of the switch when the margin of the
+   page is too narrow to hold it (9rem: the switch, its offset and a gap). */
+@media (min-width: 40rem) {
+  .masthead {
+    padding-right: max(0px, 9rem - (100vw - min(100vw, 76rem)) / 2 - var(--gutter));
+  }
+  .is-wide .masthead {
+    padding-right: max(0px, 9rem - (100vw - min(100vw, 112rem)) / 2 - var(--gutter));
+  }
+}
+
 .sections {
   display: flex;
   flex-wrap: wrap;
@@ -550,7 +562,7 @@ main {
 
 .viewer-pane {
   position: sticky;
-  top: 1rem;
+  top: 3.75rem; /* below the FR | EN switch */
   height: calc(100vh - 6rem);
   height: calc(100svh - 6rem);
   min-height: 26rem;

@@ -119,6 +119,8 @@ def main():
 
     (OUT / "index.html").write_text(PAGE.format(title=TITLE, description=DESCRIPTION, body=body), encoding="utf-8")
     print("wrote", ", ".join(sorted(p.name for p in OUT.iterdir())))
+    # the FR | EN switch and the links between the two versions (the English page is not rebuilt)
+    subprocess.run([sys.executable, str(ROOT / "tools" / "lang.py")], check=True)
 
 
 if __name__ == "__main__":

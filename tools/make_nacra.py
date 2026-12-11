@@ -53,7 +53,7 @@ PAGE = """<!doctype html>
 </head>
 <body>
   <div class="frame doc-frame">
-    <p class="doc-up"><a href="../">sail</a></p>
+    <p class="doc-up"><a href="../">voile</a></p>
     <article class="doc">
 {body}
     </article>
@@ -127,6 +127,8 @@ def main():
     subprocess.run(["pdfunite", *[str(repo / d) for d in DRAWINGS], str(OUT / "plans-pied-de-mat.pdf")], check=True)
     shutil.copyfile(repo / "nacra58.step", OUT / "nacra58.step")
     print("wrote", ", ".join(sorted(p.name for p in OUT.iterdir())))
+    # the FR | EN switch and the links between the two versions (the English page is not rebuilt)
+    subprocess.run([sys.executable, str(ROOT / "tools" / "lang.py")], check=True)
 
 
 if __name__ == "__main__":

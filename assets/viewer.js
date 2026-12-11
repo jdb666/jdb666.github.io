@@ -7,6 +7,7 @@
  *   data-kind="hal"    the live list of publications from the HAL API
  *   data-kind="arxiv"  the live list of preprints from the arXiv API
  * On narrow screens the pane is hidden and the items are ordinary links.
+ * The messages follow the language of the page (<html lang="fr"> or "en").
  */
 (function () {
   "use strict";
@@ -23,6 +24,21 @@
   var current = null;
   var timer = 0;
 
+  var FR = document.documentElement.lang === "fr";
+  var T = FR ? {
+    failed: " n’a pas pu être chargée ici.", openList: "Ouvrir la liste", undated: "Sans date", untitled: "Sans titre",
+    halLoading: "Chargement de la liste depuis HAL…", halList: "La liste de HAL",
+    halCount: function (n) { return n + " documents sur HAL, du plus récent au plus ancien."; },
+    arxivLoading: "Chargement de la liste depuis arXiv…", arxivList: "La liste d’arXiv",
+    arxivCount: function (n) { return n + " prépublications sur arXiv, de la plus récente à la plus ancienne."; }
+  } : {
+    failed: " could not be loaded here.", openList: "Open the list", undated: "Undated", untitled: "Untitled",
+    halLoading: "Loading the list from HAL…", halList: "The list from HAL",
+    halCount: function (n) { return n + " documents on HAL, newest first."; },
+    arxivLoading: "Loading the list from arXiv…", arxivList: "The list from arXiv",
+    arxivCount: function (n) { return n + " preprints on arXiv, newest first."; }
+  };
+
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -38,9 +54,9 @@
 
   function failed(box, item, what) {
     box.textContent = "";
-    box.appendChild(el("p", "pane-note", what + " could not be loaded here."));
+    box.appendChild(el("p", "pane-note", what + T.failed));
     var p = el("p");
-    p.appendChild(link(item.href, item.getAttribute("data-fallback") || "Open the list"));
+    p.appendChild(link(item.href, item.getAttribute("data-fallback") || T.openList));
     box.appendChild(p);
   }
 
@@ -49,7 +65,7 @@
     entries.forEach(function (e) {
       if (e.year !== year) {
         year = e.year;
-        box.appendChild(el("h3", "pubs-year", year ? String(year) : "Undated"));
+        box.appendChild(el("h3", "pubs-year", year ? String(year) : T.undated));
         list = el("ol", "pubs");
         box.appendChild(list);
       }
@@ -61,7 +77,12 @@
     });
   }
 
-  var HAL_TYPES = {
+  var HAL_TYPES = FR ? {
+    ART: "Article de revue", COMM: "Communication", COUV: "Chapitre d’ouvrage", OUV: "Ouvrage",
+    DOUV: "Direction d’ouvrage", UNDEFINED: "Prépublication", REPORT: "Rapport", THESE: "Thèse",
+    HDR: "Habilitation", POSTER: "Poster", PROCEEDINGS: "Actes", LECTURE: "Cours",
+    SOFTWARE: "Logiciel", PATENT: "Brevet", OTHER: "Autre"
+  } : {
     ART: "Journal article", COMM: "Conference paper", COUV: "Book chapter", OUV: "Book",
     DOUV: "Edited book", UNDEFINED: "Preprint", REPORT: "Report", THESE: "Thesis",
     HDR: "Habilitation", POSTER: "Poster", PROCEEDINGS: "Proceedings", LECTURE: "Lecture notes",
@@ -69,7 +90,7 @@
   };
 
   function loadHal(box, item) {
-    box.appendChild(el("p", "pane-note", "Loading the list from HAL…"));
+    box.appendChild(el("p", "pane-note", T.halLoading));
     var url = "https://api.archives-ouvertes.fr/search/?q=" + encodeURIComponent(item.getAttribute("data-query")) +
       "&fl=title_s,authFullName_s,producedDateY_i,journalTitle_s,uri_s,docType_s" +
       "&sort=producedDateY_i%20desc&rows=500&wt=json";
@@ -79,21 +100,21 @@
     }).then(function (data) {
       var docs = (data.response && data.response.docs) || [];
       box.textContent = "";
-      box.appendChild(el("p", "pane-note", docs.length + " documents on HAL, newest first."));
+      box.appendChild(el("p", "pane-note", T.halCount(docs.length)));
       groupByYear(box, docs.map(function (d) {
         return {
           year: d.producedDateY_i,
-          title: [].concat(d.title_s || ["Untitled"])[0],
+          title: [].concat(d.title_s || [T.untitled])[0],
           url: d.uri_s,
           authors: (d.authFullName_s || []).join(", "),
           venue: d.journalTitle_s || HAL_TYPES[d.docType_s] || ""
         };
       }));
-    }).catch(function () { failed(box, item, "The list from HAL"); });
+    }).catch(function () { failed(box, item, T.halList); });
   }
 
   function loadArxiv(box, item) {
-    box.appendChild(el("p", "pane-note", "Loading the list from arXiv…"));
+    box.appendChild(el("p", "pane-note", T.arxivLoading));
     var url = "https://export.arxiv.org/api/query?search_query=" + encodeURIComponent(item.getAttribute("data-query")) +
       "&sortBy=submittedDate&sortOrder=descending&max_results=200";
     fetch(url).then(function (r) {
@@ -107,7 +128,7 @@
         return n ? n.textContent.replace(/\s+/g, " ").trim() : "";
       };
       box.textContent = "";
-      box.appendChild(el("p", "pane-note", entries.length + " preprints on arXiv, newest first."));
+      box.appendChild(el("p", "pane-note", T.arxivCount(entries.length)));
       groupByYear(box, entries.map(function (e) {
         var names = Array.prototype.slice.call(e.getElementsByTagName("author")).map(function (a) { return text(a, "name"); });
         var cat = e.getElementsByTagName("arxiv:primary_category")[0] || e.getElementsByTagNameNS("*", "primary_category")[0];
@@ -119,7 +140,7 @@
           venue: cat ? "arXiv, " + cat.getAttribute("term") : "arXiv"
         };
       }));
-    }).catch(function () { failed(box, item, "The list from arXiv"); });
+    }).catch(function () { failed(box, item, T.arxivList); });
   }
 
   function view(item) {
