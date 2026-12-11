@@ -175,9 +175,13 @@ def copy_page(src_rel):
 
     text = sub_outside(r'(\s)srcset\s*=\s*(["\'])(.*?)\2', srcset, text, re.I | re.S)
 
-    # import maps resolve against the page
+    # import maps resolve against the page; their prefixes ("three/addons/") are folders of modules
+    def module(url):
+        r = resolve(url, src_rel)
+        return url if r is None or url.startswith("/") else r[0] + r[1]
+
     def importmap(m):
-        return re.sub(r'(":\s*")([^"]+)(")', lambda n: n.group(1) + fix(n.group(2)) + n.group(3), m.group(0))
+        return re.sub(r'(":\s*")([^"]+)(")', lambda n: n.group(1) + module(n.group(2)) + n.group(3), m.group(0))
 
     text = re.sub(r'<script[^>]*type=["\']importmap["\'][^>]*>.*?</script>', importmap, text, flags=re.S | re.I)
 

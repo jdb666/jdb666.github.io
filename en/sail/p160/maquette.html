@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<meta charset="utf-8"/>
+<!-- lang:head -->
+<link rel="alternate" hreflang="fr" href="https://jdb666.github.io/sail/p160/maquette.html">
+<link rel="alternate" hreflang="en" href="https://jdb666.github.io/en/sail/p160/maquette.html">
+<link rel="alternate" hreflang="x-default" href="https://jdb666.github.io/en/sail/p160/maquette.html">
+<link rel="stylesheet" href="/assets/lang.css">
+<script>if(window.self!==window.top)document.documentElement.classList.add("lang-framed");</script>
+<script src="/assets/lang.js" defer></script>
+<!-- /lang:head -->
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>Platform 160 model</title>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="/sail/vendor/fonts.css" rel="stylesheet"/>
+<style>
+/* Atelier : grande scène 3D à gauche, établi de commandes à droite (une colonne sur téléphone).
+   Gris d'alu froids, rouge du pont d'EVAA en seul accent. */
+:root {
+  --bg: #edf0f1;
+  --panel: #f8f9f9;
+  --fg: #1c2225;
+  --muted: #5b666b;
+  --line: #d2d8db;
+  --accent: #b9372b;
+  --accent-fg: #ffffff;
+  --stage: #e2e7e9;
+  --edge: #263034;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111517; --panel: #181d20; --fg: #e5eaec; --muted: #98a3a8; --line: #2b3337;
+    --accent: #ff6a5a; --accent-fg: #1a0c0a; --stage: #0d1113; --edge: #0b0e10; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111517; --panel: #181d20; --fg: #e5eaec; --muted: #98a3a8; --line: #2b3337;
+  --accent: #ff6a5a; --accent-fg: #1a0c0a; --stage: #0d1113; --edge: #0b0e10; color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 18px 28px;
+}
+.page { max-width: 1440px; margin: 0 auto; display: grid; gap: 14px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
+.sous-titre { color: var(--muted); margin: 0; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+.scene { position: relative; min-width: 0; height: clamp(380px, 76vh, 880px); background: var(--stage); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.scene canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.etat { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-family: var(--font-display); font-size: 1.05rem; padding: 16px; text-align: center; }
+.etiquette { position: absolute; pointer-events: none; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; font-size: 13px; white-space: nowrap; transform: translate(12px, -130%); }
+.repere { position: absolute; left: 10px; bottom: 8px; font-family: var(--font-data); font-size: 11.5px; color: var(--muted); pointer-events: none; }
+.lecture { position: absolute; right: 10px; top: 8px; font-family: var(--font-data); font-size: 12px; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; pointer-events: none; font-variant-numeric: tabular-nums; }
+aside { display: grid; gap: 14px; min-width: 0; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 10px; min-width: 0; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h3 { font-family: var(--font-display); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 2px 0 0; }
+.vues { display: flex; flex-wrap: wrap; gap: 6px; }
+button { font: inherit; font-family: var(--font-display); font-weight: 500; font-size: 0.95rem; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+button.principal { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.curseur { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; }
+.curseur output { font-family: var(--font-data); font-variant-numeric: tabular-nums; min-width: 3.5ch; text-align: right; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.note { color: var(--muted); font-size: 13px; margin: 0; }
+.cases { display: grid; gap: 6px; }
+.cases label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; flex: none; }
+dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 12px; font-size: 13.5px; }
+dt { color: var(--muted); }
+dd { margin: 0; font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.piece { min-height: 2.9em; }
+.piece strong { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; display: block; }
+.legende { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 10px; font-size: 13px; }
+.legende span { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.legende i { width: 12px; height: 12px; border-radius: 2px; flex: none; border: 1px solid var(--line); }
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .scene { height: clamp(320px, 62vh, 560px); }
+}
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+<!-- lang:switch --><nav class="lang-switch" aria-label="Langue / Language"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.7" ry="6.4"/><path d="M1.6 8h12.8"/></svg><a class="lang-alt" href="/sail/p160/maquette.html" hreflang="fr" lang="fr" title="Lire cette page en français" aria-label="Lire cette page en français">FR</a><span class="lang-cur" lang="en" aria-current="true">EN</span></nav><!-- /lang:switch -->
+<div class="page">
+<header>
+<h1>Platform 160</h1>
+<p class="sous-titre">Plywood nacelle and rowing station, on the EVAA structures (tilting mast foot, cradle, concept 2 rowlocks) · p160 variant · 27/10/2026, v22 on 20/11 (top of the floors protected by a light layer of glass; v21: chest lids hinged on the outside, with overlap and seal; v20: floors in bare 12 mm ply; v19: well as a flat-bottomed box, heel cup, sliding seat stowed inside; v18: faired well; v17: no carbon pillars) · hulls with the Chevalier frames, straight side outboard</p>
+</header>
+<div class="app">
+<div class="scene" id="scene">
+<canvas aria-label="3D model of the platform, the structures and the nacelle" id="vue3d"></canvas>
+<div class="etat" id="etat">Loading the model (4.7 MB)…</div>
+<div class="etiquette" hidden="" id="etiquette"></div>
+<div class="lecture" hidden="" id="lecture"></div>
+<div class="repere">mm · X aft · Y to port · Z up (HC16 axes) · port on the left looking forward</div>
+</div>
+<aside>
+<section aria-labelledby="t-vues">
+<h2 id="t-vues">View</h2>
+<div class="vues" id="vues">
+<button aria-pressed="true" data-vue="nacelle" type="button">Nacelle</button>
+<button aria-pressed="false" data-vue="poste" type="button">Rowing station</button>
+<button aria-pressed="false" data-vue="coffre" type="button">Chest</button>
+<button aria-pressed="false" data-vue="siege" type="button">Seat</button>
+<button aria-pressed="false" data-vue="poche" type="button">Pocket</button>
+<button aria-pressed="false" data-vue="paroi" type="button">Side wall</button>
+<button aria-pressed="false" data-vue="ranges" type="button">Oars stowed</button>
+<button aria-pressed="false" data-vue="barre" type="button">Foot stretcher</button>
+<button aria-pressed="false" data-vue="sellette" type="button">Seat stowed</button>
+<button aria-pressed="false" data-vue="piliers" type="button">Under the floor</button>
+<button aria-pressed="false" data-vue="livarde" type="button">Sprit</button>
+<button aria-pressed="false" data-vue="proue" type="button">Bow</button>
+<button aria-pressed="false" data-vue="dessus" type="button">Top</button>
+<button aria-pressed="false" data-vue="troisquarts" type="button">3/4 front</button>
+<button aria-pressed="false" data-vue="pied" type="button">Mast foot</button>
+<button aria-pressed="false" data-vue="cote" type="button">Side</button>
+<button aria-pressed="false" data-vue="face" type="button">Front</button>
+<button aria-pressed="false" data-vue="dessous" type="button">Underside</button>
+<button aria-pressed="false" data-vue="berceau" type="button">Cradle</button>
+<button aria-pressed="false" data-vue="traverse" type="button">Crossbar</button>
+<button aria-pressed="false" data-vue="dames" type="button">Rowlocks</button>
+<button aria-pressed="false" data-vue="ensemble" type="button">Whole</button>
+</div>
+</section>
+<section aria-labelledby="t-nage">
+<h2 id="t-nage">Rowing stroke</h2>
+<div class="curseur">
+<input aria-describedby="note-nage" aria-label="Position in the stroke, from catch to finish" id="coup" max="100" min="0" step="1" type="range" value="0"/>
+<output for="coup" id="coup-val">attaque</output>
+</div>
+<div class="vues">
+<button id="b-attaque" type="button">Catch</button>
+<button id="b-degage" type="button">Finish</button>
+<button id="b-ranger" type="button">Stow</button>
+<button class="principal" id="nager" type="button">Row</button>
+</div>
+<p class="note" id="note-nage">A 1.85 m rower on a 5 cm sliding seat, rails flush with the floor, heels resting on the floor of the foot stretcher well (heel cup), knees at 150° at the finish; 2.90 m sculls (inboard 880), rowlocks offset by 30: the oar passes behind the pin. Drive: legs, back, arms; recovery in the reverse order, blades out and flat. “Stow”: handles aft, oars horizontal along the side walls, held by a clamp at the front of the chest; the sliding seat goes into the well (v19). The foot stretcher is a single board, resting on two aluminium supports (EVAA 2020) straddling the crossbar; its bottom goes down into a fixed flat-bottomed well, where the heels rest (v19). The sprit stows horizontally along the port side wall, above the stowed oar, away from the sail. Floors in bare 12 mm ply (v20: no more glass on the largest parts); the rest in 6 mm ply, glass-epoxy laminated where one walks or sits; no more pillars under the nacelle (v17). The chests have a cambered lid, without beams, on a piano hinge on the outer face of the side wall: it passes over its top (overlap), rests on a rebate with a seal and opens outwards (v21, “Lids open” box or “Chest” view); the rest in flat panels (cut-off front corner, vertical band at the top of the front: no sharp angle).</p>
+</section>
+<section aria-labelledby="t-bascule">
+<h2 id="t-bascule">Mast foot tilt</h2>
+<div class="curseur">
+<input aria-describedby="note-bascule" aria-label="Tilt angle of the mast foot" id="bascule" max="90" min="0" step="1" type="range" value="0"/>
+<output for="bascule" id="bascule-val">0°</output>
+</div>
+<div><button class="principal" id="coucher" type="button">Lower the mast</button></div>
+<p class="note" id="note-bascule">Head aft only. Lowered, the tube passes 10.2 above the beam; shrouds unhooked, no rower.</p>
+</section>
+<section aria-labelledby="t-aff">
+<h2 id="t-aff">Display</h2>
+<div class="cases">
+<label><input checked="" id="aff-nacelle" type="checkbox"/> Plywood nacelle (floors, seats, chests, rails)</label>
+<label><input checked="" id="aff-livarde" type="checkbox"/> Sprit stowed, along the port side wall</label>
+<label><input id="aff-ouvert" type="checkbox"/> Chest lids open (outer hinge, 105°)</label>
+<label><input id="aff-couvercles" type="checkbox"/> See-through chests (walls and top; inner wall, cheek and hangers visible)</label>
+<label><input id="aff-coupe-nac" type="checkbox"/> Section on the centreline, port half removed (foot stretcher, aluminium supports, well)</label>
+<label><input checked="" id="aff-rameur" type="checkbox"/> Rower and oars</label>
+<label><input id="aff-coupe" type="checkbox"/> Section of the mast foot (bearings, plug, mast)</label>
+<label><input id="aff-coupe-tr" type="checkbox"/> See-through crossbar (tenons of the clamps in the tube)</label>
+<label><input checked="" id="aff-coques" type="checkbox"/> HC16 hulls (Chevalier frames, for reference)</label>
+<label><input checked="" id="aff-haubans" type="checkbox"/> Head shrouds</label>
+<label><input checked="" id="aff-plateforme" type="checkbox"/> Beams, side rails, corner castings</label>
+<label><input checked="" id="aff-aretes" type="checkbox"/> Edges</label>
+</div>
+</section>
+<section aria-labelledby="t-piece">
+<h2 id="t-piece">Part</h2>
+<div class="piece" id="piece"><span class="note">Hover over or touch a part for its name and material.</span></div>
+</section>
+<section aria-labelledby="t-cotes">
+<h2 id="t-cotes">Dimensions (mm)</h2>
+<h3>Nacelle</h3>
+<dl>
+<dt>Floor</dt><dd>12 mm ply (v20), top protected by 1 layer of 200 g/m² glass (v22), on the angles, z 456 → 472, ±269 · front piece up to the well (x 3,160), two rear strips behind</dd>
+<dt>Bow</dt><dd>6 mm ply + 1 layer each side at the angle of the arms (61°), lip z 587 · from one chest to the other (±477)</dd>
+<dt>Well</dt><dd>flat-bottomed box (v19): floor z 347 tangent to the heels (heel cup), front face x 3,150 (10 below the edge of the floor), 45° wall under the board · low point z 341, 116 below the floor, clearance above the water 211 · opening x 3,160 → 3,585 · ±163 · sill z 460 · windage 380 cm² from the front (v19: 380), 334 from the side (342)</dd>
+<dt>Foot stretcher</dt><dd>one board, 12 mm ply in one piece (v20), foot face: 1 layer of 200 g/m² (v22) · 45° · 270 × 310 · z 350 → 541 (crossbar), 120 below the floor · bevelled bottom resting on the floor of the well · on 2 EVAA 2020 aluminium supports (y ±110)</dd>
+<dt>Sliding seat</dt><dd>50 · top z 506 → 517 · x 2,319 → 3,139 (rails 2,262 → 3,145: 6 of margin at the catch)</dd>
+<dt>Seat stowed</dt><dd>in the well (v19), athwartships, at 15°: front on the floor against the front face, back on the board · top 5 below the floor, 7 from the sides · “Stow” button</dd>
+<dt>Side floors</dt><dd>12 mm ply (v20), top protected by 1 layer of 200 g/m² (v22), in a V, no pillars, 13° → 10°, twist 3.2° (≈ 12 N at the corner) · cleats x 3,300, 3,480 · resting on the batten of the crossbar</dd>
+<dt>Benches</dt><dd>6 mm ply + 1 layer each side, z 576 · from the chest to the oar · depth 493 → 528</dd>
+<dt>Side wall</dt><dd>6 mm ply + 1 layer each side at 12° · backrest 174, rear edge diagonal · notch for the shroud</dd>
+<dt>Chests</dt><dd>31 L + 8 L pocket · cambered lid (camber 25, z 775), 6 mm ply + 1 layer each side, on a stainless piano hinge on the outer face of the side wall (v21): overlap, 10 mm drip edge, 12 × 20 ply rebate and 15 × 5 EPDM seal, 2 latches; open at 105° (nothing touches up to 130°, end of the check) · the rest flat · cut-off corner at 45° at the front, vertical band of 40 on the bevel (no sharp angle)</dd>
+<dt>Sprit</dt><dd>horizontal along the port wall, axis z 695, 12 from the wall · clamps x 2,100 and 2,850 · x 875 → 4,075 (Rando 3.20 m) or 1,280 → 3,670 (EVAA 2.39 m) · 41 above the stowed oar</dd>
+<dt>Pillars</dt><dd>removed (v17): the side floors bear on their four edges (angle, side rail, chest, crossbar); bare 12 mm ply (v20): deflection 7.2 under 1 kN (v17–v19, 6 mm ply + 3 layers each side: 8.8; v16 on the pillars: 8.1)</dd>
+<dt>Rowlock pins</dt><dd>x 3,102 · ±859 · fork z 596, offset by 30</dd>
+<dt>Oars</dt><dd>2.90 m · inboard 880 · 60° → −40°</dd>
+<dt>Oars stowed</dt><dd>z 615 · 9 from the wall · clamp x 2,035 → 2,065</dd>
+<dt>Hip</dt><dd>x 3009 → 2489 · knees 150° at the finish</dd>
+<dt>Handles</dt><dd>352 → 358 above the sliding seat</dd>
+<dt>Water</dt><dd>z 130 (≈ 400 kg)</dd>
+<dt>Minimum clearances</dt><dd>calves–sides of the well 12, calves–floor 13, heels resting on the floor (1), oar–wall 54 (catch), oar while rowing–sprit 42, shroud–chest 8, shroud–side floor 14, stowed oar–wall 9, stowed seat–sides 7, lid while opening–sprit clamps 23</dd>
+<dt>Mass</dt><dd>23.2 kg without epoxy · with glass and epoxy 28.2 kg (v21: 27.5) · ply: 11.6 kg of 12 mm ply (1 sheet) and 8.5 kg of 6 mm ply (1½ sheets), 2,500 × 1,220 · 4.6 m² of 300 g/m² glass cloth and 2.1 m² of 200 g/m² (protection of the top of the floors, v22)</dd>
+</dl>
+<h3>Structures</h3>
+<dl>
+<dt>Tilting axis</dt><dd>x 1,967.5 · z 672.3</dd>
+<dt>Tube Ø90 × 7</dt><dd>z 357 → 987, 10.0 of play at the nose</dd>
+<dt>Cradle</dt><dd>y ±245 (EVAA), feet z 388</dd>
+<dt>Shrouds</dt><dd>1,347, bearing x 2,532</dd>
+<dt>Rear crossbar</dt><dd>x 3,605 · z 461 → 541 · 1,360</dd>
+<dt>Angles</dt><dd>1,362, laid at z 439, +0.70°</dd>
+<dt>Rowlocks</dt><dd>x 3,102 (503 in front of the crossbar) · fork offset by 30</dd>
+</dl>
+</section>
+<section aria-labelledby="t-leg">
+<h2 id="t-leg">Materials</h2>
+<div class="legende" id="legende"></div>
+</section>
+</aside>
+</div>
+</div>
+<script src="/sail/p160/p160_glb.js"></script>
+<script src="/sail/p160/p160_cycle.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "/sail/vendor/three-0.160/three.module.js",
+  "three/addons/": "/sail/vendor/three-0.160/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const PIVOT = { x: 1967.5, z: 672.3 };                         // axe de bascule (repère HC16, mm)
+// Le repère du HC16 (X arrière, Y bâbord, Z haut) est indirect : la maquette est retournée en Y pour montrer le bateau tel qu'il est.
+const occ = (x, y, z) => new THREE.Vector3(x, z, y);            // repère HC16 -> scène (Y haut)
+const lent = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const MATIERES = {
+  cp:       { nom: 'Okoume plywood', c: '#d6b27f', m: 0.0, r: 0.78 },
+  cps:      { nom: 'Ply: frames, hangers', c: '#9a6b40', m: 0.0, r: 0.78 },
+  alu:      { nom: 'AG45 aluminium, cut (2020)', c: '#b4b9bf', m: 0.35, r: 0.45 },
+  tube:     { nom: 'Aluminium tube', c: '#cdd1d6', m: 0.45, r: 0.35 },
+  ertalite: { nom: 'Ertalite', c: '#ece5c4', m: 0.0, r: 0.6 },
+  carbone:  { nom: 'Carbon', c: '#26282b', m: 0.2, r: 0.35 },
+  inox:     { nom: 'Stainless steel', c: '#dfe3e6', m: 0.7, r: 0.25 },
+  caoutchouc: { nom: 'Rubber', c: '#2c2d2f', m: 0.0, r: 0.9 },
+  sangle:   { nom: 'Straps', c: '#3b5068', m: 0.0, r: 0.85 },
+  hc16:     { nom: 'HC16 platform', c: '#7d858c', m: 0.3, r: 0.5 },
+  fonte:    { nom: "Corner castings", c: '#5e666e', m: 0.3, r: 0.55 },
+  coque:    { nom: 'Hulls (for reference)', c: '#e7e3dc', m: 0.0, r: 0.8 },
+  rameur:   { nom: 'Rower (for reference)', c: '#6f8fb8', m: 0.05, r: 0.55 },
+  aviron:   { nom: 'Oars', c: '#d9c690', m: 0.05, r: 0.5 },
+};
+const PIECES = [
+  [/^nac_proue$/, 'Bow of the floor', '6 mm ply + 1 layer of glass each side: sloping at the angle of the arms of the cradle supports (61°), from one chest to the other (±477); the side floors stop below it; mitred to the lip', 'cp'],
+  [/^nac_proue_levre$/, 'Lip of the bow', '6 mm ply + 1 layer of glass each side, flat on the crest of the cradle supports (+ 2, top z 587), from one chest to the other; notched around the jaws', 'cp'],
+  [/^nac_plancher_central$/, 'Floor (centre floor), front', '12 mm ply (v20; 6 mm ply + 2 layers of glass each side in v16–v19), top protected by 1 layer of 200 g/m² glass laid in place (v22, not counted), on the flange of the angles, ±269, x 2,252 → 3,160; slots for the rails; stops at the well of the foot stretcher; deflection 7.1 under 1 kN', 'cp'],
+  [/^nac_plancher_central_arriere$/, 'Floor (centre floor), rear', '12 mm ply (v20), top protected by 1 layer of 200 g/m² (v22): two strips, between the well and the angles, up to the crossbar', 'cp'],
+  [/^nac_rails$/, 'Sliding seat rails', 'aluminium tubes 30 × 20 × 2, 190 apart, x 2,262 → 3,145: top flush with the floor, glued into the slots', 'alu'],
+  [/^nac_barre_pieds$/, 'Foot stretcher', '12 mm ply in one piece (v20; 2 × 6 mm ply laminated in v16–v19), foot face protected by 1 layer of 200 g/m² (v22), a 270 × 310 board at 45°: top edge flush with the top of the crossbar (z 540.6), bevelled bottom resting on the floor of the well; resting on the wall of the well and on the edge of the two aluminium supports, screwed (M6): it comes off', 'cp'],
+  [/^nac_barre_pieds_supports$/, 'Foot stretcher supports', '20 mm aluminium, EVAA 2020 parts (20 mm layout): 80 × 40 slot straddling the crossbar, 45° edge where the board rests; y ±110, just behind the feet', 'alu'],
+  [/^nac_puits_/, 'Foot stretcher well', '6 mm ply + 1 layer of glass each side, flat-bottomed box (v19): bottom tangent to the heels (heel cup, z 347), vertical front face 10 below the edge of the floor (x 3,150), 45° wall under the board, sill under the feet of the supports (z 460), sides at ±157; low point z 341 (116 below the floor); the sliding seat stows in it', 'cp'],
+  [/^nac_plancher_lateral_/, 'Side floor', '12 mm ply (v20; 6 mm ply + 3 layers of glass each side in v17–v19), top protected by 1 layer of 200 g/m² laid in place (v22, not counted), in a V, from the floor to the back of the side rail (slope 13° → 10°, twisted by 3.2°: ≈ 12 N at the corner; developed flat in the cutting plan); stops under the bow; resting on its four edges (no pillars since v17), hooked on the side rail, resting on the batten of the crossbar; deflection 7.2 under 1 kN', 'cp'],
+  [/^nac_plancher_accroches_/, 'Side floor cleat', '6 mm ply under the outer edge, against the inner side of the side rail (x 3,300 and 3,480), 25 below its axis', 'cps'],
+  [/^nac_appui_traverse_/, 'Support batten', '12 mm ply in one piece (v20), screwed to the front face of the crossbar, top at the angle of the underside of the side floor (y 340 → 646); the floor rests on it, not glued', 'cps'],
+  [/^nac_coffre_couvercle_ferrure_/, 'Lid hinge (leaf)', 'stainless piano hinge 1.5 × 40: leaf screwed to the lid, along its outer edge; it turns with it', 'inox'],
+  [/^nac_coffre_couvercle_/, 'Chest lid', '6 mm ply + 1 layer of glass each side, curved, cambered athwartships (camber 25, R 838) like the deck of the hulls; on a stainless piano hinge on the outer face of the side wall (v21): it passes over its top (overlap), 10 mm drip edge on the inner side, flush at the front and back (shroud at 8); resting on the rebate, EPDM seal; opens outwards to 105° (check strap; nothing touches up to 130°, end of the check); counted flat, resting on its four edges: ratio 0.97 standing', 'cp'],
+  [/^nac_coffre_charniere_/, 'Lid hinge', 'stainless piano hinge 1.5 × 40, Ø 8 knuckle, 540 long, on the outer face of the side wall, at the corner of the lid (axis y 893.6, z 751.6)', 'inox'],
+  [/^nac_coffre_feuillure_/, 'Lid rebate', '12 mm ply battens on edge, 20 high, glued at the top of the four walls, inside: the lid rests on them (18 of bearing with the wall), 15 × 5 EPDM seal on top; they also hold the top of the box', 'cp'],
+  [/^nac_coffre_collier_/, 'Clamp for the stowed oar', 'stainless, opening, Ø40 (Ø38 oar + sleeve), 30 wide, x 2,035 → 2,065: base screwed to the outer face of the side wall, at the front of the chest above the front beam; holds the front of the stowed oar horizontal', 'inox'],
+  [/^nac_coffre_biseau_/, 'Chest bevel', '6 mm ply + 1 layer of glass each side, at 61°, like the cradle arms, top forward: from the foot of the pocket to 40 below the top (z 710); the front of the top overhangs the beam by 180', 'cp'],
+  [/^nac_coffre_bandeau_/, 'Front band', '6 mm ply + 1 layer of glass each side, vertical, resting on the edge of the bevel, from z 710 to the cambered edge: closes the front of the pocket; the inner wall and the cut-off corner meet it at a right angle (no more 61° point)', 'cp'],
+  [/^nac_coffre_pan_coupe_/, 'Cut-off front corner', 'flat 6 mm ply, vertical, at 45° in plan, from the upper floor to the cambered edge, from the band to the side wall (x 1,998); replaces the curved round corner of v12–v14', 'cp'],
+  [/^nac_livarde$/, 'Stowed sprit', 'horizontal along the outer face of the port side wall, above the stowed oar (axis z 695); Rando 3.20 m shown (x 875 → 4,075), EVAA 2.39 m; v13: standing in the pocket of the chest, up to z 3,755, into the sail', 'alu'],
+  [/^nac_livarde_rangement$/, 'Sprit clamps', 'two stainless opening clamps Ø 44 (sleeve), base screwed to the side wall, x 2,100 and 2,850', 'inox'],
+  [/^nac_coffre_fond_poche_/, 'Floor of the pocket', '6 mm ply, between the foot of the bevel and the front bulkhead, sloping like the dolphin striker', 'cp'],
+  [/^nac_coffre_cloison_avant_/, 'Front bulkhead', '6 mm ply at x 1,998, in front of the nose of the front beam, up to the lid: front wall of the tunnel (the beam goes through the chest, tunnel open at the bottom) and rear wall of the pocket', 'cp'],
+  [/^nac_coffre_paroi_int_/, 'Inner wall of the chest', '6 mm ply + 1 layer of glass each side, flat, y 477: half-clamp frame from the bevel to the rear wall, cut to the profile of the beam + 2, open at the bottom; it is what sets the chest on the beam; in front of the front bulkhead, it closes the pocket (v14: curved, bent 6 mm ply)', 'cps'],
+  [/^nac_coffre_joue_poche_/, 'Pocket cheek', '6 mm ply, y 622 → 628: closes the bottom of the pocket under the upper floor, at the edge of the corner casting (the half-clamp frame at the edge is removed)', 'cp'],
+  [/^nac_coffre_face_ar_/, 'Rear wall of the chest', '6 mm ply, vertical, 10 in front of the shroud (in plan); the bench comes against it; solid (v21: the access of v13–v20 is closed again, the lid opens)', 'cp'],
+  [/^nac_coffre_face_/, 'Chest wall', 'CP 6', 'cp'],
+  [/^nac_coffre_fond_haut_/, 'Upper floor of the chest', '6 mm ply + 1 layer of glass each side, z 603: roof of the front beam tunnel; above the corner casting, floor of the pocket', 'cp'],
+  [/^nac_coffre_fond_ext_/, 'Upper floor of the chest', '6 mm ply, above the side rail, carried by the hangers', 'cp'],
+  [/^nac_coffre_fond_/, 'Floor of the lower box', '6 mm ply, sloping like the dolphin striker: z 460 at the inner wall → 511 at the side rail', 'cp'],
+  [/^nac_coffre_accroches_longeron_/, 'Hangers on the side rail', '6 mm ply (×2, x 2,200 and 2,390): cut to the profile of the side rail + 2, open at the bottom', 'cps'],
+  [/^nac_paroi_laterale_/, 'Side wall', '6 mm ply + 1 layer of glass each side, in line with the backrest: a plate leaning outwards at 12°, from the cut-off corner of the chest (x 1,961) to the back of the bench (x 3,066); top z 750, lowered under the lid along the chest (overlap, v21); rear edge running diagonally from the top of the backrest to the bottom rear of the bench; goes down outside the nose of the side rail to 15 below its axis; notch for the shroud; the stowed oar runs along it at 9', 'cp'],
+  [/^nac_siege_assise_/, 'Bench', '6 mm ply + 1 layer of glass each side, top z 576, from the rear wall of the chest (notched around the shroud) to 45 from the oar at the finish: depth 493 → 528; against the side wall (backrest)', 'cp'],
+  [/^nac_siege_face_/, 'Seat front', '6 mm ply, cut to the profile of the side rail + 2; butts against the side wall', 'cp'],
+  [/^rameur$/, 'Rower', '1.85 m (Drillis and Contini proportions), to check the clearances', 'rameur'],
+  [/^aviron_/, 'Scull', '2.90 m, inboard 880, blade 470 × 190; stowed: handle aft, horizontal along the side wall, blade flat', 'aviron'],
+  [/^chariot$/, 'Sliding seat', '300 × 260 × 50, on the rails flush with the floor, from x 2,319 (finish) to 3,139 (catch); stowed in the well (“Stow”): athwartships, at 15°, under the floor', 'cps'],
+  [/^poutre_av$/, 'Front beam', 'HC16, cut down to 1,494, bent (camber 46.7)', 'hc16'],
+  [/^poutre_ar$/, 'Rear beam', 'HC16, cut down to 1,494', 'hc16'],
+  [/^longeron_/, 'Side rail', 'teardrop section Ø44, axis at ±800', 'hc16'],
+  [/^piece_angle_/, "Corner casting", 'HC16 casting', 'fonte'],
+  [/^coque_/, 'HC16 hull', "for reference: sections of the frames of the Chevalier drawing (outer side almost straight, inner side curved)", 'coque'],
+  [/^pylone_/, 'Pylon', 'Ø70', 'hc16'],
+  [/^berceau_support_/, 'Cradle support', "20 mm aluminium, at ±245 (EVAA), arms at the bottom pointing aft", 'alu'],
+  [/^traverse_pince_/, 'Cross-beam support clamp', '30 mm aluminium, on the side rail, arms pointing up', 'alu'],
+  [/^traverse_machoire_/, 'Jaw of the crossbar clamp', '30 mm aluminium, 30 × 73 tenon pointing inwards: the crossbar tube caps it (41 of engagement)', 'alu'],
+  [/^berceau_traverse$/, 'Rear crossbar of the cradle', 'aluminium tube 40 × 80 × 3, 1,360, 540 in front of the rear beam, fitted over the tenons of the clamps', 'tube'],
+  [/^berceau_corniere_/, 'Cradle angle', 'aluminium 50 × 50 × 5, 1,362, resting on the foot of the front support and bolted, under the crossbar at the back; carries the floor', 'tube'],
+  [/^traverse_boulons_/, 'Crossbar bolts', 'M8, two at each end, through the tube and the tenon', 'inox'],
+  [/^corniere_boulons_/, 'Angle bolts', 'M8: two through the foot of the support, one vertical through the crossbar', 'inox'],
+  [/^dn_pince_/, 'Rowlock clamp (concept 2)', '30 mm aluminium (JD drawing 2017), at x 3,102 (503 in front of the crossbar), outer block drilled Ø13 for the pin', 'alu'],
+  [/^dn_machoire_/, 'Jaw of the rowlock clamp', '30 mm aluminium (JD drawing 2017), 30 × 36 tenon pointing inwards', 'alu'],
+  [/^dame_de_nage_fourche_/, 'Rowlock fork', 'stainless, offset: the axis of the oar passes 30 from the axis of the pin (behind it when rowing, the pin under the front horn; outside once the oar is stowed); 44 fork, 30 horns; it turns with the oar', 'inox'],
+  [/^dame_de_nage_/, 'Rowlock', 'stainless, Ø12.5 pin turning in the block of the clamp, at ±859, rising to the front horn; bottom of the fork z 596', 'inox'],
+  [/machoire_/, 'Jaw', '20 mm aluminium, 2 of play between the clamped jaws', 'alu'],
+  [/^jumelle_(babord|tribord)$/, 'Twin clamp', "20 mm aluminium, at ±84.9, arms pointing forward, 13 slot", 'alu'],
+  [/^pdm_tube$/, 'Mast foot tube', 'aluminium Ø90 × 7, length 630', 'tube'],
+  [/^pdm_anneau$/, 'Tilting ring', '30 mm aluminium, Ø90 bore, drilled tenons', 'alu'],
+  [/^pdm_axe_/, 'Tilting pin', 'stainless Ø12 × 70, resting at the bottom of the slot', 'inox'],
+  [/^pdm_tete$/, 'Mast foot head', '20 mm aluminium, Ø5 lugs for the shrouds', 'alu'],
+  [/^pdm_palier_haut$/, 'Upper bearing', 'Ertalite, Ø67 / 76, Ø80 collar', 'ertalite'],
+  [/^pdm_palier_bas$/, 'Lower bearing', 'Ertalite, Ø56, Ø60 collar, Ø21 bore', 'ertalite'],
+  [/^pdm_bouchon$/, 'Pivot plug', '5083 aluminium, Ø76 × 20 and Ø20 × 50 pin', 'alu'],
+  [/^mat_carbone/, 'Carbon mast', 'Ø67 / 56, stub', 'carbone'],
+  [/^pdm_butee$/, 'Stop', "30 mm aluminium, R45 notch open forward, rods on the sides", 'alu'],
+  [/^martingale_tige_/, 'Dolphin striker rod', 'stainless Ø6, 657, from the stop to the corner casting', 'inox'],
+  [/^hauban_tete_/, 'Head shroud', 'stainless Ø4, 1,347, bearing on the side rail at x 2,532', 'inox'],
+];
+const infoPiece = nom => { for (const [re, t, d, m] of PIECES) if (re.test(nom)) return { titre: t, detail: d, mat: m, cote: /babord/.test(nom) ? ' port' : /tribord/.test(nom) ? ' starboard' : '' }; return null; };
+const bascule = nom => (/^pdm_/.test(nom) && nom !== 'pdm_butee') || /^mat_/.test(nom);
+
+// légende
+const leg = document.getElementById('legende');
+for (const k of ['cp', 'cps', 'alu', 'tube', 'ertalite', 'carbone', 'inox', 'caoutchouc', 'sangle', 'hc16', 'fonte', 'coque', 'rameur', 'aviron']) {
+  const s = document.createElement('span'); s.innerHTML = `<i style="background:${MATIERES[k].c}"></i>${MATIERES[k].nom}`; leg.append(s);
+}
+
+// scène
+const zone = document.getElementById('scene'), canvas = document.getElementById('vue3d');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+const monde = new THREE.Group(); monde.scale.set(1, 1, -1); scene.add(monde);          // miroir : repère HC16 indirect
+const cad = new THREE.Group(); cad.rotation.x = -Math.PI / 2; monde.add(cad);          // repère HC16 (Z haut), comme la racine du GLB
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const camera = new THREE.PerspectiveCamera(32, 1, 5, 60000);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpacePanning = true;
+scene.add(new THREE.HemisphereLight(0xf4f7fa, 0x5a6066, 2.1));
+const soleil = new THREE.DirectionalLight(0xffffff, 2.4); soleil.position.copy(occ(-1500, 2500, 4000)); scene.add(soleil);
+const contre = new THREE.DirectionalLight(0xdfe7ff, 0.9); contre.position.copy(occ(5000, -3000, 1500)); scene.add(contre);
+
+const matEdge = new THREE.LineBasicMaterial({ color: css('--edge'), transparent: true, opacity: 0.5 });
+function couleurs() {
+  scene.background = new THREE.Color(css('--stage'));
+  matEdge.color.set(css('--edge'));
+}
+couleurs();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', couleurs);
+new MutationObserver(couleurs).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function taille() {
+  const w = zone.clientWidth, h = zone.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix();
+}
+new ResizeObserver(taille).observe(zone); taille();
+
+// vues
+const VUES = {
+  nacelle:     [occ(2800, 0, 600), occ(5300, 2700, 2350)],
+  poste:       [occ(3000, 0, 760), occ(3000, 4300, 1050)],
+  coffre:      [occ(2290, 700, 760), occ(3150, -250, 1650), { rameur: false, ouvert: true }],
+  siege:       [occ(2760, 760, 640), occ(3650, 150, 950)],
+  poche:       [occ(1920, 640, 640), occ(2600, 0, 1750), { rameur: false }],
+  paroi:       [occ(2450, 820, 600), occ(2750, 3300, 1050), { rameur: false }],
+  ranges:      [occ(2530, 880, 600), occ(2150, 3600, 1650), { range: true }],
+  barre:       [occ(3490, 0, 470), occ(2700, -950, 950), { rameur: false }],
+  sellette:    [occ(3300, 0, 430), occ(2600, -650, 1250), { range: true }],
+  livarde:     [occ(2475, 900, 680), occ(2350, 3500, 1750), { range: true }],
+  piliers:     [occ(2850, 560, 430), occ(3000, -350, 200), { rameur: false }],
+  proue:       [occ(2200, 100, 520), occ(3250, -500, 1650), { rameur: false }],
+  troisquarts: [occ(2040, 0, 560), occ(740, 1150, 1330)],
+  pied:        [occ(1995, 0, 620), occ(1240, 700, 960)],
+  cote:        [occ(2120, 0, 600), occ(2120, 3300, 1100)],
+  face:        [occ(1967, 0, 640), occ(-1300, 0, 700)],
+  dessous:     [occ(2060, 0, 470), occ(3150, 1050, -250)],
+  berceau:     [occ(2850, 0, 460), occ(4450, 1500, 1500)],
+  traverse:    [occ(3605, 655, 505), occ(4215, 330, 690)],
+  dames:       [occ(3065, 800, 560), occ(3865, 150, 1150)],
+  dessus:      [occ(2800, 0, 450), occ(3100, 0, 5800)],
+  ensemble:    [occ(3000, 0, 380), occ(-350, 3000, 2700)],
+};
+let anim = null;
+function aller(nom) {
+  const [cible, pos, opt] = VUES[nom];
+  document.querySelectorAll('#vues button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vue === nom)));
+  if (opt && opt.rameur === false && cases['aff-rameur'].checked) { arreter(); cases['aff-rameur'].checked = false; appliquerAffichage(); }   // le rameur cacherait la pièce
+  if (opt && opt.range) ranger();
+  if (opt && opt.ouvert && !cases['aff-ouvert'].checked) { cases['aff-ouvert'].checked = true; appliquerAffichage(); }   // (v21) couvercle ouvert
+  if (!lent) { controls.target.copy(cible); camera.position.copy(pos); controls.update(); return; }
+  const t0 = performance.now(), c0 = controls.target.clone(), p0 = camera.position.clone();
+  anim = t => { const k = Math.min(1, (t - t0) / 650), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    controls.target.lerpVectors(c0, cible, e); camera.position.lerpVectors(p0, pos, e); if (k >= 1) anim = null; };
+}
+document.getElementById('vues').addEventListener('click', e => { const b = e.target.closest('button'); if (b) aller(b.dataset.vue); });
+controls.target.copy(VUES.nacelle[0]); camera.position.copy(VUES.nacelle[1]); controls.update();
+
+// maquette
+const parts = {}, mobiles = [], cliquables = [], aretes = [];
+const plan = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);   // coupe : dans l'axe du bateau, moitié bâbord retirée
+function fusion(node) {
+  node.updateMatrixWorld(true);
+  const inv = node.matrixWorld.clone().invert(), geoms = [];
+  node.traverse(o => { if (o.isMesh) {
+    const g = o.geometry.clone(); for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
+    g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld)); geoms.push(g.index ? g : g.setIndex([...Array(g.attributes.position.count).keys()]));
+  } });
+  for (const c of [...node.children]) node.remove(c);
+  if (node.isMesh) node.geometry = new THREE.BufferGeometry();          // pièce d'une seule face : la fusion la remplace
+  return geoms.length ? mergeGeometries(geoms, false) : null;
+}
+function chargerModele(ok, ko) {
+  try {
+    const s = window.P160_GLB; if (!s) throw new Error('model data missing');
+    const bin = Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+    new GLTFLoader().parse(bin, '', ok, ko);
+  } catch (e) { ko(e); }
+}
+chargerModele(gltf => {
+  const racine = gltf.scene;
+  monde.add(racine); monde.updateMatrixWorld(true);
+  const noms = []; racine.traverse(o => { if (infoPiece(o.name) && o.parent && /^(structures_|nacelle)/.test(o.parent.name)) noms.push(o); });
+  for (const node of noms) {
+    const g = fusion(node); if (!g) continue;
+    const inf = infoPiece(node.name), M = MATIERES[inf.mat];
+    const mat = new THREE.MeshStandardMaterial({ color: M.c, metalness: M.m, roughness: M.r, side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(g, mat); mesh.name = node.name; node.add(mesh);
+    if (inf.mat !== 'coque') {
+      const g2 = g.clone(); g2.deleteAttribute('normal');
+      const l = new THREE.LineSegments(new THREE.EdgesGeometry(mergeVertices(g2, 0.01), 28), matEdge); node.add(l); aretes.push(l);
+    }
+    parts[node.name] = node; cliquables.push(mesh);
+    if (bascule(node.name)) { node.matrixAutoUpdate = false; mobiles.push(node); }
+  }
+  document.getElementById('etat').hidden = true;
+  appliquerBascule(0); appliquerAffichage();
+  for (const c of ['babord', 'tribord']) { const n = parts['dame_de_nage_fourche_' + c]; if (n) { n.matrixAutoUpdate = false; fourches[c] = n; } }
+  tournerFourches();
+}, err => { document.getElementById('etat').textContent = "The model could not be loaded (" + (err?.message || 'network error') + '). Reload the page.'; });
+
+// rameur et avirons : articulations calculées par nacelle.py (cycle), interpolées ; capsules dans le repère HC16
+const CY = window.P160_CYCLE, D = CY ? CY.dims : null;
+const rameur = new THREE.Group(); cad.add(rameur);
+const lecture = document.getElementById('lecture');
+let poserRameur = () => {}, placerAviron = () => {}, rangerChariot = () => {}, range = false;
+const matsRameur = [], corps = [];
+// dames de nage excentrées : la fourche tourne autour de l'axe du tolet avec l'aviron (angle du cycle ; 90° : rangé)
+const fourches = {}, angF = { babord: 0, tribord: 0 }, TOL = CY && CY.tolet ? CY.tolet : [3102, 858.9];
+const mF = new THREE.Matrix4(), mF1 = new THREE.Matrix4(), mF2 = new THREE.Matrix4();
+function tournerFourches() {
+  for (const [c, sg] of [['babord', 1], ['tribord', -1]]) {
+    const n = fourches[c]; if (!n) continue;
+    mF1.makeTranslation(TOL[0], sg * TOL[1], 0); mF.makeRotationZ(THREE.MathUtils.degToRad(sg * angF[c])); mF2.makeTranslation(-TOL[0], -sg * TOL[1], 0);
+    n.matrix.copy(mF1).multiply(mF).multiply(mF2); n.matrixWorldNeedsUpdate = true;
+  }
+}
+// (v21) couvercles des coffres : rotation autour de l'axe de la charnière (face extérieure de la paroi latérale), vers l'extérieur
+const COUV = CY && CY.couvercle ? CY.couvercle : null;
+function ouvrirCouvercles(oui) {
+  if (!COUV) return;
+  for (const [c, sg] of [['babord', 1], ['tribord', -1]]) for (const k of ['nac_coffre_couvercle_', 'nac_coffre_couvercle_ferrure_']) {
+    const n = parts[k + c]; if (!n) continue;
+    n.matrixAutoUpdate = false;
+    mF1.makeTranslation(0, sg * COUV.axe_yz[0], COUV.axe_yz[1]); mF.makeRotationX(THREE.MathUtils.degToRad(oui ? -sg * COUV.ouverture : 0));
+    mF2.makeTranslation(0, -sg * COUV.axe_yz[0], -COUV.axe_yz[1]);
+    n.matrix.copy(mF1).multiply(mF).multiply(mF2); n.matrixWorldNeedsUpdate = true;
+  }
+}
+if (CY) {
+  const M = k => new THREE.MeshStandardMaterial({ color: MATIERES[k].c, metalness: MATIERES[k].m, roughness: MATIERES[k].r });
+  const mR = M('rameur'), mA = M('aviron'), mC = M('cps'); matsRameur.push(mR, mA, mC);
+  const gCyl = new THREE.CylinderGeometry(1, 1, 1, 20, 1, true), gCylF = new THREE.CylinderGeometry(1, 1, 1, 18), gSph = new THREE.SphereGeometry(1, 22, 16), gBox = new THREE.BoxGeometry(1, 1, 1);
+  const Yup = new THREE.Vector3(0, 1, 0);
+  const maille = (geo, mat, nom) => { const m = new THREE.Mesh(geo, mat); m.name = nom; rameur.add(m); cliquables.push(m); if (!nom.startsWith('aviron')) corps.push(m); return m; };
+  const sphere = (r, mat, nom) => { const s = maille(gSph, mat, nom); s.scale.setScalar(r); return p => s.position.copy(p); };
+  const capsule = (r, mat, nom) => {
+    const c = maille(gCyl, mat, nom), a = maille(gSph, mat, nom), b = maille(gSph, mat, nom); a.scale.setScalar(r); b.scale.setScalar(r);
+    const d = new THREE.Vector3();
+    return (p, q) => { d.subVectors(q, p); const L = d.length();
+      c.position.addVectors(p, q).multiplyScalar(0.5); c.scale.set(r, Math.max(L, 0.01), r);
+      if (L > 1e-6) c.quaternion.setFromUnitVectors(Yup, d.divideScalar(L)); a.position.copy(p); b.position.copy(q); };
+  };
+  const membres = {}, avirons = {};
+  for (const c of ['babord', 'tribord']) {
+    membres[c] = { bras: capsule(D.bras, mR, 'rameur'), avbras: capsule(D.avbras, mR, 'rameur'), main: sphere(D.main, mR, 'rameur'),
+                   cuisse: capsule(D.cuisse, mR, 'rameur'), jambe: capsule(D.jambe, mR, 'rameur'), pied: capsule(D.pied, mR, 'rameur') };
+    const manche = maille(gCylF, mA, 'aviron_' + c), pelle = maille(gBox, mA, 'aviron_' + c);
+    manche.scale.set(D.aviron_d / 2, D.aviron_long, D.aviron_d / 2); pelle.matrixAutoUpdate = false;
+    avirons[c] = { manche, pelle };
+  }
+  const tronc = { bassin: capsule(D.bassin, mR, 'rameur'), busteG: capsule(D.buste, mR, 'rameur'), busteD: capsule(D.buste, mR, 'rameur'),
+                  epaules: capsule(D.epaules, mR, 'rameur'), cou: capsule(D.cou, mR, 'rameur'), tete: sphere(D.tete, mR, 'rameur') };
+  const chariot = maille(gBox, mC, 'chariot'); chariot.scale.set(D.chariot.l, D.chariot.larg, D.chariot.h);
+  const mCh = new THREE.Matrix4();
+  rangerChariot = r => {                                       // (v19) sellette rangée dans le puits, en travers, inclinée
+    const w = a => new THREE.Vector3(a[0], a[1], a[2]);
+    mCh.makeBasis(w(r.ex), w(r.ey), w(r.ez)); chariot.quaternion.setFromRotationMatrix(mCh);
+    chariot.position.set(r.centre[0], r.centre[1], r.centre[2]); chariot.visible = true;
+  };
+  const V3 = (a, b, f) => new THREE.Vector3(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f);
+  const mb = new THREE.Matrix4(), ms = new THREE.Matrix4(), ax = new THREE.Vector3(), ay = new THREE.Vector3();
+  placerAviron = (c, uo, np, bout, pe) => {
+    const av = avirons[c];
+    av.manche.position.copy(bout).addScaledVector(uo, D.aviron_long / 2); av.manche.quaternion.setFromUnitVectors(Yup, uo);
+    ax.copy(uo); ay.crossVectors(np, uo).normalize();
+    mb.makeBasis(ax, ay, np).setPosition(pe); ms.makeScale(D.pelle[0], D.pelle[1], 8);
+    av.pelle.matrix.multiplyMatrices(mb, ms); av.pelle.matrixWorldNeedsUpdate = true;
+  };
+  poserRameur = (phase, s) => {
+    if (range) { range = false; for (const m of corps) m.visible = true; }
+    const T = CY[phase], n = T.length - 1, k = Math.min(n - 1e-9, Math.max(0, s * n)), i = Math.floor(k), f = k - i, A = T[i], B = T[i + 1];
+    const P = key => V3(A[key], B[key], f);
+    const h = P('hanche'), e = P('epaules'), t = P('tete'), ch = P('chariot');
+    const up = new THREE.Vector3().subVectors(e, h).normalize(), dy = new THREE.Vector3(0, D.buste_dy, 0);
+    tronc.bassin(h.clone().add(new THREE.Vector3(0, -95, 0)), h.clone().add(new THREE.Vector3(0, 95, 0)));
+    const b0 = h.clone().addScaledVector(up, 60), b1 = e.clone().addScaledVector(up, -50);
+    tronc.busteG(b0.clone().add(dy), b1.clone().add(dy)); tronc.busteD(b0.clone().sub(dy), b1.clone().sub(dy));
+    tronc.cou(e, t); tronc.tete(t);
+    const ep = {};
+    for (const c of ['babord', 'tribord']) {
+      const a = A[c], b = B[c], Q = key => V3(a[key], b[key], f), m = membres[c];
+      const epaule = Q('epaule'), coude = Q('coude'), prise = Q('prise'); ep[c] = epaule;
+      m.bras(epaule, coude); m.avbras(coude, prise); m.main(prise);
+      m.cuisse(Q('hanche'), Q('genou')); m.jambe(Q('genou'), Q('cheville')); m.pied(Q('talon'), Q('orteil'));
+      placerAviron(c, Q('uo').normalize(), Q('n_pelle').normalize(), Q('bout_ext'), Q('pelle'));
+      angF[c] = a.angle + (b.angle - a.angle) * f;
+    }
+    tronc.epaules(ep.babord, ep.tribord);
+    chariot.quaternion.identity(); chariot.position.set(ch.x, 0, ch.z + D.chariot.h / 2);
+    const ang = A.babord.angle + (B.babord.angle - A.babord.angle) * f;
+    lecture.textContent = `${phase === 'propulsion' ? 'drive' : 'recovery'} · oar ${ang.toFixed(1)}° · hip x ${Math.round(h.x)}`;
+    tournerFourches();
+  };
+}
+
+// coup d'aviron : curseur (propulsion, de l'attaque au dégagé), boutons, nage en boucle (propulsion 1 s, retour 2 s)
+const coup = document.getElementById('coup'), coupVal = document.getElementById('coup-val'), nager = document.getElementById('nager');
+let nage = null;
+function poser(phase, s) {
+  poserRameur(phase, s);
+  coup.value = String(Math.round(s * 100));
+  coupVal.textContent = s < 0.005 ? 'catch' : s > 0.995 ? 'finish' : Math.round(s * 100) + ' %';
+}
+function arreter() { nage = null; nager.textContent = 'Row'; }
+// avirons rangés (JD 28/10) : tournés dans la fourche excentrée, poignée vers l'arrière, à l'horizontale le long de la paroi latérale
+function ranger() {
+  if (!CY || !CY.range) return;
+  arreter(); range = true;
+  const v = a => new THREE.Vector3(a[0], a[1], a[2]);
+  for (const c of ['babord', 'tribord']) { const r = CY.range[c]; placerAviron(c, v(r.uo).normalize(), v(r.n_pelle).normalize(), v(r.bout_ext), v(r.pelle)); angF[c] = r.angle; }
+  for (const m of corps) m.visible = false;
+  if (CY.range.chariot) rangerChariot(CY.range.chariot);
+  tournerFourches();
+  coupVal.textContent = 'stowed';
+  lecture.textContent = 'oars stowed · handle aft · clamp at the front of the chest' + (CY.range.chariot ? ' · sliding seat in the well' : '');
+  cases['aff-rameur'].checked = true; appliquerAffichage();
+}
+document.getElementById('b-ranger').addEventListener('click', ranger);
+coup.addEventListener('input', () => { arreter(); poser('propulsion', Number(coup.value) / 100); });
+document.getElementById('b-attaque').addEventListener('click', () => { arreter(); poser('propulsion', 0); });
+document.getElementById('b-degage').addEventListener('click', () => { arreter(); poser('propulsion', 1); });
+nager.addEventListener('click', () => {
+  if (nage) { arreter(); return; }
+  const s = Number(coup.value) / 100;
+  nage = { t0: performance.now() - s * 1000 }; nager.textContent = 'Stop';
+  document.getElementById('aff-rameur').checked = true; appliquerAffichage();
+});
+function nageA(t) {
+  const u = ((t - nage.t0) / 3000) % 1;
+  return u < 1 / 3 ? ['propulsion', u * 3] : ['retour', 1 - (u - 1 / 3) * 1.5];
+}
+poser('propulsion', 0);
+
+// bascule : rotation autour de l'axe des tenons (Y du repère HC16), tête vers l'arrière
+const curseur = document.getElementById('bascule'), sortie = document.getElementById('bascule-val'), bouton = document.getElementById('coucher');
+const T1 = new THREE.Matrix4(), R = new THREE.Matrix4(), T2 = new THREE.Matrix4();
+let angle = 0;
+function appliquerBascule(a) {
+  angle = a; curseur.value = String(Math.round(a)); sortie.textContent = Math.round(a) + '°';
+  T1.makeTranslation(PIVOT.x, 0, PIVOT.z); R.makeRotationY(THREE.MathUtils.degToRad(a)); T2.makeTranslation(-PIVOT.x, 0, -PIVOT.z);
+  const m = new THREE.Matrix4().multiplyMatrices(T1, R).multiply(T2);
+  for (const n of mobiles) { n.matrix.copy(m); n.matrixWorldNeedsUpdate = true; }
+  bouton.textContent = a > 45 ? 'Raise the mast' : 'Lower the mast';
+  if (a > 0.5) arreter();
+  appliquerAffichage();
+}
+curseur.addEventListener('input', () => appliquerBascule(Number(curseur.value)));
+let animB = null;
+bouton.addEventListener('click', () => {
+  const de = angle, vers = angle > 45 ? 0 : 90;
+  if (!lent) { appliquerBascule(vers); return; }
+  const t0 = performance.now();
+  animB = t => { const k = Math.min(1, (t - t0) / 1800), e = 0.5 - Math.cos(Math.PI * k) / 2; appliquerBascule(de + (vers - de) * e); if (k >= 1) animB = null; };
+});
+
+// affichage
+const ids = ['aff-nacelle', 'aff-livarde', 'aff-ouvert', 'aff-couvercles', 'aff-coupe-nac', 'aff-rameur', 'aff-coupe', 'aff-coques', 'aff-haubans', 'aff-plateforme', 'aff-aretes', 'aff-coupe-tr'];
+const cases = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+const transparent = (n, oui, a) => n.traverse(o => { if (o.isMesh) {
+  o.material.transparent = oui; o.material.opacity = oui ? a : 1; o.material.depthWrite = !oui; o.material.needsUpdate = true; } });
+function appliquerAffichage() {
+  const v = Object.fromEntries(ids.map(id => [id, cases[id].checked]));
+  for (const [nom, n] of Object.entries(parts)) {
+    let vis = true;
+    if (/^coque_|^pylone_/.test(nom)) vis = v['aff-coques'];
+    if (/^hauban_/.test(nom)) vis = v['aff-haubans'] && angle < 0.5;
+    if (/^poutre_|^longeron_|^piece_angle_/.test(nom)) vis = v['aff-plateforme'];
+    if (/^nac_/.test(nom)) vis = v['aff-nacelle'];
+    if (nom === 'nac_livarde') vis = vis && v['aff-livarde'];
+    n.visible = vis;
+    const coupe = v['aff-coupe-nac'] || (v['aff-coupe'] && /^pdm_|^mat_/.test(nom));
+    n.traverse(o => { if (o.isMesh) o.material.clippingPlanes = coupe ? [plan] : []; });
+    if (nom === 'berceau_traverse') transparent(n, v['aff-coupe-tr'], 0.28);
+    if (/^nac_coffre_(?!paroi_int|accroches|joue_poche|collier)|^nac_paroi_laterale/.test(nom)) transparent(n, v['aff-couvercles'], 0.2);
+  }
+  ouvrirCouvercles(v['aff-ouvert']);
+  rameur.visible = v['aff-rameur'] && angle < 0.5;
+  for (const m of matsRameur) { m.clippingPlanes = v['aff-coupe-nac'] ? [plan] : []; m.needsUpdate = true; }
+  lecture.hidden = !rameur.visible;
+  matEdge.clippingPlanes = v['aff-coupe-nac'] ? [plan] : [];                     // coupe dans l'axe : arêtes coupées aussi
+  for (const l of aretes) l.visible = v['aff-aretes'] && (v['aff-coupe-nac'] || !(v['aff-coupe'] && /^pdm_|^mat_/.test(l.parent.name)));
+}
+Object.values(cases).forEach(c => c.addEventListener('change', appliquerAffichage));
+
+// survol : nom de la pièce
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), etiq = document.getElementById('etiquette'), fiche = document.getElementById('piece');
+let ptrEvt = null;
+function viser(e) {
+  const r = canvas.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const vis = cliquables.filter(m => { let o = m; while (o) { if (!o.visible) return false; o = o.parent; } return true; });
+  const hit = ray.intersectObjects(vis, false).find(h => !(h.object.material.clippingPlanes || []).some(p => p.distanceToPoint(h.point) < 0) && h.object.material.opacity > 0.5);
+  if (!hit) { etiq.hidden = true; return; }
+  const inf = infoPiece(hit.object.name); if (!inf) { etiq.hidden = true; return; }
+  etiq.textContent = inf.titre + inf.cote; etiq.style.left = (e.clientX - r.left) + 'px'; etiq.style.top = (e.clientY - r.top) + 'px'; etiq.hidden = false;
+  fiche.innerHTML = ''; const s = document.createElement('strong'); s.textContent = inf.titre + inf.cote; const d = document.createElement('span'); d.textContent = inf.detail;
+  fiche.append(s, d);
+}
+canvas.addEventListener('pointermove', e => { ptrEvt = e; });
+canvas.addEventListener('pointerdown', e => { ptrEvt = e; });
+canvas.addEventListener('pointerleave', () => { ptrEvt = null; etiq.hidden = true; });
+
+renderer.setAnimationLoop(t => {
+  if (anim) anim(t);
+  if (animB) animB(t);
+  if (nage) { const [ph, s] = nageA(t); poser(ph, s); }
+  controls.update();
+  if (ptrEvt) { viser(ptrEvt); ptrEvt = null; }
+  renderer.render(scene, camera);
+});
+</script>
+<a href="../" id="back-to-sail" style="position:fixed;right:14px;bottom:14px;z-index:9999;padding:6px 12px;border-radius:4px;background:#14222c;color:#f0f3f4;font:500 14px/1.2 'IBM Plex Sans',sans-serif;text-decoration:none;opacity:.88">Back to sail</a>
+<script>if(window.self!==window.top){var b=document.getElementById("back-to-sail");if(b)b.remove();}</script>
+</html>
