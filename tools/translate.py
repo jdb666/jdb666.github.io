@@ -7,7 +7,8 @@
     python3 tools/translate.py force PAGE.html FR EN      # a script string too short to be found
 
 PAGE is a French page (sail/nacra580/synthese.html). A segment is the text of a paragraph, heading,
-list item, table cell, caption, label or button, its inline markup replaced by numbered tags: <1>…</1>
+list item, table cell, caption, label, button or preformatted block that is not code, its inline
+markup replaced by numbered tags: <1>…</1>
 for <a>, <em>, <span>…, <2/> for a line break, an image, inline code or a value the page computes. A
 translation keeps the same numbered tags, in any order; "=" keeps the French text as it is, and a
 script fragment that ends with a space keeps it (write \\s for a space the editor would drop). The

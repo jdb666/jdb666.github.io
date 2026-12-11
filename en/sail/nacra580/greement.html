@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<!-- lang:head -->
+<link rel="alternate" hreflang="fr" href="https://jdb666.github.io/sail/nacra580/greement.html">
+<link rel="alternate" hreflang="en" href="https://jdb666.github.io/en/sail/nacra580/greement.html">
+<link rel="alternate" hreflang="x-default" href="https://jdb666.github.io/en/sail/nacra580/greement.html">
+<link rel="stylesheet" href="/assets/lang.css">
+<script>if(window.self!==window.top)document.documentElement.classList.add("lang-framed");</script>
+<script src="/assets/lang.js" defer></script>
+<!-- /lang:head -->
+<meta content="Jean-David Benamou" name="author"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nacra 5.80 Rando: biplane rig</title>
+<meta content="light dark" name="color-scheme"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/assets/site.css" rel="stylesheet"/>
+<script>if (window.self !== window.top) document.documentElement.classList.add("is-framed");</script>
+</head>
+<body>
+<!-- lang:switch --><nav class="lang-switch" aria-label="Langue / Language"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.7" ry="6.4"/><path d="M1.6 8h12.8"/></svg><a class="lang-alt" href="/sail/nacra580/greement.html" hreflang="fr" lang="fr" title="Lire cette page en français" aria-label="Lire cette page en français">FR</a><span class="lang-cur" lang="en" aria-current="true">EN</span></nav><!-- /lang:switch -->
+<div class="frame doc-frame">
+<p class="doc-up"><a href="../">sail</a></p>
+<article class="doc">
+<h1 id="gréement-biplan--interaction-des-voiles-vitesses-prévues-position-des-mâts-voile-au-vent-réduite-jd-1211--dérive-au-vent-relevée-barre-quête-jd-1311">Biplane rig: interaction of the sails, predicted speeds, position of the masts, reduced windward sail (JD 12/11); windward daggerboard raised, helm, rake (JD 13/11)</h1>
+<p><em>Extract from the <a href="synthese.html">project synthesis</a>, which also covers the platform, the centres of effort, the mast tubes, the canopy and the locker.</em></p>
+<p>JD 12/11: “I would like you to study the rig of my biplane Nacra and to establish/optimise its performance; I can move the masts on each hull but nothing more”; then, in view of what the position of the masts governs: “so let’s keep the masts where they are; on the other hand, think about using the reduced windward sail for close-hauled and beam-reaching courses”. JD 13/11: “in that case the windward daggerboard has to be raised; can the lee/weather helm still be adjusted by unfurling the windward sail?”; then: “the question is whether the placement of the masts and the rake is correct and won’t make the boat carry too much weather helm”. JD 13/11: keep everything in the project; in December JD will take precise measurements of the rudders and daggerboards, and we will refine.</p>
+<p>Scripts in <code>etudes/</code>: <code>biplan_carene.py</code> (hull), <code>biplan_vlm.py</code> and <code>biplan_aero.py</code> (sails), <code>biplan_vpp.py</code> (speeds), <code>biplan_reduction.py</code> (reduced windward sail), <code>biplan_barre.py</code> (windward daggerboard raised, helm set by the windward sail), <code>biplan_mats.py</code> (position and rake of the masts), <code>biplan_origine.py</code> (check on the original Nacra), <code>biplan_page.js</code> and <code>biplan_page_enroulement.js</code> (measurements on the 3D page of 22/10) → <code>etudes/biplan_*.json</code>, <code>biplan_aero.png</code>, <code>biplan_polaires.png</code>, <code>biplan_reduction.png</code>, <code>biplan_barre.png</code>, <code>biplan_mats.png</code>; force tables in <code>etudes/biplan_*.npz</code> (≈ 1 h 30 of computation on 2 cores, then reread).</p>
+<h2 id="modèle">Model</h2>
+<ul>
+<li><strong>Hull</strong> (<code>etudes/biplan_carene.py</code>): sections cut in the hull of the model of 22/10; hydrostatics (434 kg, centre of gravity at x 3,143: trim +1.15°, transom immersed by 93 mm, 5.70 m² wetted; same figures as <code>etudes/capote.py</code>); ITTC 57 friction with a form factor of 1.10; waves by Michell’s integral (thin ship) for both hulls with their interference, transom closed by a virtual appendage, hydrostatic drag of the dry transom; table according to speed, the bow-down moment of the sails and the share of the weight carried by the windward hull. Bare hulls: 83 N at 5 kn, 228 N at 8 kn, 305 N at 10 kn, 398 N at 12 kn. Flat water.</li>
+<li><strong>Sails</strong> (<code>etudes/biplan_vlm.py</code>, <code>etudes/biplan_aero.py</code>): vortex-ring lifting surface (6 × 16 panels per sail, cosine spacing), image in the sea, straight wake along the apparent wind, wind gradient; sail of <code>greement.yaml</code> on its mast tilted by 3°, camber of 9% at the forward third, twist of 10°; per strip: section lift capped at 1.55 (progressive stall), profile drag 0.025 + 0.02 (cl − 0.6)², a strip luffs when its leading edge is backed; no suction at the free edges. Tables of forces and moments according to the apparent wind angle (20 to 110°), the angle of attack of the foot of each sail (6 to 33°, up to 42° for the leeward sail), the fore-and-aft offset of the two masts (−0.6 to +0.6 m), for two full sails, two sails furled by 30 and 50%, one sail furled (30, 50, 70%) and the other full, windward sail furled by 70% and leeward sail by 30%, a single sail. Furled sail: same camber and same twist as full (the sprit is not modelled).</li>
+<li><strong>Beyond the stall</strong> (broad reach, dead run): each sail is a flat plate, normal force 1.40 at 35° angle of attack, 1.25 across the wind, at the centre of area; two sails on the same side: the part of the leeward sail masked by the other (projection along the wind) keeps only 20% of its force; goose-winged: each sail on its own side, the windward one between 70 and 90° from the centreline, held only if the wind takes it at more than 30°.</li>
+<li><strong>Balance under way</strong> (<code>etudes/biplan_vpp.py</code>): speed, leeway and yaw solved together; daggerboards (0.199 m², effective aspect ratio 4.0, force at the quarter chord, x 3,326), rudders (0.161 m² immersed, aspect ratio 3.0, x 5,892, in the downwash of their daggerboard: half the leeway angle), hulls at a leeway angle (slender body: whole forebody, half the afterbody); (13/11) each daggerboard can be raised separately (<code>cfg['derives']</code>): its area, its drag and the downwash it gives its rudder disappear, and the drag of the remaining one, on a single hull, enters the yaw balance; windage 1.6 m² from the front and 4.5 m² from the side (hulls, beams, locker, folded canopy, benches, crew, lower masts), mast carrying its furled sail 0.46 m²; trim of each sail and choice of sail plan for the highest speed.</li>
+<li><strong>Limits imposed</strong>: heel: heeling moment ≤ 80% of the one that fully unloads the windward hull (crew seated on the benches, one per hull: 4.19 kN·m with W to windward, 4.54 with M, 4.36 on average); pitchpoling: bow-down moment ≤ 3.5 kN·m (0.3 m of freeboard remains at the bow); helm ≤ 12°; motor tilted up: the full windward sail hits it at 54° of easing, reduced by 20% or more at 64° (measurements from the page).</li>
+<li><strong>Checks</strong>: rectangular wing (lift slope and induced drag within 1% of theory), Prandtl biplane (interference factor within 4%), mesh convergence (1% between 6 × 16 and 8 × 24); Wigley hull for Michell (humps at Fn 0.32 and 0.5); hydrostatics identical to those of the page; original Nacra 5.8 (below).</li>
+</ul>
+<h2 id="les-deux-voiles-ensemble-etudesbiplan_aerojson-etudesbiplan_aeropng">The two sails together (<code>etudes/biplan_aero.json</code>, <code>etudes/biplan_aero.png</code>)</h2>
+<figure><a href="/sail/nacra580/img/biplan_aero.png" rel="noopener" target="_blank"><img alt="" loading="lazy" src="/sail/nacra580/img/biplan_aero.png"/></a><figcaption>The two sails together: forces according to the apparent wind, the trim and the furling.</figcaption></figure>
+<ul>
+<li><strong>A single sail</strong>: maximum lift 1.33 (foot angle of attack 27 to 30°); lift-to-drag ratio 8.2 at CL 0.78, 6.8 at CL 1.09. Its force acts <strong>4.2 m above the water</strong> (centre of area: 3.78 m) and 1.0–1.1 m aft of the mast foot (centre of area: 1.24 m): the foot is 1.3 m above the water, so the sail loads like a wing free at both ends. Heeling moment 11% higher, for the same force, than through the centre of area.</li>
+<li><strong>The two sails on the same side</strong> give 83% (apparent wind at 20°), 87% (25°), 89% (30°), 91% (40 to 80°) and 93% (90°) of the thrust of two isolated sails. Close-hauled, the induced drag is that of Prandtl’s biplane (sails ≈ 0.3 span apart: + 37%): lift-to-drag ratio of the pair ≈ 5.2 at CL 1.1, against 6.7 for a single sail.</li>
+<li><strong>Trim</strong>: the leeward sail works in the wind deflected by the other and is sheeted in further: foot angles of attack 21°/24° (windward / leeward) with the apparent wind at 30°, 27°/30° at 60°, 27°/39° at 90°. It carries ≈ 55% of the side force close-hauled.</li>
+<li><strong>Offsetting the masts from one hull to the other</strong>: windward mast 0.4 to 0.6 m further aft, + 1 to + 3% thrust; further forward, − 1 to − 2% up to 75° of apparent wind, − 4 to − 12% between 80 and 90° (the leeward sail moves into the wake of the other). A boat with offset masts gains on one tack what it loses on the other.</li>
+</ul>
+<h2 id="vitesses-prévues-mâts-au-plan-etudesbiplan_vppjson-etudesbiplan_polairespng">Predicted speeds, masts as drawn (<code>etudes/biplan_vpp.json</code>, <code>etudes/biplan_polaires.png</code>)</h2>
+<figure><a href="/sail/nacra580/img/biplan_polaires.png" rel="noopener" target="_blank"><img alt="" loading="lazy" src="/sail/nacra580/img/biplan_polaires.png"/></a><figcaption>Predicted speeds, masts as drawn.</figcaption></figure>
+<p>434 kg, crew seated on the benches, motor tilted up, flat water; speeds in knots according to the true wind angle, fastest sail plan.</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>True wind</th>
+<th>Upwind: VMG to windward (angle, speed)</th>
+<th>60°</th>
+<th>90°</th>
+<th>120°</th>
+<th>150°</th>
+<th>Downwind: VMG to leeward (angle)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6 kn</td>
+<td>2,3 (52°, 3,8)</td>
+<td>4,3</td>
+<td>5,1</td>
+<td>4,3</td>
+<td>3,0</td>
+<td>2.6 (152°, goose-winged)</td>
+</tr>
+<tr class="even">
+<td>8 kn</td>
+<td>3,3 (48°, 4,9)</td>
+<td>5,7</td>
+<td>6,4</td>
+<td>5,7</td>
+<td>4,1</td>
+<td>3,7 (154°)</td>
+</tr>
+<tr class="odd">
+<td>10 kn</td>
+<td>4,0 (47°, 5,9)</td>
+<td>7,0</td>
+<td>8,3</td>
+<td>7,0</td>
+<td>5,2</td>
+<td>4,7 (154°)</td>
+</tr>
+<tr class="even">
+<td>12 kn</td>
+<td>4,4 (45°, 6,2)</td>
+<td>7,7</td>
+<td>10,3</td>
+<td>8,8</td>
+<td>6,2</td>
+<td>5,5 (154°)</td>
+</tr>
+<tr class="odd">
+<td>15 kn</td>
+<td>4,7 (45°, 6,6)</td>
+<td>8,3</td>
+<td>11,6</td>
+<td>11,7</td>
+<td>7,8</td>
+<td>7,0 (154°)</td>
+</tr>
+<tr class="even">
+<td>20 kn</td>
+<td>4,9 (49°, 7,4)</td>
+<td>8,9</td>
+<td>12,9</td>
+<td>15,1</td>
+<td>10,3</td>
+<td>9,7 (156°)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>The boat is limited by heel from 10–12 kn of wind close-hauled</strong> (crew seated inside, centre of thrust at 4.2 m): the VMG to windward levels off at about 4.5–4.9 kn; above 12 kn you have to reduce. On a beam reach, the heel limit is reached at 12 kn of wind (10.3 kn of boat speed); at 20 kn and 120° to the wind it is the bow-down moment that sets the limit (15 kn, flat water: much less in a rough sea).</li>
+<li>Close-hauled: 45 to 52° to the true wind, apparent wind at 29–35°, leeway 4 to 5°, sails sheeted within 12° of the centreline up to 15 kn of wind.</li>
+<li><strong>Downwind</strong>: between 130 and 150° to the true wind, neither the two sails on the same side (the windward sail masks the other and hits the motor) nor goose-winging works well; the best VMG to leeward is <strong>goose-winged at ≈ 154° to the true wind</strong>.</li>
+<li>The original rig (18.7 m² sloop, same model) on the same platform and with the same limits: VMG to windward + 6 to + 7% up to 10 kn of wind (lift-to-drag ratio ≈ 8 instead of 5), beam reach and reaching 0 to + 3%; at 14 kn it no longer has the advantage close-hauled (− 4%: centre of thrust higher, no reefing modelled).</li>
+</ul>
+<h2 id="position-et-quête-des-mâts--au-plan-quête-3-jd-1211-et-1311--etudesbiplan_matsjson-etudesbiplan_matspng-etudesbiplan_pagejson">Position and rake of the masts: as drawn, rake 3° (JD 12/11 and 13/11; <code>etudes/biplan_mats.json</code>, <code>etudes/biplan_mats.png</code>, <code>etudes/biplan_page.json</code>)</h2>
+<figure><a href="/sail/nacra580/img/biplan_mats.png" rel="noopener" target="_blank"><img alt="" loading="lazy" src="/sail/nacra580/img/biplan_mats.png"/></a><figcaption>Position and rake of the masts.</figcaption></figure>
+<p>Measured on the 3D page (feet from 1,800 to 2,600, tubes raised by 350, rake 3°) and VPP:</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Both masts moved aft by</th>
+<th>M’s head below his sail</th>
+<th>Windward sail: touches the tilted-up motor at</th>
+<th>Deck reinforcement Ø 220 / locker</th>
+<th>Clew / axis of the rear beam</th>
+<th>Rudders close-hauled (two full sails)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>− 250 mm</td>
+<td>+ 52 mm</td>
+<td>45°</td>
+<td>324 mm</td>
+<td>347 mm ahead</td>
+<td>− 2% (lee helm)</td>
+</tr>
+<tr class="even">
+<td>0 (as drawn)</td>
+<td>+ 16 mm</td>
+<td>54°</td>
+<td>181 mm</td>
+<td>97 mm ahead</td>
+<td>+ 6 %</td>
+</tr>
+<tr class="odd">
+<td>+ 100 mm</td>
+<td>+ 1 mm</td>
+<td>58°</td>
+<td>131 mm</td>
+<td>directly above</td>
+<td>+ 9 %</td>
+</tr>
+<tr class="even">
+<td>+ 250 mm</td>
+<td>− 19 mm</td>
+<td>64°</td>
+<td>86 mm</td>
+<td>153 mm behind</td>
+<td>+ 14 %</td>
+</tr>
+<tr class="odd">
+<td>+ 450 mm</td>
+<td>− 39 mm</td>
+<td>75°</td>
+<td>in the canopy housing</td>
+<td>353 mm behind</td>
+<td>+ 20 %</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>The speeds do not depend on the position</strong>: from − 250 to + 550 mm, VMG to windward + 1.5%, beam reach + 0.6%; only the reach at 130° to the wind gains 5% from + 100 mm, when the full windward sail clears the tilted-up motor.</li>
+<li>The position sets the helm balance: + 3% of side force on the rudders per 100 mm moved aft. Aft, the stop is at + 100 mm if M is to stay seated upright under his sail, at ≈ + 430 mm in any case (canopy housing).</li>
+<li>Offset (W’s mast alone moved aft, up to + 400 mm): + 1% on one tack, − 1% on the other, average unchanged.</li>
+<li><strong>Decision (JD 12/11): masts as drawn</strong> (foot at x 2,053 at the bottom of the hulls). The helm balance is set by the way sail is reduced (below).</li>
+<li><strong>Rake (JD 13/11: “are the placement of the masts and the rake correct, without making the boat carry too much weather helm?”)</strong>: yes; <code>python3 etudes/biplan_mats.py D</code> → <code>etudes/biplan_mats.json</code> (key <code>quete</code>). The rake is taken as a fore-and-aft shift of the thrust, which acts 4.02 m above the mast foot: 70 mm per degree, i.e. + 2 points of rudder share per degree (+ 3 per 100 mm of moving the feet aft); twist and sheeting are not recomputed. Share of the side force taken by the rudders close-hauled (best VMG to windward), wind of 10 and 14 kn:</li>
+</ul>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Rake</th>
+<th>Two full sails</th>
+<th>Both furled by 30%</th>
+<th>Windward sail furled by 50%</th>
+<th>Leeward sail alone</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0°</td>
+<td>0 and + 6%</td>
+<td>− 4 and − 5%</td>
+<td>+ 2 and + 3%</td>
+<td>+ 16 and + 13%</td>
+</tr>
+<tr class="even">
+<td>2°</td>
+<td>+ 4 and + 10%</td>
+<td>+ 1 and − 1%</td>
+<td>+ 6 and + 7%</td>
+<td>+ 20 and + 17%</td>
+</tr>
+<tr class="odd">
+<td><strong>3° (as drawn)</strong></td>
+<td><strong>+ 6 and + 12%</strong></td>
+<td><strong>+ 3 and + 1%</strong></td>
+<td><strong>+ 8 and + 10%</strong></td>
+<td><strong>+ 22 and + 19%</strong></td>
+</tr>
+<tr class="even">
+<td>4°</td>
+<td>+ 8 and + 14%</td>
+<td>+ 5 and + 4%</td>
+<td>+ 11 and + 12%</td>
+<td>+ 24 and + 21%</td>
+</tr>
+<tr class="odd">
+<td>6°</td>
+<td>+ 13 and + 19%</td>
+<td>+ 9 and + 9%</td>
+<td>+ 15 and + 16%</td>
+<td>+ 28 and + 26%</td>
+</tr>
+</tbody>
+</table></div>
+<p>On a beam reach (90° to the true wind), rake 3°: + 5 and + 9% (two full sails), + 4 and − 1% (furled by 30%), + 15 and + 9% (windward sail furled by 50%), + 39 and + 35% (leeward sail alone); same slope of 2 points per degree. Original Nacra 5.8, same calculation: 26 to 32% close-hauled and on a beam reach from 6 to 12 kn (17 to 30% above).</p>
+<ul>
+<li><strong>No risk of too much weather helm</strong>: under two full sails, + 6 to + 12% close-hauled, 46 to 94 N on the two rudders, helm held 1 to 2° to leeward of the centreline (the rudders already get an angle of attack from the boat’s leeway). Matching the original Nacra would take ≈ 650 mm of moving the feet aft or ≈ 9° more rake.</li>
+<li><strong>The margin is on the other side</strong>: do not move the masts forward, do not go below 3°; at 0° the boat gets lee helm as soon as both sails are furled (− 4 to − 5%).</li>
+<li>The leeward sail alone gives weather helm through the lateral offset of its thrust (1.6 m to leeward of the centreline), not through the placement or the rake; correcting it by the placement (≈ 600 mm further forward) would give the boat lee helm under two sails: it is adjusted with the windward sail (see “Windward daggerboard raised, helm set by the windward sail”).</li>
+<li>Speeds: 1% at most from 0 to 6° (VMG to windward 3.97 → 4.01 kn in 10 kn of wind), less than 0.5% between 2 and 4°.</li>
+<li>Uncertainty: ± 5 points on the level (what the hulls carry at a leeway angle, see “Limits of the model”); the differences between rakes and between sail plans are reliable.</li>
+<li>Insurance against lee helm if wanted: 4° (+ 2 points everywhere), 6° (+ 7). As far as the helm goes, <strong>3° and the 350 raise are enough</strong>: the 6° of 13/10 aimed at a slight weather helm that the full calculation already gives at 3°.</li>
+</ul>
+<h2 id="voile-au-vent-réduite-voile-sous-le-vent-pleine-jd-1211--etudesbiplan_reductionjson-etudesbiplan_reductionpng-etudesbiplan_page_enroulementjson">Windward sail reduced, leeward sail full (JD 12/11; <code>etudes/biplan_reduction.json</code>, <code>etudes/biplan_reduction.png</code>, <code>etudes/biplan_page_enroulement.json</code>)</h2>
+<figure><a href="/sail/nacra580/img/biplan_reduction.png" rel="noopener" target="_blank"><img alt="" loading="lazy" src="/sail/nacra580/img/biplan_reduction.png"/></a><figcaption>Windward sail reduced, leeward sail full, and the other ways of reducing sail.</figcaption></figure>
+<p>Masts as drawn, motor tilted up. Sail plans compared (<code>etudes/biplan_reduction.py</code>): two full sails; windward sail furled by 30, 50, 70% or entirely, leeward sail full; both furled by 30 or 50%; windward sail furled by 70% and leeward sail by 30%; and the reverse (leeward sail furled by 50% or entirely, the other full).</p>
+<p>VMG to windward / speed at 90° to the true wind, in knots (in bold: the best of the row):</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>True wind</th>
+<th>Two full (22.2 m²)</th>
+<th>Windward − 30% (18.8)</th>
+<th>Windward − 50% (16.6)</th>
+<th>Windward − 70% (14.4)</th>
+<th>Windward − 70%, leeward − 30% (11.1)</th>
+<th>Windward fully furled (11.1)</th>
+<th>Both − 30% (15.5)</th>
+<th>Both − 50% (11.1)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10 kn</td>
+<td><strong>3,99 / 8,35</strong></td>
+<td>3,77 / 7,49</td>
+<td>3,56 / 6,94</td>
+<td>3,34 / 6,46</td>
+<td>2,77 / 5,71</td>
+<td>2,65 / 5,72</td>
+<td>3,47 / 6,67</td>
+<td>2,75 / 5,68</td>
+</tr>
+<tr class="even">
+<td>12 kn</td>
+<td><strong>4,38 / 10,35</strong></td>
+<td>4,35 / 9,57</td>
+<td>4,17 / 8,75</td>
+<td>3,91 / 7,97</td>
+<td>3,41 / 6,69</td>
+<td>3,27 / 6,71</td>
+<td>4,06 / 8,33</td>
+<td>3,40 / 6,64</td>
+</tr>
+<tr class="odd">
+<td>14 kn</td>
+<td>4,51 / <strong>11,20</strong></td>
+<td><strong>4,57</strong> / 11,10</td>
+<td><strong>4,57</strong> / 10,73</td>
+<td>4,43 / 9,80</td>
+<td>3,90 / 8,04</td>
+<td>3,75 / 8,07</td>
+<td>4,55 / 10,27</td>
+<td>3,89 / 7,97</td>
+</tr>
+<tr class="even">
+<td>16 kn</td>
+<td>4,47 / 11,81</td>
+<td>4,61 / <strong>11,89</strong></td>
+<td>4,68 / 11,83</td>
+<td>4,67 / 11,51</td>
+<td>4,38 / 9,62</td>
+<td>4,19 / 9,65</td>
+<td><strong>4,72</strong> / 11,79</td>
+<td>4,35 / 9,54</td>
+</tr>
+<tr class="odd">
+<td>18 kn</td>
+<td>4,50 / 11,91</td>
+<td>4,54 / <strong>12,49</strong></td>
+<td>4,72 / 12,46</td>
+<td>4,72 / 12,36</td>
+<td><strong>4,77</strong> / 11,19</td>
+<td>4,36 / 11,20</td>
+<td><strong>4,77</strong> / 12,44</td>
+<td>4,75 / 11,11</td>
+</tr>
+<tr class="even">
+<td>20 kn</td>
+<td>4,34 / 12,61</td>
+<td>4,43 / 12,55</td>
+<td>4,35 / 12,90</td>
+<td>4,62 / 12,88</td>
+<td>4,82 / 12,62</td>
+<td>4,28 / 12,08</td>
+<td>4,61 / <strong>12,94</strong></td>
+<td><strong>4,86</strong> / 12,59</td>
+</tr>
+<tr class="odd">
+<td>24 kn</td>
+<td>3,82 / 12,64</td>
+<td>4,14 / 13,17</td>
+<td>4,31 / 13,41</td>
+<td>4,40 / 13,54</td>
+<td>4,65 / 13,80</td>
+<td>4,11 / 12,84</td>
+<td>4,26 / 12,94</td>
+<td><strong>4,68 / 13,94</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Up to 12 kn of wind, nothing beats the two full sails</strong>: at 10 kn, furling the windward sail by 30% costs 6% close-hauled and 10% on a beam reach.</li>
+<li><strong>From 13 to 18 kn, the boat is at its heel limit and all the reductions are equivalent</strong>: windward sail furled by 30 to 70%, same VMG to windward as both furled by 30% (0 to − 1%); on a beam reach + 8% at 14 kn, then a tie. The reason: for a given heeling moment, the thrust hardly depends on the way sail is reduced (apparent wind at 28°, moment of 2.0 m × dynamic pressure × 22.2 m²: thrust 0.173 to 0.187 for all the reduced sail plans). Two full sails left to luff give 12% less (0.163): reduce rather than ease.</li>
+<li><strong>What changes is the helm.</strong> Share of the side force taken by the rudders, from 10 to 24 kn of wind (&gt; 0: weather helm; &lt; 0: lee helm):</li>
+</ul>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Sail area</th>
+<th>Close-hauled</th>
+<th>Beam reach</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Two full sails</td>
+<td>+ 3 to + 19%</td>
+<td>− 12 to + 9% (depending on which sail is left drawing when easing is needed)</td>
+</tr>
+<tr class="even">
+<td>Windward sail − 30%</td>
+<td>+ 3 to + 16%</td>
+<td>0 to + 20%</td>
+</tr>
+<tr class="odd">
+<td>Windward sail − 50%</td>
+<td>+ 7 to + 23%</td>
+<td>+ 9 to + 22%</td>
+</tr>
+<tr class="even">
+<td>Windward sail − 70%</td>
+<td>+ 10 to + 20%</td>
+<td>+ 14 to + 27%</td>
+</tr>
+<tr class="odd">
+<td>Windward − 70%, leeward − 30%</td>
+<td>+ 3 to + 7%</td>
+<td>+ 7 to + 17%</td>
+</tr>
+<tr class="even">
+<td>Windward sail fully furled</td>
+<td>+ 19 to + 31%</td>
+<td>+ 29 to + 39%</td>
+</tr>
+<tr class="odd">
+<td>Both − 30%</td>
+<td>+ 1 to + 6%</td>
+<td>− 2 to + 4% (+ 21% at 24 kn)</td>
+</tr>
+<tr class="even">
+<td>Both − 50%</td>
+<td>− 3 to + 1%</td>
+<td>− 5 to + 4%</td>
+</tr>
+<tr class="odd">
+<td>Reverse: leeward sail − 50%</td>
+<td>0 to + 11%</td>
+<td>− 7 to − 2% (+ 8% at 24 kn)</td>
+</tr>
+<tr class="even">
+<td>Reverse: leeward sail fully furled</td>
+<td>− 5 to − 2%</td>
+<td>− 21 to − 13%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The thrust of the full sail acts to leeward of the boat’s centreline and makes it luff up: <strong>the reduced windward sail keeps weather helm on the boat</strong> (≈ + 10% close-hauled, + 10 to + 20% on a beam reach), where both sails furled alike leave it neutral, and with lee helm on a beam reach. Windward sail fully furled: 30 to 40% of the side force on the rudders on a beam reach, which is still little in absolute terms (≈ 165 N on the two rudders in 14 kn of wind, ≈ 1° of angle of attack): the boat clearly luffs up with the helm released, and the rudders keep all their margin.</p>
+<ul>
+<li><strong>Why</strong> (JD 12/11: “why is there so much weather helm with the windward sail furled? the leeward hull has its daggerboard”): the daggerboard takes the side force, not the thrust; for yaw, it does not matter which hull a side force acts on, only its fore-and-aft position counts. With the leeward sail alone, the leeward hull sails and tows the windward hull, which drags 2.05 m to windward of it. On a beam reach in 14 kn (8.1 kn of boat speed): thrust 365 N at 1.58 m to leeward of the centreline (mast at 1.03 m, sail eased to 32°: 0.56 m more), i.e. 579 N·m that make the boat luff up; the drag of the hulls (233 N, 28% of it on the windward hull) takes off only 103; there remain ≈ 480 N·m for 474 N of side force, as if the centre of effort moved aft by 1.0 m: the rudders, 3.1 m behind the CLR, take a third of it. The same sail on the windward hull: − 16%. Close-hauled, the thrust is only a third of the side force (211 N for 587 N) and the arm 1.19 m: 19% on the rudders. With the windward hull unloaded, only the offset of the eased sail would remain.</li>
+<li><strong>Above 18–20 kn it is the height of the sail plan that counts</strong>: both sails furled by 50% (4.86 kn of VMG to windward at 20 kn) overtake the windward sail furled by 70% (4.62) and the leeward sail alone (4.28). Windward sail furled by 70% and leeward sail by 30%: same speed (4.82) and + 3 to + 7% on the rudders instead of − 3 to + 1%.</li>
+<li><strong>The reverse</strong> (reducing the leeward sail) gives the same speeds, with a neutral helm close-hauled and lee helm on a beam reach: after tacking, the sail plan can be kept as it is for a close-hauled leg on the other tack, not for a beam-reaching leg.</li>
+<li><strong>On the boat</strong> (measured on the page, masts as drawn): reduced by 20% or more, the windward sail passes above the head of the tilted-up motor and only hits it at 64° of easing (54° when full); the clearance over M’s head under his sail goes from 15 mm to 107 mm (30%), 173 mm (50%), 362 mm (70%) when it is his sail that is to windward; the windward sail is the one whose sprit is on the leeward side of the cloth: furled, it no longer has one, and the leeward sail, full, keeps its own on the right side.</li>
+<li><strong>Sheet of the reduced windward sail</strong>: on the track of the rear beam (point P of the study of 21/10 for 40 to 60% furled); at 30%, the ideal sheeting point falls behind the beam (point T, at the transom): to be tried.</li>
+<li><strong>Leeward mast</strong>: it carries more, up to 0.72 kN close-hauled and 0.83 kN on a beam reach at 20 kn (0.90 kN at 24 kn) with the windward sail furled by 70%, against 0.4 to 0.6 kN with a symmetrical sail plan up to 20 kn. The tube is designed for 1.03 kN in service (downwind, 60/40) and a gust factor of 2.5: within the envelope.</li>
+<li><strong>Trim</strong> (16 kn): close-hauled, both sails at 12–15° from the centreline; on a beam reach, windward sail at 35–37°, leeward sail, full, at 26–31°.</li>
+<li><strong>Suggested handling</strong>: up to 12 kn, two full sails; 13 to 15 kn, windward sail furled by 30%; 15 to 18 kn, by 50% close-hauled (30% is enough on a beam reach); 18 to 20 kn, by 70%; above that, windward sail 70% and leeward sail 30%. For short tacks: both sails furled alike (nothing to swap when tacking), more neutral helm.</li>
+<li>Speed differences between sail plans of less than 2%: within the noise of the calculation (trim steps, search for the close-hauled angle).</li>
+</ul>
+<h2 id="dérive-au-vent-relevée-barre-réglée-par-la-voile-au-vent-jd-1311--etudesbiplan_barrepy--etudesbiplan_barrejson-etudesbiplan_barrepng">Windward daggerboard raised, helm set by the windward sail (JD 13/11; <code>etudes/biplan_barre.py</code> → <code>etudes/biplan_barre.json</code>, <code>etudes/biplan_barre.png</code>)</h2>
+<figure><a href="/sail/nacra580/img/biplan_barre.png" rel="noopener" target="_blank"><img alt="" loading="lazy" src="/sail/nacra580/img/biplan_barre.png"/></a><figcaption>Windward daggerboard raised, helm set by the windward sail.</figcaption></figure>
+<p>JD 13/11, after the explanation of the weather helm under the leeward sail alone: “in that case the windward daggerboard has to be raised; can the lee/weather helm still be adjusted by unfurling the windward sail?”. Five sail plans (windward sail unfurled by 0, 30, 50, 70, 100% of its foot, leeward sail full), wind from 8 to 20 kn, close-hauled (best VMG to windward), close reach, beam reach and broad reach (70, 90, 110° to the true wind); both daggerboards down, windward daggerboard raised (fully, halfway), leeward daggerboard raised instead.</p>
+<ul>
+<li><strong>Speed, windward daggerboard raised</strong>: <strong>+ 3 to + 4% on a beam reach, + 3 to + 4.5% on a broad reach</strong>, + 2 to + 2.7% on a close reach (averages of the five sail plans; windward sail furled in 14 kn, beam reach: 8.07 → 8.42 kn). This is the friction of one daggerboard: ≈ 20 N at 8 kn, 6 to 7% of the drag (310 N); the remaining one works at CL 0.10–0.20. <strong>Close-hauled, nothing certain</strong>: + 0.5 to + 1.8% up to 16 kn, ± 2% above, within the noise of the calculation; with a crossflow drag of the hulls at a leeway angle (trial: CD 0.8 on their 2.2 m² of lateral area): 0 ± 1.5%; the boat makes 4.4 to 8.3° of leeway (6° on average) instead of 2.9 to 5.0° (4°), the remaining daggerboard works at CL 0.30–0.57 instead of 0.20–0.34. Half raised: half these differences.</li>
+<li><strong>Helm: raising the windward daggerboard does not relieve the rudders, it loads them a little</strong>: + 5 points on a beam reach with the windward sail furled (+ 8 on average over the sail plans), + 9 to + 10 close-hauled; the helm is held 0.5° (beam reach) to 2° (close-hauled) further to leeward. Two effects in opposite directions (windward sail furled, beam reach in 14 kn): the drag removed from the windward hull, and that of the daggerboard left alone to leeward, take 23 N·m off the moment that makes the boat luff up (≈ 480 N·m): − 1.5 points; but the lateral plane is halved, the boat makes more leeway (1.1 → 1.8°), the hulls carry more through their forward part, and the centre of what carries, apart from the rudders, moves forward from 2.76 to 2.32 m (force of the sails brought to 3.86 m, rudders at 5.89 m): + 7 points. Net result: 35 → 40% of the side force on the rudders, 164 → 196 N on the two, ≈ 1° of angle of attack. The leeward daggerboard raised instead: same speed, 43%. Depending on what the hulls carry (afterbody giving nothing back, or everything): + 3 to + 4 or + 8 to + 11 points on a beam reach, + 6 to + 8 or + 12 to + 13 close-hauled: always in this direction.</li>
+<li><strong>The windward sail does set the helm</strong> (share of the side force on the rudders, &gt; 0: weather helm; leeward sail full, fastest trims):</li>
+</ul>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>Windward sail unfurled</th>
+<th>0 %</th>
+<th>30 %</th>
+<th>50 %</th>
+<th>70 %</th>
+<th>100 %</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Beam reach, 10 kn, both daggerboards</td>
+<td>+ 39 %</td>
+<td>+ 21</td>
+<td>+ 15</td>
+<td>+ 10</td>
+<td>+ 5</td>
+</tr>
+<tr class="even">
+<td>Beam reach, 10 kn, windward daggerboard raised</td>
+<td>+ 44 %</td>
+<td>+ 29</td>
+<td>+ 24</td>
+<td>+ 19</td>
+<td>+ 15</td>
+</tr>
+<tr class="odd">
+<td>Beam reach, 14 kn, both daggerboards</td>
+<td>+ 35 %</td>
+<td>+ 15</td>
+<td>+ 9</td>
+<td>+ 5</td>
+<td>+ 9</td>
+</tr>
+<tr class="even">
+<td>Beam reach, 14 kn, windward daggerboard raised</td>
+<td>+ 40 %</td>
+<td>+ 23</td>
+<td>+ 18</td>
+<td>+ 17</td>
+<td>+ 19</td>
+</tr>
+<tr class="odd">
+<td>Beam reach, 18 kn, both daggerboards</td>
+<td>+ 29 %</td>
+<td>+ 18</td>
+<td>+ 11</td>
+<td>+ 10</td>
+<td>− 8</td>
+</tr>
+<tr class="even">
+<td>Beam reach, 18 kn, windward daggerboard raised</td>
+<td>+ 36 %</td>
+<td>+ 24</td>
+<td>+ 19</td>
+<td>+ 21</td>
+<td>+ 10</td>
+</tr>
+<tr class="odd">
+<td>Close-hauled, 10 kn, both daggerboards</td>
+<td>+ 22 %</td>
+<td>+ 12</td>
+<td>+ 8</td>
+<td>+ 7</td>
+<td>+ 6</td>
+</tr>
+<tr class="even">
+<td>Close-hauled, 10 kn, windward daggerboard raised</td>
+<td>+ 31 %</td>
+<td>+ 21</td>
+<td>+ 19</td>
+<td>+ 18</td>
+<td>+ 17</td>
+</tr>
+<tr class="odd">
+<td>Close-hauled, 14 kn, both daggerboards</td>
+<td>+ 19 %</td>
+<td>+ 11</td>
+<td>+ 10</td>
+<td>+ 10</td>
+<td>+ 12</td>
+</tr>
+<tr class="even">
+<td>Close-hauled, 14 kn, windward daggerboard raised</td>
+<td>+ 28 %</td>
+<td>+ 20</td>
+<td>+ 19</td>
+<td>+ 20</td>
+<td>+ 22</td>
+</tr>
+<tr class="odd">
+<td>Close-hauled, 18 kn, both daggerboards</td>
+<td>+ 22 %</td>
+<td>+ 12</td>
+<td>+ 14</td>
+<td>+ 13</td>
+<td>+ 19</td>
+</tr>
+<tr class="even">
+<td>Close-hauled, 18 kn, windward daggerboard raised</td>
+<td>+ 32 %</td>
+<td>+ 22</td>
+<td>+ 24</td>
+<td>+ 28</td>
+<td>+ 28</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The first 30% unfurled do half the work</strong>; in 10 kn the helm lightens all the way to full sails; from 14 kn on it stops at about + 5 to + 10% (heel limits the sail area: the fastest trims spill wind from one of the sails). With the windward daggerboard raised, the floor is at + 15–20%: the sail alone does not bring the helm back to neutral, and that is not a defect (original Nacra: 26 to 32% in the same calculation). <strong>Never lee helm.</strong> Force on the two rudders, beam reach in 14 kn: 164, 104, 69, 40, 75 N (both daggerboards); 196, 166, 147, 139, 150 N (windward daggerboard raised).</p>
+<ul>
+<li><strong>The sheets alone</strong> (trims that keep 98% of the speed, both daggerboards) shift the rudder share by only 3 to 7 points (beam reach in 14 kn: + 31 to + 38% windward sail furled, + 14 to + 19% unfurled by 30%, + 8 to + 11% by 50%); more only when wind has to be spilled (two full sails in 18 kn: − 10 to + 24%, depending on which sail is left drawing). It is the furling that sets the helm.</li>
+<li><strong>On the boat</strong>: nothing to add, raising is provided for on each hull (guide and pulley of 20/10, cleat on the arm); fully raised (head at z 1,179), the daggerboard passes ≈ 0.25 m below the foot of the sail brought onto the centreline of its hull (foot at z 1,430–1,470 above the daggerboard case), like the pulley of its guide (0.245 m, page of 22/10).</li>
+<li><strong>Suggested handling</strong>: close-hauled, both daggerboards down; on a beam and broad reach, windward daggerboard raised, windward sail unfurled as needed (unfurling lightens the helm, furling makes it heavier; lowering the windward daggerboard again lightens it by 5 to 10 points). At each tack the daggerboards have to be swapped as well as the sails: for long legs. In strong wind and gusts (outside the calculation): the practice on daggerboard catamarans is rather to raise the leeward daggerboard (the windward daggerboard comes out of the water when its hull lifts, and the boat slides instead of tripping over its daggerboard); the model gives the same speed and 3 more points on the rudders.</li>
+<li>Limits specific to this calculation: same immersion of both hulls for what they carry at a leeway angle; each hull acts as a 90% symmetry plane for its daggerboard whatever its load; no stall of the daggerboards (CL ≤ 0.57 here); the slot of the daggerboard case, with the board raised, not counted.</li>
+</ul>
+<h2 id="contrôle-sur-le-nacra-58-dorigine-etudesbiplan_originepy--etudesbiplan_originejson">Check on the original Nacra 5.8 (<code>etudes/biplan_origine.py</code> → <code>etudes/biplan_origine.json</code>)</h2>
+<p>Same lifting surface, same corrections, same hull and same balance, applied to the original sloop (mainsail 13.3 m² and jib 5.4 m² of the model), 327 kg, two crew on the trapeze (righting moment 6.5 kN·m, windward hull fully unloaded):</p>
+<div class="doc-table"><table>
+<thead>
+<tr class="header">
+<th>True wind</th>
+<th>VMG to windward (speed)</th>
+<th>70°</th>
+<th>90°</th>
+<th>110°</th>
+<th>Rudders close-hauled</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8 kn</td>
+<td>4.1 kn (5.1)</td>
+<td>7,1</td>
+<td>7,4</td>
+<td>6,7</td>
+<td>32 %</td>
+</tr>
+<tr class="even">
+<td>10 kn</td>
+<td>4.8 kn (7.0)</td>
+<td>9,4</td>
+<td>9,8</td>
+<td>8,8</td>
+<td>30 %</td>
+</tr>
+<tr class="odd">
+<td>12 kn</td>
+<td>6.0 kn (9.4)</td>
+<td>11,8</td>
+<td>12,2</td>
+<td>11,0</td>
+<td>26 %</td>
+</tr>
+<tr class="even">
+<td>15 kn</td>
+<td>6.9 kn (9.2)</td>
+<td>13,2</td>
+<td>14,9</td>
+<td>14,2</td>
+<td>30 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is the known order of magnitude for a Nacra 5.8 (speed close to wind speed on a beam reach in 10 to 12 kn, 9 kn close-hauled in 12 kn); helm almost on the centreline (0.2 to 0.7°), rudders carrying 26 to 32% of the side force: a balanced boat, as expected. The model is not calibrated on measurements: speeds within about ± 10%.</p>
+<h2 id="limites-du-modèle">Limits of the model</h2>
+<ul>
+<li>Flat water, steady wind; neither waves nor gusts (the allowed bow-down moment, 3.5 kN·m, is a flat-water bound).</li>
+<li>Sails: fixed camber and twist; stall and luffing through simple strip laws; straight wake (unreliable beyond 90° of apparent wind, where the two sails on the same side interfere); the sprit of the windward sail, on the leeward side of the cloth, is not modelled; furled sails keep the shape of full sails.</li>
+<li>Helm balance: the rudder share depends on what the hulls carry at a leeway angle (+ 1 to + 11% for two full sails close-hauled, depending on whether the afterbody of the hulls gives back none or all of the ideal-flow force; + 6% retained); the differences between sail plans, on the other hand, come from the geometry (side and abscissa of the thrust) and are reliable.</li>
+<li>Appendages: areas, aspect ratios and positions of the daggerboards and rudders taken from the model of 22/10 and the public data; JD will measure their precise dimensions in December (13/11): then redo the helm, the rake and the speeds.</li>
+<li>Estimated windage (1.6 and 4.5 m²): ± 30% changes the VMG to windward by ± 3.5% at 10 kn and ± 4.5% at 14 kn, the beam reach by ± 3%; hull resistance + 15%: − 4.5% close-hauled, − 7.5% on a beam reach; windward hull fully unloaded (heel margin 1 instead of 0.8): + 10% of VMG to windward at 14 kn.</li>
+</ul>
+</article>
+</div>
+</body>
+</html>
