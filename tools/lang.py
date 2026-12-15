@@ -10,7 +10,8 @@ page X.html is en/X.html. Run this after adding, moving or editing a page:
                                           # same page, addresses of images, PDFs, scripts... rewritten
 
 On every page it writes two blocks between markers, so that running it again changes nothing:
-  - in <head>: the hreflang links between the two versions, lang.css and lang.js, and on the
+  - in <head>: the hreflang links between the two versions, the license link (CC BY 4.0, except on
+    the math pages, which stay © Inria: see LICENSE.md), lang.css and lang.js, and on the
     French home page the redirection to /en/ of visitors whose browser is not set to French
     (only when they arrive from another site, and after the choice made with the switch);
   - after <body>: the FR | EN switch, the other language greyed out while that version is missing.
@@ -42,6 +43,9 @@ DETECT = ('<script>(function(){var r=document.referrer,l;'
           'if(l==="en")location.replace("/en/"+location.search+location.hash)})();</script>')
 
 URL_ATTRS = r"href|src|poster|data-src|data-open"
+
+# The site is under CC BY 4.0, except the math section, which stays © Inria, all rights reserved (LICENSE.md)
+LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 
 
 # ------------------------------------------------------------------ paths
@@ -213,6 +217,8 @@ def head_block(rel, both):
         lines += [f'<link rel="alternate" hreflang="fr" href="{SITE}{url_of(fr_rel)}">',
                   f'<link rel="alternate" hreflang="en" href="{SITE}{url_of(en_rel)}">',
                   f'<link rel="alternate" hreflang="x-default" href="{SITE}{url_of(default)}">']
+    if not fr_rel.startswith("math/"):
+        lines.append(f'<link rel="license" href="{LICENSE}">')
     lines.append('<link rel="stylesheet" href="/assets/lang.css">')
     lines.append('<script>if(window.self!==window.top)document.documentElement.classList.add("lang-framed");</script>')
     if rel == "index.html":

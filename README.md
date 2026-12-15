@@ -60,6 +60,7 @@ tools/lang.py         FR | EN switch, hreflang links, links of the English pages
 tools/translate.py    builds an English page from its French page and tools/i18n/en.tsv
 tools/make_nacra.py   builds sail/nacra580/ (synthesis, rig analysis, mast foot drawings, CAD) from a checkout of cao_nacra580
 tools/make_llm_dao.py builds dao/llm-et-dao/ from the docs/ folder of a checkout of D-AI-O
+LICENSE.md            license of the site, in French and English
 ```
 
 ## Editing
@@ -92,3 +93,10 @@ python3 tools/make_cloud.py --preview /tmp/cloud-previews
 
 To preview the site locally: `python3 -m http.server` in this folder, then open
 http://localhost:8000.
+
+## License
+
+Unless otherwise noted, the site is © 2026 jdb666, licensed under Creative Commons Attribution 4.0
+International (CC BY 4.0). The math section (`math/`, `en/math/`) stays © Inria, all rights reserved; credited
+photos, quotations, and the libraries and fonts in the `vendor/` folders and `assets/fonts/` keep their own
+rights. Details in LICENSE.md. `tools/lang.py` puts the license link in the head of every page but the math pages.
