@@ -46,6 +46,19 @@ URL_ATTRS = r"href|src|poster|data-src|data-open"
 
 # The site is under CC BY 4.0, except the math section, which stays © Inria, all rights reserved (LICENSE.md)
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
+# Pages without a colophon (calculators, 3D models, generated pages) get the same notice at the end of <body>
+LICENCE_TEXT = {
+    "fr": ('Tout le contenu de ce site, sauf la section maths, est sous licence <a rel="license" '
+           'href="https://creativecommons.org/licenses/by/4.0/deed.fr">Creative Commons Attribution 4.0 (CC BY 4.0)</a> ; '
+           'les photos et citations d’autres auteurs restent à eux. © 2026 jdb666.'),
+    "en": ('All content on this site, except the math section, is licensed under <a rel="license" '
+           'href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a>; '
+           'photos and quotations by others remain theirs. © 2026 jdb666.'),
+    "fr-math": ('La section maths est © 2026 Inria, tous droits réservés ; le reste du site est sous licence '
+                '<a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.'),
+    "en-math": ('The math section is © 2026 Inria, all rights reserved; the rest of the site is licensed under '
+                '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.'),
+}
 
 
 # ------------------------------------------------------------------ paths
@@ -244,8 +257,15 @@ def switch_block(rel, both):
             f'<!-- /lang:switch -->')
 
 
+def licence_block(rel):
+    lang = lang_of(rel)
+    fr_rel = rel[3:] if lang == "en" else rel
+    key = lang + ("-math" if fr_rel.startswith("math/") else "")
+    return f'<!-- lang:licence --><p class="lang-licence">{LICENCE_TEXT[key]}</p><!-- /lang:licence -->'
+
+
 def strip_blocks(text):
-    return re.sub(r"\n?<!-- lang:(head|switch) -->.*?<!-- /lang:\1 -->", "", text, flags=re.S)
+    return re.sub(r"\n?<!-- lang:(head|switch|licence) -->.*?<!-- /lang:\1 -->", "", text, flags=re.S)
 
 
 def set_html_lang(text, lang):
@@ -277,6 +297,17 @@ def insert_switch(text, block):
                    if outside(spans, n.start()))
         return text[:pos] + block + "\n" + text[pos:]
     return text[:pos] + "\n" + block + text[pos:]
+
+
+def insert_licence(text, block):
+    """The license notice, before </body>, on pages that have no colophon of their own."""
+    if 'class="colophon"' in text:
+        return text
+    ends = list(re.finditer(r"</body>", text, re.I))
+    if not ends:
+        return text.rstrip("\n") + "\n" + block + "\n"
+    pos = ends[-1].start()
+    return text[:pos] + block + "\n" + text[pos:]
 
 
 # ------------------------------------------------------------------ links of the English pages
@@ -330,6 +361,7 @@ def update(rel, report):
         new = repoint(new, rel, report)
     new = insert_head(new, head_block(rel, both))
     new = insert_switch(new, switch_block(rel, both))
+    new = insert_licence(new, licence_block(rel))
     if new != text:
         path.write_text(new, encoding="utf-8")
         return True

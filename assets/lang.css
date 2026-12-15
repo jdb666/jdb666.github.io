@@ -76,3 +76,16 @@
 @media print {
   .lang-switch { display: none; }
 }
+
+/* License notice at the end of the pages that have no colophon */
+.lang-licence {
+  max-width: 72ch;
+  margin: 28px auto 20px;
+  padding: 0 16px;
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #56666e;
+  text-align: center;
+}
+.lang-licence a { color: inherit; text-decoration: underline; }
+.lang-framed .lang-licence { display: none; }
+@media (prefers-color-scheme: dark) { .lang-licence { color: #9aabb3; } }

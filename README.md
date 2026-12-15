@@ -1,6 +1,6 @@
 # jdb666.github.io
 
-Personal site: math, sail, bike, Dao, whistling (deep thoughts stays online at deep-thoughts/, but is no longer linked). Plain HTML and CSS with no build step, served by GitHub Pages
+Personal site: math, Sail and Row (`sail/`), Bi-Plane Sail (`biplane/`, the Nacra 5.80 Rando, whose pages stay in `sail/`), (CAT)AMIKE (`bike/`), Dao, whistling (deep thoughts stays online at deep-thoughts/, but is no longer linked). Plain HTML and CSS with no build step, served by GitHub Pages
 (`.nojekyll` turns Jekyll off).
 
 ## Two languages
@@ -45,6 +45,7 @@ en/dao/daoist-master/          its English version (the master answers in Englis
 dao/llm-et-dao/                the essay « Le modèle de langage et le Dao » (page, diagrams, PDF), built by tools/make_llm_dao.py
 sail/*.pdf, sail/*.html       project documents, plans and 3D model pages
 sail/nacra580/                 Nacra 5.80 Rando: synthesis and rig analysis pages, mast foot drawings, CAD of the Nacra 5.8
+biplane/index.html            the Bi-Plane Sail section (Voile biplan): the Nacra 5.80 Rando pages, which stay in sail/
 sail/p160/                     E’vva’a (HC16 Rando, platform 160): 3D model and drawings, from the cao_hc160 repository
 sail/vendor/                   three.js (r128 and 0.160) and fonts for the 3D pages, served locally
 bike/, en/bike/               (CAT)AMIKE
@@ -99,4 +100,5 @@ http://localhost:8000.
 Unless otherwise noted, the site is © 2026 jdb666, licensed under Creative Commons Attribution 4.0
 International (CC BY 4.0). The math section (`math/`, `en/math/`) stays © Inria, all rights reserved; credited
 photos, quotations, and the libraries and fonts in the `vendor/` folders and `assets/fonts/` keep their own
-rights. Details in LICENSE.md. `tools/lang.py` puts the license link in the head of every page but the math pages.
+rights. Details in LICENSE.md. `tools/lang.py` puts the license link in the head of every page but the math pages,
+and the license notice at the end of every page that has no colophon of its own.

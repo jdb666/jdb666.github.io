@@ -41,7 +41,7 @@
 
 :root {
   color-scheme: light dark;
-  --paper: #f0f3f4;   /* overcast sailcloth */
+  --paper: #eef3ef;   /* overcast sailcloth, a touch of green */
   --ink: #14222c;     /* slate ink: text and points */
   --quiet: #526370;   /* glosses, captions */
   --sea: #1b5873;     /* links, active section */
@@ -52,7 +52,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #13212a;
+    --paper: #13231f;
     --ink: #e2e8eb;
     --quiet: #9aaab5;
     --sea: #8cc5de;
