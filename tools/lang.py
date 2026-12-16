@@ -11,7 +11,8 @@ page X.html is en/X.html. Run this after adding, moving or editing a page:
 
 On every page it writes two blocks between markers, so that running it again changes nothing:
   - in <head>: the hreflang links between the two versions, the license link (CC BY 4.0, except on
-    the math pages, which stay © Inria: see LICENSE.md), lang.css and lang.js, and on the
+    the math pages, which stay © Inria, and on the bike pages, (CAT)AMIKE, private and all rights
+    reserved: see LICENSE.md), lang.css and lang.js, and on the
     French home page the redirection to /en/ of visitors whose browser is not set to French
     (only when they arrive from another site, and after the choice made with the switch);
   - after <body>: the FR | EN switch, the other language greyed out while that version is missing.
@@ -44,20 +45,25 @@ DETECT = ('<script>(function(){var r=document.referrer,l;'
 
 URL_ATTRS = r"href|src|poster|data-src|data-open"
 
-# The site is under CC BY 4.0, except the math section, which stays © Inria, all rights reserved (LICENSE.md)
+# The site is under CC BY 4.0, except the math section, which stays © Inria, all rights reserved, and the bike
+# section, (CAT)AMIKE, private (encrypted pages) and © jdb666, all rights reserved (LICENSE.md)
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 # Pages without a colophon (calculators, 3D models, generated pages) get the same notice at the end of <body>
 LICENCE_TEXT = {
-    "fr": ('Tout le contenu de ce site, sauf la section maths, est sous licence <a rel="license" '
+    "fr": ('Tout le contenu de ce site, sauf les sections maths et vélo, est sous licence <a rel="license" '
            'href="https://creativecommons.org/licenses/by/4.0/deed.fr">Creative Commons Attribution 4.0 (CC BY 4.0)</a> ; '
            'les photos et citations d’autres auteurs restent à eux. © 2026 jdb666.'),
-    "en": ('All content on this site, except the math section, is licensed under <a rel="license" '
+    "en": ('All content on this site, except the math and bike sections, is licensed under <a rel="license" '
            'href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a>; '
            'photos and quotations by others remain theirs. © 2026 jdb666.'),
     "fr-math": ('La section maths est © 2026 Inria, tous droits réservés ; le reste du site est sous licence '
-                '<a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.'),
+                '<a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, sauf la section vélo.'),
     "en-math": ('The math section is © 2026 Inria, all rights reserved; the rest of the site is licensed under '
-                '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.'),
+                '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, except the bike section.'),
+    "fr-bike": ('La section vélo, (CAT)AMIKE, est privée : © 2026 jdb666, tous droits réservés. Le reste du site est sous '
+                'licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, sauf la section maths.'),
+    "en-bike": ('The bike section, (CAT)AMIKE, is private: © 2026 jdb666, all rights reserved. The rest of the site is licensed '
+                'under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, except the math section.'),
 }
 
 
@@ -230,7 +236,7 @@ def head_block(rel, both):
         lines += [f'<link rel="alternate" hreflang="fr" href="{SITE}{url_of(fr_rel)}">',
                   f'<link rel="alternate" hreflang="en" href="{SITE}{url_of(en_rel)}">',
                   f'<link rel="alternate" hreflang="x-default" href="{SITE}{url_of(default)}">']
-    if not fr_rel.startswith("math/"):
+    if not fr_rel.startswith(("math/", "bike/")):
         lines.append(f'<link rel="license" href="{LICENSE}">')
     lines.append('<link rel="stylesheet" href="/assets/lang.css">')
     lines.append('<script>if(window.self!==window.top)document.documentElement.classList.add("lang-framed");</script>')
@@ -260,7 +266,7 @@ def switch_block(rel, both):
 def licence_block(rel):
     lang = lang_of(rel)
     fr_rel = rel[3:] if lang == "en" else rel
-    key = lang + ("-math" if fr_rel.startswith("math/") else "")
+    key = lang + ("-math" if fr_rel.startswith("math/") else "-bike" if fr_rel.startswith("bike/") else "")
     return f'<!-- lang:licence --><p class="lang-licence">{LICENCE_TEXT[key]}</p><!-- /lang:licence -->'
 
 

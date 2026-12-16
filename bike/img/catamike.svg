@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="(CAT)AMIKE">
+  <!-- Tête de chat stylisée, logo de (CAT)AMIKE -->
+  <path d="M9 29 L12 5 L26.5 17.5 Q32 16 37.5 17.5 L52 5 L55 29 C57.5 45 46.5 57 32 57 C17.5 57 6.5 45 9 29 Z" fill="#1d4e63"/>
+  <path d="M14.5 11.5 L23 18.6 L16.2 22.8 Z M49.5 11.5 L41 18.6 L47.8 22.8 Z" fill="#2f7a8f"/>
+  <path d="M17 35 Q23 28.5 29 35 Q23 41.5 17 35 Z M35 35 Q41 28.5 47 35 Q41 41.5 35 35 Z" fill="#f2b33d"/>
+  <path d="M23 30.8 Q24.6 35 23 39.2 Q21.4 35 23 30.8 Z M41 30.8 Q42.6 35 41 39.2 Q39.4 35 41 30.8 Z" fill="#1d4e63"/>
+  <path d="M29 42.5 L35 42.5 L32 46 Z" fill="#D85A30"/>
+  <path d="M24 46 L4 43 M24 48.8 L5 51.5 M40 46 L60 43 M40 48.8 L59 51.5" stroke="#eef1f2" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <path d="M24 46 L4 43 M24 48.8 L5 51.5 M40 46 L60 43 M40 48.8 L59 51.5" stroke="#1d4e63" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.35"/>
+</svg>
