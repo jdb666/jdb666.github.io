@@ -1,6 +1,6 @@
 # jdb666.github.io
 
-Personal site: math, Sail and Row (`sail/`), Bi-Plane Sail (`biplane/`, the Nacra 5.80 Rando, whose pages stay in `sail/`), (CAT)AMIKE (`bike/`), Dao, whistling (deep thoughts stays online at deep-thoughts/, but is no longer linked). Plain HTML and CSS with no build step, served by GitHub Pages
+Personal site: boats and bikes (`boats-bikes/`, a group of three subsections: Sail and Row in `sail/`, Bi-Plane Sail (YinYang) in `biplane/`, the Nacra 5.80 Rando, whose pages stay in `sail/`, and Amike and Catamike in `bike/`), math, Dao, whistling (deep thoughts stays online at deep-thoughts/, but is no longer linked). Plain HTML and CSS with no build step, served by GitHub Pages
 (`.nojekyll` turns Jekyll off).
 
 ## Two languages
@@ -40,6 +40,7 @@ in the French source stays in French on the English page until it goes through `
 ```
 index.html            home page (French); en/index.html, the English one
 math/ sail/ bike/ dao/ deep-thoughts/ whistling/   one folder per section (index.html); deep-thoughts/ is in no menu; ideas/, videos/ and tao/ redirect
+boats-bikes/index.html        the boats and bikes page: its three subsections (sail/, biplane/, bike/), which keep their folders
 dao/maitre-taoiste/            the Daoist master skill (SKILL.md) and its ZIP, rebuilt by tools/make_tao.py
 en/dao/daoist-master/          its English version (the master answers in English), same script
 dao/llm-et-dao/                the essay « Le modèle de langage et le Dao » (page, diagrams, PDF), built by tools/make_llm_dao.py
@@ -69,9 +70,13 @@ LICENSE.md            license of the site, in French and English
 
 ## Editing
 
-Edit the HTML files directly, in both languages. To add a section, copy one of the section folders
-(and its English twin under `en/`), then add its link to the list on `index.html` and `en/index.html`
-and to the menu of each section page, then run `python3 tools/lang.py`.
+Edit the HTML files directly, in both languages. The menu of each section page has two levels: the
+sections (`div.sections-main`: boats and bikes, math, Dao, whistling) and, on a second line, the
+subsections of boats and bikes (`div.subsections`: Sail and Row, Bi-Plane Sail (YinYang), Amike and
+Catamike); on the home page, the subsections are listed under the words boats and bikes. To add a
+section, copy one of the section folders (and its English twin under `en/`), then add its link to the
+list on `index.html` and `en/index.html` and to the menu of each section page, then run
+`python3 tools/lang.py`.
 
 ## The point cloud
 

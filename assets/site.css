@@ -170,7 +170,15 @@ main {
   }
 }
 
+/* Two levels: the sections, then the subsections of the boats and bikes group, starting under the
+   group's name. */
 .sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.sections-main {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25em 1.25em;
@@ -182,10 +190,26 @@ main {
 }
 
 .sections a:hover,
-.sections a[aria-current="page"] {
+.sections a[aria-current] {
   color: var(--sea);
   text-decoration: underline;
   text-decoration-thickness: 1px;
+}
+
+.sections .subsections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.1em;
+  font-size: 0.9375em;
+}
+
+.masthead .sections .subsections a {
+  color: var(--quiet);
+}
+
+.masthead .sections .subsections a:hover,
+.masthead .sections .subsections a[aria-current] {
+  color: var(--sea);
 }
 
 /* ------------------------------------------------------------------ home */
@@ -305,6 +329,56 @@ main {
   outline: 2px solid var(--sea);
   outline-offset: 2px;
   border-radius: 3px;
+}
+
+/* The subsections of a group, under its word (home page and the group's own page), in the type of
+   the glosses: they belong to the row of their word. */
+.ways .subways {
+  list-style: none;
+  margin: 0.45rem 0 0.35rem;
+  padding: 0;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-style: italic;
+  color: var(--quiet);
+}
+
+.ways .subways li {
+  display: inline;
+  height: auto;
+  margin: 0;
+}
+
+.ways .subways li + li::before {
+  content: "·";
+  margin: 0 0.45em;
+}
+
+.subways a {
+  color: var(--ink);
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.15em;
+}
+
+.subways a:hover,
+.subways a:focus-visible,
+.subways a.is-active {
+  color: var(--sea);
+}
+
+/* The page of a group: its title and lead in the place of the home page's lead, and its words, all
+   long, on the whole width of their column. */
+.hub .ways {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hub .hub-head {
+  grid-area: lead;
+  margin: 0 0 clamp(1.25rem, 4vh, 2.5rem);
+}
+
+.hub .hub-head .lead {
+  margin: 0.6em 0 0;
 }
 
 .cloud {

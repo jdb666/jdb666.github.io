@@ -74,7 +74,11 @@ def site_pages():
         rel = p.relative_to(ROOT).as_posix()
         if set(rel.split("/")[:-1]) & SKIP or rel == "404.html":
             continue
-        if re.search(r'<meta[^>]+http-equiv=["\']?refresh', p.read_text(encoding="utf-8"), re.I):
+        text = p.read_text(encoding="utf-8")
+        if re.search(r'<meta[^>]+http-equiv=["\']?refresh', text, re.I):
+            continue
+        # a page that decrypts itself (the private bike section) is written whole by its own repository
+        if '<script type="application/json" id="vault">' in text:
             continue
         yield rel
 
