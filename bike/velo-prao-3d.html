@@ -37,7 +37,7 @@ h1{font:600 clamp(32px,4.4vw,46px)/1.05 "Barlow Semi Condensed","Arial Narrow",A
 <header>
 <h1><img class="logo" src="/bike/img/catamike.svg" alt="" width="40" height="40">(CAT)AMIKE en 3D</h1>
 <p class="subtitle">Assistance vélique low-tech et low-cost tous vélos</p>
-<p class="lead">AMIKE, d'AMa et de bIKE : un caisson rigide en contreplaqué entoure le vélo et, à sa gauche, la roue latérale, l'ama. Trois modules : le module ama, le caisson sans roue ni mât, à bâbord ou à tribord avec les mêmes pièces découpées ; le module roue-mât, large de 20&nbsp;cm, qui en fait AMIKE, avec la roue d'ama, suspendue et freinée, et, derrière elle, le mât ; et le module mât, qui prend la place des deux modules roue-mât pour relier deux AMIKE en CATAMIKE, large de 2,40&nbsp;m. L'aile est en toile sur des nervures qui coulissent le long du mât : une drisse la hisse, un tirant bas en sandow la tend, et l'on prend un ris ou deux, ou l'on abaisse tout, mât debout. Aucun assemblage n'a de métal : tout se tient par des ligatures de cordage, comme sur les catamarans Tiki de James Wharram. L'autre aile, en modules enfilés sur le mât, qu'on sort alors du caisson, se choisit sous la maquette. Le vélo a un train arrière électrique en kit. Glisse pour tourner la maquette ; clic droit, Maj + glisser ou deux doigts pour la déplacer ; molette ou pincement pour zoomer. Les boutons de vue la recentrent.</p>
+<p class="lead">AMIKE, d'AMa et de bIKE : un caisson rigide en contreplaqué entoure le vélo et porte, sur un côté, une roue latérale, l'ama, et un mât. Il est pareil devant et derrière, comme un prao du Pacifique : on sort le vélo, on le retourne, on le repose, et l'ama passe de sa gauche à sa droite. Trois modules : le module ama, le caisson sans roue ni mât ; le module roue-mât, qui en fait AMIKE, avec la roue d'ama, suspendue et freinée, et le mât, côte à côte au milieu de la longueur ; et le module mât, qui prend la place des deux modules roue-mât pour relier deux AMIKE identiques en CATAMIKE, large de 2,44&nbsp;m. L'aile est en toile sur des nervures qui coulissent le long du mât : une drisse la hisse, un tirant bas en sandow la tend, et l'on prend un ris ou deux, ou l'on abaisse tout, mât debout. Aucun assemblage n'a de métal : tout se tient par des ligatures de cordage, comme sur les catamarans Tiki de James Wharram. L'autre aile, en modules enfilés sur le mât, qu'on sort alors du caisson, se choisit sous la maquette. Le vélo a un train arrière électrique en kit. Glisse pour tourner la maquette ; clic droit, Maj + glisser ou deux doigts pour la déplacer ; molette ou pincement pour zoomer. Les boutons de vue la recentrent.</p>
 </header>
 
 <style>
@@ -77,7 +77,8 @@ h1 .logo{height:1.15em;width:auto;vertical-align:-0.2em;margin-right:0.35em}
 <div class="row" id="rToile"><label for="hiss">Toile</label><input type="range" id="hiss" min="0" max="3" step="1" value="3" aria-label="Toile : abaissée, deux ris, un ris, entière" aria-valuetext="entière"><span class="out" id="hissOut">entière</span><button type="button" id="haff">Abaisser</button><button type="button" id="vtir">Voir le tirant bas</button><span id="toileInfo" aria-live="polite"></span></div>
 <div class="row" id="rMods" hidden><label for="mods">Modules d'aile</label><input type="range" id="mods" min="2" max="8" step="1" value="4"><span class="out" id="modsOut">4</span><button type="button" id="asm">Monter l'aile</button><span id="asmOut" aria-live="polite"></span><span id="modsInfo" aria-live="polite"></span></div>
 <div class="row"><label for="susp">Suspension de l'ama</label><input type="range" id="susp" min="0" max="45" step="1" value="0"><span class="out" id="suspOut">0 mm</span><button type="button" id="vsusp">Voir la suspension</button><span id="suspInfo" aria-live="polite"></span></div>
-<div class="row" role="group" aria-labelledby="presLab"><span class="lab" id="presLab">Voir de près</span><button type="button" id="vpied">Pied de mât</button><button type="button" id="vatt">Attache du vélo</button></div>
+<div class="row" role="group" aria-labelledby="sensLab"><span class="lab" id="sensLab">Sens de marche</span><button type="button" id="tour">Retourner le vélo</button><span id="tourOut" aria-live="polite">ama à gauche du vélo</span></div>
+<div class="row" role="group" aria-labelledby="presLab"><span class="lab" id="presLab">Voir de près</span><button type="button" id="vhab">Habiller l'aile</button><button type="button" id="vpied">Pied de mât</button><button type="button" id="vatt">Attache du vélo</button><button type="button" id="vdir">Directions liées</button><span id="habOut" aria-live="polite"></span></div>
 <div class="row"><label class="chk"><input type="checkbox" id="lbls">Étiquettes</label><label class="chk"><input type="checkbox" id="forces" checked>Efforts</label><label class="chk"><input type="checkbox" id="cat">CATAMIKE, deux vélos</label><span class="views"><button type="button" id="v34">3/4</button><button type="button" id="vback">Arrière</button><button type="button" id="vtop">Dessus</button><button type="button" id="vside">Côté</button></span></div>
 <p class="legend"><span><i style="background:#D9622F"></i>cordages, drisse, sandow et efforts</span><span><i style="background:#E8B04A"></i>came de la queue et son cordon</span><span><i style="background:#F4F8F5;box-shadow:inset 0 0 0 1px #B4B2A9"></i>toile</span><span><i style="background:#1D9E75"></i>queue et aile en modules</span><span><i style="background:#5F5E5A"></i>mât, plateau et balancier</span><span><i style="background:#EEEADF;box-shadow:inset 0 0 0 1px #B4B2A9"></i>bagues en POM</span><span><i style="background:#C9A46E"></i>caisson et nervures en contreplaqué</span><span><i style="background:#B4B2A9"></i>cycliste</span></p>
 </section>
@@ -93,25 +94,28 @@ h1 .logo{height:1.15em;width:auto;vertical-align:-0.2em;margin-right:0.35em}
 <section class="notes">
 <h2>Ce qu'il faut regarder</h2>
 <ul>
+<li><b>Changer de sens.</b> Le bouton « Retourner le vélo » le montre. On ôte la bulle, on défait les garrots et les tirants, on déplie deux béquilles, et l'on sort le vélo avec ses arceaux ; on le repose dans l'autre sens. Le caisson, le mât et l'aile ne bougent pas : l'ama était à gauche du vélo, elle est à droite. À l'aller comme au retour, on garde ainsi l'ama du même côté du vent. Un prao du Pacifique la garde au vent ; ici, mieux vaut la garder sous le vent : AMIKE y admet 288&nbsp;N d'effort latéral au lieu de 78, et l'aile y prend 13° d'incidence au lieu de 8. À 25&nbsp;km/h, par 17 à 35&nbsp;km/h de vent, elle ferait gagner en moyenne environ 100&nbsp;W avec l'ama sous le vent et 50 avec l'ama au vent. Le vélo et ses arceaux pèsent environ 27&nbsp;kg, à lever de 60&nbsp;cm : mieux vaut être deux.</li>
+<li><b>Mât au milieu.</b> Le mât est au milieu de la longueur, et la roue d'ama aussi : sinon, l'engin ne se comporterait pas pareil dans les deux sens. Le mât est dehors, à 0,84&nbsp;m du vélo, et la roue entre lui et le vélo, à 0,68&nbsp;m. L'aile est donc à côté du cycliste, et non plus derrière lui. Deux panneaux de la toile, de 1,40 à 1,85&nbsp;m du sol, sont transparents, pour voir de ce côté. À l'arrêt, par vent venu de l'ama, le bord de fuite passe à une dizaine de centimètres du bras du cycliste.</li>
 <li><b>Vue de dessus.</b> La poussée part du mât-aile, passe par la plaque haute et les parois du caisson, puis pousse le vélo par quatre tirants en cordage, en bas.</li>
-<li><b>Attache du vélo.</b> Deux arceaux en contreplaqué cintré coiffent le vélo, en cloche : le bloc de l'un est ligaturé sur la tige de selle, celui de l'autre sur la douille de direction. Leurs jambes descendent dans le puits, entre deux glissières. Leur crémaillère s'accroche à deux barreaux, un cran tous les 2,5&nbsp;cm, et un garrot de cordage les plaque : on règle ainsi la hauteur du caisson, à l'avant et à l'arrière. Les arceaux portent, et tiennent de côté. La poussée passe plus bas, par quatre tirants croisés, deux vers l'avant et deux vers l'arrière, de l'arrière du cadre au caisson : à la limite de l'aile, 330&nbsp;N, le vélo bouge de 2&nbsp;mm au plus. Pour le sortir, on ôte la bulle, on défait les garrots et les tirants, et on le soulève avec ses arceaux ; le bouton « Attache du vélo » le montre. On peut braquer à 60° sans que la roue avant touche l'arceau.</li>
-<li><b>Orientation de l'aile.</b> L'aile pivote autour du mât, qui ne tourne pas, avec son balancier, comme lorsqu'elle se règle sur le vent apparent. Vers −130°, la queue passe au-dessus du cycliste ; les tirets marquent le cercle de 1,2&nbsp;m de rayon qu'elle balaie.</li>
-<li><b>Queue : un angle fixe, une came et un seul levier.</b> L'angle de la queue est réglé une fois pour toutes ; seul son sens doit changer, avec le côté d'où vient le vent. Un anneau fixé en tête de mât, la came, s'en charge : un galet roule dessus et pousse la queue par une tringle. Quand le vent vient du côté du vélo, la queue est braquée de 9°, soit 13° d'incidence ; quand il vient de l'ama, de 5,5° dans l'autre sens, soit 8°, parce qu'AMIKE supporte alors moins d'effort. Le curseur « Orientation de l'aile » montre la queue changer de sens en passant par 0°. Il ne reste au cycliste qu'un levier, au cintre, qui met l'aile au neutre : cordon lâché ou rompu, la queue revient dans l'axe et l'aile ne pousse plus. Le réglage et ce qu'il fait gagner sont dans la <a href="aile.html#queue">page de l'aile</a>.</li>
-<li><b>Aile en toile, hissée.</b> Une toile cousue en fourreau habille treize nervures en contreplaqué, dix-neuf sur CATAMIKE, une tous les 21,5&nbsp;cm, qui coulissent et tournent sur le mât. La drisse monte dans le mât, passe sur des poulies en tête et tient la nervure du haut par deux brins ; en bas, elle sort du mât juste au-dessus de la plaque haute, ou de la tablette de CATAMIKE, et va à un taquet, près du cycliste. On la hisse à la main. C'est le tirant bas qui tend la toile, à 500&nbsp;N : deux anneaux de sandow, passés sous le plateau et sur les tiges de la nervure du bas ; le bouton « Voir le tirant bas » s'en approche. Quatre nervures plus épaisses, en bas, en haut et aux deux ris, tiennent cette tension ; un tube au bord de fuite les aligne. Sous le plateau, un collier, une surliure de cordage collée au mât, entre deux butées à aiguilles, le retient. Fermée et tendue, la toile travaille comme un tube : c'est elle qui empêche l'aile de se vriller.</li>
-<li><b>Prendre un ris, abaisser.</b> Le curseur prend un ris, puis deux, puis abaisse tout, mât debout : la toile se replie sur le plateau, et deux anneaux plus longs tirent la nervure de ris. Tout abaissé, le haut de l'aile passe de 3,12 à 0,81&nbsp;m. AMIKE admet une rafale de 29&nbsp;km/h toile entière, 36 avec un ris, 44 avec deux et 53 toile abaissée. L'étude, le réglage de la toile et le plan des nervures sont dans la <a href="construction.html#aile-qu-on-abaisse">construction des modules</a>.</li>
+<li><b>Attache du vélo.</b> Deux arceaux en contreplaqué cintré coiffent le vélo, en cloche : le bloc de l'un est ligaturé sur la tige de selle, celui de l'autre sur la douille de direction. Leurs jambes descendent dans le puits, entre deux glissières. Leur crémaillère s'accroche à deux barreaux, un cran tous les 2,5&nbsp;cm, et un garrot de cordage les plaque : on règle ainsi la hauteur du caisson, à l'avant et à l'arrière. Les arceaux portent, et tiennent de côté. La poussée passe plus bas, par quatre tirants croisés, deux vers l'avant et deux vers l'arrière, de l'arrière du cadre au caisson. Pour le sortir, on ôte la bulle, on défait les garrots et les tirants, et on le soulève avec ses arceaux, qui sont identiques et vont à l'une ou l'autre place ; le bouton « Attache du vélo » le montre. On peut braquer à 60° sans que la roue avant touche l'arceau.</li>
+<li><b>Orientation de l'aile.</b> L'aile pivote autour du mât, qui ne tourne pas, avec son balancier, comme lorsqu'elle se règle sur le vent apparent. Vers −90°, la queue passe au-dessus du cycliste ; les tirets marquent le cercle de 1,2&nbsp;m de rayon qu'elle balaie.</li>
+<li><b>Queue : un angle fixe, une came et un seul levier.</b> L'angle de la queue est réglé une fois pour toutes ; seul son sens doit changer, avec le côté d'où vient le vent. Un anneau fixé en tête de mât, la came, s'en charge : un galet roule dessus et pousse la queue par une tringle. Quand le vent vient du côté du vélo, la queue est braquée de 9°, soit 13° d'incidence ; quand il vient de l'ama, de 5,5° dans l'autre sens, soit 8°, parce qu'AMIKE supporte alors moins d'effort. Le curseur « Orientation de l'aile » montre la queue changer de sens en passant par 0°. Il ne reste au cycliste qu'un levier, au cintre, qui met l'aile au neutre : cordon lâché ou rompu, la queue revient dans l'axe et l'aile ne pousse plus. L'anneau a trois étages : une came pour chaque sens de marche et, entre les deux, un rond, celui du neutre. Quand on a retourné le vélo, on accroche au levier l'autre cordon, qui amène l'autre came, et la queue braque à l'inverse. Le réglage et ce qu'il fait gagner sont dans la <a href="aile.html#queue">page de l'aile</a>.</li>
+<li><b>Aile en toile, hissée.</b> Une toile habille treize nervures en contreplaqué, dix-neuf sur CATAMIKE, une tous les 21,5&nbsp;cm, qui coulissent et tournent sur le mât. La drisse monte dans le mât, passe sur des poulies en tête et tient la nervure du haut par deux brins ; en bas, elle sort du mât juste au-dessus de la plaque haute, ou de la tablette de CATAMIKE, et va à un taquet, près du cycliste. On la hisse à la main. C'est le tirant bas qui tend la toile, à 500&nbsp;N : deux anneaux de sandow, passés sous le plateau et sur les tiges de la nervure du bas ; le bouton « Voir le tirant bas » s'en approche. Quatre nervures plus épaisses, en bas, en haut et aux deux ris, tiennent cette tension ; un tube au bord de fuite les aligne. Sous le plateau, un collier, une surliure de cordage collée au mât, entre deux butées à aiguilles, le retient. Fermée par sa fermeture éclair et tendue, la toile travaille comme un tube : c'est elle qui empêche l'aile de se vriller.</li>
+<li><b>Habiller l'aile : une fermeture éclair, des passants, des œillets.</b> Ce montage remplace un laçage, impossible à faire de l'intérieur. La toile s'ouvre de haut en bas au bord de fuite. On la présente par l'avant : à chaque nervure, un œillet prend sur une dent du nez. On la rabat des deux côtés : trois passants de sangle par côté, cousus à l'intérieur, glissent dans des crochets découpés dans la nervure, à 12, 27 et 47&nbsp;% de la corde ; les quatre nervures épaisses, qui prennent la tension du sandow, en ont six. Puis on ferme : les mailles s'appuient sur le bout des nervures, et la toile se tend. Rien à ajouter aux nervures. D'après le calcul, à 40&nbsp;km/h de vent apparent et 13° d'incidence, avec une toile coupée 2&nbsp;mm trop large, les accroches ramènent l'écart au profil de 11 à 5&nbsp;mm, et la traînée du profil baisse d'un cinquième. La fermeture porte 320&nbsp;N par mètre à 60&nbsp;km/h ; en spirale, taille 5, elle en tient plus de cinquante fois autant. Elle reste fermée quand on abaisse la toile, et se plie avec elle. Le bouton « Habiller l'aile » montre le montage.</li>
+<li><b>Prendre un ris, abaisser.</b> Le curseur prend un ris, puis deux, puis abaisse tout, mât debout : la toile se replie sur le plateau, et deux anneaux plus longs tirent la nervure de ris. Tout abaissé, le haut de l'aile passe de 3,12 à 0,81&nbsp;m. AMIKE admet une rafale de 28&nbsp;km/h toile entière, 34 avec un ris, 42 avec deux et 51 toile abaissée. L'étude, le réglage de la toile et le plan des nervures sont dans la <a href="construction.html#aile-qu-on-abaisse">construction des modules</a>.</li>
 <li><b>Balancier, en tête de mât.</b> La queue de 0,20&nbsp;m² est à 1&nbsp;m derrière le mât ; l'aile prend 1,44 fois son angle. Avec l'aile en toile, le balancier est tout en haut, à 3,2&nbsp;m, et la queue pend dessous : il ne descend pas quand on abaisse la toile. Avec les modules, il est vers 2,7&nbsp;m. Le contrepoids, à 0,70&nbsp;m devant le mât, 1,0&nbsp;kg avec la toile et 1,3 avec les modules, ramène le centre de gravité de l'aile sur son axe.</li>
 <li><b>Pied de mât et étambrai.</b> Le mât va jusqu'en haut. Il ne tourne pas, et ne bascule pas non plus : la toile se hisse et s'abaisse mât debout. Il descend par le haut dans un trou rond, l'étambrai, puis s'emboîte dans un second, l'emplanture : cinq plis collés sur la plaque basse d'une paroi à l'autre, deux pleins et trois percés. Le bord des deux trous le tient, sans aucune ferrure. Une goupille en frêne, en travers de son talon, entre dans deux encoches et l'empêche de tourner ; un bout, de son collier à un taquet, l'empêche de se soulever. Sur AMIKE, l'étambrai est la plaque haute, épaissie à 9&nbsp;mm autour du mât, à 18,5&nbsp;cm du pied ; l'aile commence à 0,54&nbsp;m du sol, 4&nbsp;cm au-dessus du caisson. Sur CATAMIKE, dont le mât est plus haut et plus chargé, c'est une tablette en haut d'une tour, à 62&nbsp;cm du pied, et l'aile commence à 0,975&nbsp;m. Pour sortir le mât, on le soulève de 20&nbsp;cm, ou de 64 sur CATAMIKE, plutôt à deux. Le bouton « Pied de mât » s'approche, soulève le mât et le remet.</li>
-<li><b>L'autre aile, en modules enfilés.</b> Elle se choisit sous la maquette. Elle est faite de modules identiques de 0,645&nbsp;m d'envergure et 0,55&nbsp;m de corde, environ 0,75&nbsp;kg chacun. On sort le mât et on le couche, on y enfile les modules, puis on le relève et on l'emboîte : le bouton « Monter l'aile » le montre. Chaque module tourne autour du mât sur deux bagues en POM ; les deux crabots de la bague du haut entrent dans les encoches de la bague du bas du module suivant, et les modules tournent d'un bloc. Pour prendre un ris, on s'arrête, on sort le mât et on retire des modules ; des entretoises, de simples tubes, prennent leur place au-dessus, et le balancier reste en tête de mât : posé sur une aile de 2 modules, il tournerait à 1,43&nbsp;m du sol, à hauteur des épaules du cycliste. AMIKE admet une rafale de 30&nbsp;km/h avec 4 modules, 35 avec 3 et 41 avec 2. En ajouter augmente la surface et l'allongement, mais avec 6 modules, 2,13&nbsp;m² et 4,41&nbsp;m de haut, il faut un mât de 70&nbsp;mm, une queue de 0,30&nbsp;m², et AMIKE seul n'admettrait plus qu'une rafale de 21&nbsp;km/h : c'est pour CATAMIKE. 8 modules demanderaient un mât de 80&nbsp;mm, trop gros pour un profil de 0,55&nbsp;m de corde.</li>
-<li><b>Coffre, dans la poutre de l'ama.</b> La batterie du train arrière est au fond, côté vélo : ses 5&nbsp;kg servent de lest. Chaque kilo chargé ajoute environ 3,4&nbsp;N de marge d'effort latéral, module au vent.</li>
-<li><b>Train arrière électrique, en kit.</b> Comme sur un speed bike : une roue arrière à moteur-moyeu direct de 1&nbsp;000&nbsp;W, sans roue libre, qui récupère au freinage et quand l'aile pousse plus qu'il ne faut ; un contrôleur sinusoïdal à récupération réglable, sous le tube oblique ; un capteur de couple au pédalier ; un afficheur au cintre ; une batterie de 48&nbsp;V et 670 à 1&nbsp;000&nbsp;Wh, dans le coffre. L'ama n'a plus de moteur. Environ 1&nbsp;200&nbsp;€ de pièces, contre 4&nbsp;559&nbsp;€ pour un speed bike Stromer ST1 Sport neuf. Sur le tube oblique, la batterie laisserait le vélo rouler seul, mais le caisson perdrait 16&nbsp;N de marge module au vent et 0,03&nbsp;g en virage. Au-delà de 25&nbsp;km/h ou de 250&nbsp;W, il faut faire réceptionner l'engin comme cyclomoteur pour rouler sur route. Ce train arrière est un atout, pas une obligation : sur un vélo sans récupération, on prend des ris si nécessaire.</li>
-<li><b>Roue d'ama, de récupération, sur des lattes.</b> Toute roue à axe traversant y va, de 12 à 16 pouces : vélo d'enfant, vélo pliant, remorque. Une petite fourche en contreplaqué la tient des deux côtés, son axe calé dans une encoche de chaque joue ; trois encoches étagées suivent le diamètre de la roue. La fourche tourne sur une charnière en cordage, lacée en huit, comme les safrans des Tiki. Au-dessus de l'axe, chaque joue pousse un paquet de trois lattes de sommier, couché le long du couloir ; les bouts des lattes butent sous les deux couples. La roue porte 189&nbsp;N seul et 695&nbsp;N avec un passager, et s'enfonce de 6 et 22&nbsp;mm ; une butée en caoutchouc arrête les lattes à 45&nbsp;mm, vers 1&nbsp;430&nbsp;N. Une latte de moins de chaque côté assouplit d'un tiers. Les lattes seules ne suffiraient pas : à la limite sous le vent, la roue pencherait de 40°, d'où la fourche. L'essieu est 13&nbsp;cm devant l'axe arrière du vélo, comme la roue d'un side-car. Le frein est l'étrier à patins du vélo d'enfant : il ferait 15&nbsp;% du freinage seul et 34&nbsp;% avec un passager.</li>
-<li><b>Trois modules.</b> Le caisson est en contreplaqué de peuplier léger de 3&nbsp;mm enduit d'époxy : deux plaques, à 30 et 50&nbsp;cm du sol, reliées par des parois de 3&nbsp;mm. Le module ama, sans roue ni mât, est l'anneau autour du vélo et le départ de la poutre de l'ama, avec le coffre, jusqu'à 0,70&nbsp;m du vélo. Le vélo y est pris dans un puits central, laissé libre pour les roues, la direction et le pédalage, et tenu par ses deux arceaux. Son avant incliné lui donne un haut et un bas : il se colle pour bâbord ou pour tribord, avec les mêmes pièces découpées, posées sur une face ou sur l'autre. Un AMIKE de chaque bord fait un CATAMIKE. AMIKE y ligature le module roue-mât, un seul couloir de 20&nbsp;cm de large : la roue d'ama, sa suspension et son frein devant, le mât derrière. AMIKE fait ainsi 1,31&nbsp;m de large. La jonction est la même pour le module mât de CATAMIKE : les deux parois de bout sont dos à dos, et cinq ligatures les serrent l'une contre l'autre, deux sur la face arrière, une devant le mât, deux à l'avant. Chacune fait cinq tours de cordage de 4&nbsp;mm derrière deux taquets collés, un par module, puis des tours en travers qui la tendent, comme les poutres d'un Tiki sur ses coques. Serrée à 2&nbsp;kN, elle en tient 25, douze fois ce qu'elle porte à la limite de l'aile.</li>
-<li><b>Caisson allégé.</b> Les parois pèsent plus que les plaques : il y en a plus de 13&nbsp;m de long. Le caisson ne garde donc que la poutre de l'ama, une bande en diagonale et l'anneau autour du vélo, avec un évidement triangulaire bordé d'un simple liseré, des couples intérieurs évidés et les parois du puits évidées du côté opposé et à l'arrière. Pour AMIKE, il pèse 11,1&nbsp;kg en peuplier léger de 3&nbsp;mm, pied de mât et étambrai compris, avec 20&nbsp;cm entre les plaques (voir la construction des modules), contre 22&nbsp;kg pour un caisson plein en 4&nbsp;mm stratifié, et reste raide : sous un choc de 1&nbsp;000&nbsp;N, la roue d'ama bouge de 3 à 4,5&nbsp;mm.</li>
-<li><b>Avant incliné, dans la pente de la bulle.</b> Devant le vélo et devant l'ama, les parois de contreplaqué sont inclinées à 60° : leur pied avance de 11,5&nbsp;cm sur la plaque basse. Ce sont cinq pièces planes, une seule pente partout. Le pied de la bulle prolonge cette pente, puis s'arrondit jusqu'en haut : l'angle n'est pas cassé. La bulle, posée sur la plaque haute, est en polycarbonate de 1,5&nbsp;mm et pèse environ 1,8&nbsp;kg. Son bord arrière penche vers l'avant, de 15&nbsp;cm en haut : droit, le guidon le toucherait dès 16° de braquage ; ainsi, il tourne à 45° sans le toucher. Elle reste en option, et s'ôte pour sortir le vélo.</li>
-<li><b>Effort latéral et virages.</b> L'effort latéral pousse le caisson vers l'extérieur, et l'ama retient tout le véhicule : 88&nbsp;N module au vent, 84 avec l'aile en toile, plus légère, 2&nbsp;kg de lest au fond du coffre, derrière la batterie, compris, et 330&nbsp;N sous le vent avant qu'une roue ne décolle. C'est le prix du module étroit : la roue d'ama est à 0,80&nbsp;m du vélo au lieu de 1&nbsp;m, et ces limites seraient de 114 et 355&nbsp;N avec un module de 55&nbsp;cm. Avec 8&nbsp;kg de bagages dans le coffre, on remonte à 115&nbsp;N ; avec un module d'aile de moins, à 104&nbsp;N. Le vélo ne penche pas : dans les virages du côté du module, le tricycle bascule dès 0,14&nbsp;g, soit 13,3&nbsp;km/h dans un virage de 10&nbsp;m de rayon ; avec 20&nbsp;kg dans le coffre, à 0,23&nbsp;g, soit 17,2&nbsp;km/h.</li>
-<li><b>CATAMIKE.</b> La case CATAMIKE montre deux modules ama, l'un pour bâbord, l'autre pour tribord, et le module mât ligaturé entre eux, à la place des deux modules roue-mât : un caisson de la même largeur, 0,2&nbsp;m, qui porte, à l'arrière, la tour d'étambrai du grand mât, de 70&nbsp;mm, avec une aile de 2,13&nbsp;m² au lieu de 1,42 : 18 panneaux de toile au lieu de 12, ou 6 modules au lieu de 4. Pour une aile de la taille d'AMIKE, le module roue-mât d'un des deux AMIKE suffit, sa roue ôtée : ses deux grandes parois sont des parois de jonction. Les vélos sont à 1,6&nbsp;m l'un de l'autre et l'engin fait 2,40&nbsp;m de large ; il roule sur les quatre roues des vélos. Le mât est au milieu, à 0,8&nbsp;m de chaque vélo et en arrière des cyclistes : en tournant, l'aile passe à 0,3&nbsp;m au moins d'eux. Avec environ 270&nbsp;kg, il faudrait à peu près 720&nbsp;N à hauteur d'aile pour soulever un vélo ; c'est le mât qui limite : il est compté pour 435&nbsp;N à hauteur d'aile, soit une rafale de 54&nbsp;km/h prise à contre, queue comprise. Les calculateurs restent ceux d'AMIKE.</li>
+<li><b>L'autre aile, en modules enfilés.</b> Elle se choisit sous la maquette. Elle est faite de modules identiques de 0,645&nbsp;m d'envergure et 0,55&nbsp;m de corde, environ 0,75&nbsp;kg chacun. On sort le mât et on le couche, on y enfile les modules, puis on le relève et on l'emboîte : le bouton « Monter l'aile » le montre. Chaque module tourne autour du mât sur deux bagues en POM ; les deux crabots de la bague du haut entrent dans les encoches de la bague du bas du module suivant, et les modules tournent d'un bloc. Pour prendre un ris, on s'arrête, on sort le mât et on retire des modules ; des entretoises, de simples tubes, prennent leur place au-dessus, et le balancier reste en tête de mât : posé sur une aile de 2 modules, il tournerait à 1,43&nbsp;m du sol, à hauteur des épaules du cycliste. AMIKE admet une rafale de 29&nbsp;km/h avec 4 modules, 34 avec 3 et 40 avec 2. En ajouter augmente la surface et l'allongement, mais avec 6 modules, 2,13&nbsp;m² et 4,41&nbsp;m de haut, il faut un mât de 70&nbsp;mm, une queue de 0,30&nbsp;m², et AMIKE seul n'admettrait plus qu'une rafale de 20&nbsp;km/h : c'est pour CATAMIKE. 8 modules demanderaient un mât de 80&nbsp;mm, trop gros pour un profil de 0,55&nbsp;m de corde.</li>
+<li><b>Coffre, dans la poutre de l'ama.</b> Il est au milieu, entre le vélo et la roue d'ama. La batterie du train arrière est au fond : ses 5&nbsp;kg servent de lest. Chaque kilo chargé ajoute environ 2,3&nbsp;N de marge d'effort latéral, ama au vent.</li>
+<li><b>Train arrière électrique, en kit.</b> Comme sur un speed bike : une roue arrière à moteur-moyeu direct de 1&nbsp;000&nbsp;W, sans roue libre, qui récupère au freinage et quand l'aile pousse plus qu'il ne faut ; un contrôleur sinusoïdal à récupération réglable, sous le tube oblique ; un capteur de couple au pédalier ; un afficheur au cintre ; une batterie de 48&nbsp;V et 670 à 1&nbsp;000&nbsp;Wh, dans le coffre. L'ama n'a plus de moteur. Environ 1&nbsp;200&nbsp;€ de pièces, contre 4&nbsp;559&nbsp;€ pour un speed bike Stromer ST1 Sport neuf. Sur le tube oblique, la batterie laisserait le vélo rouler seul, mais le caisson perdrait 14&nbsp;N de marge ama au vent et 0,02&nbsp;g en virage. Au-delà de 25&nbsp;km/h ou de 250&nbsp;W, il faut faire réceptionner l'engin comme cyclomoteur pour rouler sur route. Ce train arrière est un atout, pas une obligation : sur un vélo sans récupération, on prend des ris si nécessaire.</li>
+<li><b>Roue d'ama, de récupération, sur des lattes.</b> Toute roue à axe traversant y va, de 12 à 16 pouces : vélo d'enfant, vélo pliant, remorque. Une petite fourche en contreplaqué la tient des deux côtés, son axe calé dans une encoche de chaque joue ; trois encoches étagées suivent le diamètre de la roue. La fourche tourne sur une charnière en cordage, lacée en huit, comme les safrans des Tiki ; elle marche dans les deux sens, tirée ou poussée. Au-dessus de l'axe, chaque joue pousse un paquet de trois lattes de sommier, couché le long du couloir et centré sur la roue ; les bouts des lattes butent sous deux couples identiques. La roue porte environ 210&nbsp;N coffre vide et 340&nbsp;N avec 20&nbsp;kg de bagages, et s'enfonce de 8 et 12&nbsp;mm ; une butée en caoutchouc arrête les lattes à 45&nbsp;mm, vers 1&nbsp;230&nbsp;N. Une latte de moins de chaque côté assouplit d'un tiers. L'essieu est 60&nbsp;cm devant l'axe arrière du vélo, au lieu de 13 : dans les virages serrés, la roue ripe un peu et la direction durcit. Le frein est l'étrier à patins du vélo d'enfant.</li>
+<li><b>Trois modules.</b> Le caisson est en contreplaqué de peuplier léger de 3&nbsp;mm enduit d'époxy : deux plaques, à 30 et 50&nbsp;cm du sol, reliées par des parois de 3&nbsp;mm. Le module ama, sans roue ni mât, est l'anneau autour du vélo et la poutre de l'ama, avec le coffre, jusqu'à 0,58&nbsp;m du vélo. Il a les mêmes bouts devant et derrière, les mêmes pieds d'arceaux et les mêmes taquets : un seul modèle à construire, pour les deux bords. Le vélo y est pris dans un puits central, laissé libre pour les roues, la direction et le pédalage, et tenu par ses deux arceaux. AMIKE y ligature le module roue-mât, large de 32&nbsp;cm : une cloison y sépare le couloir de la roue, côté vélo, et celui du mât, dehors. AMIKE fait ainsi 1,31&nbsp;m de large et 2,43&nbsp;m de long, et ses plaques tiennent dans des panneaux de 2,50&nbsp;m. La jonction est la même pour le module mât de CATAMIKE : les deux parois de bout sont dos à dos, et quatre ligatures, deux en haut et deux en bas, les serrent l'une contre l'autre. Chacune fait cinq tours de cordage de 4&nbsp;mm derrière deux taquets collés, un par module, puis des tours en travers qui la tendent, comme les poutres d'un Tiki sur ses coques.</li>
+<li><b>Caisson allégé.</b> Les parois pèsent plus que les plaques : il y en a près de 16&nbsp;m de long. Le caisson ne garde donc que la poutre de l'ama, deux bandes en diagonale et l'anneau autour du vélo, avec un évidement bordé d'un simple liseré à chaque bout, des couples intérieurs évidés et les parois du puits évidées du côté opposé à l'ama et aux deux bouts. Pour AMIKE, il pèserait environ 11&nbsp;kg en peuplier léger de 3&nbsp;mm, pied de mât et étambrai compris, comme avant.</li>
+<li><b>Deux bouts inclinés, dans la pente de la bulle.</b> Aux deux bouts, les parois de contreplaqué sont inclinées à 60° : leur pied avance de 11,5&nbsp;cm sur la plaque basse. Ce sont des pièces planes, une seule pente partout. La bulle, en polycarbonate de 1,5&nbsp;mm, environ 1,8&nbsp;kg, se pose sur la plaque haute, du côté où regarde le vélo, et change de bout avec lui. Son pied prolonge la pente du contreplaqué, puis s'arrondit jusqu'en haut : l'angle n'est pas cassé. Son bord arrière penche vers l'avant, de 15&nbsp;cm en haut : droit, le guidon le toucherait dès 16° de braquage ; ainsi, il tourne à 45° sans le toucher. Elle reste en option.</li>
+<li><b>Effort latéral et virages.</b> L'effort latéral pousse le caisson vers l'extérieur, et l'ama retient tout le véhicule : 78&nbsp;N ama au vent, avec l'aile en toile et 2&nbsp;kg de lest au fond du coffre, et 288&nbsp;N sous le vent avant qu'une roue ne décolle, autant dans un sens que dans l'autre. C'étaient 84 et 330&nbsp;N avant : la roue d'ama est à 0,68&nbsp;m du vélo au lieu de 0,80, pour laisser au mât sa place dehors. Avec 8&nbsp;kg de bagages dans le coffre, on remonte à 96&nbsp;N ama au vent ; avec un ris aussi. Le vélo ne penche pas : dans les virages du côté de l'ama, le tricycle bascule dès 0,13&nbsp;g, soit 12,6&nbsp;km/h dans un virage de 10&nbsp;m de rayon ; avec 20&nbsp;kg dans le coffre, à 0,19&nbsp;g, soit 15,4&nbsp;km/h.</li>
+<li><b>CATAMIKE.</b> La case CATAMIKE montre deux modules ama identiques, l'un tourné d'un demi-tour, et le module mât ligaturé entre eux, à la place des deux modules roue-mât : un caisson de 0,48&nbsp;m de large qui porte, en plein milieu, la tour d'étambrai du grand mât, de 70&nbsp;mm, avec une aile de 2,13&nbsp;m² au lieu de 1,42 : 18 panneaux de toile au lieu de 12, ou 6 modules au lieu de 4. Les vélos sont à 1,64&nbsp;m l'un de l'autre et l'engin fait 2,44&nbsp;m de large ; il roule sur les quatre roues des vélos. Les deux directions sont liées, comme les deux safrans d'un catamaran : une palette de contreplaqué est ligaturée sous chaque cintre, et une perche en bois de 28&nbsp;mm relie les deux, tenue par une cheville à chaque bout (bouton « Directions liées »). Chacun garde son guidon et ses freins. Le mât est entre les deux cyclistes, à 0,82&nbsp;m de chaque vélo : en tournant, l'aile passe à une dizaine de centimètres des bras. Avec environ 270&nbsp;kg, il faudrait à peu près 740&nbsp;N à hauteur d'aile pour soulever un vélo ; c'est le mât qui limite : il est compté pour 435&nbsp;N à hauteur d'aile, soit une rafale de 54&nbsp;km/h prise à contre, queue comprise. Les calculateurs restent ceux d'AMIKE.</li>
 </ul>
-<p>Maquette de principe : la forme du caisson, la place de la batterie, les pièces du train arrière et le tracé des cordages y sont indicatifs. Rien de tout cela n'a encore été construit ni essayé.</p>
+<p>Maquette de principe : la forme du caisson, la place de la batterie, les pièces du train arrière et le tracé des cordages y sont indicatifs. Les chiffres sont des estimations pour cette nouvelle forme, symétrique ; la page de construction et les plans de découpe montrent encore la précédente. Rien de tout cela n'a encore été construit ni essayé.</p>
 </section>
 </main>
 
@@ -145,8 +149,8 @@ const camera=new THREE.PerspectiveCamera(35,W()/H(),0.05,100);
 scene.add(new THREE.HemisphereLight(0xffffff,0x888780,0.85));
 const back=new THREE.DirectionalLight(0xffffff,0.35);back.position.set(-4,3,3);scene.add(back);
 const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(5,7,-6);scene.add(sun);
-const SIDE=-1; /* côté du module : -1 à gauche du vélo, +1 à droite */
-let cat=false; /* CATAMIKE : un second module ama, en miroir, et le module mât à la place du module roue-mât */
+const SIDE=-1; /* côté de l'ama : -1 à gauche du vélo dans son sens d'origine, +1 à droite */
+let cat=false; /* CATAMIKE : un second module ama, tourné d'un demi-tour, et le module mât à la place du module roue-mât */
 const grid=new THREE.GridHelper(8,16,0x888780,0x888780);grid.material.transparent=true;grid.material.opacity=0.35;grid.position.set(0.4,0,0.5*SIDE);scene.add(grid);
 const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.6,metalness:0.1},o||{}));
 const mFrame=M(0x888780),mTire=M(0x444441),mMod=M(0x5F5E5A),mHinge=M(0xD85A30),mWing=M(0x1D9E75,{roughness:0.45});
@@ -160,11 +164,12 @@ function wheel(x,y,z,R,r,parent){const t=new THREE.Mesh(new THREE.TorusGeometry(
   for(let i=0;i<8;i++){const a=i*Math.PI/4;tube(V(x,y,z),V(x+R*Math.cos(a),y+R*Math.sin(a),z),0.004,mFrame,parent);}}
 function disc(x,y,z,r,parent){const d=new THREE.Mesh(new THREE.CylinderGeometry(r,r,0.003,36),mDisc);d.rotation.x=Math.PI/2;d.position.set(x,y,z);parent.add(d);return d;}
 const bike=new THREE.Group();scene.add(bike);
-wheel(0,0.35,0,0.32,0.03,bike);wheel(1.05,0.35,0,0.32,0.03,bike);
+const dir=new THREE.Group();dir.name='dir';bike.add(dir); /* roue avant, fourche et cintre : ce qui braque */
+wheel(0,0.35,0,0.32,0.03,bike);wheel(1.05,0.35,0,0.32,0.03,dir);
 const BB=V(0.43,0.27,0),SC=V(0.26,0.8,0),HT=V(0.95,0.85,0),HB=V(0.98,0.72,0),SD=V(0.21,0.95,0);
 [[BB,SD],[SC,HT],[BB,HB],[HT,HB]].forEach(p=>tube(p[0],p[1],0.016,mFrame,bike));
-[-0.065,0.065].forEach(z=>{tube(V(0,0.35,z),V(0.43,0.27,z*0.4),0.011,mFrame,bike);tube(V(0,0.35,z),V(0.26,0.8,z*0.3),0.011,mFrame,bike);tube(V(0.98,0.72,z*0.5),V(1.05,0.35,z*0.8),0.012,mFrame,bike);});
-tube(V(0.95,0.85,0),V(0.92,1.02,0),0.014,mFrame,bike);tube(V(0.92,1.02,0.3),V(0.92,1.02,-0.3),0.012,mFrame,bike);
+[-0.065,0.065].forEach(z=>{tube(V(0,0.35,z),V(0.43,0.27,z*0.4),0.011,mFrame,bike);tube(V(0,0.35,z),V(0.26,0.8,z*0.3),0.011,mFrame,bike);tube(V(0.98,0.72,z*0.5),V(1.05,0.35,z*0.8),0.012,mFrame,dir);});
+tube(V(0.95,0.85,0),V(0.92,1.02,0),0.014,mFrame,dir);tube(V(0.92,1.02,0.3),V(0.92,1.02,-0.3),0.012,mFrame,dir);
 const saddle=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.05,0.14),mTire);saddle.position.set(0.21,0.97,0);bike.add(saddle);
 const rider=new THREE.Group();bike.add(rider);
 tube(V(0.2,1.0,0),V(0.45,1.48,0),0.13,mRider,rider);
@@ -187,19 +192,25 @@ const calR=new THREE.Mesh(new THREE.BoxGeometry(0.055,0.03,0.035),mTire);calR.po
 const ctrl=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.045,0.06),mMot);ctrl.position.set(0.587,0.347,0);ctrl.rotation.z=Math.atan2(0.45,0.55);bike.add(ctrl);
 tube(V(0.53,0.33,0.02),V(0.02,0.35,0.036),0.004,mTire,bike);
 const bbS=new THREE.Mesh(new THREE.CylinderGeometry(0.026,0.026,0.09,20),mMot);bbS.rotation.x=Math.PI/2;bbS.position.copy(BB);bike.add(bbS);
-const disp=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.012,0.05),mTire);disp.position.set(0.9,1.04,-0.08);disp.rotation.z=0.5;bike.add(disp);
+const disp=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.012,0.05),mTire);disp.position.set(0.9,1.04,-0.08);disp.rotation.z=0.5;dir.add(disp);
 const wingEl=document.getElementById('wing'),wingOut=document.getElementById('wingOut'),neuEl=document.getElementById('neutre'),wrapDeg=a=>((a%360)+540)%360-180;
-const XM=-0.17,MZ=0.8*SIDE,modG=new THREE.Group();scene.add(modG); /* axe du mât : à 0,80 m du vélo sur les deux versions */
+/* Le caisson est pareil devant et derrière, comme la coque d'un prao du Pacifique. XS est son milieu, entre les pieds des deux arceaux ; le mât y est, la roue
+   d'ama aussi. sens : +1, le vélo regarde vers +x ; -1, on l'a sorti, retourné et reposé dans l'autre sens. */
+const XS=0.5985,XM=XS,WRO=0.68,modG=new THREE.Group();scene.add(modG);
+let sens=1;
+/* tourG tourne autour du milieu du caisson et emporte ce qui part avec le vélo : le vélo, ses arceaux, sa bulle */
+const tourG=new THREE.Group();tourG.position.x=XS;scene.add(tourG);
+const velG=new THREE.Group();velG.position.x=-XS;tourG.add(velG);velG.add(bike);
 /* Le mât sur chaque version : son talon, au fond de l'emplanture, le plan moyen de la plaque ou de la tablette d'étambrai, le bas de l'aile,
    son rayon. L'emplanture : cinq plis collés sur la plaque basse, deux pleins (pf) et trois percés, en tout pl. Sur AMIKE, l'étambrai est la
-   plaque haute, épaissie ; sur CATAMIKE, une tablette en haut d'une tour. Rectangle qui l'entoure, en plan : x avant, w vers l'ama. */
-const TA={pied:0.3075,eta:0.5,wb:0.54,R:0.025,pf:0.006,pl:0.015,x1:-0.12,w0:0.7015,w1:0.8985,wm:0.8};
-const TC={pied:0.3075,eta:0.935,wb:0.975,R:0.035,pf:0.006,pl:0.015,x1:-0.12,w0:0.7015,w1:0.8985,wm:0.8,tour:true};
-let PIV=TA.pied,WB=TA.wb;
-/* Module roue-mât d'AMIKE, un seul couloir de 20 cm : la roue d'ama, suspendue et freinée, devant ; le petit mât
-   derrière, dans le même axe. CATAMIKE ne l'a pas. */
+   plaque haute, épaissie ; sur CATAMIKE, une tablette en haut d'une tour. Rectangle qui l'entoure, en plan : x avant, w vers l'ama ; wm : l'axe du mât. */
+const TA={pied:0.3075,eta:0.5,wb:0.54,R:0.025,pf:0.006,pl:0.015,x0:XS-0.12,x1:XS+0.12,w0:0.7805,w1:0.8925,wm:0.84};
+const TC={pied:0.3075,eta:0.935,wb:0.975,R:0.035,pf:0.006,pl:0.015,x0:XS-0.1,x1:XS+0.1,w0:0.72,w1:0.92,wm:0.82,tour:true};
+let PIV=TA.pied,WB=TA.wb,MZ=TA.wm*SIDE;
+/* Module roue-mât d'AMIKE : deux couloirs côte à côte, la roue d'ama, suspendue et freinée, du côté du vélo, le mât dehors, tous deux au milieu
+   de la longueur. CATAMIKE ne l'a pas. */
 const wmodG=new THREE.Group();scene.add(wmodG);
-const amaG=new THREE.Group();amaG.position.z=MZ;wmodG.add(amaG); /* roue d'ama et suspension, dans l'axe du couloir */
+const amaG=new THREE.Group();amaG.position.set(XS-0.13,0,WRO*SIDE);wmodG.add(amaG); /* roue d'ama et suspension, dans l'axe du couloir */
 /* Cordage : un tube le long d'une suite de points, ouvert ou fermé */
 const mCord=M(0xD9622F,{roughness:0.85}),mCord2=M(0xB8471F,{roughness:0.85}),mBois=M(0xDCC08C,{roughness:0.8}),mTaq=M(0xA57B45,{roughness:0.75}),mHet=M(0x96632F,{roughness:0.7});
 const corde=(q,r,par,ferme,mat)=>{const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q,!!ferme,'catmullrom',0.12),Math.max(8,q.length*5),r,6,!!ferme),mat||mCord);par.add(m);return m;};
@@ -207,8 +218,9 @@ const boite=(l,h,w,x,y,z,mat,par)=>{const m=new THREE.Mesh(new THREE.BoxGeometry
 /* La roue vient d'un vélo d'enfant ou d'un vélo pliant, de 12 à 16 pouces. Une petite fourche en contreplaqué la tient des deux côtés ; son axe se cale
    dans une encoche de chaque joue. La fourche tourne sur une charnière en cordage, lacée en huit (PV), contre une traverse collée entre les parois du
    couloir. Au-dessus de l'axe, chaque joue pousse un paquet de trois lattes de sommier, dont les bouts butent dans une fenêtre des deux couples (LA0,
-   LA1). L'essieu est 13 cm devant l'axe arrière du vélo. Cotes et calculs : tools/suspension.py. */
-const PV=V(0.4,0.335,0),AX=V(0.13,0.2,0),LA0=-0.12,LA1=0.505,LAY=0.37,LAE=0.008,LAZ=0.06,mFork=M(0x2F7A8F,{metalness:0.1,roughness:0.6}),mLat=M(0xE0A35C,{roughness:0.6});
+   LA1), à égale distance de l'axe. L'essieu est au milieu du caisson. Cotes et calculs : tools/suspension.py. Ici, x se compte depuis un point
+   situé 13 cm derrière l'essieu. */
+const PV=V(0.4,0.335,0),AX=V(0.13,0.2,0),LA0=-0.19,LA1=0.45,LAL=0.68,LAY=0.37,LAE=0.008,LAZ=0.06,mFork=M(0x2F7A8F,{metalness:0.1,roughness:0.6}),mLat=M(0xE0A35C,{roughness:0.6});
 const forkG=new THREE.Group();forkG.position.copy(PV);amaG.add(forkG);
 const dA=AX.clone().sub(PV);
 const amaT=new THREE.Mesh(new THREE.TorusGeometry(0.173,0.027,10,40),mTire);amaT.position.copy(dA);forkG.add(amaT);
@@ -219,11 +231,11 @@ tube(V(dA.x,dA.y,-0.045),V(dA.x,dA.y,0.045),0.018,mFrame,forkG);tube(V(dA.x,dA.y
   sh=new THREE.Shape();q.forEach((a,i)=>i?sh.lineTo(a[0],a[1]):sh.moveTo(a[0],a[1]));const g=new THREE.ExtrudeGeometry(sh,{depth:0.018,bevelEnabled:false});
   [-0.069,0.051].forEach(z=>{const m=new THREE.Mesh(g,mFork);m.position.z=z;forkG.add(m);});}
 [-1,1].forEach(k=>{const e=new THREE.Mesh(new THREE.CylinderGeometry(0.009,0.009,0.007,6),mFrame);e.rotation.x=Math.PI/2;e.position.set(dA.x,dA.y,0.0725*k);forkG.add(e);});
-boite(0.04,0.058,0.186,-0.023,0,0,mBois,forkG); /* le bloc de la fourche */
-boite(0.04,0.0635,0.194,PV.x+0.023,0.3333,0,mBois,amaG); /* la traverse, collée aux parois et à la plaque basse */
+boite(0.04,0.058,0.176,-0.023,0,0,mBois,forkG); /* le bloc de la fourche */
+boite(0.04,0.0635,0.184,PV.x+0.023,0.3333,0,mBois,amaG); /* la traverse, collée aux parois et à la plaque basse */
 for(let i=0;i<8;i++){const z=-0.0825+0.165*i/7,q=[];for(let k=0;k<32;k++){const t=2*Math.PI*k/32;q.push(V(PV.x+0.022*Math.sin(t),PV.y+0.012*Math.sin(2*t),z+0.004*Math.cos(t)));}corde(q,0.002,amaG,true);}
 /* Butée : une traverse sous la plaque haute, et son caoutchouc */
-boite(0.04,0.045,0.194,AX.x,0.476,0,mBois,amaG);boite(0.04,0.01,0.17,AX.x,0.4485,0,mTire,amaG);
+boite(0.04,0.045,0.184,AX.x,0.476,0,mBois,amaG);boite(0.04,0.01,0.17,AX.x,0.4485,0,mTire,amaG);
 /* Lattes : la déformée d'une latte sur deux appuis, poussée au droit de l'axe ; droite au-delà des appuis */
 const flL=(x,z)=>{const a=AX.x-LA0,c=LA1-AX.x,L=a+c,f=s=>(s<=a?c*s*(L*L-c*c-s*s):a*(L-s)*(L*L-a*a-(L-s)*(L-s)))/(2*a*a*c*c),s=x-LA0;
   return s<0?z*s*f(1e-4)/1e-4:s>L?-z*(s-L)*f(L-1e-4)/1e-4:z*f(s);};
@@ -233,7 +245,7 @@ const NLX=24,lattes=[];
   [0,NLX].forEach((j,e)=>{const o=j*8,t=[[0,1,4],[1,5,4]];t.forEach(q=>I.push(...(e?q:q.slice().reverse()).map(v=>o+v)));});
   g.setIndex(I);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:i%2?0xD39650:0xE4AB66,roughness:0.6,metalness:0.05,side:THREE.DoubleSide,flatShading:true}));m.frustumCulled=false;m.userData={k,i};amaG.add(m);lattes.push(m);}});
 function plierLattes(z){lattes.forEach(m=>{const {k,i}=m.userData,a=m.geometry.attributes.position,z0=k*LAZ-0.0265,z1=k*LAZ+0.0265;
-  for(let j=0;j<=NLX;j++){const x=LA0-0.02+0.665*j/NLX,y=LAY+i*(LAE+0.0002)+flL(x,z),t=y+LAE;
+  for(let j=0;j<=NLX;j++){const x=LA0-0.02+LAL*j/NLX,y=LAY+i*(LAE+0.0002)+flL(x,z),t=y+LAE;
     [[y,z0],[y,z1],[y,z1],[t,z1],[t,z1],[t,z0],[t,z0],[y,z0]].forEach((q,e)=>a.setXYZ(j*8+e,x,q[0],q[1]));}
   a.needsUpdate=true;m.geometry.computeVertexNormals();});}
 const LA=dA.length(),TH0=Math.atan2(-dA.y,-dA.x);let suspZ=0;
@@ -288,27 +300,68 @@ const cwMass=n=>(0.1625*n+0.275)/0.70;
    plus basse, la tirent vers le bas et tendent la toile. Sous le plateau, un collier serré sur le mât, entre deux butées à aiguilles, le
    retient. Le balancier est en tête de mât et ne descend pas ; la queue pend dessous.
    hC : panneaux hissés ; hT : panneaux à atteindre. Calculs : tools/toile.py. */
-const mCame=M(0xE8B04A,{roughness:0.5});
-let toile=false,hT=12,hC=12,tRib=[],tPan=[],tDr=[],tLogo=[],tAnn=[];
-const mAcier=M(0xAEB6BA,{metalness:0.5,roughness:0.35}),TGX=[0.056,-0.346],JB=0.012,mSan=M(0xE2703A,{roughness:0.7}),PAST=0.215,XFU=-0.365,EPB=0.016,EPN=0.006,mToile=M(0xEAF3EE,{roughness:0.9,transparent:true,opacity:0.8,side:THREE.DoubleSide}),mRib=M(0xC9A46E,{roughness:0.75}),mDr=M(0xB8471F,{roughness:0.6});
-/* Contour de la toile et sa normale vers le dehors ; un panneau a trois rangs de points : hissé, il est droit ; abaissé, il fait un pli */
-const pQ=fPts.concat(fPts.slice(1,-1).reverse().map(a=>[a[0],-a[1]])),pN=pQ.length,
-  pU=pQ.map((a,i)=>{const p=pQ[(i+pN-1)%pN],n=pQ[(i+1)%pN],dx=n[0]-p[0],dz=n[1]-p[1],l=Math.hypot(dx,dz)||1;return[dz/l,-dx/l];}),
-  pI=[];for(let j=0;j<2;j++)for(let i=0;i<pN;i++){const a=j*pN+i,b=j*pN+(i+1)%pN;pI.push(a,b,b+pN,a,b+pN,a+pN);}
+const mCame=M(0xE8B04A,{roughness:0.5}),mCame2=M(0xB9822A,{roughness:0.5});
+let toile=false,hT=12,hC=12,tRib=[],tPan=[],tZip=[],tPas=[],curs=null,tDr=[],tLogo=[],tAnn=[],habS=-1;
+const mAcier=M(0xAEB6BA,{metalness:0.5,roughness:0.35}),TGX=[0.056,-0.346],JB=0.012,mSan=M(0xE2703A,{roughness:0.7}),PAST=0.215,XFU=-0.365,EPB=0.016,EPN=0.006,mToile=M(0xEAF3EE,{roughness:0.9,transparent:true,opacity:0.8,side:THREE.DoubleSide}),mFen=M(0xBFD9E2,{roughness:0.2,transparent:true,opacity:0.2,side:THREE.DoubleSide,depthWrite:false}),mRib=M(0xC9A46E,{roughness:0.75}),mDr=M(0xB8471F,{roughness:0.6});
+/* Contour de la toile, d'un bord de la fermeture éclair à l'autre en passant par le nez, et sa normale vers le dehors ; un panneau a trois rangs de points :
+   hissé, il est droit ; abaissé, il fait un pli. o : pour chaque rang, le contour d'une toile qu'on est en train de poser, ou rien quand elle est fermée */
+/* la toile s'arrête au bout de la nervure, à 53,4 cm du nez ; ses deux bords y sont à 7 mm l'un de l'autre, l'épaisseur de ce bout */
+const XB=0.11-0.534,tPts=fPts.filter(a=>a[0]>XB+0.004).concat([[XB,foilZ(XB)]]),pH=tPts.length-1,pQ=tPts.slice(1).reverse().map(a=>[a[0],-a[1]]).concat(tPts),pN=pQ.length,
+  pU=pQ.map((a,i)=>{const p=pQ[Math.max(0,i-1)],n=pQ[Math.min(pN-1,i+1)],dx=n[0]-p[0],dz=n[1]-p[1],l=Math.hypot(dx,dz)||1;return[dz/l,-dx/l];}),
+  pI=[];for(let j=0;j<2;j++)for(let i=0;i<pN-1;i++){const a=j*pN+i,b=a+1;pI.push(a,b,b+pN,a,b+pN,a+pN);}
 function panneau(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(9*pN),3));g.setIndex(pI);const m=new THREE.Mesh(g,mToile);m.frustumCulled=false;return m;}
-function plier(m,h){const a=m.geometry.attributes.position,t=Math.min(1,h/0.2),b=0.004*(1-t)+0.02*Math.sin(Math.PI*t);
-  for(let j=0;j<3;j++)for(let i=0;i<pN;i++){const d=j===1?b:0;a.setXYZ(j*pN+i,pQ[i][0]+d*pU[i][0],h*j/2,pQ[i][1]+d*pU[i][1]);}
+const creuxPli=(h,j)=>{const t=Math.min(1,h/0.2);return j===1?0.004*(1-t)+0.02*Math.sin(Math.PI*t):0;};
+function plier(m,h,o){const a=m.geometry.attributes.position;
+  for(let j=0;j<3;j++){const q=o?o[j].q:pQ,u=o?o[j].u:pU,d=creuxPli(h,j);for(let i=0;i<pN;i++)a.setXYZ(j*pN+i,q[i][0]+d*u[i][0],h*j/2,q[i][1]+d*u[i][1]);}
   a.needsUpdate=true;m.geometry.computeVertexNormals();}
+/* Longueur d'arc depuis le nez, et direction de la toile (angle compté depuis l'arrière, vers le dehors) à chaque point du contour */
+const pS=[0];for(let i=1;i<=pH;i++)pS.push(pS[i-1]+Math.hypot(tPts[i][0]-tPts[i-1][0],tPts[i][1]-tPts[i-1][1]));
+const pLS=pS[pH],pA=tPts.map((a,i)=>{if(!i)return Math.PI/2;const p=tPts[i-1],n=tPts[Math.min(pH,i+1)];return Math.atan2(n[1]-p[1],p[0]-n[0]);});
+const surArc=(S,F)=>{let i=1;while(i<pH&&pS[i]<S)i++;const u=(S-pS[i-1])/(pS[i]-pS[i-1]);return F(i-1,i,Math.max(0,Math.min(1,u)));};
+const mel=(a,b,u)=>a+(b-a)*u;
+/* Point du contour, d'un côté, à la distance S du nez : toile posée jusqu'à sp, libre au-delà, où elle s'écarte de ang ; rend x, z et la direction */
+function ptToile(S,sp,ang){if(S<=sp)return surArc(S,(i,j,u)=>[mel(tPts[i][0],tPts[j][0],u),mel(tPts[i][1],tPts[j][1],u),mel(pA[i],pA[j],u)]);
+  const p=surArc(sp,(i,j,u)=>[mel(tPts[i][0],tPts[j][0],u),mel(tPts[i][1],tPts[j][1],u),mel(pA[i],pA[j],u)]),n=8,h=(S-sp)/n;let x=p[0],z=p[1],a=p[2];
+  for(let k=0;k<n;k++){a=p[2]+ang*Math.min(1,(k+0.5)*h/0.07);x-=h*Math.cos(a);z+=h*Math.sin(a);}return[x,z,a];}
+function contourPose(sp,ang,dx){const q=[],u=[];for(let i=0;i<pN;i++){const n=Math.abs(i-pH),k=i<pH?-1:1,p=ptToile(pS[n],sp,ang);q.push([p[0]+dx,k*p[1]]);u.push([Math.sin(p[2]),k*Math.cos(p[2])]);}return{q,u};}
+/* Fermeture éclair : par panneau, deux demi-rubans noirs et leurs mailles, un par bord de toile ; ils suivent les plis */
+const zipTex=(()=>{const c=document.createElement('canvas');c.width=32;c.height=16;const x=c.getContext('2d');x.fillStyle='#23292d';x.fillRect(0,0,32,16);x.fillStyle='#aab4b8';x.fillRect(0,2,14,5);x.fillRect(0,10,14,5);
+  const t=new THREE.CanvasTexture(c);t.wrapT=THREE.RepeatWrapping;return t;})();
+const mZip=new THREE.MeshStandardMaterial({map:zipTex,roughness:0.7,metalness:0,side:THREE.DoubleSide}),LZ=0.009;
+function ruban(){const g=new THREE.BufferGeometry(),I=[];g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(36),3));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,2].flatMap(j=>[0,j*13,1,j*13,0,j*13,1,j*13]),2));
+  for(let j=0;j<2;j++)[0,2].forEach(e=>{const a=j*4+e,b=a+4;I.push(a,a+1,b+1,a,b+1,b);});g.setIndex(I);const m=new THREE.Mesh(g,mZip);m.frustumCulled=false;return m;}
+/* o : comme pour la toile ; f : pour chaque rang, 1 quand le curseur est passé : les deux demi-rubans se rejoignent alors derrière le bout des nervures */
+function plierRuban(m,h,o,f){const a=m.geometry.attributes.position;
+  for(let j=0;j<3;j++){const d=creuxPli(h,j);[-1,1].forEach((k,e)=>{const i=k<0?0:pN-1,q=o?o[j].q[i]:pQ[i],u=o?o[j].u[i]:pU[i],c=f?f[j]:1,tx=-k*u[1],tz=k*u[0],x=q[0]-d;
+      a.setXYZ(j*4+2*e,mel(x+0.002*tx,x-0.0028,c),h*j/2,mel(q[1]+0.002*tz,0,c));a.setXYZ(j*4+2*e+1,x-LZ*tx+0.0009*u[0],h*j/2,q[1]-LZ*tz+0.0009*u[1]);});}
+  a.needsUpdate=true;m.geometry.computeVertexNormals();}
+/* Accroches : distances au nez, en fraction de corde, de chaque côté ; deux fois plus sur les nervures épaisses, qui prennent la tension du sandow */
+const ACC=[0.12,0.27,0.47],ACB=[0.05,0.14,0.26,0.4,0.56,0.74];
+/* Contour d'une nervure : au nez, une dent où passe l'œillet de la toile ; sur les côtés, des crochets ouverts vers l'avant, où glissent les passants */
+function nervure(acc){const cr=acc.map(a=>0.11-0.55*a).sort((a,b)=>b-a),cote=[];let c=0;
+  const p=(x,d)=>{const z=foilZ(x),e=1e-3,t=Math.atan2(foilZ(x-e)-foilZ(x+e),2*e);return[x-d*Math.sin(t),z-d*Math.cos(t)];};
+  for(let i=1;i<fPts.length;i++){while(c<cr.length&&cr[c]+0.012>=fPts[i][0]){const x=cr[c++];
+      /* l'entrée, 12 mm, puis la fente sous la lèvre */
+      cote.push(p(x+0.012,0),p(x+0.012,0.0075),p(x-0.011,0.0075),p(x-0.011,0.004),p(x,0.004),p(x,0));while(i<fPts.length&&fPts[i][0]>x-0.004)i++;}
+    if(i<fPts.length&&fPts[i][0]>XB)cote.push(fPts[i]);}
+  cote.push([XB,foilZ(XB)]);
+  const s=new THREE.Shape();s.moveTo(0.1128,0.0018);s.lineTo(0.1098,0.0022);cote.forEach(a=>s.lineTo(a[0],a[1]));cote.slice().reverse().forEach(a=>s.lineTo(a[0],-a[1]));s.lineTo(0.1098,-0.0022);s.lineTo(0.1128,-0.0018);s.closePath();return s;}
 /* Nervure courante : trois évidements, comme sur le plan de découpe */
-const ribS=foilShape(0.55,0.18,0.11);
-[[-0.0432,-0.1315],[-0.1435,-0.2318],[-0.2437,-0.332]].forEach(([a,b])=>{const q=[],p=new THREE.Path();for(let i=0;i<=6;i++){const x=a+(b-a)*i/6;q.push([x,foilZ(x)-0.015]);}
+const ribS=nervure(ACC);
+[[-0.0432,-0.1315],[-0.1435,-0.2318],[-0.2437,-0.332]].forEach(([a,b])=>{const q=[],p=new THREE.Path();for(let i=0;i<=6;i++){const x=a+(b-a)*i/6;q.push([x,foilZ(x)-0.017]);}
   p.moveTo(q[0][0],q[0][1]);q.slice(1).forEach(c=>p.lineTo(c[0],c[1]));q.reverse().forEach(c=>p.lineTo(c[0],-c[1]));p.closePath();ribS.holes.push(p);});
-const ribG=ext(ribS,EPN),boutG=ext(shp,EPB),partage=new Set([tg,ribG,boutG]);
+const ribG=ext(ribS,EPN),boutG=ext(nervure(ACB),EPB);
+/* Un passant : un bout de sangle cousu par ses deux extrémités à l'intérieur de la toile, au-dessus et au-dessous de la nervure ; x le long de la toile, z vers le dehors */
+const passantG=ep=>{const h=ep/2+0.0012,b=h+0.013,P=[[b,-0.0004],[h,-0.0054],[-h,-0.0054],[-b,-0.0004]],V_=[];
+  for(let i=0;i<3;i++){const [y0,z0]=P[i],[y1,z1]=P[i+1],c=[[-0.005,y0,z0],[0.005,y0,z0],[0.005,y1,z1],[-0.005,y1,z1]];[0,1,2,0,2,3].forEach(k=>V_.push(...c[k]));}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(V_,3));g.computeVertexNormals();return g;};
+const pasG=passantG(EPN),pasB=passantG(EPB),oeilG=new THREE.TorusGeometry(0.0042,0.0013,8,20);oeilG.rotateY(Math.PI/2);
+const mPas=M(0xB8471F,{roughness:0.9,side:THREE.DoubleSide}),partage=new Set([tg,ribG,boutG,pasG,pasB,oeilG]);
 const sandw=(i,nb)=>i%(nb/3)===0; /* nervures en sandwich : les bouts et les deux ris */
 /* Hauteur, dans la pile, de la nervure i sur nb, puis, k panneaux hissés, celle qu'elle prend : la toile abaissée s'empile en bas */
 const pil=(i,nb)=>{const m=Math.floor(i);let h=0;for(let j=0;j<m;j++)h+=sandw(j,nb)?0.029:0.019;return h+(i-m)*(sandw(m,nb)?0.029:0.019);};
 const rang=(i,nb,k)=>Math.max(pil(i,nb)+(i===nb?EPB:0),pil(nb-k,nb)+JB*Math.min(1,k)+k*PAST-(nb-i)*PAST);
-function vider(){wParts=[];tRib=[];tPan=[];tDr=[];tLogo=[];tAnn=[];
+function vider(){wParts=[];tRib=[];tPan=[];tZip=[];tPas=[];curs=null;tDr=[];tLogo=[];tAnn=[];
   [mastP,wingP].forEach(g=>{while(g.children.length){const c=g.children[0];g.remove(c);c.traverse(o=>{if(o.geometry&&!partage.has(o.geometry))o.geometry.dispose();});}});}
 /* Mât, de son talon jusqu'en haut : 50 mm pour 4 modules, 70 mm pour 5 ou 6, 80 mm au-delà ; une goupille en travers du talon, dans deux
    encoches de l'emplanture, l'empêche de tourner */
@@ -320,16 +373,21 @@ function faireLogo(y){const xL=-0.16,sL=0.38;
   return [1,-1].map(s=>{const g=new THREE.PlaneGeometry(sL,sL,24,1),p=g.attributes.position;
     for(let j=0;j<p.count;j++){const x=xL+s*p.getX(j);p.setXYZ(j,x,y+p.getY(j),s*(foilZ(x)+0.002));}
     g.computeVertexNormals();const d=new THREE.Mesh(g,mCat);d.renderOrder=2;wingP.add(d);return d;});}
-function buildToile(){const nm=cat?6:4,nb=nm*3;vider();TGX[0]=cat?0.066:0.056;latch.position.set(-0.1,-0.0215,0);latch.scale.y=0.7;NM=nm;ML=nm*MS;BY=ML+0.055;const r=faireMat(nm);
+function buildToile(){const nm=cat?6:4,nb=nm*3;vider();TGX[0]=cat?0.066:0.056;latch.position.set(-0.1,-0.0215,0);latch.scale.y=0.7;NM=nm;ML=nm*MS;BY=ML+0.079;const r=faireMat(nm);
   /* Collier : une surliure de cordage, collée au mât, entre deux butées ; la contre-plaque du plateau ; en tête, une butée sous le balancier */
   const rond=(R,h,y,mat,g)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(R,R,h,28),mat);m.position.y=y;g.add(m);};
-  [-0.0138,-0.0288].forEach(y=>rond(r+0.016,0.003,y,mPOM,wingP));[-0.0253,-0.0213,-0.0173].forEach(y=>{[0.002,0.0055,0.009].forEach(d=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r+d,0.0021,6,32),mCord);m.rotation.x=Math.PI/2;m.position.y=y;mastP.add(m);});});rond(r+0.02,0.003,-0.0318,mMod,wingP);rond(0.02,0.021,ML+0.0305,mPOM,wingP);
+  [-0.0138,-0.0288].forEach(y=>rond(r+0.016,0.003,y,mPOM,wingP));[-0.0253,-0.0213,-0.0173].forEach(y=>{[0.002,0.0055,0.009].forEach(d=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r+d,0.0021,6,32),mCord);m.rotation.x=Math.PI/2;m.position.y=y;mastP.add(m);});});rond(r+0.02,0.003,-0.0318,mMod,wingP);rond(0.02,0.045,ML+0.0425,mPOM,wingP);
   tube(V(XFU,0,0),V(XFU,BY,0),0.008,mMod,wingP);
   for(let i=0;i<=nb;i++){const g=new THREE.Group(),bout=sandw(i,nb),m=new THREE.Mesh(bout?boutG:ribG,mRib);if(i===nb)m.position.y=-EPB;m.scale.set(1.004,1,1.012);g.add(m);
     const b=new THREE.Mesh(new THREE.CylinderGeometry(r+0.00425,r+0.00425,bout?EPB+0.004:0.014,24),mPOM);b.position.y=i===nb?-EPB/2:bout?EPB/2:0.007;g.add(b);
     if(bout)TGX.forEach(x=>{const l=foilZ(x)+0.014,y=i===nb?-EPB/2:EPB/2;tube(V(x,y,-l),V(x,y,l),0.004,mPOM,g);});
     wingP.add(g);tRib[i]=g;}
-  for(let i=0;i<nb;i++){const m=panneau();m.renderOrder=1;wingP.add(m);tPan[i]=m;}
+  /* l'aile est à côté du cycliste : deux panneaux transparents, de 1,40 à 1,85 m du sol, lui laissent voir de ce côté */
+  const fen=cat?[2,3]:[4,5];for(let i=0;i<nb;i++){const m=panneau();if(fen.includes(i))m.material=mFen;m.renderOrder=1;wingP.add(m);tPan[i]=m;const z=ruban();wingP.add(z);tZip[i]=z;}
+  /* passants, un maillage par nervure et par côté ; œillets du nez ; curseur, arrêté en bas */
+  for(let i=0;i<=nb;i++)[-1,1].forEach(k=>(sandw(i,nb)?ACB:ACC).forEach(a=>{const m=new THREE.Mesh(sandw(i,nb)?pasB:pasG,mPas);m.userData={i,k,S:surX(0.11-0.55*a)};wingP.add(m);tPas.push(m);}));
+  for(let i=0;i<=nb;i++){const m=new THREE.Mesh(oeilG,mPOM);m.userData={i,k:0,S:0};wingP.add(m);tPas.push(m);}
+  curs=new THREE.Group();wingP.add(curs);boite(0.008,0.014,0.012,0,0,0,mMot,curs);boite(0.0015,0.03,0.006,-0.006,-0.018,0,mCord,curs);
   tDr=TGX.map(x=>{const m=tube(V(x,ML,0),V(x,BY,0),0.0025,mDr,wingP);m.userData.x=x;return m;});
   /* Drisse, en tête : elle sort dans l'axe du mât ; un brin passe sur une grande poulie vers l'avant, l'autre va sur deux petites vers l'arrière */
   {const yP=BY+0.0155,R=TGX[0]/2,a=new THREE.Mesh(new THREE.TorusGeometry(R,0.0025,8,24,Math.PI),mDr);a.position.set(R,yP,0);wingP.add(a);
@@ -341,10 +399,17 @@ function anneaux(){tAnn.forEach(m=>{wingP.remove(m);m.geometry.dispose();});tAnn
   const y=rang(i,nb,hC)+EPB/2;
   TGX.forEach(x=>{const l=foilZ(x)+0.008;[-0.0075,0.0075].forEach(d=>{const q=[[-l,y+0.004],[-l,y-0.01],[-0.043,-0.004],[-0.03,-0.0185],[0,-0.0185],[0.03,-0.0185],[0.043,-0.004],[l,y-0.01],[l,y+0.004]].map(a=>V(x+d,a[1],a[0]));
     const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q),40,0.005,8,false),mSan);wingP.add(m);tAnn.push(m);});});}
-function placeToile(){const nb=tPan.length,y=[];for(let i=0;i<=nb;i++){y[i]=rang(i,nb,hC);tRib[i].position.y=y[i];}
-  tPan.forEach((m,i)=>{const a=y[i]+(sandw(i,nb)?EPB:EPN),b=y[i+1]-(i===nb-1?EPB:0);m.position.y=a;plier(m,Math.max(0.003,b-a));});
+const surX=x=>{let i=1;while(i<pH&&tPts[i][0]>x)i++;return mel(pS[i-1],pS[i],(tPts[i-1][0]-x)/(tPts[i-1][0]-tPts[i][0]));};
+/* H : la toile qu'on pose, ou rien. sp(y) : jusqu'où elle est accrochée, depuis le nez ; ang(y) : de combien elle s'écarte au-delà ; dx : son retrait, devant ; zip : hauteur du curseur */
+function placeToile(H){const nb=tPan.length,y=[];for(let i=0;i<=nb;i++){y[i]=rang(i,nb,hC);tRib[i].position.y=y[i];}
+  tPan.forEach((m,i)=>{const a=y[i]+(sandw(i,nb)?EPB:EPN),b=y[i+1]-(i===nb-1?EPB:0),h=Math.max(0.003,b-a);m.position.y=tZip[i].position.y=a;
+    const o=H&&[0,1,2].map(j=>contourPose(H.sp(a+h*j/2),H.ang(a+h*j/2),H.dx));plier(m,h,o);plierRuban(tZip[i],h,o,H&&[0,1,2].map(j=>H.fer(a+h*j/2)));m.visible=tZip[i].visible=!H||H.vu;});
+  tPas.forEach(m=>{const {i,k,S}=m.userData,e=sandw(i,nb)?EPB:EPN,yy=y[i]+(i===nb?-e/2:e/2),p=H?ptToile(S,H.sp(yy),H.ang(yy)):ptToile(S,1,0);m.visible=(!H||H.vu)&&(k===0||vue===HABIT);
+    m.position.set(p[0]+(H?H.dx:0)+(k?0:0.0008),yy,(k||1)*p[1]);if(k){const c=Math.cos(p[2]),z=Math.sin(p[2]);m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(-k*c,0,z),V(0,1,0),V(z,0,k*c)));}});
+  curs.position.set(XTE,H?H.zip:y[Math.round(nb-hC)]+0.035,0);curs.visible=!H||H.cur;
   tDr.forEach(m=>{const d=Math.max(0.002,BY+0.0155-y[nb]);m.scale.y=d;m.position.y=y[nb]+d/2;});
-  tLogo.forEach(m=>{m.position.y=y[nb]-0.29;m.visible=hC>=2.4;});anneaux();}
+  tLogo.forEach(m=>{m.position.y=y[nb]-0.29;m.visible=hC>=2.4&&!H;});anneaux();}
+const XTE=XB-0.004;
 function buildWing(n){
   const nm=Math.max(n,cat?6:4);vider();latch.position.set(0.06,0.013,0);latch.scale.y=1;NM=n;ML=nm*MS;BY=ML-0.4;const r=faireMat(nm);
   /* Bagues en POM, deux par module, en haut et en bas de son fourreau : elles tournent sur le mât et dépassent de 3 mm de chaque bout ;
@@ -367,21 +432,22 @@ function buildWing(n){
    contrepoids à 0,70 m devant. Il tourne avec l'aile.
    L'angle de la queue vient d'une came, un anneau fixé en tête de mât, qui ne tourne pas : un galet roule dessus et pousse la queue par une
    tringle le long du balancier. Vent venu du côté du vélo : 9°, soit 13° d'incidence ; vent venu de l'ama : 5,5° de l'autre côté, soit 8°. Le changement
-   se fait seul quand l'aile passe par l'axe du vélo. Au-dessus de la came, l'anneau est rond : un élastique l'y ramène dès qu'on lâche le cordon, la
-   queue revient dans l'axe et l'aile se met au neutre. */
-const CAM={r:0.047,k:0.05,h:0.012},Q1=9,Q2=-5.5;let neutre=false,camG=null,camY=0,neuA=0,galG=null,queueG=null,tringle=null,horn=null;
+   se fait seul quand l'aile passe par l'axe du vélo. L'anneau a trois étages : en haut, la came d'un sens de marche ; au milieu, un rond, où deux
+   élastiques le ramènent dès qu'on lâche le cordon, la queue dans l'axe et l'aile au neutre ; en bas, la came de l'autre sens, qui braque la queue à
+   l'inverse. camP : 1, sens d'origine ; 0, neutre ; -1, vélo retourné. */
+const CAM={r:0.047,k:0.05,h:0.012},Q1=9,Q2=-5.5;let neutre=false,camG=null,camY=0,camP=1,galG=null,queueG=null,tringle=null,horn=null;
 const angleQueue=a=>{const w=wrapDeg(a),t=4,l=x=>Math.max(-1,Math.min(1,x/t)),u=Math.abs(w)<90?l(w):l(Math.sign(w)*(180-Math.abs(w)));return (Q1+Q2)/2+u*(Q1-Q2)/2;}; /* angle de queue, en degrés, pour une orientation a de l'aile */
-const rCame=a=>CAM.r+CAM.k*Math.sin(angleQueue(a)*Math.PI/180);
-function faireCame(nm,pend){const y=ML+(pend?0.016:0.03);camG=new THREE.Group();camG.position.y=y;mastP.add(camG);camY=y;
+const rCame=(a,e)=>CAM.r+CAM.k*Math.sin(e*angleQueue(a)*Math.PI/180);
+function faireCame(nm,pend){const y=ML+(pend?0.028:0.03);camG=new THREE.Group();camG.position.y=y;mastP.add(camG);camY=y;
   /* repère du mât : l'aile orientée à a a son galet derrière elle ; la came lui présente le rayon rCame(a) */
-  const s=new THREE.Shape(),n=180;for(let i=0;i<=n;i++){const a=-180+360*i/n,t=SIDE*a*Math.PI/180,q=rCame(a),x=-q*Math.cos(t),z=q*Math.sin(t);i?s.lineTo(x,-z):s.moveTo(x,-z);}
-  const g=new THREE.ExtrudeGeometry(s,{depth:0.009,bevelEnabled:false});g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,mCame);m.position.y=-0.0045;camG.add(m);
-  const r=new THREE.Mesh(new THREE.CylinderGeometry(CAM.r,CAM.r,0.008,48),mPOM);r.position.y=-0.0125;camG.add(r);
+  [[1,-0.0045],[-1,-0.0285]].forEach(([e,y0])=>{const s=new THREE.Shape(),n=180;for(let i=0;i<=n;i++){const a=-180+360*i/n,t=SIDE*a*Math.PI/180,q=rCame(a,e),x=-q*Math.cos(t),z=q*Math.sin(t);i?s.lineTo(x,-z):s.moveTo(x,-z);}
+    const g=new THREE.ExtrudeGeometry(s,{depth:0.009,bevelEnabled:false});g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,e>0?mCame:mCame2);m.position.y=y0;camG.add(m);});
+  const r=new THREE.Mesh(new THREE.CylinderGeometry(CAM.r,CAM.r,0.015,48),mPOM);r.position.y=-0.012;camG.add(r);
   galG=new THREE.Group();galG.position.y=y;wingP.add(galG);const w=new THREE.Mesh(new THREE.CylinderGeometry(0.008,0.008,0.009,20),mTire);w.position.x=-0.008;galG.add(w);
   boite(0.03,0.006,0.012,-0.02,0.008,0,mMod,galG);
   tringle=new THREE.Mesh(new THREE.CylinderGeometry(0.0035,0.0035,1,10),mHinge);wingP.add(tringle);}
-/* Place le galet, la tringle et la queue pour l'orientation a ; neuA va de 0, en service, à 1, au neutre */
-function placeCame(a){if(!camG||!queueG)return;const d=angleQueue(a)*(1-neuA);queueG.rotation.y=SIDE*d*Math.PI/180;camG.position.y=camY+CAM.h*neuA;
+/* Place le galet, la tringle et la queue pour l'orientation a de l'aile dans le repère du caisson */
+function placeCame(a){if(!camG||!queueG)return;const d=angleQueue(a)*camP;queueG.rotation.y=SIDE*d*Math.PI/180;camG.position.y=camY+CAM.h*(1-camP);
   const x=-(CAM.r+CAM.k*Math.sin(d*Math.PI/180));galG.position.x=x;const t=queueG.rotation.y,yb=balG.position.y+0.026,
     h=V(-1.0-CAM.k*Math.sin(t)*SIDE,yb,-CAM.k*Math.cos(t)*SIDE),g=V(x-0.03,camY+0.008,0);
   const v=h.clone().sub(g);tringle.scale.y=v.length();tringle.position.copy(g).addScaledVector(v,0.5);tringle.quaternion.setFromUnitVectors(UP,v.normalize());}
@@ -401,50 +467,58 @@ buildWing(4);
 /* Bas de la drisse : elle sort du mât par un œillet, juste au-dessus de l'étambrai, et court sur la plaque haute, sous l'aile, jusqu'à un taquet
    près du cycliste ; sur CATAMIKE, elle passe d'abord sur une poulie, au bord de la tablette. Rien à défaire dans le caisson pour sortir le mât */
 const drG=new THREE.Group();modG.add(drG);
-const [drA,drC]=[[V(XM,0.5115,MZ),V(0.03,0.524,0.36*SIDE)],[V(XM,0.9465,MZ),V(-0.105,0.9465,MZ),V(0.36,0.524,0.35*SIDE)]].map((q,n)=>{const g=new THREE.Group();drG.add(g);
+const [drA,drC]=[[V(XM,0.5115,TA.wm*SIDE),V(XM,0.524,0.35*SIDE)],[V(XM,0.9465,TC.wm*SIDE),V(XM,0.9465,0.705*SIDE),V(XM,0.524,0.35*SIDE)]].map((q,n)=>{const g=new THREE.Group();drG.add(g);
   q.slice(1).forEach((b,i)=>tube(q[i],b,0.0025,mDr,g));
   const u=q[1].clone().sub(q[0]).normalize(),o=new THREE.Mesh(new THREE.TorusGeometry(0.0055,0.0022,8,20),mPOM);o.quaternion.setFromUnitVectors(V(0,0,1),u);o.position.copy(q[0]).addScaledVector(u,(n?TC:TA).R+0.001);g.add(o);
-  if(n){const p=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.008,20),mAcier);p.rotation.x=Math.PI/2;p.position.set(-0.105,0.9365,MZ);g.add(p);}
+  if(n){const p=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.008,20),mAcier);p.rotation.z=Math.PI/2;p.position.set(XM,0.9365,0.705*SIDE);g.add(p);}
   const b=q[q.length-2],c=q[q.length-1],t=new THREE.Group();t.position.set(c.x,0.502,c.z);t.rotation.y=Math.atan2(b.z-c.z,c.x-b.x);g.add(t);
   [[0.05,0.012,0.018,0.006],[0.1,0.009,0.012,0.022]].forEach(([l,h,w,yy])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(l,h,w),mMod);m.position.y=yy;t.add(m);});
   tube(V(-0.013,0.01,0),V(-0.013,0.022,0),0.005,mMod,t);tube(V(0.013,0.01,0),V(0.013,0.022,0),0.005,mMod,t);return g;});
 drC.visible=false;
-/* Cordon du neutre : il descend dans le mât, en sort à côté de la drisse, longe la plaque haute, et monte à un levier au cintre */
-const cmdG=new THREE.Group();modG.add(cmdG);
-[[V(XM,0.514,MZ),V(-0.07,0.512,0.64*SIDE),V(0.5,0.507,0.32*SIDE)],[V(XM,0.949,MZ),V(-0.095,0.95,0.77*SIDE),V(0.3,0.53,0.36*SIDE),V(0.5,0.507,0.32*SIDE)]].forEach((q,n)=>{const g=new THREE.Group();g.name=n?'C':'A';cmdG.add(g);q.slice(1).forEach((b,i)=>tube(q[i],b,0.0018,mCame,g));});
-{const o=new THREE.Mesh(new THREE.TorusGeometry(0.008,0.0025,8,20),mPOM);o.position.set(0.5,0.508,0.32*SIDE);cmdG.add(o);
-  corde([V(0.5,0.51,0.32*SIDE),V(0.72,0.74,0.3*SIDE),V(0.86,0.95,0.24*SIDE),V(0.905,1.0,0.2*SIDE)],0.0018,cmdG,false,mCame);
-  const c=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,0.02,20),mMot);c.rotation.x=Math.PI/2;c.position.set(0.92,1.02,0.2*SIDE);cmdG.add(c);tube(V(0.905,1.03,0.2*SIDE),V(0.86,1.058,0.2*SIDE),0.004,mCame,cmdG);}
-/* Batterie du train arrière au fond du coffre, dans la poutre de l'ama, côté vélo : elle reste dans le module ama */
-const batt=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.1,0.075),mMot);batt.position.set(0.05,0.36,0.62*SIDE);scene.add(batt);
+/* Cordons de la came : deux, un par sens de marche. Ils descendent dans le mât, en sortent à côté de la drisse et vont à un œillet, au milieu, au bord
+   du puits. On accroche au levier du cintre celui du sens où l'on roule ; il y tire la came qu'il faut, et l'aile est au neutre quand il est lâché */
+const cmdG=new THREE.Group(),levG=new THREE.Group();modG.add(cmdG);
+[[V(XM,0.514,TA.wm*SIDE),V(XM,0.507,0.32*SIDE)],[V(XM,0.949,TC.wm*SIDE),V(XM,0.95,0.70*SIDE),V(XM,0.53,0.36*SIDE),V(XM,0.507,0.32*SIDE)]].forEach((q,n)=>{const g=new THREE.Group();g.name=n?'C':'A';cmdG.add(g);
+  [-0.012,0.012].forEach(d=>q.slice(1).forEach((b,i)=>tube(q[i].clone().add(V(d,0,0)),b.clone().add(V(d,0,0)),0.0018,d<0?mCame:mCame2,g)));});
+{const o=new THREE.Mesh(new THREE.TorusGeometry(0.014,0.0025,8,20),mPOM);o.position.set(XM,0.508,0.32*SIDE);cmdG.add(o);
+  /* le levier passe d'un bout à l'autre avec le guidon : levG est retourné avec le sens de marche */
+  levG.position.x=XS;cmdG.add(levG);const Q=(x,y,z)=>V(x-XS,y,z);
+  corde([Q(XM,0.51,0.32*SIDE),Q(0.74,0.74,0.3*SIDE),Q(0.86,0.95,0.24*SIDE),Q(0.905,1.0,0.2*SIDE)],0.0018,levG,false,mCame);
+  const c=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,0.02,20),mMot);c.rotation.x=Math.PI/2;c.position.set(0.92-XS,1.02,0.2*SIDE);levG.add(c);tube(Q(0.905,1.03,0.2*SIDE),Q(0.86,1.058,0.2*SIDE),0.004,mCame,levG);}
+/* Batterie du train arrière au fond du coffre, dans la poutre de l'ama, au milieu de la longueur : elle reste dans le module ama */
+const batt=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.1,0.075),mMot);batt.position.set(XS,0.36,0.53*SIDE);scene.add(batt);
 /* Trois modules. Le module ama est le caisson sans roue ni mât : deux plaques de CP de 3 mm enduit d'époxy, à 30 et 50 cm du sol, reliées
-   par des parois de 3 mm, en peuplier léger ; l'anneau autour du vélo et le départ de la poutre de l'ama, avec le coffre, jusqu'à 0,70 m du vélo. Le vélo
-   passe dans un puits central (roues, direction, pédalage) ; il ne penche pas. Ses parois de devant sont inclinées : il se
-   construit pour bâbord ou pour tribord, avec les mêmes pièces découpées. AMIKE y ligature le module roue-mât, un couloir de 20 cm : la roue
-   d'ama devant, le mât derrière. CATAMIKE ligature à sa place le module mât, entre deux modules ama, vélos à 1,6 m l'un de l'autre. Allégé :
-   poutre de l'ama, bande en diagonale et anneau autour du vélo ; évidements triangulaires ; couples intérieurs évidés ; parois du puits évidées
-   du côté opposé et à l'arrière. Coordonnées en plan : x vers l'avant, w vers l'ama. */
+   par des parois de 3 mm, en peuplier léger ; l'anneau autour du vélo et la poutre de l'ama, avec le coffre, jusqu'à 0,58 m du vélo. Il est pareil devant
+   et derrière : le vélo s'y pose dans un sens ou dans l'autre, dans un puits central (roues, direction, pédalage), et l'ama passe ainsi de sa gauche à sa
+   droite. AMIKE y ligature le module roue-mât. CATAMIKE ligature à sa place le module mât, entre deux modules ama identiques, l'un tourné d'un
+   demi-tour, vélos à 1,64 m l'un de l'autre. Allégé : évidements triangulaires ; couples intérieurs évidés ; parois du puits évidées du côté opposé et aux
+   deux bouts. Coordonnées en plan : s depuis le milieu du caisson, w vers l'ama. */
 const boxG=new THREE.Group();scene.add(boxG);
 const amaBox=new THREE.Group();boxG.add(amaBox);
-/* CATAMIKE : un second module ama, en miroir, et le module mât entre les deux, à la place des deux modules roue-mât */
-const catG=new THREE.Group();scene.add(catG);catG.visible=false;const D=1.6,WJ=D/2,JW=0.7;
+/* CATAMIKE : un second module ama, tourné d'un demi-tour, et le module mât entre les deux, à la place des deux modules roue-mât */
+const catG=new THREE.Group();scene.add(catG);catG.visible=false;const D=1.64,WJ=D/2,JW=0.58;
 const mPly=M(0xC9A46E,{transparent:true,opacity:0.5,depthWrite:false,side:THREE.DoubleSide}),mCpl=M(0xA8834F,{transparent:true,opacity:0.6,depthWrite:false,side:THREE.DoubleSide}),lPly=new THREE.LineBasicMaterial({color:0x8A6A3C});
-/* Devant, les parois de contreplaqué sont inclinées à 60° : le bas avance de 11,5 cm, dans la pente du pied de la bulle. OUTA, contour de la
-   plaque haute ; OUTB, celui de la plaque basse, où les quatre bords de l'avant sont décalés */
-const OUTA=[[-0.5,-0.4],[1.2,-0.4],[1.765,-0.19],[1.765,0.19],[1.15,0.42],[0.87,JW],[-0.32,JW],[-0.32,0.4],[-0.5,0.4]],AVANT=[1,2,3,4],DP=0.2/Math.tan(Math.PI/3);
+/* Aux deux bouts, les parois de contreplaqué sont inclinées à 60° : le bas avance de 11,5 cm, dans la pente du pied de la bulle. OUTA, contour de la
+   plaque haute ; OUTB, celui de la plaque basse, où les six bords des deux bouts sont décalés */
+const S=(x,w)=>[XS+x,w],SJ=0.645,SX=0.235,SN=1.1,WX=0.9,WP=0.776,DP=0.2/Math.tan(Math.PI/3);
+const OUTA=[S(-0.7,-0.4),S(0.7,-0.4),S(SN,-0.225),S(SN,0.225),S(SJ,JW),S(-SJ,JW),S(-SN,0.225),S(-SN,-0.225)],AVANT=[1,2,3,5,6,7];
 const decale=(P,bords,d)=>{const n=P.length,D=P.map((a,i)=>{const b=P[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/l,(b[1]-a[1])/l],k=bords.includes(i)?d:0;return{p:[a[0]+u[1]*k,a[1]-u[0]*k],u};});
   return P.map((a,i)=>{const A=D[(i+n-1)%n],B=D[i],c=A.u[0]*B.u[1]-A.u[1]*B.u[0];if(Math.abs(c)<1e-9)return B.p;const t=((B.p[0]-A.p[0])*B.u[1]-(B.p[1]-A.p[1])*B.u[0])/c;return[A.p[0]+t*A.u[0],A.p[1]+t*A.u[1]];});};
 const OUTB=decale(OUTA,AVANT,DP);
-const WELL=[[-0.42,-0.22],[-0.36,-0.28],[1.2,-0.28],[1.38,-0.24],[1.46,-0.12],[1.46,0.12],[1.38,0.24],[1.2,0.28],[-0.36,0.28],[-0.42,0.22]];
-const TRIA=[[0.4,0.42],[0.92,0.42],[0.72,0.62],[0.4,0.62]];
-const AMAW=[[-0.113,0.725],[0.385,0.725],[0.385,0.875],[-0.113,0.875]]; /* passage de la roue et de sa fourche */
+const WELL=[S(-1.02,-0.12),S(-0.7,-0.28),S(0.7,-0.28),S(1.02,-0.12),S(1.02,0.12),S(0.7,0.28),S(-0.7,0.28),S(-1.02,0.12)];
+const TRI=[1,-1].map(e=>[[0.555,0.345],[0.71,0.345],[0.95,0.225],[0.95,0.262],[0.625,0.515],[0.555,0.515]].map(a=>S(e*a[0],a[1])));
+const AMAW=[S(-0.243,WRO-0.075),S(0.255,WRO-0.075),S(0.255,WRO+0.075),S(-0.243,WRO+0.075)]; /* passage de la roue et de sa fourche */
 const arc=(cx,cw,r,a0,a1,n)=>{const q=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;q.push([cx+r*Math.cos(a),cw+r*Math.sin(a)]);}return q;};
 /* Trou rond de l'étambrai, où passe le mât avec son manchon ; trou de l'emplanture, avec les deux encoches de la goupille du talon */
 const trou=c=>arc(XM,c.wm,c.R+0.0053,0,2*Math.PI,40).slice(1),encoche=c=>{const r=c.R+0.0003,e=0.0033,a=Math.asin(e/r),x=r+0.0047;
   return arc(XM,c.wm,r,a,Math.PI-a,20).concat([[XM-x,c.wm+e],[XM-x,c.wm-e]],arc(XM,c.wm,r,Math.PI+a,2*Math.PI-a,20),[[XM+x,c.wm-e],[XM+x,c.wm+e]]);};
-/* Sur CATAMIKE, la plaque haute s'arrête devant la tour, dont les parois montent jusqu'à la tablette */
-const WMB=[[-0.32,JW],[0.87,JW],[0.67,D-JW],[-0.32,D-JW]],WMBB=decale(WMB,[1],DP);
-const CMB=[[-0.32,JW],[0.87,JW],[0.87,D-JW],[-0.32,D-JW]],CMT=[[TC.x1,JW],[0.87,JW],[0.87,D-JW],[TC.x1,D-JW]],CMBB=decale(CMB,[1],DP*Math.SQRT2);
+/* Le module roue-mât prolonge les deux diagonales du module ama. Sur CATAMIKE, la plaque haute du module mât est percée pour la tour, dont les parois
+   montent jusqu'à la tablette */
+const WMB=[S(-SJ,JW),S(SJ,JW),S(SX,WX),S(-SX,WX)],WMBB=decale(WMB,[1,3],DP);
+const KJ=Math.hypot(SN-SJ,JW-0.225)/(JW-0.225)*DP; /* avancée de la plaque basse le long d'un bord droit */
+const CMB=[S(-SJ,JW),S(SJ,JW),S(SJ,D-JW),S(-SJ,D-JW)],CMBB=decale(CMB,[1,3],KJ);
+const TOUR=[[TC.x0-0.004,TC.w0-0.004],[TC.x1+0.004,TC.w0-0.004],[TC.x1+0.004,TC.w1+0.004],[TC.x0-0.004,TC.w1+0.004]];
+const sWm=w=>SJ-(w-JW)*(SJ-SX)/(WX-JW); /* demi-longueur du module roue-mât, en haut, à la distance w du vélo */
 const poly=pts=>pts.map(p=>new THREE.Vector2(p[0],p[1]*SIDE));
 const PT=0.01;
 function plate(y,holes,out,par){const s=new THREE.Shape(poly(out));holes.forEach(h=>s.holes.push(new THREE.Path(poly(h))));
@@ -469,26 +543,22 @@ function planche(q,ep,mat,par){const a=q[0],n=q[1].clone().sub(a).cross(q[3].clo
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.renderOrder=1;par.add(m);
   par.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,20),lPly));}
 const incline=(h1,h2,b1,b2,par)=>planche([V(h1[0],0.503,h1[1]*SIDE),V(h2[0],0.503,h2[1]*SIDE),V(b2[0],0.297,b2[1]*SIDE),V(b1[0],0.297,b1[1]*SIDE)],0.006,mCpl,par);
-const paroiB=(x0,xh,xb,w,par,mat)=>planche([V(x0,0.495,w*SIDE),V(xh,0.495,w*SIDE),V(xb,0.305,w*SIDE),V(x0,0.305,w*SIDE)],0.008,mat||mCpl,par);
-function coupleB(x,w0,wh,wb,par){const s=new THREE.Shape();[[w0,0.305],[wb,0.305],[wh,0.495],[w0,0.495]].forEach((q,i)=>i?s.lineTo(-q[0]*SIDE,q[1]):s.moveTo(-q[0]*SIDE,q[1]));s.closePath();
-  const h=new THREE.Path(),k=(wb-wh)/0.19;[[w0+0.04,0.345],[wb-0.04*k-0.05,0.345],[wh+0.04*k-0.05,0.455],[w0+0.04,0.455]].forEach((q,i)=>i?h.lineTo(-q[0]*SIDE,q[1]):h.moveTo(-q[0]*SIDE,q[1]));h.closePath();s.holes.push(h);
-  const g=new THREE.ExtrudeGeometry(s,{depth:0.008,bevelEnabled:false});g.rotateY(Math.PI/2);const m=new THREE.Mesh(g,mCpl);m.position.x=x-0.004;m.renderOrder=1;par.add(m);}
+/* Paroi en long, à la distance w du vélo, dont les deux bouts suivent la pente : demi-longueurs en haut et en bas */
+const enLong=(w,h,b,par,mat)=>planche([V(XS-h,0.495,w*SIDE),V(XS+h,0.495,w*SIDE),V(XS+b,0.305,w*SIDE),V(XS-b,0.305,w*SIDE)],0.006,mat||mCpl,par);
 /* évidement triangulaire : un simple liseré, sans paroi */
 const liser=(T,par)=>[0.30,0.50].forEach(y=>{const pts=T.concat([T[0]]).map(p=>V(p[0],y,p[1]*SIDE));par.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lPly));});
 /* Jonction le long de w : parois dos à dos, au ras des plaques, tenues par des ligatures, comme les poutres d'un Tiki de Wharram sur ses coques. De
    part et d'autre du joint, un taquet collé et chevillé, avec un tasseau derrière lui, dans l'angle ; cinq tours de cordage passent derrière les
-   deux taquets, et des tours en travers les serrent (tools/jonction.py). Deux ligatures sur la face arrière, une devant le mât, deux à l'avant. */
+   deux taquets, et des tours en travers les serrent (tools/jonction.py). Quatre ligatures, pareilles devant et derrière : deux en haut, deux en bas. */
 const mTas=M(0xD9B47C,{roughness:0.8,transparent:true});
 /* Un repère local par ligature : x le long du joint, y vers le dehors, z en travers */
-const LIGN=[[-0.333+0.0195,0.46,'ar'],[-0.333+0.0195,0.34,'ar'],[-0.045,0.5015,'haut'],[0.45,0.5015,'haut'],[0.45,0.2985,'bas']];
-const poseLig=(g,[x,y,f],w)=>{g.position.set(x,y,w*SIDE);if(f==='bas')g.rotation.x=Math.PI;if(f==='ar')g.rotation.z=Math.PI/2;};
+const LIGN=[-0.45,0.45].flatMap(a=>[[XS+a,0.5015,'haut'],[XS+a,0.2985,'bas']]);
+const poseLig=(g,[x,y,f],w)=>{g.position.set(x,y,w*SIDE);if(f==='bas')g.rotation.x=Math.PI;};
 /* q : +1 du côté de l'ama, -1 du côté du vélo ; lig : les ligatures qui ont un taquet de ce côté */
 function taquets(par,w,q,lig){lig.forEach(l=>{const g=new THREE.Group();poseLig(g,l,w);par.add(g);const k=q*SIDE*(l[2]==='bas'?-1:1);
   boite(0.078,0.012,0.032,0,0.006,k*0.028,mTaq,g);boite(0.078,0.006,0.038,0,0.015,k*0.031,mTaq,g);
   [-0.022,0.022].forEach(a=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.005,0.005,0.0187,14),mBois);c.position.set(a,0.0093,k*0.028);g.add(c);});
-  if(l[2]!=='ar')boite(0.078,0.025,0.04,0,-0.0155,k*0.023,mTas,g);});}
-/* Le poteau d'angle, derrière les taquets de la face arrière */
-const poteau=(par,w,q,h0,h1)=>boite(0.04,0.197-h0-h1,0.04,-0.291,0.4+(h0-h1)/2,(w+q*0.023)*SIDE,mTas,par);
+  boite(0.078,0.025,0.04,0,-0.0155,k*0.023,mTas,g);});}
 const ligGeo=(()=>{const g=[],l=0.039,c=0.0445;
   [[0.002,0.0022],[0.002,0.0064],[0.002,0.0106],[0.0062,0.0022],[0.0062,0.0064]].forEach(([d,y])=>{const q=[],e=l+d,f=c+d,p=0.011;
     [[0,f],[e-0.012,f],[e-0.003,f-0.004],[e,f-0.013],[e,0.016],[e-p,0.006],[e-p,-0.006],[e,-0.016],[e,-f+0.013],[e-0.003,-f+0.004],[e-0.012,-f]].forEach(a=>q.push(V(a[0],y,a[1])));
@@ -497,55 +567,50 @@ const ligGeo=(()=>{const g=[],l=0.039,c=0.0445;
   [-0.0063,-0.0021,0.0021,0.0063].forEach(z=>{const e=0.0385,q=[V(-e,0.0005,z),V(-e,0.0145,z),V(-e+0.006,0.0155,z),V(e-0.006,0.0155,z),V(e,0.0145,z),V(e,0.0005,z),V(e-0.006,-0.0002,z),V(-e+0.006,-0.0002,z)];
     g.push([new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q,true,'catmullrom',0.1),40,0.002,6,true),1]);});return g;})();
 function ligatures(par,w){LIGN.forEach(l=>{const g=new THREE.Group();poseLig(g,l,w);par.add(g);ligGeo.forEach(([q,k])=>g.add(new THREE.Mesh(q,k?mCord2:mCord)));});}
-/* Un couple du couloir, percé de deux fenêtres où passent les lattes, et son linteau, du côté sens */
-function coupleLattes(x,sens,par){const s=new THREE.Shape(),a=JW+0.004,b=D-JW-0.004;[[a,0.305],[b,0.305],[b,0.495],[a,0.495]].forEach((q,i)=>i?s.lineTo(q[0]-WJ,q[1]):s.moveTo(q[0]-WJ,q[1]));
+/* Un couple du couloir de la roue, percé de deux fenêtres où passent les lattes, et son linteau, du côté e */
+function coupleLattes(x,e,par){const s=new THREE.Shape(),a=JW+0.007,b=WP-0.003;[[a,0.305],[b,0.305],[b,0.495],[a,0.495]].forEach((q,i)=>i?s.lineTo(q[0]-WRO,q[1]):s.moveTo(q[0]-WRO,q[1]));
   [-1,1].forEach(k=>{const h=new THREE.Path(),u=k*LAZ;[[u-0.0285,0.366],[u+0.0285,0.366],[u+0.0285,0.3945],[u-0.0285,0.3945]].forEach((q,i)=>i?h.lineTo(q[0],q[1]):h.moveTo(q[0],q[1]));h.closePath();s.holes.push(h);});
-  const g=new THREE.ExtrudeGeometry(s,{depth:0.006,bevelEnabled:false});g.rotateY(Math.PI/2);const m=new THREE.Mesh(g,mCpl);m.position.set(x-0.003,0,MZ);m.renderOrder=1;par.add(m);
-  const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,20),lPly);e.position.copy(m.position);par.add(e);
-  boite(0.006,0.06,0.186,x+sens*0.006,0.4245,MZ,mTas,par);}
+  const g=new THREE.ExtrudeGeometry(s,{depth:0.006,bevelEnabled:false});g.rotateY(Math.PI/2);const m=new THREE.Mesh(g,mCpl);m.position.set(x-0.003,0,WRO*SIDE);m.renderOrder=1;par.add(m);
+  const l=new THREE.LineSegments(new THREE.EdgesGeometry(g,20),lPly);l.position.copy(m.position);par.add(l);
+  boite(0.006,0.06,0.18,x+e*0.006,0.4245,WRO*SIDE,mTas,par);}
 /* Module ama : la paroi du bout de poutre est en retrait de 4 mm, pour qu'un autre module s'y appuie paroi contre paroi */
-plate(0.30,[WELL,TRIA],OUTB,amaBox);plate(0.50,[WELL,TRIA],OUTA,amaBox);
-/* Parois du puits évidées du côté opposé à l'ama et à l'arrière, pleines derrière les pieds des arceaux (couples à 0,10 et 1,10 m) */
-const WELLH={'-0.36,-0.28':[[0.06,0.39],[0.53,1.387]],'-0.42,0.22':[[0.038,0.402]]};
-[OUTA,WELL].forEach(P=>P.forEach((a,i)=>{const b=P[(i+1)%P.length],end=Math.abs(a[1]-JW)<1e-9&&Math.abs(b[1]-JW)<1e-9,hh=P===WELL&&WELLH[a.join(',')];
-  if(P===OUTA&&AVANT.includes(i)){incline(a,b,OUTB[i],OUTB[(i+1)%P.length],amaBox);return;}
-  if(P===OUTA&&i===0){paroiB(a[0],b[0],OUTB[1][0],-0.4,amaBox);return;}
-  if(end){paroiB(b[0],a[0],OUTB[5][0],JW-0.004,amaBox);return;}
-  if(hh){wallH(a[0],a[1],b[0],b[1],hh,amaBox);return;}
-  wall(a[0],a[1],b[0],b[1],false,amaBox);}));
-[-0.12,0.1,0.4].forEach(x=>wall(x,0.28,x,JW-0.008,true,amaBox));        /* couples évidés du départ de poutre */
-[0.1,1.097].forEach(x=>wall(x,-0.28,x,-0.4,true,amaBox));                 /* couples côté opposé, derrière les pieds des arceaux */
-coupleB(1.097,0.28,0.468,0.468+DP*Math.SQRT2*0.95,amaBox);                                  /* et derrière le pied avant, côté ama */
-liser(TRIA,amaBox);
-/* Taquets et tasseaux de la jonction */
-taquets(amaBox,JW,-1,LIGN);poteau(amaBox,JW,-1,0,0);
-/* Pieds des arceaux : dans le puits, deux glissières et deux barreaux par pied ; au fond, les taquets des tirants arrière */
+plate(0.30,[WELL,...TRI],OUTB,amaBox);plate(0.50,[WELL,...TRI],OUTA,amaBox);
+OUTA.forEach((a,i)=>{const j=(i+1)%OUTA.length;if(i===4)enLong(JW-0.004,SJ,OUTB[4][0]-XS,amaBox);else incline(a,OUTA[j],OUTB[i],OUTB[j],amaBox);});
+/* Parois du puits évidées du côté opposé à l'ama et aux deux bouts, pleines derrière les pieds des arceaux */
+WELL.forEach((a,i)=>{const b=WELL[(i+1)%WELL.length],h={1:[[0.27,1.13]],3:[[0.04,0.2]],7:[[0.04,0.2]]}[i];h?wallH(a[0],a[1],b[0],b[1],h,amaBox):wall(a[0],a[1],b[0],b[1],false,amaBox);});
+[-0.4985,-0.32,0.32,0.4985].forEach(a=>wall(XS+a,0.28,XS+a,JW-0.008,true,amaBox));   /* couples évidés de la poutre : derrière les pieds des arceaux, et au droit des couples des lattes */
+[-0.4985,0.4985].forEach(a=>wall(XS+a,-0.28,XS+a,-0.4,true,amaBox));                 /* couples du côté opposé, derrière les pieds des arceaux */
+TRI.forEach(t=>liser(t,amaBox));
+taquets(amaBox,JW,-1,LIGN);
+/* Pieds des arceaux : dans le puits, deux glissières et deux barreaux par pied ; aux deux bouts, les taquets des tirants */
 const PX=[0.1,1.097];
 PX.forEach(x=>[1,-1].forEach(k=>{[-1,1].forEach(e=>boite(0.02,0.197,0.036,x+e*0.035,0.4,k*0.268,mTas,amaBox));[0.35,0.45].forEach(y=>boite(0.05,0.012,0.012,x,y,k*0.28,mHet,amaBox));}));
-[1,-1].forEach(k=>{boite(0.044,0.05,0.024,-0.33,0.4,k*0.274,mTaq,amaBox);});
-/* Module roue-mât d'AMIKE : un couloir de 20 cm, la largeur du module mât, dont le nez prolonge la diagonale du module ama. La plaque basse est
-   ouverte pour la roue, la plaque haute percée pour le mât. Sa paroi extérieure, elle aussi une paroi de jonction, est dessinée
-   transparente pour montrer la suspension et le pied du mât. */
+[1,-1].forEach(e=>[1,-1].forEach(k=>{boite(0.05,0.05,0.022,XS+e*0.9285,0.4,k*0.153,mTaq,amaBox).rotation.y=e*k*Math.atan2(0.16,0.32);}));
+/* Logo aux deux bouts, sur la paroi inclinée : 20 cm de côté. Le second module ama de CATAMIKE a les siens à l'endroit */
+[1,-1].forEach(e=>{const d=new THREE.Mesh(new THREE.PlaneGeometry(0.197,0.197),mCat),c=Math.cos(Math.PI/6),h=V(-0.5*e,c,0),o=V(c*e,0.5,0);
+  d.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(h.clone().cross(o),h,o));d.position.set(XS+e*(SN+DP/2),0.4,0).addScaledVector(o,0.005);d.renderOrder=4;amaBox.add(d);});
+/* Module roue-mât d'AMIKE, large de 32 cm : ses deux bouts prolongent les diagonales du module ama. La plaque basse est ouverte pour la roue, la plaque
+   haute percée pour le mât. Une cloison sépare le couloir de la roue de celui du mât ; elle et la paroi extérieure sont dessinées transparentes. */
 const mVit=M(0xA8834F,{transparent:true,opacity:0.13,depthWrite:false,side:THREE.DoubleSide});
 const wmBox=new THREE.Group();wmodG.add(wmBox);
 plate(0.30,[AMAW],WMBB,wmBox);plate(0.50,[trou(TA)],WMB,wmBox);
-paroiB(-0.32,0.87,WMBB[1][0],JW+0.004,wmBox);incline(WMB[1],WMB[2],WMBB[1],WMBB[2],wmBox);paroiB(-0.32,0.67,WMBB[2][0],D-JW-0.004,wmBox,mVit);
-wall(-0.32,D-JW-0.004,-0.32,JW+0.004,false,wmBox);
-coupleLattes(TA.x1,1,wmBox);coupleLattes(LA1,-1,wmBox);                      /* devant le mât, devant la fourche : les lattes butent dessous */
-taquets(wmBox,JW,1,LIGN);poteau(wmBox,JW,1,TA.pl,0.006);ligatures(wmBox,JW);
-/* Le second module ama est l'image du premier dans un miroir, avec les mêmes pièces découpées, posées sur l'autre face */
-const ama2=amaBox.clone();ama2.scale.z=-1;ama2.position.z=D*SIDE;catG.add(ama2);
-const batt2=batt.clone();batt2.position.z=(D-0.62)*SIDE;catG.add(batt2);
-/* Module mât de CATAMIKE, sans roue, à la place des deux modules roue-mât : un caisson de 0,2 m entre les bouts des deux poutres,
-   avec l'emplanture et l'étambrai du grand mât */
+enLong(JW+0.004,SJ,WMBB[1][0]-XS,wmBox);enLong(WP,sWm(WP),sWm(WP)+KJ,wmBox,mVit);enLong(WX-0.004,SX,WMBB[2][0]-XS,wmBox,mVit);
+[1,3].forEach(i=>{const j=(i+1)%4;incline(WMB[i],WMB[j],WMBB[i],WMBB[j],wmBox);});
+coupleLattes(XS-0.32,1,wmBox);coupleLattes(XS+0.32,-1,wmBox);                          /* les lattes butent dessous */
+[-1,1].forEach(e=>wall(XS+e*0.124,WP+0.003,XS+e*0.124,WX-0.008,false,wmBox,mVit));     /* de part et d'autre du pied de mât */
+taquets(wmBox,JW,1,LIGN);ligatures(wmBox,JW);
+/* Le second module ama est le même que le premier, tourné d'un demi-tour */
+const ama2=amaBox.clone();ama2.rotation.y=Math.PI;ama2.position.set(2*XS,0,D*SIDE);catG.add(ama2);
+const batt2=batt.clone();batt2.position.z=(D-0.53)*SIDE;catG.add(batt2);
+/* Module mât de CATAMIKE, sans roue, à la place des deux modules roue-mât : un caisson de 0,48 m entre les bouts des deux poutres. Deux couples et
+   deux cloisons s'y croisent au milieu et montent en tour jusqu'à la tablette d'étambrai du grand mât */
 const mmodG=new THREE.Group();catG.add(mmodG);
-plate(0.30,[],CMBB,mmodG);plate(0.50,[],CMT,mmodG);
-paroiB(-0.32,0.87,CMBB[1][0],JW+0.004,mmodG);paroiB(-0.32,0.87,CMBB[2][0],D-JW-0.004,mmodG);incline(CMB[1],CMB[2],CMBB[1],CMBB[2],mmodG);
-wall(-0.32,D-JW-0.004,-0.32,JW+0.004,false,mmodG);
-wall(TC.x1,JW+0.008,TC.x1,D-JW-0.008,false,mmodG);wall(0.3,JW+0.008,0.3,D-JW-0.008,true,mmodG);
-[[JW,1],[D-JW,-1]].forEach(([w,q])=>{taquets(mmodG,w,q,LIGN);poteau(mmodG,w,q,TC.pl,0);ligatures(mmodG,w);});
+plate(0.30,[],CMBB,mmodG);plate(0.50,[TOUR],CMB,mmodG);
+enLong(JW+0.004,SJ,SJ+KJ,mmodG);enLong(D-JW-0.004,SJ,SJ+KJ,mmodG);[1,3].forEach(i=>{const j=(i+1)%4;incline(CMB[i],CMB[j],CMBB[i],CMBB[j],mmodG);});
+[TC.x0,TC.x1].forEach(x=>wall(x,JW+0.008,x,D-JW-0.008,false,mmodG));[TC.w0,TC.w1].forEach(w=>enLong(w,SJ,SJ+KJ,mmodG));
+[[JW,1],[D-JW,-1]].forEach(([w,q])=>{taquets(mmodG,w,q,LIGN);ligatures(mmodG,w);});
 /* L'étambrai, percé d'un trou rond. Sur AMIKE, c'est la plaque haute, épaissie de deux plis par-dessous. Sur CATAMIKE, une tablette de trois
-   plis en haut d'une tour : ses quatre parois montent de la plaque basse et sont doublées. L'emplanture : cinq plis collés
+   plis en haut de la tour, dont les quatre parois montent de la plaque basse et sont doublées. L'emplanture : cinq plis collés
    sur la plaque basse d'une paroi à l'autre, deux pleins et trois percés, où s'emboîte le talon du mât (tools/pied_de_mat.py). */
 const mPlan=M(0xB98F55,{roughness:0.75}),mPlein=M(0x7E5B2F,{roughness:0.8}),retG=new THREE.Group();modG.add(retG); /* retG : ce qui retient le mât en place */
 const mTour=M(0xB08A55,{transparent:true,opacity:0.72,depthWrite:false,side:THREE.DoubleSide});
@@ -554,7 +619,7 @@ function slab(pts,y0,th,mat,par,trou){const s=shapeXW(pts);if(trou)s.holes.push(
   const g=new THREE.ExtrudeGeometry(s,{depth:th,bevelEnabled:false});g.rotateX(Math.PI/2);
   const m=new THREE.Mesh(g,mat);m.position.y=y0+th;m.renderOrder=2;par.add(m);return m;}
 function etambrai(par,c){
-  const X0=-0.32,t=0.006,d=0.0075,plis=[[X0+0.005,c.w0+0.005],[c.x1-0.005,c.w0+0.005],[c.x1-0.005,c.w1-0.005],[X0+0.005,c.w1-0.005]];
+  const X0=c.x0,t=0.006,d=0.0075,plis=[[X0+0.005,c.w0+0.005],[c.x1-0.005,c.w0+0.005],[c.x1-0.005,c.w1-0.005],[X0+0.005,c.w1-0.005]];
   if(c.tour){const top=c.eta-0.0045,h=top-0.5,y=0.5+h/2;
     const bx=(lx,lz,x,z)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(lx,h,lz),mTour);b.position.set(x,y,z);b.renderOrder=2;par.add(b);};
     [c.w0,c.w1].forEach(w=>bx(c.x1-X0,t,(X0+c.x1)/2,w*SIDE));[c.x1,X0].forEach(x=>bx(t,c.w1-c.w0,x,(c.w0+c.w1)/2*SIDE));
@@ -565,9 +630,6 @@ function etambrai(par,c){
   const yd=c.tour?c.eta+0.0045:0.5+PT/2,a=V(XM-c.R-0.012,c.wb-0.024,c.wm*SIDE),b=V(XM-c.R-0.055,yd+0.006,c.wm*SIDE);
   const g=new THREE.Group();retG.add(g);tube(a,b,0.002,mDr,g);boite(0.03,0.01,0.02,b.x-0.004,yd+0.004,b.z,mTaq,par);return g;}
 const retA=etambrai(wmodG,TA),retC=etambrai(mmodG,TC);
-/* Logo à l'arrière de chaque AMIKE, sur la paroi arrière du module ama, derrière la roue : 16 cm de haut sur les 19 de la paroi.
-   Le second module ama de CATAMIKE a le sien à l'endroit. */
-[[boxG,0],[catG,2*WJ*SIDE]].forEach(([par,z])=>{const d=new THREE.Mesh(new THREE.PlaneGeometry(0.197,0.197),mCat);d.rotation.y=-Math.PI/2;d.position.set(-0.5045,0.4,z);d.renderOrder=4;par.add(d);});
 /* Attache du vélo, sans métal (tools/attache.py). Deux arceaux identiques en contreplaqué cintré coiffent le vélo : un bloc de bois se ligature sur la
    tige de selle, l'autre sur la douille de direction. Leurs jambes descendent dans le puits entre deux glissières ; leur crémaillère s'accroche à deux
    barreaux, un garrot de cordage les plaque. Ils portent, et tiennent de côté. En bas, quatre tirants en cordage, de l'arrière du cadre au caisson,
@@ -595,18 +657,20 @@ function arceau(a){const g=new THREE.Group();g.position.set(a.x,a.t,0);g.add(new
 function garrot(x,k,par){[-0.0035,0.0035].forEach(d=>corde([V(x-0.049,0.4+d,k*0.272),V(x-0.05,0.4+d,k*0.253),V(x-0.024,0.4+d,k*0.2468),V(x-0.006,0.4+0.6*d,k*0.2455),V(x+0.006,0.4-0.6*d,k*0.2455),V(x+0.024,0.4-d,k*0.2468),V(x+0.05,0.4-d,k*0.253),V(x+0.049,0.4-d,k*0.272)],0.0022,par));
   tube(V(x-0.004,0.35,k*0.239),V(x+0.006,0.455,k*0.2405),0.005,mHet,par);}
 function tirant(q0,q1,k,par){const a=V(q0[0],q0[1],k*q0[2]),b=V(q1[0],q1[1],k*q1[2]);[-0.004,0.004].forEach(d=>corde([V(a.x,a.y+d,a.z),V((a.x+b.x)/2,(a.y+b.y)/2+d,(a.z+b.z)/2),V(b.x,b.y+d,b.z)],0.0022,par,false,mCord2));}
-const attG=new THREE.Group(),garG=new THREE.Group();boxG.add(attG,garG);
+const attG=new THREE.Group(),garG=new THREE.Group();velG.add(attG,garG);
 const fixB=new THREE.Group();fixB.position.z=2*WJ*SIDE;catG.add(fixB);
 [[attG,garG],[fixB,fixB]].forEach(([ga,gg])=>{ARC.forEach(a=>{ga.add(arceau(a));[1,-1].forEach(k=>garrot(a.x,k,gg));});
-  [1,-1].forEach(k=>{tirant([0.02,0.36,0.075],[0.142,0.4,0.262],k,gg);tirant([0.02,0.36,0.075],[-0.33,0.4,0.264],k,gg);
+  [1,-1].forEach(k=>{tirant([0.02,0.36,0.075],[0.142,0.4,0.262],k,gg);tirant([0.02,0.36,0.075],[-0.33,0.4,0.148],k,gg);
     corde([V(0.004,0.372,k*0.078),V(0.03,0.378,k*0.078),V(0.036,0.352,k*0.078),V(0.012,0.342,k*0.078)],0.003,ga,true,mCord2);});});
-/* Levée du vélo avec ses arceaux : bulle ôtée, garrots et tirants défaits, il sort par le haut */
-let attS=-1;function setAtt(h,lie){bike.position.y=attG.position.y=h;garG.visible=lie;rider.visible=h<0.001&&lie;const b=boxG.getObjectByName('bulle');if(b)b.visible=lie;}
+/* Béquilles : le vélo sorti, le caisson se tient sur la roue d'ama et sur deux pieds, qu'on déplie sous le bord opposé */
+const beqG=new THREE.Group();beqG.visible=false;wmodG.add(beqG);[-0.6,0.6].forEach(a=>{tube(V(XS+a,0.004,-0.345*SIDE),V(XS+a,0.297,-0.345*SIDE),0.012,mHet,beqG);boite(0.06,0.008,0.06,XS+a,0.004,-0.345*SIDE,mHet,beqG);});
+/* Levée du vélo avec ses arceaux, de h, puis écart de d vers le côté libre : bulle ôtée, garrots et tirants défaits, il sort par le haut */
+let attS=-1,tourS=-1;function setAtt(h,lie,d){tourG.position.y=h;tourG.position.z=-(d||0)*SIDE;garG.visible=lie;rider.visible=h<0.001&&lie;beqG.visible=!lie&&!cat;const b=velG.getObjectByName('bulle');if(b)b.visible=lie;}
 /* Bulle en polycarbonate, posée sur la plaque haute : un quart d'ellipsoïde, dont le pied file droit, dans la pente des pièces de contreplaqué, jusqu'au bord
    de la plaque. Son bord arrière penche vers l'avant, de 15 cm en haut : sans cela, le guidon le toucherait dès 16° de braquage */
 const mFair=M(0xCFE3EC,{transparent:true,opacity:0.32,depthWrite:false,side:THREE.DoubleSide,roughness:0.15}),lFair=new THREE.LineBasicMaterial({color:0x6E8995});
-const BUL={x:0.98,z:0.25,a:0.77,b:0.9,c:0.41,zp:0.505,k:0.25};
-{const PB=[[BUL.x,-0.4],[1.2,-0.4],[1.765,-0.19],[1.765,0.19],[1.2,0.4],[BUL.x,0.4]],n=72,m=20,P=[],I=[],rim=[],pied=[];
+const BUL={x:0.98,z:0.25,a:0.6925,b:0.9,c:0.41,zp:0.505,k:0.25};
+{const PB=[[BUL.x,-0.4],[XS+0.7,-0.4],[XS+SN,-0.225],[XS+SN,0.225],[XS+0.7,0.4],[BUL.x,0.4]],n=72,m=20,P=[],I=[],rim=[],pied=[];
   const bord=f=>{const c=Math.cos(f),t=Math.sin(f);let r=1e9;for(let i=0;i<5;i++){const a=PB[i],b=PB[i+1],ax=a[0]-BUL.x,dx=b[0]-a[0],dy=b[1]-a[1],q=c*dy-t*dx;if(Math.abs(q)<1e-9)continue;const u=(ax*dy-a[1]*dx)/q,v=(ax*t-a[1]*c)/q;if(u>0&&v>-1e-6&&v<1+1e-6)r=Math.min(r,u);}return r;};
   for(let i=0;i<=n;i++){const f=(i/n-0.5)*Math.PI*0.9999,cf=Math.cos(f),a=1/Math.hypot(cf/BUL.a,Math.sin(f)/BUL.c),R=bord(f),X=R/a,Z=(BUL.zp-BUL.z)/BUL.b,D1=Math.hypot(X,Z),tt=D1>1?Math.atan2(X,Z)-Math.acos(1/D1):Math.acos(Z),q=[];
     for(let k=0;k<=60;k++){const t=tt*k/60;q.push([a*Math.sin(t),BUL.z+BUL.b*Math.cos(t)]);}q.push([R,BUL.zp]);
@@ -618,57 +682,91 @@ const BUL={x:0.98,z:0.25,a:0.77,b:0.9,c:0.41,zp:0.505,k:0.25};
     if(i<n)for(let k=0;k<m;k++){const o=i*(m+1)+k;I.push(o,o+1,o+m+2,o,o+m+2,o+m+1);}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();
   const bul=new THREE.Group(),f=new THREE.Mesh(g,mFair);f.renderOrder=3;bul.add(f);[rim,pied].forEach(q=>bul.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(q),lFair)));
-  bul.name='bulle';boxG.add(bul);const b2=bul.clone();b2.position.z=2*WJ*SIDE;catG.add(b2);}
+  bul.name='bulle';velG.add(bul);const b2=bul.clone();b2.position.z=2*WJ*SIDE;catG.add(b2);}
 const bike2=bike.clone();bike2.position.z=2*WJ*SIDE;catG.add(bike2);
+/* Directions liées de CATAMIKE (tools/direction.py) : sous chaque cintre, une palette de contreplaqué en U, ligaturée par ses deux branches ; son talon,
+   à 12 cm de l'axe de direction, vers l'arrière et vers l'autre vélo, porte une cheville ; une perche relie les deux chevilles, comme la barre des deux
+   safrans d'un catamaran. La roue du dedans braque un peu plus que celle du dehors. */
+const AXD=V(HT.x-HB.x,HT.y-HB.y,0).normalize(),EPP=0.012,YPA=0.926,XAD=HT.x+(YPA-HT.y)*AXD.x/AXD.y,BRD=0.12,BED=25*Math.PI/180,YPE=YPA-0.016;
+const PAL=[[.0450,.0660],[-.0340,.0660],[-.1059,.0745],[-.1101,.0747],[-.1142,.0741],[-.1182,.0728],[-.1218,.0708],[-.1251,.0683],[-.1279,.0652],[-.1301,.0616],[-.1317,.0578],[-.1326,.0537],[-.1327,.0495],[-.1322,.0454],[-.1309,.0415],[-.1290,.0378],[-.1264,.0345],[-.0340,-.0660],[.0450,-.0660],[.0450,-.0300],[-.0000,-.0300],[-.0052,-.0295],[-.0103,-.0282],[-.0150,-.0260],[-.0193,-.0230],[-.0230,-.0193],[-.0260,-.0150],[-.0282,-.0103],[-.0295,-.0052],[-.0300,.0000],[-.0295,.0052],[-.0282,.0103],[-.0260,.0150],[-.0230,.0193],[-.0193,.0230],[-.0150,.0260],[-.0103,.0282],[-.0052,.0295],[.0000,.0300],[.0450,.0300]];
+function palette(b,q){const g=new THREE.Group(),s=new THREE.Shape(),X=x=>XAD+x,Z=w=>w*q*SIDE;PAL.forEach((a,i)=>i?s.lineTo(X(a[0]),Z(a[1])):s.moveTo(X(a[0]),Z(a[1])));
+  const e=new THREE.ExtrudeGeometry(s,{depth:EPP,bevelEnabled:false});e.rotateX(Math.PI/2);const m=new THREE.Mesh(e,mArc);m.position.y=YPA+EPP;g.add(m);
+  [-0.048,0.048].forEach(z=>{boite(0.03,0.07,0.03,0.92,YPA+EPP+0.035,z,mBois,g);
+    for(let i=0;i<4;i++){const y=z-0.0066+0.0044*i,r=0.0142,Q=[V(0.92-0.0172,YPA-0.0022,y),V(0.92-0.0172,1.015,y)];for(let k=1;k<6;k++){const u=Math.PI*k/6;Q.push(V(0.92-r*Math.cos(u)*1.1,1.02+r*Math.sin(u),y));}
+      Q.push(V(0.92+0.0172,1.015,y),V(0.92+0.0172,YPA-0.0022,y));corde(Q,0.0021,g,true);}});
+  const x=XAD-BRD*Math.cos(BED),z=q*SIDE*BRD*Math.sin(BED);tube(V(x,YPA+EPP+0.012,z),V(x,YPE-0.027,z),0.006,mHet,g);
+  [YPA+EPP+0.0035,YPE-0.0175].forEach(y=>{const t=new THREE.Mesh(new THREE.TorusGeometry(0.0078,0.0022,6,20),mCord);t.rotation.x=Math.PI/2;t.position.set(x,y,z);g.add(t);});
+  b.getObjectByName('dir').add(g);return g;}
+const palA=palette(bike,1);palette(bike2,-1);palA.visible=false;
+const LPE=2*WJ-2*BRD*Math.sin(BED),perche=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.014,LPE+0.06,16),mBois);catG.add(perche);
+const qD=new THREE.Quaternion(),talon=(a,q)=>V(XAD-BRD*Math.cos(BED),YPE,q*SIDE*BRD*Math.sin(BED)).sub(HT).applyQuaternion(qD.setFromAxisAngle(AXD,a)).add(HT).add(V(0,0,q>0?0:2*WJ*SIDE));
+function tourner(b,a){const g=b.getObjectByName('dir');g.quaternion.setFromAxisAngle(AXD,a);g.position.copy(HT).sub(HT.clone().applyQuaternion(g.quaternion));}
+/* a : braquage de la roue du dedans, positif vers la gauche ; l'autre se trouve par la longueur de la perche */
+function braquer(a){const g=a>0,P=talon(a,g?-1:1),f=e=>talon(e,g?1:-1).distanceTo(P)-LPE;let e0=a,e1=a*0.8,f0=f(e0),f1=f(e1);
+  for(let i=0;i<8&&Math.abs(f1)>1e-7&&Math.abs(f1-f0)>1e-12;i++){const e=e1-f1*(e1-e0)/(f1-f0);e0=e1;f0=f1;e1=e;f1=f(e);}if(a===0)e1=0;
+  tourner(bike,g?e1:a);tourner(bike2,g?a:e1);const A=talon(g?e1:a,1),B=talon(g?a:e1,-1);perche.position.copy(A).add(B).multiplyScalar(0.5);perche.quaternion.setFromUnitVectors(UP,B.sub(A).normalize());}
+braquer(0);let dirS=-1;
 const fG=new THREE.Group();modG.add(fG);
 const CO=0xD85A30;
 const fGW=new THREE.Group();mastG.add(fGW);
-fGW.add(new THREE.ArrowHelper(V(1,0,0),V(XM,1.9,MZ+0.14*SIDE),0.7,CO,0.14,0.08));
-const arLat=new THREE.ArrowHelper(V(0,0,SIDE),V(XM-0.05,1.9,MZ+0.1*SIDE),0.55,CO,0.12,0.07);fGW.add(arLat);
+/* fGW suit le mât, plus près du vélo de 2 cm sur CATAMIKE */
+const MA=TA.wm*SIDE,arPou=new THREE.ArrowHelper(V(1,0,0),V(XM,1.9,MA+0.14*SIDE),0.7,CO,0.14,0.08);fGW.add(arPou);
+const arLat=new THREE.ArrowHelper(V(0,0,SIDE),V(XM-0.05,1.9,MA+0.1*SIDE),0.55,CO,0.12,0.07);fGW.add(arLat);
 /* L'effort latéral va sous le vent : vers l'ama quand le vent vient du côté du vélo, vers le vélo dans l'autre cas, et il est alors plus petit */
-let sLat=1;function sensEfforts(a){const s=wrapDeg(a)<0?-1:1;if(s===sLat)return;sLat=s;arLat.position.z=MZ+0.1*SIDE*s;arLat.setDirection(V(0,0,SIDE*s));arLat.setLength(s>0?0.55:0.36,0.12,0.07);}
-const arAma=new THREE.ArrowHelper(V(0,1,0),V(AX.x,0,MZ+0.13*SIDE),0.45,CO,0.1,0.06);fG.add(arAma);
-fG.add(new THREE.ArrowHelper(V(1,0,0),V(0.02,0.35,0.3*SIDE),0.45,CO,0.1,0.06));
+let sLat=1;function sensEfforts(a){const s=wrapDeg(a)<0?-1:1;if(s===sLat)return;sLat=s;arLat.position.z=MA+0.1*SIDE*s;arLat.setDirection(V(0,0,SIDE*s));arLat.setLength(s>0?0.55:0.36,0.12,0.07);}
+const arAma=new THREE.ArrowHelper(V(0,1,0),V(XS,0,(WRO+0.13)*SIDE),0.45,CO,0.1,0.06);fG.add(arAma);
+const arVel=new THREE.ArrowHelper(V(1,0,0),V(0.02,0.35,0.3*SIDE),0.45,CO,0.1,0.06);fG.add(arVel);
 const dTmp=new THREE.Vector3();
 const labels=[];
 /* pres : la vue de près où l'étiquette se montre d'elle-même */
-const SUSP=1,TIRANT=2,PIED=3,ATTACHE=4;
+const SUSP=1,TIRANT=2,PIED=3,ATTACHE=4,DIRECTION=5,TOURNER=6,HABIT=7;
 function L(text,pos,force,mode,pres){const d=document.createElement('div');d.className='lbl';d.textContent=text;wrap.appendChild(d);labels.push({d:d,pos:pos,force:!!force,mode:mode,pres:pres||0});}
-const pp=new THREE.Vector3(),lp=new THREE.Vector3(),upright=()=>mastTilt===0&&asmS<0;
-L('module ama',()=>pp.set(-0.32,0.62,0.55*SIDE));
-L('couples évidés',()=>pp.set(-0.12,0.4,0.45*SIDE));
-L('tablette d\'étambrai',()=>pp.set(XM+0.2,TC.eta+0.12,(WJ+0.12)*SIDE),false,()=>cat);
-L('tour d\'étambrai',()=>pp.set(-0.22,0.62,(WJ-0.2)*SIDE),false,()=>cat);
-L('étambrai : la plaque haute, épaissie',()=>pp.set(-0.145,TA.eta+0.006,(WJ+0.07)*SIDE),false,()=>!cat,PIED);
-L('arceaux',()=>pp.set(1.12,0.76,0.2*SIDE),false,()=>vue!==ATTACHE);
-L('ligature sur la tige de selle',()=>pp.set(0.24,0.93+attG.position.y,0),false,()=>vue===ATTACHE,ATTACHE);
-L('ligature sur la douille de direction',()=>pp.set(0.95,0.86+attG.position.y,0),false,()=>vue===ATTACHE,ATTACHE);
-L('arceau',()=>pp.set(0.1,0.72+attG.position.y,0.24*SIDE),false,()=>vue===ATTACHE,ATTACHE);
-L('garrot',()=>pp.set(1.097,0.46,0.24*SIDE),false,()=>vue===ATTACHE&&garG.visible,ATTACHE);
+const pp=new THREE.Vector3(),lp=new THREE.Vector3(),upright=()=>mastTilt===0&&asmS<0&&tourS<0;
+const vp=(x,y,z)=>velG.localToWorld(pp.set(x,y,z)),ap=(x,y,z)=>amaG.localToWorld(pp.set(x,y,z)); /* point pris sur le vélo, qui se retourne ; dans le couloir de la roue */
+L('module ama',()=>pp.set(XS-0.9,0.56,0.3*SIDE));
+L('couples évidés',()=>pp.set(XS-0.32,0.4,0.43*SIDE));
+L('tablette d\'étambrai',()=>pp.set(XM+0.12,TC.eta+0.03,(WJ+0.12)*SIDE),false,()=>cat);
+L('tour d\'étambrai',()=>pp.set(XM-0.12,0.66,(WJ-0.12)*SIDE),false,()=>cat);
+L('étambrai : la plaque haute, épaissie',()=>pp.set(XM+0.1,TA.eta+0.006,(TA.wm+0.03)*SIDE),false,()=>!cat,PIED);
+L('arceaux',()=>vp(1.12,0.76,0.2*SIDE*sens),false,()=>vue!==ATTACHE);
+L('ligature sur la tige de selle',()=>vp(0.24,0.93,0),false,()=>vue===ATTACHE,ATTACHE);
+L('ligature sur la douille de direction',()=>vp(0.95,0.86,0),false,()=>vue===ATTACHE,ATTACHE);
+L('arceau',()=>vp(0.1,0.72,0.24*SIDE*sens),false,()=>vue===ATTACHE,ATTACHE);
+L('garrot',()=>vp(1.097,0.46,0.24*SIDE*sens),false,()=>vue===ATTACHE&&garG.visible,ATTACHE);
 L('barreaux et glissières',()=>pp.set(1.12,0.5,-0.27*SIDE),false,()=>vue===ATTACHE&&!garG.visible,ATTACHE);
-L('tirant, vers l\'arrière',()=>pp.set(-0.2,0.4,0.2*SIDE),false,()=>vue===ATTACHE&&garG.visible,ATTACHE);
-L('tirant, vers l\'avant',()=>pp.set(0.1,0.4,0.18*SIDE),false,()=>vue===ATTACHE&&garG.visible,ATTACHE);
-L('bulle',()=>pp.set(1.42,0.98,0));
-L('parois inclinées à 60°',()=>pp.set(1.83,0.4,0));
-L('roue d\'ama',()=>pp.set(AX.x-0.05,0.02,0.95*SIDE),false,()=>!cat,SUSP);
-L('moteur-moyeu',()=>bike.localToWorld(pp.set(-0.12,0.72,0.06)));
-L('trois lattes de chaque côté',()=>pp.set(0.3,LAY+0.03+flL(0.3,suspZ),0.86*SIDE),false,()=>!cat,SUSP);
-L('charnière en cordage',()=>pp.set(PV.x+0.02,0.325,0.9*SIDE),false,()=>!cat&&vue===SUSP,SUSP);
-L('butée',()=>pp.set(AX.x-0.03,0.505,0.86*SIDE),false,()=>!cat&&vue===SUSP,SUSP);
-L('fourche en contreplaqué',()=>pp.set(0.24,0.235+0.5*suspZ,0.9*SIDE),false,()=>!cat,SUSP);
-L('ligature entre modules',()=>pp.set(0.45,0.53,JW*SIDE),false,null);
-L('came de la queue',()=>wingG.localToWorld(lp.set(0.05,camY+0.03,0)),false,upright);
-L('levier du neutre',()=>pp.set(0.88,1.08,0.2*SIDE),false,()=>attS<0);
-L('module roue-mât',()=>pp.set(0.78,0.36,0.95*SIDE),false,()=>!cat);
-L('module mât',()=>pp.set(0.6,0.22,WJ*SIDE),false,()=>cat);
+L('tirant, vers l\'arrière',()=>vp(-0.2,0.4,0.12*SIDE*sens),false,()=>vue===ATTACHE&&garG.visible,ATTACHE);
+L('tirant, vers l\'avant',()=>vp(0.1,0.4,0.18*SIDE*sens),false,()=>vue===ATTACHE&&garG.visible,ATTACHE);
+L('bulle',()=>vp(1.42,0.98,0),false,()=>tourS<0);
+L('parois inclinées à 60°, aux deux bouts',()=>pp.set(XS-SN-0.06,0.4,0));
+L('béquilles',()=>pp.set(XS+0.6,0.16,-0.345*SIDE),false,()=>beqG.visible,TOURNER);
+L('roue d\'ama, au milieu',()=>pp.set(XS-0.05,0.02,(WRO+0.12)*SIDE),false,()=>!cat,SUSP);
+L('moteur-moyeu',()=>vp(-0.12,0.72,0.06));
+L('trois lattes de chaque côté',()=>ap(0.32,LAY+0.03+flL(0.32,suspZ),0.06*SIDE),false,()=>!cat,SUSP);
+L('charnière en cordage',()=>ap(PV.x+0.02,0.325,0.07*SIDE),false,()=>!cat&&vue===SUSP,SUSP);
+L('butée',()=>ap(AX.x-0.03,0.505,0),false,()=>!cat&&vue===SUSP,SUSP);
+L('fourche en contreplaqué',()=>ap(0.24,0.235+0.5*suspZ,0.07*SIDE),false,()=>!cat,SUSP);
+L('ligature entre modules',()=>pp.set(XS+0.45,0.53,JW*SIDE),false,null);
+L('came de la queue, à trois étages',()=>wingG.localToWorld(lp.set(0.05,camY+0.03,0)),false,upright);
+L('levier de la came',()=>pp.set(XS+sens*0.28,1.08,0.2*SIDE),false,()=>attS<0&&tourS<0&&vue!==DIRECTION);
+const hy=(i,d)=>rang(Math.min(tPan.length,i+Math.round(tPan.length-hC)),tPan.length,hC)+(d||0);
+L('fermeture éclair, au bord de fuite',()=>wingG.localToWorld(lp.set(XTE,hy(3,0.1),0)),false,()=>toile&&(vue===HABIT||habS<0),HABIT);
+L('curseur',()=>wingG.localToWorld(lp.set(XTE,curs.position.y-0.05,0)),false,()=>toile&&vue===HABIT&&curs.visible,HABIT);
+L('œillet sur la dent du nez',()=>wingG.localToWorld(lp.set(0.115,hy(2),0)),false,()=>toile&&vue===HABIT,HABIT);
+L('passant dans son crochet',()=>wingG.localToWorld(lp.set(0.11-0.55*ACC[1],hy(2,0.01),0.05*SIDE)),false,()=>toile&&vue===HABIT&&(habS<0||habS>4.4),HABIT);
+L('nervure épaisse : passants plus serrés',()=>wingG.localToWorld(lp.set(-0.30,hy(tPan.length/3,0.02),0.03*SIDE)),false,()=>toile&&vue===HABIT&&(habS<0||habS>5.6),HABIT);
+L('fenêtre dans la toile',()=>wingG.localToWorld(lp.set(-0.2,rang(cat?3:5,tPan.length,hC)-0.06,0)),false,()=>toile&&hC>9);
+L('perche en bois, 28 mm',()=>pp.copy(perche.position).add(V(0,0.03,0)),false,()=>cat,DIRECTION);
+L('palette ligaturée sous le cintre',()=>bike.getObjectByName('dir').localToWorld(pp.set(0.93,1.07,0)),false,()=>cat&&vue===DIRECTION,DIRECTION);
+L('cheville de frêne',()=>pp.copy(talon(0,-1)).add(V(-0.02,0.05,0)),false,()=>cat&&vue===DIRECTION&&dirS<0,DIRECTION);
+L('module roue-mât',()=>pp.set(XS+0.42,0.42,0.76*SIDE),false,()=>!cat);
+L('module mât',()=>pp.set(XS+0.5,0.42,WJ*SIDE),false,()=>cat);
 L('mât-aile',()=>wingG.localToWorld(pp.set(-0.3,0.55*NM*MS,0)));
 L('balancier',()=>wingG.localToWorld(lp.set(-0.75,BY+0.06,0)),false,upright);
 L('queue',()=>wingG.localToWorld(lp.set(-1.02,toile?BY-0.5:BY+0.25,0)),false,upright);
 L('contrepoids',()=>wingG.localToWorld(lp.set(0.80,BY-0.14,0)),false,upright);
 L('emplanture',()=>pp.set(XM-0.06,0.33,MZ),false,()=>vue!==PIED,SUSP);
-L('emplanture : trois plis percés sur deux pleins',()=>pp.set(-0.27,0.32,MZ+0.05*SIDE),false,()=>vue===PIED,PIED);
-L('ligature entre modules',()=>pp.set(-0.35,0.47,(JW+0.02)*SIDE),false,()=>vue===PIED,PIED);
-L('poteau d\'angle',()=>pp.set(-0.27,0.42,(JW+0.03)*SIDE),false,()=>vue===PIED,PIED);
+L('emplanture : trois plis percés sur deux pleins',()=>pp.set(XM-0.1,0.32,MZ+0.05*SIDE),false,()=>vue===PIED,PIED);
+L('cloison entre la roue et le mât',()=>pp.set(XM+0.24,0.44,WP*SIDE),false,()=>vue===PIED&&!cat,PIED);
 L('goupille du talon',()=>pp.set(XM+0.034,hingeG.position.y+0.012,MZ),false,()=>vue===PIED,PIED);
 L('retenue du mât',()=>pp.set(XM-0.075,(cat?TC.eta:TA.eta)+0.03,MZ),false,()=>vue===PIED,PIED);
 L('bagues en POM',()=>wingG.localToWorld(lp.set(0.06,MS,0)),false,()=>upright()&&!toile);
@@ -676,22 +774,23 @@ L('nervures',()=>wingG.localToWorld(lp.set(0.13,rang(4,tPan.length,hC)+0.02,0)),
 L('toile en fourreau',()=>wingG.localToWorld(lp.set(-0.2,rang(tPan.length-3,tPan.length,hC),0)),false,()=>toile&&hC>2);
 L('tube de fuite',()=>wingG.localToWorld(lp.set(XFU-0.03,0.62*ML,0)),false,()=>toile);
 L('drisse',()=>wingG.localToWorld(lp.set(0.05,BY+0.08,0)),false,()=>toile);
-L('taquet de drisse',()=>pp.set(cat?0.36:0.03,0.56,0.355*SIDE),false,()=>toile);
+L('taquet de drisse',()=>pp.set(XM,0.56,0.35*SIDE),false,()=>toile);
 L('collier de cordage et butées',()=>wingG.localToWorld(lp.set(0.02,-0.03,0.05*SIDE)),false,()=>toile&&vue===TIRANT,TIRANT);
 L('tirant bas en sandow',()=>wingG.localToWorld(lp.set(TGX[1]-0.05,0.03,0.06)),false,()=>toile&&tAnn.length>0,TIRANT);
-L('coffre',()=>pp.set(0.22,0.38,0.62*SIDE));
-L('poussée',()=>mastG.localToWorld(pp.set(0.62,2.0+fGW.position.y,MZ+0.14*SIDE)),true);
-L('effort latéral',()=>mastG.localToWorld(pp.set(-0.2,2.0+fGW.position.y,MZ+(sLat>0?0.72:-0.5)*SIDE)),true);
-let showF=true,showL=false,vue=0; /* vue : SUSP, TIRANT, PIED ou ATTACHE quand un bouton s'approche d'un détail, avec ses étiquettes ; 0 sinon */
+L('coffre',()=>pp.set(XS+0.2,0.38,0.43*SIDE));
+L('poussée',()=>mastG.localToWorld(pp.set(XM+sens*0.72,2.0+fGW.position.y,MZ+0.14*SIDE)),true);
+L('effort latéral',()=>mastG.localToWorld(pp.set(XM-0.03,2.0+fGW.position.y,MZ+(sLat>0?0.72:-0.5)*SIDE)),true);
+let showF=true,showL=false,vue=0; /* vue : SUSP, TIRANT, PIED, ATTACHE ou DIRECTION quand un bouton s'approche d'un détail, avec ses étiquettes ; 0 sinon */
 /* Pour voir dans le caisson, les panneaux pâlissent dans les vues du pied de mât et de l'attache */
-function voir(v){vue=v;const f=v===PIED||v===ATTACHE;mPly.opacity=f?0.2:0.5;mCpl.opacity=f?0.13:0.6;mTour.opacity=f?0.16:0.72;mTas.opacity=v===PIED&&cat?0.25:1;mRider.opacity=v===ATTACHE?0.12:0.32;}
+function voir(v){vue=v;const f=v===PIED||v===ATTACHE;mPly.opacity=f?0.2:0.5;mCpl.opacity=f?0.13:0.6;mTour.opacity=f?0.16:0.72;mTas.opacity=v===PIED&&cat?0.25:1;mVit.opacity=v===PIED||v===SUSP?0.07:0.13;mToile.opacity=v===HABIT?0.3:0.8;mToile.depthWrite=v!==HABIT;if(v!==HABIT&&habOut.textContent)habOut.textContent='';velG.visible=bike2.visible=fixB.visible=v!==HABIT;if(toile&&tPas.length)placeToile();applyWing();mRider.opacity=v===ATTACHE||v===DIRECTION?0.12:v===HABIT?0.06:0.32;if(v!==DIRECTION&&dirS>=0){dirS=-1;braquer(0);applyWing();}
+  [velG,catG].forEach(g=>{const b=g.getObjectByName('bulle');if(b)b.visible=v!==DIRECTION&&v!==HABIT&&tourS<0;});}
 /* Étiquettes : la plus proche d'abord ; celle qui en recouvrirait une autre attend qu'on s'approche */
 function placeLabels(){const w=W(),h=H(),vus=[],pris=[];labels.forEach(o=>{if(!(showL||(vue&&o.pres===vue))||(o.force&&(!showF||!upright()||neutre))||(o.mode&&!o.mode())){o.d.style.display='none';return;}
   const p=o.pos().clone().project(camera);if(p.z>1){o.d.style.display='none';return;}vus.push([o,(p.x+1)/2*w,(1-p.y)/2*h,p.z]);});
   vus.sort((a,b)=>a[3]-b[3]).forEach(([o,x,y])=>{o.d.style.display='block';if(!o.w){o.w=o.d.offsetWidth;o.h=o.d.offsetHeight;}
     const r=[x-o.w/2-2,y-o.h-2,x+o.w/2+2,y+2];if(pris.some(q=>r[0]<q[2]&&q[0]<r[2]&&r[1]<q[3]&&q[1]<r[3])){o.d.style.display='none';return;}
     pris.push(r);o.d.style.left=x+'px';o.d.style.top=y+'px';});}
-const target0=V(0.3,1.5,0.45*SIDE),target=target0.clone();let az=0.75*SIDE,el=0.3,rad=7;
+const target0=V(0.5,1.5,0.4*SIDE),target=target0.clone();let az=0.75*SIDE,el=0.3,rad=7;
 function setCam(){camera.position.set(target.x+rad*Math.cos(el)*Math.cos(az),target.y+rad*Math.sin(el),target.z+rad*Math.cos(el)*Math.sin(az));camera.lookAt(target);}
 setCam();
 /* Déplacement : la cible glisse dans le plan de l'écran, à la vitesse du pointeur */
@@ -715,25 +814,26 @@ cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endP
 cv.addEventListener('wheel',e=>{e.preventDefault();rad=Math.max(1.2,Math.min(14,rad*(1+Math.sign(e.deltaY)*0.08)));setCam();},{passive:false});
 /* Montage de l'aile, à l'arrêt : on soulève le mât hors du caisson et on le couche, son talon posé sur l'arrière ; on y enfile les modules les uns
    après les autres, puis le balancier ; on le relève et on l'emboîte */
-const asmBtn=document.getElementById('asm'),asmOut=document.getElementById('asmOut');
+const asmBtn=document.getElementById('asm'),asmOut=document.getElementById('asmOut'),habOut=document.getElementById('habOut'),habBtn=document.getElementById('vhab');
 let tPrev=null,asmTxt='',mastTilt=0,piedS=-1,asmS=-1,asmSeq=[];
 const reduceMo=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const ease=u=>u*u*(3-2*u),eo=u=>1-Math.pow(1-u,3);
 const TD=2.4,ASD=0.7,LEVEE=()=>(cat?TC.eta:TA.eta)+0.03-PIV,asmDur=it=>it==='down'||it==='up'?TD:ASD;
 if(reduceMo)asmBtn.hidden=true;
-function applyWing(){const a=+wingEl.value;wingG.rotation.y=asmS>=0?0:SIDE*a*Math.PI/180;wingOut.textContent=Math.round(wrapDeg(a))+'°';placeCame(asmS>=0?20:a);sensEfforts(a);
+function applyWing(){const a=+wingEl.value;habBtn.disabled=!toile||asmS>=0||tourS>=0||habS>=0;wingG.rotation.y=asmS>=0?0:SIDE*a*Math.PI/180;wingOut.textContent=Math.round(wrapDeg(a))+'°';placeCame(asmS>=0?20*sens:a);sensEfforts(a);
   /* le mât monte d'abord tout droit, hors de l'étambrai, puis se couche en arrière */
   const h=piedS>=0?ease(Math.max(0,Math.min(1,1.5*(1-Math.abs(piedS/1.9-1))))):ease(Math.min(1,mastTilt/0.4)),b=ease(Math.max(0,(mastTilt-0.4)/0.6)),y=PIV+h*LEVEE();
-  hingeG.position.set(XM+b*(-0.29-XM),y+b*((cat?TC.eta:TA.eta)+0.012-y),MZ);hingeG.rotation.z=b*(cat?83:72)*Math.PI/180;drG.visible=toile&&h<0.02;cmdG.visible=h<0.02&&attS<0;cmdG.children.forEach(g=>{if(g.name)g.visible=(g.name==='C')===cat;});retG.visible=h<0.02;retA.visible=!cat;retC.visible=cat;
-  const up=mastTilt===0&&asmS<0;ringL.visible=up;fG.visible=showF&&up;fGW.visible=showF&&up&&!(toile&&hT===0)&&!neutre;}
+  hingeG.position.set(XM-b*(cat?0.09:0.29),y+b*((cat?TC.eta:TA.eta)+0.012-y),MZ);hingeG.rotation.z=b*(cat?83:72)*Math.PI/180;drG.visible=toile&&h<0.02;cmdG.visible=h<0.02&&dirS<0;levG.visible=attS<0&&tourS<0&&vue!==HABIT;cmdG.children.forEach(g=>{if(g.name)g.visible=(g.name==='C')===cat;});retG.visible=h<0.02;retA.visible=!cat;retC.visible=cat;
+  const up=mastTilt===0&&asmS<0;ringL.visible=up;fG.visible=showF&&up;fGW.visible=showF&&up&&!(toile&&hT===0)&&!neutre&&tourS<0&&vue!==HABIT;arVel.visible=attS<0&&tourS<0;}
 const nf=(x,d)=>x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
 wingEl.addEventListener('input',applyWing);
 /* Le levier au cintre : cordon lâché, la came s'efface, la queue revient dans l'axe et l'aile se met au neutre, sans incidence */
-neuEl.addEventListener('change',()=>{neutre=neuEl.checked;if(reduceMo)neuA=neutre?1:0;applyWing();});
+const camV=()=>neutre||tourS>=0?0:sens; /* étage de la came où l'on doit être */
+neuEl.addEventListener('change',()=>{neutre=neuEl.checked;if(reduceMo)camP=camV();applyWing();});
 /* Nombre de modules : surface, hauteur, et effort latéral admis avant basculement, ramené à une rafale de travers qui prend l'aile
-   à contre (CD 1,2). AMIKE : 163,4 N·m de moment de redressement module au vent (tools/masses.py), voie de 0,80 m, 2 kg de lest au fond du coffre compris,
-   divisés par la hauteur du centre de poussée (88 N pour 4 modules). La rafale prend aussi en travers les entretoises et la queue ;
-   un module remplacé par son entretoise ôte 4,1 N·m de poids côté ama. CATAMIKE : il faudrait 270 kg × 0,8 m pour le basculer ; c'est le mât
+   à contre (CD 1,2). AMIKE : 152,3 N·m de moment de redressement module au vent, roue à 0,68 m, mât à 0,84 m, 2 kg de lest au fond du coffre compris,
+   divisés par la hauteur du centre de poussée (82 N pour 4 modules). La rafale prend aussi en travers les entretoises et la queue ;
+   un module remplacé par son entretoise ôte 4,3 N·m de poids côté ama. CATAMIKE : il faudrait 270 kg × 0,82 m pour le basculer ; c'est le mât
    qui limite, compté pour 435 N à 2,94 m du sol, soit 872 N·m à l'étambrai (mât de 70 mm ; 1,31 fois plus en 80 mm). */
 const MAT=872;
 /* Rafale admise (km/h) et effort latéral admis (N) : A(z) = somme des surfaces fois leur hauteur au-dessus de z */
@@ -742,19 +842,19 @@ function limite(m,h,A,nm){if(!cat)return{N:m/h,v:3.6*Math.sqrt(2*m/(1.225*1.2*A(
 const modsEl=document.getElementById('mods'),modsOut=document.getElementById('modsOut'),modsInfo=document.getElementById('modsInfo');
 function setMods(n){modsEl.value=n;modsOut.textContent=n;buildWing(n);applyWing();fGW.position.y=WB+0.03+MS*n/2-1.94;
   const S=0.55*MS*n,h=WB+0.03+MS*n/2,nm=ML/MS,Se=(nm<=4?0.063:0.083)*MS*(nm-n),he=WB+0.03+MS*(n+nm)/2,
-    {N:lim,v}=limite(163.4-4.1*(nm-n),h,z=>S*(h-z)+Se*(he-z)+0.05*nm*(WB+BY-z),nm);
-  modsInfo.textContent=nf(S,2)+' m², '+nf(WB+MS*n,2)+' m de haut ; '+(cat?'CATAMIKE, limité par le mât':'AMIKE, module au vent')+' : '+Math.round(lim).toLocaleString('fr-FR')+' N admis, '+(v>80?'au-delà d\'une rafale de 80 km/h prise à contre':'soit une rafale de '+Math.round(v)+' km/h prise à contre');}
+    {N:lim,v}=limite(152.3-4.3*(nm-n),h,z=>S*(h-z)+Se*(he-z)+0.05*nm*(WB+BY-z),nm);
+  modsInfo.textContent=nf(S,2)+' m², '+nf(WB+MS*n,2)+' m de haut ; '+(cat?'CATAMIKE, limité par le mât':'AMIKE, ama au vent')+' : '+Math.round(lim).toLocaleString('fr-FR')+' N admis, '+(v>80?'au-delà d\'une rafale de 80 km/h prise à contre':'soit une rafale de '+Math.round(v)+' km/h prise à contre');}
 modsEl.addEventListener('input',e=>setMods(+e.target.value));
 setMods(4);
-/* Aile en toile : 2,5 kg au lieu de 3,0 et un contrepoids allégé, d'où 157,8 N·m ; deux ris. La rafale prend aussi en travers la pile, le mât,
+/* Aile en toile : 2,5 kg au lieu de 3,0 et un contrepoids allégé, d'où 145,5 N·m ; deux ris. La rafale prend aussi en travers la pile, le mât,
    le tube de fuite et la drisse restés nus, et la queue (tools/toile.py) */
 const toileEl=document.getElementById('toile'),hissEl=document.getElementById('hiss'),hissOut=document.getElementById('hissOut'),haff=document.getElementById('haff'),vtir=document.getElementById('vtir'),toileInfo=document.getElementById('toileInfo');
 const CRANS=['abaissée','2 ris','1 ris','entière'];
 function hisser(c){const nb=tPan.length,nm=ML/MS,k=c*nb/3;hT=k;hissEl.value=c;hissOut.textContent=CRANS[c];hissEl.setAttribute('aria-valuetext',CRANS[c]);haff.textContent=c>0?'Abaisser':'Hisser';if(reduceMo){hC=k;placeToile();}
   const w0=WB+0.03,hs=k*PAST,p=pil(nb-k,nb),S=0.55*hs,h=w0+p+hs/2,top=w0+p+hs+(k?0:EPB),reste=w0+ML+0.03-top,
-    {v}=limite(157.0,h,z=>S*(h-z)+0.55*p*(w0+p/2-z)+((nm<=4?0.05:0.07)+0.022)*reste*(top+reste/2-z)+0.05*nm*(WB+BY-tS/2*Math.sqrt(nm/4)-z),nm);
+    {v}=limite(145.5,h,z=>S*(h-z)+0.55*p*(w0+p/2-z)+((nm<=4?0.05:0.07)+0.022)*reste*(top+reste/2-z)+0.05*nm*(WB+BY-tS/2*Math.sqrt(nm/4)-z),nm);
   fGW.position.y=h-1.94;
-  toileInfo.textContent=(k>0?nf(S,2)+' m² de toile, ':'Toile abaissée, ')+nf(top-0.03,2)+' m de haut ; '+(cat?'CATAMIKE, limité par le mât':'AMIKE, module au vent')+' : '+(v>80?'au-delà d\'une rafale de 80 km/h prise à contre':'rafale de '+Math.round(v)+' km/h prise à contre')+', queue comprise';
+  toileInfo.textContent=(k>0?nf(S,2)+' m² de toile, ':'Toile abaissée, ')+nf(top-0.03,2)+' m de haut ; '+(cat?'CATAMIKE, limité par le mât':'AMIKE, ama au vent')+' : '+(v>80?'au-delà d\'une rafale de 80 km/h prise à contre':'rafale de '+Math.round(v)+' km/h prise à contre')+', queue comprise';
   applyWing();}
 const enfilEl=document.getElementById('enfil'),rToile=document.getElementById('rToile'),rMods=document.getElementById('rMods');
 function setToile(on){toile=on;toileEl.checked=on;enfilEl.checked=!on;rToile.hidden=!on;rMods.hidden=on;piedS=-1;if(vue===TIRANT)voir(0);
@@ -764,7 +864,19 @@ function setToile(on){toile=on;toileEl.checked=on;enfilEl.checked=!on;rToile.hid
 hissEl.addEventListener('input',e=>hisser(+e.target.value));
 haff.addEventListener('click',()=>hisser(hT>0?0:3));
 /* Le bouton s'approche du plateau : les anneaux de sandow, et la pile quand un ris est pris */
-vtir.addEventListener('click',()=>{az=SIDE*(Math.PI/2-0.5);el=0.16;rad=1.45*Math.max(1,1.15/camera.aspect);target.set(-0.34,WB+0.2,MZ);setCam();voir(TIRANT);});
+vtir.addEventListener('click',()=>{if(tourS>=0||habS>=0)return;az=SIDE*(Math.PI/2-0.5);el=0.16;rad=1.45*Math.max(1,1.15/camera.aspect);target.set(XM-0.17,WB+0.2,MZ);setCam();voir(TIRANT);});
+/* Habiller l'aile : la toile arrive à plat, ouverte, par l'avant ; ses œillets prennent sur les dents du nez ; on la rabat des deux côtés, les passants glissent
+   dans les crochets l'un après l'autre ; puis le curseur descend, ferme la fuite et tend le tout */
+const DHAB=11.6;
+function placerHab(t){const f=(a,b)=>ease(Math.max(0,Math.min(1,(t-a)/(b-a)))),lin=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),nb=tPan.length,haut=rang(nb,nb,hC),bas=rang(Math.round(nb-hC),nb,hC),
+    pose=f(2.0,5.6),fz=lin(6.0,10.4),zip=mel(haut-0.02,bas+0.035,fz),DER=0.86,ferme=y=>Math.max(0,Math.min(1,(y-zip+0.05)/0.16));
+  placeToile({vu:t>0.7,cur:t>5.6,dx:0.55*(1-f(0.7,1.9)),zip,fer:ferme,
+    sp:y=>{const s=mel(0.0005,DER,pose);return pLS*mel(s,1,pose===1?ferme(y):0);},ang:y=>mel(0.30*(1-pose)+0.20,0,pose===1?ferme(y):0)});
+  const u=t<0.7?'les nervures nues, sur le mât…':t<2?'les œillets de la toile prennent sur les dents du nez…':t<6?'on rabat la toile, les passants glissent dans les crochets…':t<10.4?'le curseur descend et tend la toile…':'fermée, la toile tient aux nervures.';
+  if(habOut.textContent!==u)habOut.textContent=u;}
+function finHab(){habS=-1;placeToile();asmLock(false);}
+habBtn.addEventListener('click',()=>{if(tourS>=0||asmS>=0||habS>=0||!toile)return;if(attS>=0){attS=-1;setAtt(0,true);}hisser(3);hC=hT;wingEl.value=20;applyWing();
+  az=SIDE*(Math.PI/2+0.34);el=0.24;rad=1.5*Math.max(1,1.15/camera.aspect);target.set(XM-0.16,WB+0.56,MZ+0.05*SIDE);setCam();voir(HABIT);if(reduceMo){placeToile();habOut.textContent='toile fermée, passants dans leurs crochets.';return;}asmLock(true);habS=0;placerHab(0);});
 function asmPlace(){let t0=0,txt='';
   asmSeq.forEach(it=>{const d=asmDur(it),u=Math.max(0,Math.min(1,(asmS-t0)/d)),on=asmS>=t0,run=on&&asmS<t0+d;t0+=d;
     if(it==='down'){mastTilt=u;if(run)txt='on sort le mât par le haut et on le couche…';}
@@ -772,34 +884,52 @@ function asmPlace(){let t0=0,txt='';
     else if(it==='bal'){balG.visible=on;balG.position.y=BY+(ML-BY+0.3)*(1-eo(u));if(run)txt='on enfile le balancier…';}
     else{const dy=(ML-it*MS+0.15)*(1-eo(u));wParts[it].forEach(m=>{m.visible=on;m.position.y=m.userData.y0+dy;});if(run)txt=it<NM?'on enfile le module '+(it+1)+' sur '+NM+'…':'on enfile une entretoise…';}});
   applyWing();if(txt!==asmTxt){asmTxt=txt;asmOut.textContent=txt;}}
-function asmLock(on){[wingEl,modsEl,asmBtn,catEl,toileEl,enfilEl,neuEl,document.getElementById('vatt')].forEach(e=>{e.disabled=on;});}
+function asmLock(on){[wingEl,modsEl,asmBtn,catEl,toileEl,enfilEl,neuEl,tourBtn,habBtn,hissEl,haff,document.getElementById('vatt'),document.getElementById('vdir')].forEach(e=>{e.disabled=on;});tourBtn.disabled=on||cat;habBtn.disabled=on||!toile;}
 function asmEnd(){asmS=-1;mastTilt=0;wParts.forEach(ps=>ps.forEach(m=>{m.visible=true;m.position.y=m.userData.y0;}));balG.visible=true;balG.position.y=BY;
   asmLock(false);asmTxt='';asmOut.textContent='';applyWing();}
 asmBtn.addEventListener('click',()=>{if(asmS>=0)return;asmSeq=['down'];for(let i=0;i<wParts.length;i++)asmSeq.push(i);asmSeq.push('bal','up');
   asmLock(true);piedS=-1;asmS=0;asmPlace();});
 document.getElementById('forces').addEventListener('change',e=>{showF=e.target.checked;applyWing();});
 document.getElementById('lbls').addEventListener('change',e=>{showL=e.target.checked;});
+const tourBtn=document.getElementById('tour');
 const views={v34:[0.75*SIDE,0.3,7],vback:[Math.PI,0.1,7],vtop:[Math.PI,1.45,5.6],vside:[SIDE*Math.PI/2,0.12,7]};
-Object.keys(views).forEach(id=>document.getElementById(id).addEventListener('click',()=>{if(attS>=0){attS=-1;setAtt(0,true);applyWing();}az=views[id][0];el=views[id][1];rad=views[id][2]*(cat?1.45:1);target.copy(target0);setCam();voir(0);}));
+Object.keys(views).forEach(id=>document.getElementById(id).addEventListener('click',()=>{if(habS>=0)finHab();if(attS>=0){attS=-1;setAtt(0,true);applyWing();}az=views[id][0];el=views[id][1];rad=views[id][2]*(cat?1.45:1);target.copy(target0);setCam();voir(0);}));
 /* De près : le pied du mât, vu du dehors, par-dessus la paroi, le mât qu'on soulève et qu'on remet ; l'attache du vélo, à travers le caisson, le vélo
    qui sort avec ses arceaux et revient */
-document.getElementById('vpied').addEventListener('click',()=>{az=SIDE*(Math.PI/2+0.5);el=0.62;rad=(cat?0.95:0.85)*Math.max(1,1.15/camera.aspect);target.set(XM-0.03,0.4,MZ+0.01*SIDE);setCam();voir(PIED);if(!reduceMo&&asmS<0)piedS=0;});
-document.getElementById('vatt').addEventListener('click',()=>{az=SIDE*(Math.PI/2-0.4);el=0.42;rad=2.5*Math.max(1,1.15/camera.aspect);target.set(0.45,0.6,0);setCam();voir(ATTACHE);if(!reduceMo&&asmS<0){attS=0;applyWing();}});
+document.getElementById('vpied').addEventListener('click',()=>{if(tourS>=0||habS>=0)return;az=SIDE*(Math.PI/2+0.5);el=0.62;rad=(cat?0.95:0.85)*Math.max(1,1.15/camera.aspect);target.set(XM-0.03,0.4,MZ+0.01*SIDE);setCam();voir(PIED);if(!reduceMo&&asmS<0)piedS=0;});
+document.getElementById('vatt').addEventListener('click',()=>{if(tourS>=0||habS>=0)return;az=-SIDE*(Math.PI/2-0.4);el=0.42;rad=2.5*Math.max(1,1.15/camera.aspect);target.set(0.45,0.6,0);setCam();voir(ATTACHE);if(!reduceMo&&asmS<0){attS=0;applyWing();}});
+/* Les deux directions de CATAMIKE, vues de devant et d'en haut, bulles ôtées : les guidons tournent ensemble, d'un bord puis de l'autre */
+document.getElementById('vdir').addEventListener('click',()=>{if(tourS>=0||habS>=0)return;if(!cat){catEl.checked=true;setCat(true);}if(attS>=0){attS=-1;setAtt(0,true);}
+  az=0.32*SIDE;el=0.72;rad=2.9*Math.max(1,1.25/camera.aspect);target.set(0.95,0.72,WJ*SIDE);setCam();voir(DIRECTION);if(!reduceMo)dirS=0;applyWing();});
+/* Retourner le vélo, comme un prao du Pacifique change de sens : le caisson reste où il est, l'aile au neutre ; on défait les garrots et les tirants, on ôte la
+   bulle, on déplie les béquilles ; le vélo sort par le haut avec ses arceaux, se pose à côté, tourne d'un demi-tour, et revient. */
+const DTOUR=10.4,CLE=[[0.6,0,0,0],[1.9,0.62,0,0],[3.0,0.62,1.4,0],[3.8,0,1.4,0],[6.0,0,1.4,1],[6.8,0.62,1.4,1],[7.9,0.62,0,1],[9.4,0,0,1]]; /* instant, levée, écart, demi-tour */
+let aile0=20,aile1=80; /* pour la démonstration, l'aile se met dans un vent de travers, qui ne change pas quand le vélo se retourne */
+function placerTour(t){const w=ease(Math.min(1,t/1.2));wingEl.value=Math.round(aile0+(aile1-aile0)*w);applyWing();let a=[0,0,0,0],b=null;for(const k of CLE){if(t<k[0]){b=k;break;}a=k;}const u=b?ease((t-a[0])/(b[0]-a[0])):0,v=i=>b?a[i]+u*(b[i]-a[i]):a[i];
+  setAtt(v(1),t<0.5||t>9.9,v(2));tourG.rotation.y=(sens>0?0:Math.PI)+Math.PI*v(3);}
+/* Pose le vélo dans un sens : +1, l'ama à sa gauche ; -1, à sa droite */
+function poser(e){sens=e;tourG.rotation.y=e>0?0:Math.PI;levG.scale.x=e;arPou.setDirection(V(e,0,0));arVel.setDirection(V(e,0,0));arVel.position.x=XS+e*(0.02-XS);
+  tourBtn.textContent=e>0?'Retourner le vélo':'Le remettre dans l\'autre sens';tourOut.textContent=e>0?'ama à gauche du vélo':'ama à droite du vélo';}
+function finTour(){tourS=-1;voir(0);poser(-sens);setAtt(0,true);asmLock(false);if(reduceMo)camP=camV();applyWing();}
+const tourOut=document.getElementById('tourOut');
+tourBtn.addEventListener('click',()=>{if(tourS>=0||asmS>=0||habS>=0||cat)return;attS=piedS=dirS=-1;voir(TOURNER);az=-2.05*SIDE;el=0.34;rad=6.6*Math.max(1,1.3/camera.aspect);target.set(0.55,1.05,-0.35*SIDE);setCam();
+  if(reduceMo){finTour();return;}asmLock(true);aile0=+wingEl.value;aile1=(aile0<0?-1:1)*Math.max(60,Math.min(110,Math.abs(aile0)));tourS=0;tourOut.textContent='le vélo sort, l\'aile reste au neutre…';placerTour(0);applyWing();});
 /* Suspension : le curseur lève la roue ; le bouton s'approche du couloir, vu du dehors, et la fait travailler deux fois */
 const suspEl=document.getElementById('susp'),suspOut=document.getElementById('suspOut'),suspInfo=document.getElementById('suspInfo'),vsusp=document.getElementById('vsusp');let suspS=-1;
-/* 31,8 N par mm, trois lattes de chaque côté (tools/suspension.py) */
+/* 27,3 N par mm, trois lattes de chaque côté (tools/suspension.py) */
 function showSusp(z){setSusp(z);const n=Math.round(z*1000);suspEl.value=n;suspOut.textContent=n+' mm';
-  suspInfo.textContent=n>0?'La roue monte de '+n+' mm sous '+Math.round(31.8*n/10)*10+' N : '+(n<=7?'c\'est sa charge, cycliste seul.':n>=20&&n<=24?'c\'est sa charge avec un passager.':n>=45?'les lattes touchent la butée.':'les lattes fléchissent, la fourche tourne sur sa charnière en cordage.'):'';}
+  suspInfo.textContent=n>0?'La roue monte de '+n+' mm sous '+Math.round(27.3*n/10)*10+' N : '+(n>=7&&n<=9?'c\'est sa charge, coffre vide.':n>=12&&n<=14?'c\'est sa charge avec 20 kg dans le coffre.':n>=45?'les lattes touchent la butée.':'les lattes fléchissent, la fourche tourne sur sa charnière en cordage.'):'';}
 suspEl.addEventListener('input',()=>{suspS=-1;showSusp(+suspEl.value/1000);});
-vsusp.addEventListener('click',()=>{az=SIDE*(Math.PI/2-0.22);el=0.12;rad=1.75*Math.max(1,1.15/camera.aspect);target.set(0.18,0.37,WJ*SIDE);setCam();voir(SUSP);if(!reduceMo)suspS=0;});
+vsusp.addEventListener('click',()=>{if(tourS>=0||habS>=0)return;az=SIDE*(Math.PI/2-0.42);el=0.16;rad=1.75*Math.max(1,1.15/camera.aspect);target.set(XS+0.02,0.36,WRO*SIDE);setCam();voir(SUSP);if(!reduceMo)suspS=0;});
 /* CATAMIKE : le second module ama et le module mât à la place du module roue-mât ; la vue se recentre sur l'aile */
 const catEl=document.getElementById('cat');
-function setCat(on){cat=on;attS=-1;setAtt(0,true);catG.visible=on;wmodG.visible=!on;drA.visible=!on;drC.visible=on;arAma.visible=!on;suspS=-1;voir(0);showSusp(0);suspEl.disabled=vsusp.disabled=on;
+function setCat(on){cat=on;attS=tourS=-1;if(sens<0)poser(1);camP=camV();setAtt(0,true);tourBtn.disabled=on;MZ=(on?TC:TA).wm*SIDE;fGW.position.z=MZ-MA;catG.visible=palA.visible=on;wmodG.visible=!on;drA.visible=!on;drC.visible=on;arAma.visible=!on;suspS=-1;voir(0);showSusp(0);suspEl.disabled=vsusp.disabled=on;
   PIV=on?TC.pied:TA.pied;WB=on?TC.wb:TA.wb;piedS=-1;wingG.position.y=mastP.position.y=WB-PIV;
   if(toile)setToile(true);else setMods(on?6:4);
-  target0.set(0.3,on?2.3:1.5,(on?WJ:0.45)*SIDE);grid.position.z=(on?WJ:0.5)*SIDE;rad=on?9.8:7;target.copy(target0);setCam();}
+  target0.set(0.5,on?2.3:1.5,(on?WJ:0.4)*SIDE);grid.position.z=(on?WJ:0.5)*SIDE;rad=on?9.8:7;target.copy(target0);setCam();}
 catEl.addEventListener('change',e=>setCat(e.target.checked));
 /* À l'ouverture : l'aile en toile ; ?aile=modules montre les modules, ?v=catamike les deux vélos */
+poser(1);
 setToile(!/[?&]aile=modules(&|$)/i.test(location.search));
 if(/[?&]v=catamike(&|$)/i.test(location.search)){catEl.checked=true;setCat(true);}
 const ro=new ResizeObserver(()=>{renderer.setSize(W(),H());camera.aspect=W()/H();camera.updateProjectionMatrix();});
@@ -807,11 +937,14 @@ ro.observe(wrap);
 function frame(t){const dt=tPrev===null?0:Math.min(0.1,(t-tPrev)/1000);tPrev=t;
   if(asmS>=0){asmS+=dt;if(asmS>=asmSeq.reduce((a,it)=>a+asmDur(it),0))asmEnd();else asmPlace();}
   if(toile&&hC!==hT){const p=dt*tPan.length/2.6;hC=Math.abs(hT-hC)<=p?hT:hC+Math.sign(hT-hC)*p;placeToile();}
+  if(habS>=0){habS+=dt;if(habS>=DHAB)finHab();else placerHab(habS);}
   if(piedS>=0){piedS+=dt;if(piedS>=3.8)piedS=-1;applyWing();}
   if(attS>=0){attS+=dt;const u=attS;if(u>=7){attS=-1;setAtt(0,true);applyWing();}
-    /* garrots et tirants défaits, le vélo sort de 45 cm, puis revient */
-    else setAtt(0.45*(u<0.8?0:u<3?ease((u-0.8)/2.2):u<4?1:u<6.2?1-ease((u-4)/2.2):0),u<0.4||u>6.6);}
-  if(neuA!==(neutre?1:0)){const p=dt/0.5;neuA=neutre?Math.min(1,neuA+p):Math.max(0,neuA-p);placeCame(+wingEl.value);}
+    /* garrots et tirants défaits, le vélo sort de 60 cm, puis revient */
+    else setAtt(0.6*(u<0.8?0:u<3?ease((u-0.8)/2.2):u<4?1:u<6.2?1-ease((u-4)/2.2):0),u<0.4||u>6.6);}
+  if(dirS>=0){dirS+=dt;if(dirS>=7){dirS=-1;braquer(0);applyWing();}else braquer(dirS<0.5||dirS>6.5?0:0.38*Math.sin(2*Math.PI*(dirS-0.5)/6));}
+  if(camP!==camV()){const c=camV(),p=dt/0.5;camP=Math.abs(c-camP)<=p?c:camP+Math.sign(c-camP)*p;placeCame(+wingEl.value);}
+  if(tourS>=0){tourS+=dt;if(tourS>=DTOUR)finTour();else placerTour(tourS);}
   if(suspS>=0){suspS+=dt;if(suspS>=4.4){suspS=-1;showSusp(0);}else showSusp(0.0225*(1-Math.cos(2*Math.PI*suspS/2.2)));}
   renderer.render(scene,camera);placeLabels();requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
