@@ -209,8 +209,9 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <img alt="The tail cam, seen from above: the wing on one side of the bike's axis, then on the other; the roller changes radius and sets the tail to 9° one way, 5.5° the other. In section, the masthead: the ring in service, cord tight, and in neutral, cord released." height="452" src="/bike/construction/came-queue.svg" width="1210"/>
 <p class="cap">Left, both sides, seen from above; the tail is drawn closer to fit in the figure. Right, a section of the masthead.</p>
 </figure>
-<p><strong>The cam.</strong> A ring, fixed at the masthead, does not turn. A roller follows it as it turns with the wing, and drives the tail through a push rod along the boom. When the wing passes the bike's axis, the roller changes radius and the tail changes direction by itself, within a few degrees. Wind from the bike's side: 9° of tail, 13° of incidence; the wing pushes towards the module, which holds up to 330 N. Wind from the ama's side: 5.5° and 8°, because the module lifts at 84 N.</p>
+<p><strong>The cam.</strong> A ring, fixed at the masthead, does not turn. A roller follows it as it turns with the wing, and drives the tail through a push rod along the boom. When the wing passes the bike's axis, the roller changes radius and the tail changes direction by itself, within a few degrees. Wind from the bike's side: 9° of tail, 13° of incidence; the wing pushes towards the ama, which holds up to 288 N. Wind from the ama's side: 5.5° and 8°, because it lifts at 78 N.</p>
 <p><strong>The lever.</strong> There is only one, on the handlebar, to put the wing in neutral: when stopped, in a village, when a truck comes the other way. Cord tight, the cam is in charge. Cord released, or broken, an elastic lifts the ring by 13 mm, the roller runs on a round part, the tail returns to the axis and the wing follows the wind without pushing.</p>
+<p><strong>When the bike is turned round.</strong> The ama moves to the other side of the bike, and the tail must be set the opposite way. The ring therefore has three levels: a cam for each direction of travel and, between the two, the round part, the neutral. The cord of the direction you ride in is hooked to the lever. The figure shows only one.</p>
 <div class="tab"><table>
 <thead><tr><th>Wind, 10 m above ground</th><th>10 km/h</th><th>15 km/h</th><th>20 km/h</th><th>25 km/h</th><th>30 km/h</th></tr></thead>
 <tbody>
@@ -224,7 +225,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 </table></div>
 <p class="cap">Average over all road directions, on the flat, in open country, 100 W at the pedals, motor off; 93 kg for bike and rider, 132 with AMIKE and the motor. Calculated, not measured.</p>
 <p>Over 100 km, the cam therefore saves nearly half an hour in 20 km/h of wind. It loses 1.6 km/h to the ideal incidence, which no manual setting would hold either. Below 12 or 13 km/h of wind, the bike alone is faster; and uphill, the extra 39 kg cost about an hour per 1,000 m climbed, at 100 W, without a motor.</p>
-<p>In 30 km/h of wind, there is a 28% margin of apparent wind left before the module lifts; beyond that, take a reef. What keeps the wing from twisting between the tail, at the top, and its foot: <a href="construction.html#torsion">the cloth, closed and tensioned</a>.</p>
+<p>In 30 km/h of wind, there is a 23% margin of apparent wind left before the ama lifts; beyond that, take a reef. What keeps the wing from twisting between the tail, at the top, and its foot: <a href="construction.html#torsion">the cloth, closed and tensioned</a>.</p>
 </section>
 <section aria-label="Reading and assumptions" class="notes">
 <div>
@@ -243,7 +244,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <li>Wing mast 0.55 × 2.6 m (aspect ratio 4.7), symmetrical section, centre of pressure at the forward quarter of the chord, maximum CL 1.1. Centre of gravity of the wing at 42% of the chord.</li>
 <li>Tail of aspect ratio 3, maximum CL 1.0, set as one piece relative to the wing. Downwash taken as a fixed fraction of the angle of attack.</li>
 <li>Yaw motion only, mast vertical. Damping from the tail only, which underestimates it a little.</li>
-<li>The mast of the wing is on the left of the bike, 0.80 m from its centreline.</li>
+<li>The mast of the wing is on the left of the bike, 0.84 m from its axis and halfway along the case; once the bike is turned round, it is on the right.</li>
 <li>Masses of the wing and parts to be adjusted after weighing. This is a first sizing, not a plan.</li>
 </ul>
 </div>
@@ -322,15 +323,16 @@ var WS=(function(){
   function foilPath(cx,cy,ux,uy,chord,piv,thick){var d='';FOIL.forEach(function(q,i){var a=(piv-q[0])*chord,b=q[1]*chord*(thick||1),X=cx+a*ux-b*uy,Y=cy+a*uy+b*ux;d+=(i?'L':'M')+X.toFixed(1)+','+Y.toFixed(1);});return d+'Z';}
 
   function drawScheme(p,d,a0){
-    var S=80,bx=248,yR=214,mx=bx-S*0.8,my=yR+S*0.15,s='';
+    var S=80,bx=248,yR=214,yF=yR-1.1*S,mx=bx-S*0.84,my=yR-S*0.5985,s='';
     var head=1.9,zone={x0:bx-0.3*S,x1:bx+0.3*S,y0:yR-1.35*S,y1:yR+0.1*S};
     var reach=Math.max(0,zone.x0-mx)/S<d.rtip,low=st.ht<head,bad=reach&&low;
-    s+='<path class="s-case" d="M'+(bx+18)+','+(yR-104)+'L'+(bx+18)+','+(yR+26)+'L'+(mx-16)+','+(yR+26)+'L'+(mx-16)+','+(yR-36)+'L'+(bx-18)+','+(yR-104)+'Z"/>';
+    /* caisson symétrique d'avant en arrière, mât au milieu : plaque haute de la maquette 3D */
+    s+='<path class="s-case" d="'+[[0.7,-0.4],[1.1,-0.225],[1.1,0.225],[0.645,0.58],[0.235,0.9],[-0.235,0.9],[-0.645,0.58],[-1.1,0.225],[-1.1,-0.225],[-0.7,-0.4]].map(function(q,i){return (i?'L':'M')+(bx-q[1]*S).toFixed(1)+','+(my-q[0]*S).toFixed(1);}).join('')+'Z"/>';
     s+='<rect class="'+(bad?'s-zonebad':'s-zone')+'" x="'+zone.x0+'" y="'+zone.y0+'" width="'+(zone.x1-zone.x0)+'" height="'+(zone.y1-zone.y0)+'" rx="6"/>';
     s+='<text class="s-txt" x="'+(zone.x1+4)+'" y="'+(zone.y0+12)+'" text-anchor="start">rider</text>';
-    s+='<rect class="s-wheel" x="'+(bx-5)+'" y="'+(yR-150)+'" width="10" height="46" rx="5"/><rect class="s-wheel" x="'+(bx-5)+'" y="'+(yR-23)+'" width="10" height="46" rx="5"/>';
-    s+='<line class="s-bike" x1="'+bx+'" y1="'+(yR-127)+'" x2="'+bx+'" y2="'+yR+'"/><line class="s-bike" x1="'+(bx-15)+'" y1="'+(yR-112)+'" x2="'+(bx+15)+'" y2="'+(yR-112)+'"/><ellipse class="s-rider" cx="'+bx+'" cy="'+(yR-62)+'" rx="15" ry="22"/>';
-    s+='<rect class="s-wheel" x="'+(mx-4)+'" y="'+(yR-17)+'" width="8" height="34" rx="4"/>';
+    s+='<rect class="s-wheel" x="'+(bx-5)+'" y="'+(yF-23)+'" width="10" height="46" rx="5"/><rect class="s-wheel" x="'+(bx-5)+'" y="'+(yR-23)+'" width="10" height="46" rx="5"/>';
+    s+='<line class="s-bike" x1="'+bx+'" y1="'+yF+'" x2="'+bx+'" y2="'+yR+'"/><line class="s-bike" x1="'+(bx-15)+'" y1="'+(yF+12)+'" x2="'+(bx+15)+'" y2="'+(yF+12)+'"/><ellipse class="s-rider" cx="'+bx+'" cy="'+(yR-34)+'" rx="15" ry="20"/>';
+    s+='<rect class="s-wheel" x="'+(bx-0.68*S-4)+'" y="'+(my-16)+'" width="8" height="32" rx="4"/>';
     s+='<circle class="'+(bad?'s-sweepbad':'s-sweep')+'" cx="'+mx+'" cy="'+my+'" r="'+(d.rtip*S).toFixed(1)+'"/>';
     var b=st.dir*Math.PI/180,sg=st.dir>=0?1:-1,al=a0==null?0:a0,th=b-sg*Math.abs(al);
     var ux=-Math.sin(th),uy=-Math.cos(th);

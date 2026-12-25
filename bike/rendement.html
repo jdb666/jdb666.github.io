@@ -236,7 +236,7 @@ tbody tr.on td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
     <div>
       <h2>Ce que montre la physique</h2>
       <ul>
-        <li>Vent de travers et largue : l'aile travaille en portance, comme une pale d'éolienne. Son rendement monte avec la vitesse du vélo, jusqu'à ce que l'effort latéral atteigne la limite de l'ama (330 N module sous le vent, 88 N au vent). C'est cette limite qui fixe la vitesse de meilleur rendement.</li>
+        <li>Vent de travers et largue : l'aile travaille en portance, comme une pale d'éolienne. Son rendement monte avec la vitesse du vélo, jusqu'à ce que l'effort latéral atteigne la limite de l'ama (288 N ama sous le vent, 78 N au vent). C'est cette limite qui fixe la vitesse de meilleur rendement.</li>
         <li>Vent arrière : l'aile en travers travaille en traînée, comme un moulin à coupelles. Son meilleur rendement est à un tiers de la vitesse du vent, et vaut 4/27 de son CD, environ 0,18.</li>
         <li>Vent de face ou très serré : le rendement reste faible ou nul, quelle que soit la vitesse.</li>
         <li>Ce qui est bon pour l'aile ne l'est pas forcément pour toi : au travers, la vitesse de meilleur rendement demande souvent plus que tes pédales et le moteur réunis.</li>
@@ -246,7 +246,7 @@ tbody tr.on td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
       <h2>Hypothèses du modèle</h2>
       <ul>
         <li>Mât-aile 0,55 × 2,6 m (1,43 m², allongement 4,7), CL maxi 1,1, CD ≈ 1,2 en travers, incidence optimale à chaque vitesse. La came, à angle de queue fixe, fait un peu moins bien : en moyenne 1,6 km/h de moins par 20 km/h de vent.</li>
-        <li>Vélo, cycliste et AMIKE : 132 kg (vélo et cycliste 93 kg ; AMIKE environ 28 kg : caisson, pied de mât et cordages 11,3, aile, queue et contrepoids 5,0, roue d'ama, sa fourche, ses lattes et son frein 4,1, attache du vélo 3,5, bulle 1,8, mât 1,5, came et levier 0,4 ; train arrière électrique environ 11 kg), Crr 0,0055, SCx 0,56 m² (AMIKE et bulle : +0,06 m², estimé). Vélo seul : 93 kg, Crr 0,005, SCx 0,50 m². Module à gauche du vélo.</li>
+        <li>Vélo, cycliste et AMIKE : 132 kg (vélo et cycliste 93 kg ; AMIKE environ 28 kg : caisson, pied de mât et cordages 11,3, aile, queue et contrepoids 5,0, roue d'ama, sa fourche, ses lattes et son frein 4,1, attache du vélo 3,5, bulle 1,8, mât 1,5, came et levier 0,4 ; train arrière électrique environ 11 kg), Crr 0,0055, SCx 0,56 m² (AMIKE et bulle : +0,06 m², estimé). Vélo seul : 93 kg, Crr 0,005, SCx 0,50 m². Ama à gauche du vélo ; une fois le vélo retourné, elle est à droite, et les deux côtés s'échangent.</li>
         <li>Moteur-moyeu arrière à entraînement direct (Ozo RH212, kit retenu) : 1 000 W, environ 240 N à la roue à basse vitesse. Au-delà de 250 W ou de 25 km/h, AMIKE doit être réceptionné comme cyclomoteur.</li>
         <li>Aile entière, sans ris.</li>
         <li>Vent régulier à hauteur d'aile, route plate, ni rafales ni abri : les chiffres sont optimistes.</li>
@@ -261,7 +261,7 @@ var MODEL=(function(){
   var RHO=1.225,G=9.81,S=1.43,AR=4.73,CD0=0.022,EO=0.85,CLM=1.1;
   var aL=2*Math.PI*AR/(2+Math.sqrt(AR*AR+4)),kI=1/(Math.PI*EO*AR);
   var MOD={m:132,crr:0.0055,cda:0.56},NU={m:93,crr:0.005,cda:0.50};
-  var LIM_LEE=330,LIM_WW=88,MOT={pmax:1000,fmax:240};
+  var LIM_LEE=288,LIM_WW=78,MOT={pmax:1000,fmax:240};
   var KH=Math.log(1.86/0.03)/Math.log(10/0.03);
   function polar(a){var sg=a<0?-1:1,x=Math.abs(a),CL=aL*x,CD,stall=false;
     if(CL<=CLM){CD=CD0+kI*CL*CL;}else{stall=true;var CN=1.2*Math.sin(x);CL=CN*Math.cos(x);CD=CD0+CN*Math.sin(x);}
@@ -331,8 +331,8 @@ var MODEL=(function(){
     for(var a=0;a<=180;a+=30){[1,-1].forEach(function(sd){var p=pxy(a,sd,vmax,vmax);s+='<line class="g-grid" x1="'+PC.cx+'" y1="'+PC.cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'"/>';
       if(a>0&&a<180){var q=pxy(a,sd,vmax*1.075,vmax*1.0);q=[PC.cx-sd*(PC.R+16)*Math.sin(a*Math.PI/180),PC.cy-(PC.R+16)*Math.cos(a*Math.PI/180)];s+='<text class="g-tick" x="'+q[0].toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" text-anchor="middle">'+a+'°</text>';}});}
     s+='<text class="g-tick" x="'+PC.cx+'" y="'+(PC.cy-PC.R-10)+'" text-anchor="middle">0° vent de face</text><text class="g-tick" x="'+PC.cx+'" y="'+(PC.cy+PC.R+20)+'" text-anchor="middle">180° vent arrière</text>';
-    s+='<text class="g-side" x="16" y="22">Vent venant de gauche</text><text class="g-tick" x="16" y="38">module au vent (88 N)</text>';
-    s+='<text class="g-side" x="624" y="22" text-anchor="end">Vent venant de droite</text><text class="g-tick" x="624" y="38" text-anchor="end">module sous le vent (330 N)</text>';
+    s+='<text class="g-side" x="16" y="22">Vent venant de gauche</text><text class="g-tick" x="16" y="38">ama au vent (78 N)</text>';
+    s+='<text class="g-side" x="624" y="22" text-anchor="end">Vent venant de droite</text><text class="g-tick" x="624" y="38" text-anchor="end">ama sous le vent (288 N)</text>';
     [1,-1].forEach(function(sd){var arr=polarData[sd];
       var up='',dn='',first=true;arr.forEach(function(e){if(e.vHi==null||e.vLo==null)return;var p=pxy(e.ga,sd,e.vHi,vmax);up+=(first?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1);first=false;});
       arr.slice().reverse().forEach(function(e){if(e.vHi==null||e.vLo==null)return;var p=pxy(e.ga,sd,e.vLo,vmax);dn+='L'+p[0].toFixed(1)+','+p[1].toFixed(1);});

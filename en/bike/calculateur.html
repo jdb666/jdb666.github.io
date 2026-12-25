@@ -201,7 +201,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <div class="cell"><div class="k">Without module, same pedalling</div><div class="n" id="rN">–</div><div class="s" id="rN2"></div></div>
 </div>
 <div class="scheme">
-<svg aria-label="Top view of the bike, the module and the wing at the chosen setting" id="scheme" role="img" viewbox="0 0 300 300"></svg>
+<svg aria-label="Top view of the bike, the module and the wing at the chosen setting" id="scheme" role="img" viewbox="0 0 300 376"></svg>
 <p class="cap">Top view at the chosen setting, bike pointing up, wing turned as it really would be. Triangle: true wind (grey) + wind from your speed (dashed) = apparent wind (blue).</p>
 </div>
 </section>
@@ -232,7 +232,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 </figure>
 <figure>
 <figcaption>Wing thrust against speed<span>What the wing pushes forward when you ride at this speed, however you hold it.</span></figcaption>
-<div class="legend"><span><i style="border-color:var(--accent)"></i>wing thrust</span><span>side force limit: 330 N with the module to leeward, 88 N to windward</span></div>
+<div class="legend"><span><i style="border-color:var(--accent)"></i>wing thrust</span><span>side force limit: 288 N with the ama to leeward, 78 N to windward</span></div>
 <div class="chart" id="chF"></div>
 </figure>
 </section>
@@ -250,7 +250,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <h2>Model assumptions</h2>
 <ul>
 <li>Wing mast 0.55 × 2.6 m (1.43 m², aspect ratio 4.7), max CL 1.1, CD ≈ 1.2 broadside, best incidence at each speed. The cam, with its fixed tail angle, does slightly less well: on average 1.6 km/h less in 20 km/h of wind.</li>
-<li>Side force limited to 330 N with the module to leeward, 88 N to windward, from the masses part by part: it is the ama that holds the vehicle, its wheel 0.80 m from the bike, battery and 2 kg of ballast at the bottom of the box; without the ballast, 81 N to windward; with 8 kg of extra luggage, 115 N. The wing's centre of pressure is 1.86 m above ground. The module is on the left of the bike.</li>
+<li>Side force limited to 288 N with the ama to leeward, 78 N to windward: it is the ama that holds the vehicle, its wheel 0.68 m from the bike, battery and 2 kg of ballast at the bottom of the box; with 8 kg of extra luggage, 96 N to windward. The wing's centre of pressure is 1.86 m above ground. The ama is on the left of the bike; once the bike is turned round, it is on the right: wind from the left and wind from the right then have to be swapped.</li>
 <li>Bike, rider and AMIKE: 132 kg (bike and rider 93 kg; AMIKE about 28 kg: case, mast foot and ropes 11.3, wing, tail and counterweight 5.0, ama wheel, its fork, slats and brake 4.1, bike attachment 3.5, bubble 1.8, mast 1.5, cam and lever 0.4; electric rear end about 11 kg), Crr 0.0055, CdA 0.56 m² (AMIKE and bubble: +0.06 m², estimated). Bike alone: 93 kg, Crr 0.005, CdA 0.50 m².</li>
 <li>Direct-drive rear hub motor (Ozo RH212, the chosen kit): 1,000 W, about 240 N at the wheel at low speed (Ozo quotes 85 N·m on a 26-inch wheel for the FH212, the front version of the same motor), efficiency 80% when assisting, 70% when regenerating. Above 250 W or 25 km/h, AMIKE must be type-approved as a moped.</li>
 <li>Wing up. Folded and locked in line, it no longer trims to the wind: in calm air it drags as much as when feathered, 1.1 N; in a crosswind, it is a plate that pushes sideways.</li>
@@ -265,7 +265,7 @@ var MODEL=(function(){
   var RHO=1.225,G=9.81,S=1.43,AR=4.73,CD0=0.022,EO=0.85,CLM=1.1;
   var aL=2*Math.PI*AR/(2+Math.sqrt(AR*AR+4)),kI=1/(Math.PI*EO*AR);
   var MOD={m:132,crr:0.0055,cda:0.56},NU={m:93,crr:0.005,cda:0.50};
-  var LIM_LEE=330,LIM_WW=88;
+  var LIM_LEE=288,LIM_WW=78;
   var MOT={pmax:1000,fmax:240,etaA:0.8,etaR:0.7};
   var KH=Math.log(1.86/0.03)/Math.log(10/0.03);
   function polar(a){var sg=a<0?-1:1,x=Math.abs(a),CL=aL*x,CD,stall=false;
@@ -437,14 +437,15 @@ var MODEL=(function(){
     var up=pts.map(function(p){return [p[0],p[1]];}),lo=pts.slice().reverse().map(function(p){return [p[0],-p[1]];});return up.concat(lo);})();
   function drawScheme(o){
     var s='',svg=$('scheme');
-    var bx=196,yF=88,yR=206,mx=112,my=220,ch=50;
-    s+='<path class="s-case" d="M'+(bx+20)+','+(yF+10)+'L'+(bx+20)+','+(yR+28)+'L'+(mx-20)+','+(yR+28)+'L'+(mx-20)+','+(yR-44)+'L'+(bx-18)+','+(yF+10)+'Z"/>';
+    var bx=196,yF=88,yR=206,mx=108,my=143,ch=50;
+    /* caisson symétrique d'avant en arrière, mât au milieu : plaque haute de la maquette 3D, 105 px par mètre */
+    s+='<path class="s-case" d="'+[[0.7,-0.4],[1.1,-0.225],[1.1,0.225],[0.645,0.58],[0.235,0.9],[-0.235,0.9],[-0.645,0.58],[-1.1,0.225],[-1.1,-0.225],[-0.7,-0.4]].map(function(q,i){return (i?'L':'M')+(bx-q[1]*105).toFixed(1)+','+(my-q[0]*105).toFixed(1);}).join('')+'Z"/>';
     s+='<text class="s-txt2" x="'+(bx+9)+'" y="53">forward</text>'+arrowSVG(bx,60,bx,42,'s-true',1.4);
     s+='<rect class="s-wheel" x="'+(bx-5)+'" y="'+(yF-24)+'" width="10" height="48" rx="5"/><rect class="s-wheel" x="'+(bx-5)+'" y="'+(yR-24)+'" width="10" height="48" rx="5"/>';
     s+='<line class="s-bike" x1="'+bx+'" y1="'+yF+'" x2="'+bx+'" y2="'+yR+'"/><line class="s-bike" x1="'+(bx-15)+'" y1="'+(yF+14)+'" x2="'+(bx+15)+'" y2="'+(yF+14)+'"/>';
     s+='<ellipse class="s-rider" cx="'+bx+'" cy="'+(yF+58)+'" rx="15" ry="22"/>';
-        s+='<rect class="s-wheel" x="'+(mx-4)+'" y="'+(yR-17)+'" width="8" height="34" rx="4"/>';
-    s+='<text class="s-txt2" x="'+(mx-24)+'" y="'+(yR+46)+'" text-anchor="end">module</text>';
+        s+='<rect class="s-wheel" x="'+(bx-75.5)+'" y="'+(my-19)+'" width="8" height="38" rx="4"/>';
+    s+='<text class="s-txt2" x="'+(mx+22)+'" y="'+(my+88)+'" text-anchor="end">module</text>';
     if(!o){svg.innerHTML=s;return;}
     var p=o.p,wb=p.w;
     if(p.Va>=0.15){
@@ -463,12 +464,12 @@ var MODEL=(function(){
     s+=arrowSVG(mx,my,mx+fxx,my,'s-lat',2.2)+arrowSVG(mx,my,mx,my-fyx,'s-thrust',3);
     if(Math.abs(wb.fy)>=0.5)s+='<text class="s-atxt halo" x="'+(mx+(fxx>=0?-8:8))+'" y="'+(my-fyx+(fyx>=0?-4:14)).toFixed(1)+'" text-anchor="'+(fxx>=0?'end':'start')+'">thrust '+nf0.format(r0(wb.fy))+' N</text>';
     /* triangle des vitesses */
-    var tw=[p.wx-0,-(p.wy+p.v)],sc=70/Math.max(8/3.6,res.w.Vt,p.v,p.Va),Ox=34,Oy=54;
+    var tw=[p.wx-0,-(p.wy+p.v)],sc=56/Math.max(8/3.6,res.w.Vt,p.v,p.Va),Ox=34,Oy=54;
     var t1=[p.wx,p.wy+p.v],pts=[[0,0],t1,[p.wx,p.wy]];
-    var minx=Math.min(0,t1[0]),maxy=Math.max(0,t1[1],p.wy);Ox=26-minx*sc;Oy=40+maxy*sc;
+    var minx=Math.min(0,t1[0]),maxy=Math.max(0,t1[1],p.wy);Ox=14-minx*sc;Oy=314+maxy*sc;
     function P(q){return [Ox+q[0]*sc,Oy-q[1]*sc];}
     var A0=P([0,0]),A1=P(t1),A2=P([p.wx,p.wy]);
-    s+='<text class="s-txt2" x="8" y="14">velocity triangle</text>';
+    s+='<text class="s-txt2" x="8" y="303">velocity triangle</text>';
     if(res.w.Vt>0)s+=arrowSVG(A0[0],A0[1],A1[0],A1[1],'s-true',1.6);
     if(p.v>0)s+=arrowSVG(A1[0],A1[1],A2[0],A2[1],'s-true',1.6,'4 3');
     if(p.Va>=0.15)s+=arrowSVG(A0[0],A0[1],A2[0],A2[1],'s-wind',2.2);

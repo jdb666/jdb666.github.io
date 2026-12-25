@@ -211,8 +211,9 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
       <img src="/bike/construction/came-queue.svg" alt="La came de la queue, vue de dessus : l'aile d'un côté de l'axe du vélo, puis de l'autre ; le galet change de rayon et braque la queue de 9° dans un sens, de 5,5° dans l'autre. En coupe, la tête de mât : l'anneau en service, cordon tendu, et au neutre, cordon lâché." width="1210" height="452">
       <p class="cap">À gauche, les deux côtés, vus de dessus&nbsp;; queue rapprochée pour tenir dans la figure. À droite, la tête de mât en coupe.</p>
     </figure>
-    <p><strong>La came.</strong> Un anneau, fixé en tête de mât, ne tourne pas. Un galet le suit en tournant avec l'aile et commande la queue par une tringle, le long du balancier. Quand l'aile passe l'axe du vélo, le galet change de rayon et la queue change de sens, d'elle-même, en quelques degrés. Le vent vient du côté du vélo&nbsp;: 9° de queue, 13° d'incidence&nbsp;; l'aile pousse vers le module, qui tient jusqu'à 330&nbsp;N. Il vient du côté de l'ama&nbsp;: 5,5° et 8°, car le module se soulève dès 84&nbsp;N.</p>
+    <p><strong>La came.</strong> Un anneau, fixé en tête de mât, ne tourne pas. Un galet le suit en tournant avec l'aile et commande la queue par une tringle, le long du balancier. Quand l'aile passe l'axe du vélo, le galet change de rayon et la queue change de sens, d'elle-même, en quelques degrés. Le vent vient du côté du vélo&nbsp;: 9° de queue, 13° d'incidence&nbsp;; l'aile pousse vers l'ama, qui tient jusqu'à 288&nbsp;N. Il vient du côté de l'ama&nbsp;: 5,5° et 8°, car elle se soulève dès 78&nbsp;N.</p>
     <p><strong>Le levier.</strong> Il n'y en a qu'un, au guidon, pour mettre l'aile au neutre&nbsp;: à l'arrêt, dans un village, au croisement d'un camion. Cordon tendu, la came commande. Cordon lâché, ou cassé, un élastique fait monter l'anneau de 13&nbsp;mm, le galet roule sur un rond, la queue revient dans l'axe et l'aile suit le vent sans pousser.</p>
+    <p><strong>Quand on retourne le vélo.</strong> L'ama passe de l'autre côté du vélo, et la queue doit braquer à l'inverse. L'anneau a donc trois étages&nbsp;: une came pour chaque sens de marche et, entre les deux, le rond du neutre. On accroche au levier le cordon du sens où l'on roule. La figure en montre un seul.</p>
     <div class="tab"><table>
       <thead><tr><th>Vent, à 10&nbsp;m du sol</th><th>10&nbsp;km/h</th><th>15&nbsp;km/h</th><th>20&nbsp;km/h</th><th>25&nbsp;km/h</th><th>30&nbsp;km/h</th></tr></thead>
       <tbody>
@@ -226,7 +227,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
     </table></div>
     <p class="cap">Moyenne sur toutes les directions de route, à plat, en rase campagne, 100&nbsp;W aux pédales, moteur coupé&nbsp;; 93&nbsp;kg pour le vélo et le cycliste, 132 avec AMIKE et le moteur. Calculé, pas mesuré.</p>
     <p>Sur 100&nbsp;km, la came fait donc gagner près d'une demi-heure par 20&nbsp;km/h de vent. Elle perd 1,6&nbsp;km/h sur l'incidence idéale, qu'aucun réglage à la main ne tiendrait non plus. Sous 12 ou 13&nbsp;km/h de vent, le vélo seul va plus vite&nbsp;; et en côte, les 39&nbsp;kg de plus coûtent environ une heure par 1&nbsp;000&nbsp;m montés, à 100&nbsp;W, sans moteur.</p>
-    <p>À 30&nbsp;km/h de vent, il reste 28&nbsp;% de marge en vent apparent avant que le module se soulève&nbsp;; au-delà, on prend un ris. Ce qui empêche l'aile de se vriller entre la queue, en haut, et son pied&nbsp;: <a href="/bike/construction.html#torsion">la toile, fermée et tendue</a>.</p>
+    <p>À 30&nbsp;km/h de vent, il reste 23&nbsp;% de marge en vent apparent avant que l'ama se soulève&nbsp;; au-delà, on prend un ris. Ce qui empêche l'aile de se vriller entre la queue, en haut, et son pied&nbsp;: <a href="/bike/construction.html#torsion">la toile, fermée et tendue</a>.</p>
   </section>
 
   <section class="notes" aria-label="Lecture et hypothèses">
@@ -246,7 +247,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
         <li>Mât-aile 0,55 × 2,6 m (allongement 4,7), profil symétrique, centre de poussée au quart avant de la corde, CL maxi 1,1. Centre de gravité de l'aile à 42 % de la corde.</li>
         <li>Queue d'allongement 3, CL maxi 1,0, réglée d'un bloc par rapport à l'aile. Déviation du sillage prise comme une fraction fixe de l'incidence.</li>
         <li>Mouvement de lacet seul, mât vertical. Amortissement dû à la queue seulement, ce qui le sous-estime un peu.</li>
-        <li>Le mât de l'aile est à gauche du vélo, à 0,80 m de son axe.</li>
+        <li>Le mât de l'aile est à gauche du vélo, à 0,84 m de son axe et au milieu de la longueur du caisson ; une fois le vélo retourné, il est à droite.</li>
         <li>Masse de l'aile et des pièces à ajuster après pesée. C'est un premier dimensionnement, pas un plan.</li>
       </ul>
     </div>
@@ -327,15 +328,16 @@ var WS=(function(){
   function foilPath(cx,cy,ux,uy,chord,piv,thick){var d='';FOIL.forEach(function(q,i){var a=(piv-q[0])*chord,b=q[1]*chord*(thick||1),X=cx+a*ux-b*uy,Y=cy+a*uy+b*ux;d+=(i?'L':'M')+X.toFixed(1)+','+Y.toFixed(1);});return d+'Z';}
 
   function drawScheme(p,d,a0){
-    var S=80,bx=248,yR=214,mx=bx-S*0.8,my=yR+S*0.15,s='';
+    var S=80,bx=248,yR=214,yF=yR-1.1*S,mx=bx-S*0.84,my=yR-S*0.5985,s='';
     var head=1.9,zone={x0:bx-0.3*S,x1:bx+0.3*S,y0:yR-1.35*S,y1:yR+0.1*S};
     var reach=Math.max(0,zone.x0-mx)/S<d.rtip,low=st.ht<head,bad=reach&&low;
-    s+='<path class="s-case" d="M'+(bx+18)+','+(yR-104)+'L'+(bx+18)+','+(yR+26)+'L'+(mx-16)+','+(yR+26)+'L'+(mx-16)+','+(yR-36)+'L'+(bx-18)+','+(yR-104)+'Z"/>';
+    /* caisson symétrique d'avant en arrière, mât au milieu : plaque haute de la maquette 3D */
+    s+='<path class="s-case" d="'+[[0.7,-0.4],[1.1,-0.225],[1.1,0.225],[0.645,0.58],[0.235,0.9],[-0.235,0.9],[-0.645,0.58],[-1.1,0.225],[-1.1,-0.225],[-0.7,-0.4]].map(function(q,i){return (i?'L':'M')+(bx-q[1]*S).toFixed(1)+','+(my-q[0]*S).toFixed(1);}).join('')+'Z"/>';
     s+='<rect class="'+(bad?'s-zonebad':'s-zone')+'" x="'+zone.x0+'" y="'+zone.y0+'" width="'+(zone.x1-zone.x0)+'" height="'+(zone.y1-zone.y0)+'" rx="6"/>';
     s+='<text class="s-txt" x="'+(zone.x1+4)+'" y="'+(zone.y0+12)+'" text-anchor="start">cycliste</text>';
-    s+='<rect class="s-wheel" x="'+(bx-5)+'" y="'+(yR-150)+'" width="10" height="46" rx="5"/><rect class="s-wheel" x="'+(bx-5)+'" y="'+(yR-23)+'" width="10" height="46" rx="5"/>';
-    s+='<line class="s-bike" x1="'+bx+'" y1="'+(yR-127)+'" x2="'+bx+'" y2="'+yR+'"/><line class="s-bike" x1="'+(bx-15)+'" y1="'+(yR-112)+'" x2="'+(bx+15)+'" y2="'+(yR-112)+'"/><ellipse class="s-rider" cx="'+bx+'" cy="'+(yR-62)+'" rx="15" ry="22"/>';
-    s+='<rect class="s-wheel" x="'+(mx-4)+'" y="'+(yR-17)+'" width="8" height="34" rx="4"/>';
+    s+='<rect class="s-wheel" x="'+(bx-5)+'" y="'+(yF-23)+'" width="10" height="46" rx="5"/><rect class="s-wheel" x="'+(bx-5)+'" y="'+(yR-23)+'" width="10" height="46" rx="5"/>';
+    s+='<line class="s-bike" x1="'+bx+'" y1="'+yF+'" x2="'+bx+'" y2="'+yR+'"/><line class="s-bike" x1="'+(bx-15)+'" y1="'+(yF+12)+'" x2="'+(bx+15)+'" y2="'+(yF+12)+'"/><ellipse class="s-rider" cx="'+bx+'" cy="'+(yR-34)+'" rx="15" ry="20"/>';
+    s+='<rect class="s-wheel" x="'+(bx-0.68*S-4)+'" y="'+(my-16)+'" width="8" height="32" rx="4"/>';
     s+='<circle class="'+(bad?'s-sweepbad':'s-sweep')+'" cx="'+mx+'" cy="'+my+'" r="'+(d.rtip*S).toFixed(1)+'"/>';
     var b=st.dir*Math.PI/180,sg=st.dir>=0?1:-1,al=a0==null?0:a0,th=b-sg*Math.abs(al);
     var ux=-Math.sin(th),uy=-Math.cos(th);
