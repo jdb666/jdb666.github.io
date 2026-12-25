@@ -1,74 +1,103 @@
 <!doctype html>
-<html lang="fr" class="v-wait">
+<html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="light dark">
-<title>(CAT)AMIKE : accès privé</title>
-<link rel="icon" href="/bike/img/catamike.svg" type="image/svg+xml">
-<style>
-@font-face{font-family:"Alegreya";font-style:normal;font-weight:400 900;font-display:swap;src:url("/assets/fonts/alegreya-latin-wght-normal.woff2") format("woff2")}
-:root{--paper:#eef3ef;--ink:#14222c;--quiet:#526370;--sea:#1b5873;--line:#c9d3cd}
-@media (prefers-color-scheme:dark){:root{--paper:#13231f;--ink:#e6ece8;--quiet:#9fb0a9;--sea:#8cc3d6;--line:#33463f}}
-*{box-sizing:border-box}
-html{background:var(--paper);color:var(--ink);font:18px/1.5 "Alegreya","Iowan Old Style",Palatino,Georgia,serif}
-.v-wait main{visibility:hidden}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column}
-main{flex:1;width:min(100% - 2.5rem,30rem);margin:0 auto;padding:12vh 0 2rem}
-.haut{display:flex;justify-content:space-between;font-size:.95rem}
-a{color:var(--sea)}
-h1{font-size:2.3rem;line-height:1.1;margin:1.6rem 0 .3rem;display:flex;align-items:center;gap:.5rem}
-h1 img{width:1.35em;height:1.35em}
-.sous{margin:0 0 1.6rem;font-style:italic;color:var(--quiet)}
-label{display:block}
-input[type=password]{width:100%;font:inherit;padding:.55rem .7rem;margin:.3rem 0 .8rem;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
-.garder{display:flex;align-items:center;gap:.5rem;font-size:.95rem;color:var(--quiet);margin-bottom:1rem}
-.garder input{width:1.1rem;height:1.1rem;accent-color:var(--sea)}
-button{font:inherit;padding:.5rem 1.4rem;border:0;border-radius:8px;background:var(--sea);color:var(--paper);cursor:pointer}
-button:focus-visible,input:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
-#msg{min-height:1.5em;color:var(--quiet)}
-footer{font-size:.85rem;color:var(--quiet);text-align:center;padding:1rem}
-</style>
-<noscript><style>.v-wait main{visibility:visible}</style></noscript>
+  <meta charset="utf-8">
+<!-- lang:head -->
+<link rel="alternate" hreflang="fr" href="https://jdb666.github.io/bike/">
+<link rel="alternate" hreflang="en" href="https://jdb666.github.io/en/bike/">
+<link rel="alternate" hreflang="x-default" href="https://jdb666.github.io/en/bike/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="stylesheet" href="/assets/lang.css">
+<script>if(window.self!==window.top)document.documentElement.classList.add("lang-framed");</script>
+<script src="/assets/lang.js" defer></script>
+<!-- /lang:head -->
+  <meta name="author" content="Jean-David Benamou">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jdb666 : (CAT)AMIKE</title>
+  <meta name="description" content="(CAT)AMIKE, assistance vélique low-tech et low-cost tous vélos : un vélo à train arrière électrique, pris dans un caisson en contreplaqué qui porte une roue latérale et un mât où s’enfilent des modules d’aile ; CATAMIKE relie deux vélos. Maquette 3D et calculateurs.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eef3ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13231f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/bike/img/catamike.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <noscript><style>.section-mark, .viewer-pane { display: none; } .viewer { grid-template-columns: minmax(0, 1fr); }</style></noscript>
+  <style>.section-logo{height:0.9em;width:auto;vertical-align:-0.08em;margin-right:0.25em}.section-subtitle{margin:-0.2rem 0 0.9rem;font-style:italic;font-size:1.15rem;color:var(--quiet)}</style>
 </head>
 <body>
-<main>
-<p class="haut"><a href="/">jdb666</a><a href="/en/bike/" hreflang="en" lang="en">English</a></p>
-<h1><img src="/bike/img/catamike.svg" alt="" width="64" height="64">(CAT)AMIKE</h1>
-<p class="sous">Assistance vélique low-tech et low-cost pour n’importe quel(s) vélo(s)</p>
-<p>Cette section du site est privée. Entre le mot de passe pour l’ouvrir.</p>
-<noscript><p><strong>Il faut JavaScript pour ouvrir cette section.</strong></p></noscript>
-<form id="f">
-<label for="pw">Mot de passe</label>
-<input id="pw" name="password" type="password" autocomplete="current-password" required>
-<label class="garder"><input id="garder" type="checkbox">Rester connecté sur cet appareil</label>
-<button type="submit">Ouvrir</button>
-<p id="msg" role="status" aria-live="polite"></p>
-</form>
-</main>
-<footer>La section vélo, (CAT)AMIKE, est privée : © 2026 jdb666, tous droits réservés.</footer>
-<script type="application/json" id="vault">{"s": "xWDOwqfN/xT+a5Jl6RHGfQ==", "i": 600000, "d": "V16kxFrM96T4qaIhefIkNQXtHQhzYoHHM5yieIsaN0H1Fsgh/B0ViC9g3O5wqfizrCbwwfyZ0A/URMXOZNzZ1JJ9oiWYjV5p//MZUPolol0A+tbMMMNey7JZXHoDn/MQna8sRaI9ZbuGK0aECFHSudCBHtQt4cHJ/pFm6ZOoHkNKq9wQsxOPaFCxKxA5MLt60wOAUoq4GO7ulpYmwdLWnc23QOAYXv4d0NGPYDBZ1c9PRSIT/StL4rjNe4/qEftYh+zHbyRXpV+Ly1DOrwZ4I4dAylwXzWHVqAVpgkJ76MbUeYkvJTVlo99wYVVtYTnn+iSFU4M4Opwp8c5dAM/9QOrixSDh1r9C+nK6idqEz8z4EjfJehzqXomSqf6XjD1MXd0lZJW282nR13JAIBuYNrXjUTkpXPQI29N6oGVbonO2HvPVSdQL7w7NvQlcA67DdXorrY/NCyXxqJFNjDVpC5Kei9zKMC0KTPfN/WxGDeLW9ZnPnInenGG0NmpMZ9Egm8TufTp1FGPb5QX++NcusdUXaTBMBjnt+edSjf7XpQpxCv7OOMDYzqEVRMdhvkC+l7EeAWlUXSVTAcn7fMBzn6pj9uLdvJpMH0QGfB4gYZYR72nnBPY/UYHCH/w5yx7rEb25hQSKOU0HMlAuw+KLSeQkb0VQlVY45L2TEG37lAndhgrxLnrlUKOUHRvmrfRoX7m8ujxSn3SsXqsiEtJJFwOn5N7dE3ZneZ21SdLuTE7qdGDVdwC2VwHKC0bBC/jzAC4mdWl3lLe1v/859+3uA02hiXsicTP1wwLZjqS1FPkoVKn0/rgepAnAjrAk3c2731UD1NoK3lVhnehrDrB03BtWwqKXx1VPqg3veAubIjanGEhIVD1TpdMqffkVQxGfOvPOHtcZtkcqcuGqc8bbOpWvHxUU3daaZW1o/dyajv3+i2kWDVDB/wQWQcqLGDtCb3vTCMZcMZsXrCYCHGP5QxvsFoOIgq/yuQ4CC38A6d4zxEbOhU3HFW2S864zqPDAifqLqmWTiCsTm7cxqs9eq/SBrE2YBb8QowzWuFOA/nRSS9NBDNcIEjItL9KMXFPAJctKv8OrwCyXBCvaE/9RQP9ZI85yasFztDY2agk592PW2+yBbBR3xenbS+zgFsqepQgecMACNurbN9FVOi9dJizAn+kvY2Q3f6ebR+DC3Bo2wSWZslEVu4TKgYt404BKElzcmjnCufUo5p3l363XzghtYEhxAvJkOPdv2X8f+9jviZ9i2dcItO3JU6ZpLUM+P+I/0X9uJm6dHHobebNgytL3voHcfLBUarBn6MVWU63wKVGzt5/Vh/US+2ZjqoSfcapr3zd+x/ne1w/FyFypokhzCr4atnVEkVWU4nO9tLd2XyorEEX9MDLQ6s2QgU8A5g0oxiGaBAZujx8Y/xTmVcQysxVY7N5uxFZ1SAY6V4W47VGgiT9ZFc9GrkAf6PISoa4W5/HhEzW2QeRhqoh2H3PAVz+wULecVejNEYSNNbj3fcY5RyX+4D7+D6OGFEFoi9izQ19O07kQWNfSryWw3DW+cN+ik8vg/Vn4ACJ2mRsW1YnS0ZbdbSMDbnrGGpk0mxk/ocZVmItQP0PjbatsgqCyuFnwEYMq4IlsnGJlyA3iXEqyj1KTvOdwW4xzLjou+LoT/sDhy1gk75yZg9W5GdKmabLQt/ybjvG137H97Du1E7UOqRD7mu27LUMbKCmeJa5qM3BruAZTZna3h6JrlCnPw5Y3D9c8cBYPLFTV/A6CVBUAkEDFNN3hDphwjyLmelk9OJZgfPKRQ+SjbkyX2005eIMKs+a4bnNuq2yPTHt7WSl6m0dLO7gJL2aLxWlcklu0CL1kXenItCR6IWb92nnfEJHUS96r3IvIMfKeWriCm4rgylgGaL06EoJiGB+AfnV3SBlg8VY+pTvpLU1DhYBdyjzwjyOkFjzIK3fdgWlZdAaXn97kbTbNM1nFKesXRN0nl1jbyFaBoDUsijNPQUHVwz5p63QV/nIaygLQ/+/XDfV9gSf5HnVJJm0V1VOQUO8BL8cOgKMZzYf281FV7IMc8/ATbwJFOeR1Y5MMQhXuwgQ5h/TpQdUXYyoeoL5ZyLwVs/EWGYT600zqYCmtsGbi16BA02fYH2E/9dnN3opzZk6AkslJ5T44MBtz4pDy57OTOgpyV9qdRp08XFMq/QqLGL+97uaCsV7EzF1tfotf8bvGQ6S9PNjfbsvtSHrV4NroC1zSk+Q2GRtReSsp/+WZBPlgoj2VmU74vIaGr5m2bAW6O+wt8CfELhr1YaG1CGcyKaGRwPMHe0ip0eMBD+G3fXaHRPygOHvcBJ7PZjo+nhSpkxQbfpoScZs9kBi1CyCC2xOcdQpPkXVlLv4QQbj9hIjolvQfb3GyYPqFS2/E/jLDwCRIHOi7ZJPZPRjefgoU4c1lmZ6xpG88bhXg14xfLaz06UBzvcJogX4+SWGis59iWk6o2Or0SkF/hmtwtHX1QKX/0y9UOm9Wsc+oLEo6x9lUSqpTeHw2vUxJc+rH/uuP3IHxiSs+uc0kq2ttGuM2eId3FsndZHpcLyKCIyoMhGHtDhiLZje3vE1XsyYvMCwgG2shkYzc3x2ahHQqFpqZeueVlozrZ9iWZNMCWkHjGSq9SJesZwqntga/YBsihBveYPhaP4aGiqIDLSodbLV1BQyM0hj9196nKDCPqCGMyY5HTpvnddXD1doIEp79yUSjHaRmXrTG15yJP9ooI5UL0V8c9T5xEksEEMNFZLGR14B3xoT89KHTBwMbBDl+mgN3PNHIKhY0CqJ3cRuM5WhZV2j54h9euUQf3mTsrfxlnkuZ04n9WLQK83+yZU9R2rSGXhKmA4WnSjYatIGHHuCfTXopg7yVK2kB2izVgw/eiqmUEamKNJzjhLTEEmw4G3syD9K5mfxHAYFOfjIxaHrh3c4Vs+GYXR57NJdIcsQL3JQcsvqNgHLSgU6a/nO7jgpje7fmzTSiLibwRyRqSlVW0M1TwSh0J4ERl672dLRiVnWYU3iU26aGez698c8phDuXXJHZ+J7t2tJPHEgyjsU7lxCZ2B07FfdrfnJeUfeoFXevQbvSi5mmFf9POD6T85F7N4zUdEm+kKv0MYVFAVOC73J0FkJ11l0LxQZTyk9UirMt4ZT0i/3hBb8o8dTMRHsqA5b5hHnhp9DVwW27tnjDwYle3YD11+a9rwwHePLGTVcl02PykGH7TssOky3LARnUb8TENWyY2TCpDsSbTwFff6f4T6rK2hl8Ew7FrVJxH76FB35Pc/hrrLQ+gwAXjcoSd7lSsrphJAq5vjXKxOVlsmuaon3cS5un3Vpn5yIgMjFME4pVcCGSEteNzc14VcrDHIs1AniWEk+CA+OvWoevPGGW1mM0XKLII7EP5Y+TlB03B+wIIFPssIP5SMngL65jjJZqg4FFn7pCy/iAgOIO6gI4jy8Coo10bk+t7awrq/ebaO36yV71IY8Ig/Zg0IElB4Ac4mupy79USwdP7bu6M5HeidyDPf/e5iDpFc1S76mLqxdk7aAFdrBsuLAGfq7D/d7b9w3GJ1FLIelUyVXJRbcGJeDo2N+AGeI3Gniv9QDCwRT3T+4fUzfBSDEw1F4aoEMWACDumnpAv1yaAa2WJNhcJzc6888reoYrG3aH0P7dijtBhUKlps35owxFgIinyvvfP31iY3gJur+FtFelFxb09lcb2ipmtL+cQ5TdHMWqs71IahLKepEUg762QK1m40Yu9K9knUdMLyHfrhT6Hnx10nyi1wDSTxC7mXgWBFQUCKM7TN/gUcALZqnLHhVTCMsUrZu7IWlyYAwniqK2xFfnK74zk3GmNmUbx4dB5eS3Z1sbeHhc8caxDWl8r7pOpC3IpxsnqamPpKNddLQh/3vx2QMGld2J6zc2LI6ifi0YWfYDftKGOBzZ1/VcQPsi6TIHGEOPdy9rwZihwkN6BrrjuUJKtuVehmoBIG8g/cdJCQ0myI07aIfYIgNb6hj3qO89Lw/47Zt936FZhsgVtiRLJmNDMePTp4Lf25GMx7g1eMuXNbqXxFDTrOxveTib4cm/Wjby5WeNgbC/Lp/j5ys0fJ/0uNiqoWLtqFnbTqCiO7oEXOAx9mjsmepCrZkcxEJtA67LUUcxa7/w0VC2GtAAswF0QsPZ6Qgz6wzWlaKrRLr4KhlVLfQ5rlI65Z7J73GK6qJMIdEjQHB+8XU2aUyEutNlfGRXO401Tx64rCz59fr/WJYzBRnf/GqFhu9e9XYjaUy2t63wD/ZuI9RmF1lBDVjE9hfkxx4BQc9t1sL99OWVXK7tuZiES3+TBkUHsj7bWGnx7iZdPjIko0TIfXCHe7UNOlBis3nLNLlVKTcJ5v50nhjypkjYzzfLQAzLp3MZ2brsm7Qg+ZkMWIruyYs7MHmB97hHPXATEOq9W3wudjI57NqrT/9aisMGTHzJfVvHcS4jyu0OCv1WDKrG0U5fef3ttI5lQ0jCVh2zN+C3yTHjqOYbtEPKzK4+LD4kypKCPvhk6ZkTy1y4F68sGIf00eBMTY6W84c/4QvVfAW8Q3blTucbeeftbCZbslzigm2EUE37exGVfOi6gdFV9DEGeV3MJB0fVpFTMPdkQktN2o72hvzCQAHXR0otYJiTY3O4Pr/tqqRp5xFViJWI7zZX2HEG/y2Okn0YBxfSyZc+S1LmVDfVGWZxBoc5KO0CnnMPqrXesQVxCZZKM5kIBZBg3vf0vnkFz0V+t/u+sBLtgSJq3P0jKJGlXUf1umMBGWTmvNrlxOo6ZeV087xqE1yNcOFZEBqDVYtvNNqCTWlNWCjO5J7aZP/SrULi2Kjgd1NdApxCzWC/mvNNGFiguaLsw0oowYnvbGmBvpgaNe/ZhoedcJVrlH7d06OqfK3EIXdAUKgw1R9dIcctTOTOTB+77yEpCiSsvNlsIGikFVQ0EfakjO64s1Rr613uUDz4Lj7IFD8iVIOOZ326tWpilJvCYOmbb4HBNFcyS1S0GDhcPkzNCqCRbV+spvoPTyswG86lfYE4PPMoVAV586WMMM/2jBFMV6u10Um2UreIj42C74//GSvXmLgfnDcLnWnvgcT56m4YBgzAorRzdTbKsq1KfjoF/V+HBC4PYieIUGqkXzm1RwrA3ZRkZ/CiRW8qXb9dsKUXtob1eZWOOJ7u0OOgVheleSn5vI4+Tclnhaol/6yhPDP0ikA/6AaM8fXNSjFoAZ2MeHuAH9ZBcHTZeCcgTRgn4lrpK91Mr/qyWK0W2H2ewQI5ZyhKv7cX4TF32YRI7XVyWg5TmffZrvDgQs/VUY8kF+fj0jeuW5a914Lbyt5/vJJkRpWsIdnvNOugER/LYBkdHX3PNPph7dsg0Z2ldbeP/PnVNqGa8ND5D9ImCupo+gL6bjgHOzQkXnf7OOrLsMfS7gT5px9vebSvjl1D33gCUK/DlyZ5pzBkUnWDczniTCBhTICK2JlL4WoFYJcUSFYTZUx+m3O8rK6yEMlBogngBLP2oqVEzk7ob65VbtNP5QjcNtWr596BsZvWcv/ixEYavwU/Eq0xaW62O3NPsLgjqCGbRF7z/nTRieNAOtef2MO5f2OlmzdVH+jOFmzZo1LNOinZBd9DL9Uem2CGB3uXr8h8YEF6Di1baNH/2g6b9gMejbuy05ArvvW5A3Oyx7ANGXmwOcsVw3tfAQKBzHhOyxODeOzacAsE0T/B5YWpYbMZ0ADlYKTB6IYpHiEFV5TQKFyZVYr0QbefkO4XF19qCQq/4ODA5HuPucyiOkZa+6IcUusm1loTeQPvu3GGVNYqaB78EdDIaYilz7JwHVR3JMd+Dw/zx4f2y3u9gIZsuAtvRXHgSK5TECGqHDQrMfaiVDoDh/z7NOuDRPKyqUy4muwzibsiveNHwOpfTda5iTOvVArRv2sUJtSHeYKdgQLFCztRw5/fvi4ZvuMJeOS5V201kA0r5DNubf7i83w1Uz2dQlSRCEAAbiwgQnx98dVk++kt5bxEgko6AfJtCMu63La2hoSMYnR+/WxA6yMBR6+UyEjhscPtRX0+NaronbVHB+2FsMB6pw/NPgA4szvV8+ucl6mrLPk3XrGoN99sS90yWI0Dleb+PhKgT/vBk5yiJG5V4NCkRmy1FrLcZl00SUKMvYZMfh3UnEE32Im6aNz8vNVm9sRK/emNFEB7JL3yk3/KjSHC7XH5XJfqV8JU0WOs9EQ+vB9ijJdHtCnBnc8GPzw+vulmTp9Ko7X1rn499Jwmrn9XaXtJY3OPcNpKr7ky+Ch4RPtDVXHIk6QPZgQZrSUlkRXk5KLGIiE6zKMOmvZJQm5zrZclSQ6q0M43oNLT1aQ63D+iyOYX64qh48dXkLrg3y1NSvwr+ZBC5kj21X31Rk22FNPelLtSeJ9GBQL0/fdErC1AwNtMc3a8vwjr6Vr3BnoxSSZJhNRYo5Bv4V2rPoDd96N9xyLlASD2VTajiFeb1ZlJyMUb5WKFLc19k0QMI9FBtMeq0duVBVqLlOPwa2MbKH59Plt6CfeVDml1Z58fedcuQZvGSa8i0Vv3P2aessSJ5NXiL/pvspphTnKGDtGdLeAxmxl4KerJR8CwGTIBI8gbC2wIF4P1volgUO8aMyU46UrcxytiXQxzvyl0mfGTFrlBKNWbQawtNfjvz316eGMWlAvkDk66SoRDsOlJ7Qqgb7yM7adeSGI9cQ9+qAbl3Xwr5IDOZ2YjAISSNMh8iJJ9v9cu0afuaVq7kraoRpnnItsn0E7kutwL+IVdmovsWDxSspWgLBFBdvCbJbqlZ9i+wlH31owIPDaEjzDYWkCTgJxWwAz2g7a4tXPQVgDI4vbHaCI/0q2wBeaVP6N/cnpsrpvYDCrivxVTbnvgovHCiNq+tsXRKQtd1Up4C9SgOsJh1/7OhpGIWPIxEi2403v7AwqPj4DQw4an6kScQz43fJKE+q/1k1WklOj2EmgCaFMxqfyRWTclwRpgdqYWKBDVcnpBvM+r7PUL2jXgEJkadtkDlMO+cb61A1JnaHsEL+68ULgAwrq47GMx0nvZsBUlTwYZmv7kVJrnsgF3tMY7kh4Sqa5sUEsy9vy29Yd+/BUG35uTaj5Ak7DJE1S0YDM8lYbLNo0M5iKXEGZe/tmSoZXHmcAyVRsXx8+TgQXaPUCnZX+OC5zXO5FxlHy1DkaaZbaOOcHmVRQsj9Be1yTRZCJwF5PNQQQYntEwCgsAPb1zyjKLIone976qW1o/yZB8nJJ28ofOWf+9rpYd7W99b83RgHFlAyqFh2e0wsgA1hvkEL+UHhnB3oVlt1jf5AyEAdShfoA7F5/L+zXkmPNbj8cfzaareb2yrgrmc8ODsgdIVBTGV8zyc9El27OzJUZL+/jo24HkoJKICC1XCcOuiZh5OjZLMfz6ltwr+LAjEJKVh5j59BpXhIK7Ne7hhsYAwNKowReY7COhu2cTgDhNdJuza0s2atj+HXPF4kXrBh4oK8X8O7z+NYeu60jVQLyYmNwUTjkBapY0CrDFYvJzQZ8HgGzxyJYMpcprPq0Fgwrpnpwb8QKIEGtJ+YirEHwcFHTMzVrAvM4w2vg3zpIBgHTxQR8sZet2LJo3pTphaiGStUzLYW3qM7CDdJ02dkDZMO9Z/aSJ1ljwQWvK3WVjzkwLc+ml4aNJfYHbCNyGFz8hK3q4byFQzlnNo0N+QAav/aVV+RpkwI9qrNPyimjj+7P+TV0vGAWkfRRSngO1n6H2nbXNjf8QIqTWOxb1Ih+1UF6taBRtLDNcva+jJMVZ6pu+AW2M94uPIO/vsALN9XwRyYHNtthlFWkh47lsnJkMhZlRev+iMvK5Kd/VUoUSTl80DBDVXP71Bq1A3Y2yX2J5YpkxeOfECEQhRM6QiiXb12tDUETmqdH9XXXJCEjYrw/ehwy1mCUYBzjl8afZxhGxdH2nHjgXlzc2A7cnMS4bYT2FqINLbLdYBz7YEiJOnlVh5KBO4y6z5HB03eMqGmLGJplOUXp6I9tQI565kFW842YfUVMpYuNHm8cLMnx9+sY/lk2Dn2KlclI4HpQHh6tlx9ySOcvmVQZpkYOac4k5Q2JRSvEW77orVvR2R9KNEQOk16gu+t1j1cDtuIqsj0Yl2yppNnD7mgDEmJUMAcMkPSYx/pr9AfImqR2yg2qFBz4LOLRFhuzMCSLubIX9bNF2dMUXNZ0+HmhjC3tKckK+5FtTEzW7g9FvntS1Na15vFD2HdzFpwlmkkeHxCrEKgd27Pep5VIGTq1qP8FqKvhiqRXxKolyu4gpKVUR1zYQD6WPWHysCpPLthZxtQMq8JkIKkx/nlr+gN2qKx5UE34299791p/kYOQ1TpDSSeg1eIXqAUOmAEp8aAqPUhoLlJWJFPfN4Xx5U/yhT1+snHtzbqmba1WR94Sj2yYAFNNc+IXgfpaMoEGVtFOe3HTzlIEcpzGzvs2QTzMy+Mhn6RXGI5eZTX2O1fyfrXo1V03/4KYddEcViq/zQNdRjBm8N8UZZHIV9rwvu3oxu6Dha7+0g3Lf8ddg1YRk38K6uUGlYqf7r91uZOWqBqctOV7Z3qqaklKYLknNPLCDj0Lqc8LRNZ4WMkCFr2ROv3qBDPQ11jOL2BdoIp3pRzPSoiJyMyYJ4V97PZZy+kVxVkABTrJyI6quUhz2wHXMpSpysY8VZvpVj3cjel2wKrbSqNmiuVeJm42PHqGvA7a9FN8xH6muiiQv4qtX43c/4DNlVD4jrkVCg6gepnfVU0TZ24ydXulU18q9p1OJTm8B28SlCE5W/u3KKcJ0OUN9GCbc6HDaUABfw6dJW211+0CTniFej1qWdpjVEcUckKM/BCHAJMJ6vWyReebam3KDYd2pxLZO7doUjLterR/xBzGIEDvFOHC202p2GFdLERF8wXXmAUGtG/N8yPYzX6YgQCopzPp7XEmE6J570Eo2V0PRnmvbMY8q6j3nKfIeBP96By+FqAkv1xzuffo0by+0WDOxX17emlgMLZo3Xvn0IbU1Na0hlKkiHL/vIi9EbfgApWQZ0jgZ5C8zpQfHte+41DV7j5tFSWgc/7yCSgqBMx6lSp2qtyhIpvQnPYqPHaMLaNKMBOf70EMXMHs/aQsG+A6giaYlrHfAMIZHVktkgmL1jysyF4nTNHkny8WfpA+CfOWYO233KTeu038YDrdUsuFnR0MT8lK4BjlxC96GqSDIsvgvpnd98h6NvyFD3PH1516JP1zyfC71khgwaVbPeltVI4WsuExrq+fPrOdZGPBX8Yr1SMUCaFEF0fJsfONfRVqQl/NJ5/5GLLBgrKAWoNiapKLTfe3YYXml3v3wvFKqHOgjW6XCO55Nc9pibEd9UuPwE01trlwrv0IW4GUjZgv/Gqyj6204/m3lXbaDW3Uz96BWhnxx0tl2MEb3UVLS0pHiuZIN4YbK+3SmUsTnKfwXCnnp663sXt0by7+TlJrE3vu662POQR/ewMIyo6Rcnx58XVteOgTCKm9gh2t9q+0kxIvfdclgJypbcgXTu+crbs7twzvziw6xT9EtGyEyOEf2093a0eQhlr4r9j2+G+u7vVd8cGkryCsB/i/u9gS5SawIRdhXi92dvtiSNsOQYaF7mcWHmU1lHNu+2gpcg47xjHEloM5ASPCs42xZbhNkm8qmQIhzjGu4k9K4ELe6aoaL3qBLRAK9QZ+D5DSsP5BpBgf1NMECMS3AGcNGd1espU56XILe/2HmeRaJD32lQJ71MePhOQsvvlbDgYFqo4TBPlWvEnZOQSyQjf9JbfJqV/r1wnrfphLM1hmEtD9VlAf684ygEXXd9GqQu2UpAH7/q0xnNXaeJNBsRzc9oEVPc7BxVNaZroBu1BZSOkXMSFNEjYAuCJXUUmcQ+nCQZw/RytdyOdkLHHfkSCrRap+B2GRKzFtKI+3E+i/1J0/ue4JGDErIaG+PYEBgqaTQug9+sGRxbPxaYYacuXBCcXXro0rz7mb3wWBEb+Q/k3urg2x9R6SP8GtB6Fc9qV9BVwMfUyksnCt8KnltCgzaVtvolq6qP9fa7I8j2SY2OInUr1ClSuqVbCQR17iMCwN2oGqIQBsnxd6BEgTAX1diE+FPTpbW+3Bl+3XFo7xCWqSYhFu/u/38Wy6LY+wDxEb+3FkavvZYE4irbI4o94AB381wRIOi65HLO3w4HMNmZmiofyaCDDDGve8asXcvM/AIYuHevo0jiAgqNgGi30PafrBfzITDs0OJ9HLnu0ZWS7tKICRNkvw4/dBLde1BwCGYZKnuJLsRN9zI/C1DgCYP2CcMjTGysgu/8CJQFgEqj8oFC6KOqarXiCfzzYl1MgyzwF2I4ypNmAA+sk6Q1s7RWsfGWrYSa5Gc51B9JlgBrduftCdFEKAVRo0Lrjd4CNoZ674EYasP6pin2eZ7UG9x0V+LU40UKvoQWEwfdC+612D1xxTSl6sQ8tLzBHQl0vxHY62Rds+uBTMI1XwEamLETLOl31AD0j/2R2AEErNZVheMh2tTBPUwy2n1rYgmsvu3my4mZSN+IAzjrz506I6oq78U2NjBQ0AwLyVMw5fIC0AC2Bm3IvHNO1bOX7WWyR5sujhYJcyipFASzOGyGGoot695MYUPjLypfxZg1p+I5NmrE17Arr8UruugfgiXAEEDwzHU714kpMNhUQKw3dOYEBKnWd5FzcsafRWMWNn7n29q8tmAeLPTleXOm4buq+plusjTWp2Qp2zzVDJYqgr3aYViEO4aAdTtUEbh/Eso6rN/reldE6sEL6VhBBuFFdxHDPsIJDd0C2yVP2W7edE4MWkBVcTmOmrE3KtTm7MDqg9VLP9InwSXrt/DRxLd95pQt29aYIkoczlIGRSqmNsKi7M+e/xjVDZqI/Vq9zEBjyu9o2GR2fhdOJcoFfFcKt0OEq58xxz7mVdNQjjenBM/O0XhZb28yvi3U/8SRDG8/n03WiZ6jJWptzYkJWeQn9+r3sXxf40eIHx7+PMZbRd0TrUePRKxB/JFqhW6za86rKWcq4vfioKjZNQ0AktIyTzRX4EETdl9MQ+XPMMxBdChur2o/NWeJNn0MxH0B4Orj3uUWezaBGkyajc8c/lVS6PUNUTpqEr/dYRUIav4kzXbnghYNFfD+4Frfh2O7wTzvVL+OBl9JoR26/jdRRFMz0axbxd/jNbzJ2e/XZ6E//MSvEk6DGM3+ZQaJ6Kao+kY1pMcRxoXXSx/M99M71Gor2h5M8ml4xVMkrP04+bAIMn07wibJPYheBczMo9tQ3NmI6a7T220GLEwdNtbFSqkidt4f8ljCGJvkltJ0FrkidVpwt9lzNfY4BcrEPii8XAXo0brwTAYz2RR2vmRM7FhM9kmAQIqcCpQWcQYZVPdieplgfgvd7clEkZ2yCMLArMO7sUKDpyD2+LfZG8jJCwc6Y3ETEdvk6WLGqTikr4z1G3Eq/byJ+GWG7lHN85N5cdc23d9cajifucEgVv67sCsgoCXqiIglVBBlqI2RefY5EUo7Jq8kNp/S8PbEXx+yUuBXC1vrvKNZopoXpbkcf7tjQ5q0gwzE10/FfsD7xWGKmAWJ50yCm3BNxdkMvMk/qOTuFqU9eV7QvWHd0I68/PJpcspzyVY6MBdnbHyzZ5Iw+HzinhMaSQS1DdwPfekXBcSTrBU0p4iPxbaI3IV0QdQGkhiQslFHmhbFRsLiNMM7AVLT9mEYfOOM5bnc/qJXQx5Kl6i6LLVF9QUmH9amvq48YGAgTOYcdpcr4PP9UfJQoZg+keLq4i8twbFwrPkohzz9KwV9+EkDr7nhd+MZKR1hzdMXqfd1NaOqMBqozAoTiLKZlGk8bRx3CnjLAdCtDCzC/ZK23sH4JT1JQaF2AS0Yf8Qndd0FjVf7oVM7PSuk4nhHrpyVT9c/zj0Vt4GZbt4M3bnbouFW6G/rqGxxDgZHkZWduF5KYzI41b0r/N/0rQwHWWLAFeOI9rqRhPJRawY/guGK74HwaqD8WUEtiUhDpcTRxGbXAI1mDmpLKRknbdXgzamL2ObDDmDpHm7D0N5SIXVHVydfezjXWiBqoISx2XrPfk3PXuxpLMD0KAegrNfCysOHqApZsilgybGWXpNDW52Men9SsPdqVE8DFfvsAzxsJTrmzPMGJWA0l0Ba14uYweLe2wChu7hQp7GZnIMcIZKUo56ove71XNgjvDWxD9DhL+Nv0KV/SQgu7Cc5lYol6HzIaLkuY/eCt0Pw9q+gAVh2hn5E5P+NWxalCLefjjEnispSd042aKOLtHtRjbb0jtCC/WJK3ov4JdjCwvWooF5b8tA4xDSZf5jVbwDoOBV4YzIy6vjh07M2/OC5jtnEgwSYj3x5f++laYjF2SGUn7t2utnOOi61ptMKWAi1mm9h6FJR++i0QGGhqQABSUq+RaVal32W9MEjIwDkxx/K2PsMacvrZ2EQRXOqfcoVl9qJr24E6vMSja7tPretQgU/7sJlhV4S/Fm3zyXh3CwG/m5BsMVLlmHPFlbO0HF3UwJ7QlCEtHyeNC4BuhQCSQ98SavA/As0PWu8D5bQe61BQxcLeQoMg4XLpmCIZigrbXDr3fo6JT7dxLjgTUSyWvQK8W9PD9MkzUY5GAYBkVofQazYwfDIM1xdAbK/Z49RYXCUfD8v+siuCaU3vsEpq/Bd/OAMNROOPFCnW4hSsxoqTjMRoD5R88Jbh8/9XPBk/myVJIsD+/oTADL+wj00GAoKBp/zU4fgS/yYfGM+kp3hd5YF4xQxipEXqon1D4tlV99cy0jMQpNvUl3Pw6C8TT3ipV1HV2TR8gA/Tqfbiv6j5nrV2jm+jm5lWZpcpBcucD0nYx3z2KGBc0VizIhB+T2KTPUEuIUwhbRuUVQgFunEfbYzJOmp1EjXQ7WTWTPDHitQJ42R/JqoTU8zrIxCeTlgNnMKOohPSr7lMxwlKub5cyng/FXCCye0O7S888SmE8XjQzNMKI5aeymjTmtsItdViTxyrLbIaV38rJqmHDLIx4Nhjr833F3IZYJMOTgiptHBLOxDrzpcknwPNQYneh+I4ywX+9EnKDryj17eGrkKL9y3ybqu5AogY9PxmQe2iWuNJ2Sk+7EZSmdFAScfjg3+PYmmNZh/uOhtPxizoF86lWT3RL5Tlow5owU1yxhQ38Ys/NQstggkyKYHZJqMQnQ1Uon0pzr8C2TYtEt46+21i/5hb8dlNnTtOjbJJO7cCSAiBpl6K7OigYmomqMgqG8H3HNu6uhAz+ENMK+I/Knyr8LPhqRWf/BIvALSgtw8CB8r7gTNqfhM2QGC3B8BF4UUrPwJzHu04jPrTdywv1QqFf5sRpge8dW9IipNgHytPJqOl1Xd+ObX7SBv+9N4RIZhUKryygycY0A8ZTWhLL8W6ia8K0BFj3in4ax35qtIHfojB6WAF9ZIGZdpd5uPgAaGn2hxbhHv5a0tG/e/+2YsLT1ZfwtqsCrQwaQBNzWzU4kgjJ89o632CohPnuRgfsJqr1Ngxj39/35+myEAyXWDIbeLbRQYwaftpOqI3nQXFV3yfGgLqtJxCVIVZWK52spzsmcPuW9AKqVMZQy3c0hZ5D+II+OJ5BKpE2dOpZAQhahbDR+SVpvbmNtOY3A4+Ls3AyMZfU6xZaptQCKzWsdkOd53mL7Adx1Wjdxi9gDvSiHA/3yuiQ2ci0+1Yk0QCQjWIpEvsrOERB3ttCq39DJvgX9j73p6w9bDBvYxFpoylDJ4/AqmAzci3QF+k4lf/shDSJMP+6UOcPzUCqERNfLYs1dsUGZxQ32eeqHudndrSKgELt6ASMFw+FDZ/q6avF5TRzX8Bru9fJIv5n1hoBCD/aQVtaX/mziIxtjj+I7evKFcI3icYJfv+nDNKg="}</script>
-<script>
-(async function(){
-  var D=JSON.parse(document.getElementById('vault').textContent),K='amike-cle',msg=document.getElementById('msg');
-  function brut(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});}
-  function texte(b){var s='';b=new Uint8Array(b);for(var i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(s);}
-  var p=brut(D.d),iv=p.slice(0,12),ct=p.slice(12);
-  function montrer(){document.documentElement.classList.remove('v-wait');document.getElementById('pw').focus();}
-  async function lire(brute){var k=await crypto.subtle.importKey('raw',brute,'AES-GCM',false,['decrypt']);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:iv},k,ct));}
-  function ecrire(h){function va(){document.open();document.write(h);document.close();}
-    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(va,0);});else va();}
-  if(!window.crypto||!crypto.subtle){montrer();msg.textContent="Ce navigateur ne sait pas déchiffrer la page : il est trop ancien.";return;}
-  var garde=sessionStorage.getItem(K)||localStorage.getItem(K);
-  if(garde){try{var h=await lire(brut(garde));sessionStorage.setItem(K,garde);ecrire(h);return;}catch(e){sessionStorage.removeItem(K);localStorage.removeItem(K);}}
-  montrer();
-  document.getElementById('f').addEventListener('submit',async function(ev){ev.preventDefault();msg.textContent="Ouverture…";
-    try{var b=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('pw').value),'PBKDF2',false,['deriveBits']);
-      var k=await crypto.subtle.deriveBits({name:'PBKDF2',salt:brut(D.s),iterations:D.i,hash:'SHA-256'},b,256);
-      var h=await lire(k),s=texte(k);sessionStorage.setItem(K,s);if(document.getElementById('garder').checked)localStorage.setItem(K,s);ecrire(h);}
-    catch(e){msg.textContent="Mot de passe incorrect.";document.getElementById('pw').select();}});
-})();
-</script>
+<!-- lang:switch --><nav class="lang-switch" aria-label="Langue / Language"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.7" ry="6.4"/><path d="M1.6 8h12.8"/></svg><span class="lang-cur" lang="fr" aria-current="true">FR</span><a class="lang-alt" href="/en/bike/" hreflang="en" lang="en" title="Read this page in English" aria-label="Read this page in English">EN</a></nav><!-- /lang:switch -->
+  <div class="frame is-wide">
+    <header class="masthead">
+      <div class="identity">
+        <a class="wordmark" href="../">jdb666</a>
+        <p class="whoami">Jean-David Benamou<br><a class="email" data-u="jean-david.benamou" data-d="inria.fr">jean-david.benamou [at] inria.fr</a><br><a href="https://github.com/jdb666">github.com/jdb666</a></p>
+      </div>
+      <nav class="sections" aria-label="Rubriques">
+        <div class="sections-main">
+          <a href="../boats-bikes/" aria-current="true">bateaux et vélos</a>
+          <a href="../math/">maths</a>
+          <a href="../dao/">Dao</a>
+          <a href="../whistling/">sifflement</a>
+        </div>
+        <div class="subsections" role="group" aria-label="bateaux et vélos">
+          <a href="../sail/">Voile-Aviron</a>
+          <a href="../biplane/">Voile biplan (YinYang)</a>
+          <a href="../bike/" aria-current="page">Amike et Catamike</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="viewer">
+      <nav class="viewer-menu" aria-label="Contenu de la rubrique (CAT)AMIKE">
+        <div class="viewer-head">
+          <h1 class="section-title"><img class="section-logo" src="/bike/img/catamike.svg" alt="" width="48" height="48">(CAT)AMIKE</h1>
+          <canvas class="section-mark" data-cloud="bike" aria-hidden="true"></canvas>
+        </div>
+        <p class="section-subtitle">Assistance vélique low-tech et low-cost tous vélos</p>
+        <p class="lead">AMIKE contracte AMa, le flotteur latéral des pirogues à balancier, et bIKE, le vélo en anglais : un vélo dans un caisson rigide en contreplaqué, qui porte une roue latérale, l’ama, et une aile haute, étroite et autoréglante, en toile sur des nervures. Le vélo a un train arrière électrique qui récupère l’énergie sous voile. Un vélo à assistance électrique qui freine en récupérant est un atout, pas une obligation : sans lui, on prend des ris si nécessaire. Usage visé : les longues distances à la campagne, sur des routes ouvertes au vent. Trois modules : le module ama, le caisson sans roue ni mât, à bâbord ou à tribord avec les mêmes pièces découpées ; le module roue-mât, qui en fait AMIKE ; et le module mât, qui prend la place des deux modules roue-mât pour relier deux AMIKE en CATAMIKE, la version catamaran, large de 2,40&nbsp;m. Aucun assemblage n’a de métal : des cordages les tiennent, comme sur les catamarans Tiki de James Wharram. L’aile se hisse, se réduit et s’abaisse mât debout ; à l’arrêt, on sort le mât du caisson en le soulevant. Une autre aile, en modules rigides enfilés sur le mât, reste possible ; la maquette 3D montre les deux.</p>
+
+        <div class="menu-group">
+          <h2>AMIKE <span class="menu-when">projet, novembre 2026</span></h2>
+          <p class="menu-gloss">Un caisson de 11,1&nbsp;kg en peuplier léger de 3&nbsp;mm, large de 1,31&nbsp;m, pendu au vélo par deux arceaux en contreplaqué cintré ; l’aile monte à 3,12&nbsp;m ; le mât, sans haubans, descend par le haut dans le caisson et s’y emboîte. L’ama retient 88&nbsp;N d’effort latéral au vent et 330&nbsp;N sous le vent ; le vélo ne penche pas. Train arrière en kit : environ 1&nbsp;200&nbsp;€ de pièces.</p>
+          <ul class="menu-items">
+            <li><a class="menu-item" href="velo-prao-3d.html" data-kind="frame" data-title="AMIKE : maquette 3D">Maquette 3D</a></li>
+            <li><a class="menu-item" href="calculateur.html" data-kind="frame" data-title="Vitesse, poussée et réglages du moteur">Calculateur de vitesse et de poussée</a></li>
+            <li><a class="menu-item" href="rendement.html" data-kind="frame" data-title="Polaire des vitesses de l’aile selon la direction du vent">Polaire des vitesses selon le vent</a></li>
+            <li><a class="menu-item" href="aile.html" data-kind="frame" data-title="Aile autoréglante : empennage, pivot, contrepoids, rafales">Aile autoréglante</a></li>
+            <li><a class="menu-item" href="construction.html" data-kind="frame" data-title="(CAT)AMIKE : construction des modules">Construction des modules</a></li>
+            <li><a class="menu-item" href="biblio.html" data-kind="frame" data-title="AMIKE : bibliographie et historique des idées voisines">Bibliographie et historique, avec les sources</a></li>
+          </ul>
+        </div>
+
+        <div class="menu-group">
+          <h2>CATAMIKE <span class="menu-when">option, décembre 2026</span></h2>
+          <p class="menu-gloss">Deux modules ama, un de chaque bord, reliés par le module mât, à la place de leurs modules roue-mât ; l’aile est moitié plus grande, 2,13&nbsp;m² au lieu de 1,42. Les deux vélos se retiennent l’un l’autre, et l’engin fait 2,40&nbsp;m de large.</p>
+          <ul class="menu-items">
+            <li><a class="menu-item" href="velo-prao-3d.html?v=catamike" data-kind="frame" data-title="CATAMIKE : maquette 3D">Maquette 3D</a></li>
+            <li><a class="menu-item" href="construction.html#module-mat" data-kind="frame" data-title="(CAT)AMIKE : construction des modules">Construction du module mât</a></li>
+          </ul>
+        </div>
+
+        <p class="menu-note">Avec la voile, ce n’est plus un cycle au sens du code de la route : premiers essais sur un terrain privé ou une plage autorisée.</p>
+      </nav>
+
+      <section class="viewer-pane" aria-label="Contenu choisi">
+        <div class="pane-bar">
+          <span class="pane-title" aria-live="polite"></span>
+          <a class="pane-open" href="#" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a>
+        </div>
+        <div class="pane-body"></div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <p>© 2026 jdb666. La section Amike et Catamike est sous licence <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">Creative Commons Attribution, Pas d’utilisation commerciale, Partage dans les mêmes conditions 4.0 (CC BY-NC-SA 4.0)</a> ; les photos et citations d’autres auteurs restent à eux. Le reste du site est sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, sauf la section maths, © Inria. Source sur <a href="https://github.com/jdb666/jdb666.github.io">GitHub</a>.</p>
+    </footer>
+  </div>
+
+  <script src="../assets/cloud-data.js" defer></script>
+  <script src="../assets/cloud.js" defer></script>
+  <script src="../assets/viewer.js" defer></script>
+  <script src="../assets/contact.js" defer></script>
 </body>
 </html>

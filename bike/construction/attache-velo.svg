@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 948 766" role="img" aria-label="L'attache du vélo : deux arceaux en contreplaqué cintré, ligaturés sur la tige de selle et sur la douille de direction, dont les jambes descendent dans le puits ; quatre tirants en cordage"><title>L'attache du vélo : deux arceaux en contreplaqué cintré, ligaturés sur la tige de selle et sur la douille de direction, dont les jambes descendent dans le puits ; quatre tirants en cordage</title><style>.ca{fill:#c99a5b;stroke:#6b4f2c;stroke-width:.8}.ca2{fill:#efe2c6;stroke:#b39b74;stroke-width:.8}.ca3{fill:#3c3f41}.ar{fill:#d8a763;stroke:#6b4f2c;stroke-width:1.1;stroke-linejoin:round}.pl{fill:none;stroke:#a77b41;stroke-width:.6}.bl{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1.1}.gl{fill:#ead8b4;stroke:#a98a57;stroke-width:.9}.ba{fill:#b07f45;stroke:#5c4322;stroke-width:1}.tu{stroke:#8b9298;stroke-linecap:round}.tu2{fill:#9aa7ad;stroke:#4d5b61}.tu3{fill:#fff;stroke:#4d5b61;stroke-width:.8}.ro{fill:none;stroke:#5b5f62;stroke-width:8;stroke-opacity:.75}.ro2{fill:#5b5f62;fill-opacity:.55}.pe{fill:none;stroke:#9aa7ad;stroke-width:1;stroke-dasharray:4 4}.se{fill:#4a4e51}.mo{fill:#dfe9ec;stroke:#7e97a3;stroke-width:1}.bu{fill:none;stroke:#7e97a3;stroke-width:3}.co0{fill:none;stroke:#7d2f12;stroke-linecap:round;stroke-linejoin:round}.co{fill:none;stroke:#e2703a;stroke-linecap:round;stroke-linejoin:round}.cs{fill:#e2703a;stroke:#7d2f12;stroke-width:.8}.q{stroke:#14323f;stroke-width:1}.l{stroke:#14323f;stroke-width:.8;fill:none}.t{font:500 14px "IBM Plex Sans",sans-serif;fill:#14323f}.h{font:600 15px "IBM Plex Sans",sans-serif;fill:#14323f}</style><text class="h" x="12.0" y="22">De côté, le caisson coupé par son milieu</text>
+<line class="q" x1="17.2" y1="347.9" x2="614.6" y2="347.9"/>
+<path class="ca2" d="M17.2 269.3 L640.9 269.3 L610.7 216.9 L17.2 216.9 Z" />
+<circle class="ro" cx="148.2" cy="256.2" r="87.8"/>
+<circle class="ro" cx="423.3" cy="256.2" r="87.8"/>
+<line class="tu" x1="260.9" y1="277.2" x2="209.5" y2="118.7" stroke-width="8.0"/>
+<line class="tu" x1="216.4" y1="138.3" x2="397.1" y2="125.2" stroke-width="8.0"/>
+<line class="tu" x1="260.9" y1="277.2" x2="405.0" y2="159.3" stroke-width="8.0"/>
+<line class="tu" x1="395.8" y1="120.0" x2="406.3" y2="164.5" stroke-width="9.0"/>
+<line class="tu" x1="148.2" y1="256.2" x2="260.9" y2="277.2" stroke-width="5.0"/>
+<line class="tu" x1="148.2" y1="256.2" x2="216.4" y2="138.3" stroke-width="5.0"/>
+<line class="tu" x1="406.3" y1="164.5" x2="423.3" y2="256.2" stroke-width="6.0"/>
+<line class="tu" x1="209.5" y1="118.7" x2="203.3" y2="99.0" stroke-width="6.0"/>
+<line class="tu" x1="397.1" y1="125.2" x2="389.3" y2="80.7" stroke-width="6.0"/>
+<rect class="se" x="171.8" y="89.8" width="65.5" height="9.2" rx="5"/>
+<circle class="se" cx="389.3" cy="80.7" r="5"/><circle class="pe" cx="260.9" cy="277.2" r="44.5"/>
+<rect class="ca" x="17.2" y="216.5" width="21.0" height="0.8" />
+<rect class="ca" x="17.2" y="268.9" width="21.0" height="0.8" />
+<rect class="ca" x="17.2" y="216.9" width="1.0" height="52.4" />
+<rect class="ca" x="530.8" y="216.5" width="79.9" height="0.8" />
+<rect class="ca" x="530.8" y="268.9" width="110.2" height="0.8" />
+<rect class="ca" x="530.8" y="216.9" width="1.0" height="52.4" />
+<rect class="ca" x="37.2" y="216.9" width="1.0" height="52.4" />
+<path class="ca" d="M610.7 216.5 L611.8 216.5 L642.5 269.7 L641.3 269.7 Z" />
+<path class="bu" d="M446.3 51.6 L450.2 52.6 L454.1 53.7 L457.9 54.9 L461.7 56.1 L465.5 57.5 L469.3 58.9 L473.0 60.4 L476.7 62.0 L480.3 63.7 L483.9 65.4 L487.5 67.3 L491.1 69.2 L494.6 71.1 L498.0 73.2 L501.4 75.3 L504.8 77.5 L508.1 79.7 L511.4 82.1 L514.6 84.5 L517.8 86.9 L520.9 89.4 L524.0 92.0 L527.0 94.6 L530.0 97.3 L532.9 100.1 L535.8 102.9 L538.6 105.8 L541.4 108.7 L544.1 111.6 L546.7 114.6 L549.4 117.7 L551.9 120.8 L554.4 123.9 L556.8 127.1 L559.2 130.4 L561.5 133.7 L563.8 137.0 L566.0 140.3 L568.1 143.7 L570.2 147.1 L572.3 150.6 L574.3 154.1 L576.3 157.5 L578.3 161.0 L580.4 164.5 L582.4 167.9 L584.4 171.4 L586.4 174.9 L588.4 178.4 L590.5 181.8 L592.5 185.3 L594.5 188.8 L596.5 192.2 L598.5 195.7 L600.6 199.2 L602.6 202.6 L604.6 206.1 L606.6 209.6 L608.6 213.1 L610.7 216.5 L405.0 216.5" />
+<rect class="ar" x="167.9" y="114.7" width="13.1" height="162.4" />
+<rect class="bl" x="165.3" y="110.8" width="42.2" height="22.3" />
+<rect class="ar" x="167.9" y="114.7" width="13.1" height="7.9" />
+<path class="co0" d="M196.4 114.0 L214.3 114.0" stroke-width="7.0"/><path class="co" d="M196.4 114.0 L214.3 114.0" stroke-width="5.6"/>
+<path class="co0" d="M196.4 129.7 L214.3 129.7" stroke-width="7.0"/><path class="co" d="M196.4 129.7 L214.3 129.7" stroke-width="5.6"/>
+<rect class="ar" x="429.1" y="134.4" width="13.1" height="162.4" />
+<rect class="bl" x="402.6" y="130.5" width="42.2" height="22.3" />
+<rect class="ar" x="429.1" y="134.4" width="13.1" height="7.9" />
+<path class="co0" d="M413.6 133.6 L395.8 133.6" stroke-width="7.0"/><path class="co" d="M413.6 133.6 L395.8 133.6" stroke-width="5.6"/>
+<path class="co0" d="M413.6 149.3 L395.8 149.3" stroke-width="7.0"/><path class="co" d="M413.6 149.3 L395.8 149.3" stroke-width="5.6"/>
+<path class="co0" d="M153.5 253.6 L183.9 243.1" stroke-width="3.6"/><path class="co" d="M153.5 253.6 L183.9 243.1" stroke-width="2.2"/>
+<path class="co0" d="M153.5 253.6 L61.8 243.1" stroke-width="3.6"/><path class="co" d="M153.5 253.6 L61.8 243.1" stroke-width="2.2"/>
+<text class="t" x="43.4" y="70.2" text-anchor="start">ligature sur la tige de selle</text>
+<path class="l" d="M211.4 65.2 L204.6 112.1"/>
+<text class="t" x="253.0" y="51.9" text-anchor="start">ligature sur la douille</text>
+<text class="t" x="253.0" y="67.9" text-anchor="start">de direction</text>
+<path class="l" d="M403.0 46.9 L401.1 132.0"/>
+<text class="t" x="17.2" y="190.7" text-anchor="start">tirants, tendus</text>
+<path class="l" d="M69.6 194.6 L106.3 247.8"/>
+<text class="t" x="279.2" y="190.7" text-anchor="start">arceaux</text>
+<path class="l" d="M336.9 186.8 L429.9 185.5"/>
+<path class="l" d="M276.6 186.8 L182.3 175.0"/>
+<text class="t" x="572.7" y="101.6" text-anchor="start">la bulle, dans</text>
+<text class="t" x="572.7" y="117.6" text-anchor="start">la pente du nez</text>
+<path class="l" d="M568.7 97.6 L553.0 122.6"/>
+<text class="h" x="663.0" y="22">L'arceau arrière, vu de devant</text>
+<line class="q" x1="656.4" y1="403.1" x2="933.6" y2="403.1"/>
+<rect class="ro2" x="787.1" y="172.1" width="15.8" height="231.0" rx="8"/>
+<line class="tu" x1="795.0" y1="198.5" x2="795.0" y2="78.1" stroke-width="9.0"/>
+<rect class="se" x="771.9" y="76.4" width="46.2" height="11.6" rx="6"/>
+<rect class="ca" x="887.4" y="303.3" width="39.6" height="1.6" />
+<rect class="ca" x="887.4" y="237.3" width="39.6" height="1.6" />
+<rect class="ca" x="889.4" y="238.1" width="1.3" height="66.0" />
+<rect class="ca" x="925.7" y="238.1" width="1.3" height="66.0" />
+<rect class="gl" x="877.5" y="238.9" width="11.9" height="64.4" />
+<rect class="ca" x="663.0" y="303.3" width="39.6" height="1.6" />
+<rect class="ca" x="663.0" y="237.3" width="39.6" height="1.6" />
+<rect class="ca" x="699.3" y="238.1" width="1.3" height="66.0" />
+<rect class="ca" x="663.0" y="238.1" width="1.3" height="66.0" />
+<rect class="gl" x="700.6" y="238.9" width="11.9" height="64.4" />
+<path class="ar" d="M877.5 201.8 L877.5 314.0 L877.5 314.0 L887.4 314.0 L887.4 306.2 L885.4 306.2 L885.4 302.0 L887.4 302.0 L887.4 297.9 L885.4 297.9 L885.4 293.8 L887.4 293.8 L887.4 289.7 L885.4 289.7 L885.4 285.5 L887.4 285.5 L887.4 281.4 L885.4 281.4 L885.4 277.3 L887.4 277.3 L887.4 273.2 L885.4 273.2 L885.4 269.0 L887.4 269.0 L887.4 264.9 L885.4 264.9 L885.4 260.8 L887.4 260.8 L887.4 256.7 L885.4 256.7 L885.4 252.5 L887.4 252.5 L887.4 248.4 L885.4 248.4 L885.4 244.3 L887.4 244.3 L887.4 240.2 L885.4 240.2 L885.4 236.0 L887.4 236.0 L887.4 231.9 L885.4 231.9 L885.4 227.8 L887.4 227.8 L887.4 223.7 L885.4 223.7 L885.4 219.5 L887.4 219.5 L887.4 201.8 L887.3 197.0 L886.9 192.1 L886.3 187.3 L885.4 182.6 L884.3 177.9 L882.9 173.2 L881.3 168.7 L879.4 164.2 L877.3 159.9 L875.0 155.6 L872.5 151.5 L869.8 147.5 L866.8 143.7 L863.7 140.0 L860.3 136.5 L856.8 133.1 L853.1 130.0 L849.3 127.0 L845.3 124.3 L841.2 121.8 L836.9 119.5 L832.6 117.4 L828.1 115.5 L823.6 113.9 L818.9 112.5 L814.2 111.4 L809.5 110.5 L804.7 109.9 L799.8 109.5 L795.0 109.4 L790.2 109.5 L785.3 109.9 L780.5 110.5 L775.8 111.4 L771.1 112.5 L766.4 113.9 L761.9 115.5 L757.4 117.4 L753.1 119.5 L748.8 121.8 L744.7 124.3 L740.7 127.0 L736.9 130.0 L733.2 133.1 L729.7 136.5 L726.3 140.0 L723.2 143.7 L720.2 147.5 L717.5 151.5 L715.0 155.6 L712.7 159.9 L710.6 164.2 L708.7 168.7 L707.1 173.2 L705.7 177.9 L704.6 182.6 L703.7 187.3 L703.1 192.1 L702.7 197.0 L702.6 201.8 L702.6 201.8 L702.6 219.5 L704.6 219.5 L704.6 223.7 L702.6 223.7 L702.6 227.8 L704.6 227.8 L704.6 231.9 L702.6 231.9 L702.6 236.0 L704.6 236.0 L704.6 240.2 L702.6 240.2 L702.6 244.3 L704.6 244.3 L704.6 248.4 L702.6 248.4 L702.6 252.5 L704.6 252.5 L704.6 256.7 L702.6 256.7 L702.6 260.8 L704.6 260.8 L704.6 264.9 L702.6 264.9 L702.6 269.0 L704.6 269.0 L704.6 273.2 L702.6 273.2 L702.6 277.3 L704.6 277.3 L704.6 281.4 L702.6 281.4 L702.6 285.5 L704.6 285.5 L704.6 289.7 L702.6 289.7 L702.6 293.8 L704.6 293.8 L704.6 297.9 L702.6 297.9 L702.6 302.0 L704.6 302.0 L704.6 306.2 L702.6 306.2 L702.6 314.0 L712.5 314.0 L712.5 201.8 L712.5 201.8 L712.6 197.5 L713.0 193.2 L713.5 188.9 L714.3 184.6 L715.3 180.4 L716.5 176.3 L718.0 172.2 L719.6 168.2 L721.5 164.3 L723.6 160.6 L725.8 156.9 L728.3 153.3 L730.9 149.9 L733.7 146.6 L736.7 143.5 L739.8 140.5 L743.1 137.7 L746.5 135.1 L750.1 132.6 L753.8 130.4 L757.5 128.3 L761.4 126.4 L765.4 124.8 L769.5 123.3 L773.6 122.1 L777.8 121.1 L782.1 120.3 L786.4 119.8 L790.7 119.4 L795.0 119.3 L799.3 119.4 L803.6 119.8 L807.9 120.3 L812.2 121.1 L816.4 122.1 L820.5 123.3 L824.6 124.8 L828.6 126.4 L832.5 128.3 L836.2 130.4 L839.9 132.6 L843.5 135.1 L846.9 137.7 L850.2 140.5 L853.3 143.5 L856.3 146.6 L859.1 149.9 L861.7 153.3 L864.2 156.9 L866.4 160.5 L868.5 164.3 L870.4 168.2 L872.0 172.2 L873.5 176.3 L874.7 180.4 L875.7 184.6 L876.5 188.9 L877.0 193.2 L877.4 197.5 L877.5 201.8 Z" />
+<path class="pl" d="M878.5 314.0 L878.5 201.8 L878.2 195.2 L877.5 188.7 L876.2 182.3 L874.4 176.0 L872.1 169.8 L869.4 163.9 L866.2 158.2 L862.5 152.7 L858.5 147.6 L854.0 142.8 L849.2 138.3 L844.1 134.3 L838.6 130.6 L832.9 127.4 L827.0 124.7 L820.8 122.4 L814.5 120.6 L808.1 119.3 L801.6 118.6 L795.0 118.3 L788.4 118.6 L781.9 119.3 L775.5 120.6 L769.2 122.4 L763.0 124.7 L757.1 127.4 L751.4 130.6 L745.9 134.3 L740.8 138.3 L736.0 142.8 L731.5 147.6 L727.5 152.7 L723.8 158.2 L720.6 163.9 L717.9 169.8 L715.6 176.0 L713.8 182.3 L712.5 188.7 L711.8 195.2 L711.5 201.8 L711.5 314.0" />
+<path class="pl" d="M879.5 314.0 L879.5 201.8 L879.2 195.2 L878.4 188.6 L877.1 182.1 L875.3 175.7 L873.0 169.5 L870.3 163.4 L867.0 157.7 L863.3 152.1 L859.2 146.9 L854.7 142.1 L849.9 137.6 L844.7 133.5 L839.1 129.8 L833.4 126.5 L827.3 123.8 L821.1 121.5 L814.7 119.7 L808.2 118.4 L801.6 117.6 L795.0 117.3 L788.4 117.6 L781.8 118.4 L775.3 119.7 L768.9 121.5 L762.7 123.8 L756.6 126.5 L750.9 129.8 L745.3 133.5 L740.1 137.6 L735.3 142.1 L730.8 146.9 L726.7 152.1 L723.0 157.7 L719.7 163.4 L717.0 169.5 L714.7 175.7 L712.9 182.1 L711.6 188.6 L710.8 195.2 L710.5 201.8 L710.5 314.0" />
+<path class="pl" d="M880.5 314.0 L880.5 201.8 L880.2 195.1 L879.4 188.4 L878.1 181.8 L876.3 175.4 L874.0 169.1 L871.2 163.0 L867.9 157.1 L864.1 151.6 L860.0 146.3 L855.4 141.4 L850.5 136.8 L845.2 132.7 L839.7 128.9 L833.8 125.6 L827.7 122.8 L821.4 120.5 L815.0 118.7 L808.4 117.4 L801.7 116.6 L795.0 116.3 L788.3 116.6 L781.6 117.4 L775.0 118.7 L768.6 120.5 L762.3 122.8 L756.2 125.6 L750.3 128.9 L744.8 132.7 L739.5 136.8 L734.6 141.4 L730.0 146.3 L725.9 151.6 L722.1 157.1 L718.8 163.0 L716.0 169.1 L713.7 175.4 L711.9 181.8 L710.6 188.4 L709.8 195.1 L709.5 201.8 L709.5 314.0" />
+<path class="pl" d="M881.5 314.0 L881.5 201.8 L881.2 195.0 L880.4 188.3 L879.1 181.6 L877.2 175.1 L874.9 168.7 L872.0 162.5 L868.7 156.6 L864.9 151.0 L860.7 145.6 L856.1 140.7 L851.2 136.1 L845.8 131.9 L840.2 128.1 L834.3 124.8 L828.1 121.9 L821.7 119.6 L815.2 117.7 L808.5 116.4 L801.8 115.6 L795.0 115.3 L788.2 115.6 L781.5 116.4 L774.8 117.7 L768.3 119.6 L761.9 121.9 L755.7 124.8 L749.8 128.1 L744.2 131.9 L738.8 136.1 L733.9 140.7 L729.3 145.6 L725.1 151.0 L721.3 156.6 L718.0 162.5 L715.1 168.7 L712.8 175.1 L710.9 181.6 L709.6 188.3 L708.8 195.0 L708.5 201.8 L708.5 314.0" />
+<path class="pl" d="M882.5 314.0 L882.5 201.8 L882.2 194.9 L881.4 188.1 L880.0 181.4 L878.2 174.8 L875.8 168.3 L872.9 162.1 L869.6 156.1 L865.7 150.4 L861.5 145.0 L856.8 140.0 L851.8 135.3 L846.4 131.1 L840.7 127.2 L834.7 123.9 L828.5 121.0 L822.0 118.6 L815.4 116.8 L808.7 115.4 L801.9 114.6 L795.0 114.4 L788.1 114.6 L781.3 115.4 L774.6 116.8 L768.0 118.6 L761.5 121.0 L755.3 123.9 L749.3 127.2 L743.6 131.1 L738.2 135.3 L733.2 140.0 L728.5 145.0 L724.3 150.4 L720.4 156.1 L717.1 162.1 L714.2 168.3 L711.8 174.8 L710.0 181.4 L708.6 188.1 L707.8 194.9 L707.5 201.8 L707.5 314.0" />
+<path class="pl" d="M883.4 314.0 L883.4 201.8 L883.2 194.9 L882.4 188.0 L881.0 181.2 L879.1 174.5 L876.7 168.0 L873.8 161.6 L870.4 155.6 L866.5 149.8 L862.3 144.4 L857.5 139.3 L852.4 134.5 L847.0 130.3 L841.2 126.4 L835.2 123.0 L828.8 120.1 L822.3 117.7 L815.6 115.8 L808.8 114.4 L801.9 113.6 L795.0 113.4 L788.1 113.6 L781.2 114.4 L774.4 115.8 L767.7 117.7 L761.2 120.1 L754.8 123.0 L748.8 126.4 L743.0 130.3 L737.6 134.5 L732.5 139.3 L727.7 144.4 L723.5 149.8 L719.6 155.6 L716.2 161.6 L713.3 168.0 L710.9 174.5 L709.0 181.2 L707.6 188.0 L706.8 194.9 L706.6 201.8 L706.6 314.0" />
+<path class="pl" d="M884.4 314.0 L884.4 201.8 L884.2 194.8 L883.3 187.8 L882.0 180.9 L880.1 174.2 L877.6 167.6 L874.7 161.2 L871.3 155.1 L867.4 149.2 L863.0 143.7 L858.2 138.6 L853.1 133.8 L847.6 129.4 L841.7 125.5 L835.6 122.1 L829.2 119.2 L822.6 116.7 L815.9 114.8 L809.0 113.5 L802.0 112.6 L795.0 112.4 L788.0 112.6 L781.0 113.5 L774.1 114.8 L767.4 116.7 L760.8 119.2 L754.4 122.1 L748.3 125.5 L742.4 129.4 L736.9 133.8 L731.8 138.6 L727.0 143.7 L722.6 149.2 L718.7 155.1 L715.3 161.2 L712.4 167.6 L709.9 174.2 L708.0 180.9 L706.7 187.8 L705.8 194.8 L705.6 201.8 L705.6 314.0" />
+<path class="pl" d="M885.4 314.0 L885.4 201.8 L885.1 194.7 L884.3 187.7 L882.9 180.7 L881.0 173.9 L878.5 167.2 L875.6 160.8 L872.1 154.6 L868.2 148.7 L863.8 143.1 L858.9 137.9 L853.7 133.0 L848.1 128.6 L842.2 124.7 L836.0 121.2 L829.6 118.3 L822.9 115.8 L816.1 113.9 L809.1 112.5 L802.1 111.7 L795.0 111.4 L787.9 111.7 L780.9 112.5 L773.9 113.9 L767.1 115.8 L760.4 118.3 L754.0 121.2 L747.8 124.7 L741.9 128.6 L736.3 133.0 L731.1 137.9 L726.2 143.1 L721.8 148.7 L717.9 154.6 L714.4 160.8 L711.5 167.2 L709.0 173.9 L707.1 180.7 L705.7 187.7 L704.9 194.7 L704.6 201.8 L704.6 314.0" />
+<rect class="bl" x="785.1" y="104.5" width="19.8" height="28.1" />
+<path class="co0" d="M805.9 108.4 L784.1 108.4" stroke-width="7.0"/><path class="co" d="M805.9 108.4 L784.1 108.4" stroke-width="5.6"/>
+<path class="co0" d="M805.9 128.2 L784.1 128.2" stroke-width="7.0"/><path class="co" d="M805.9 128.2 L784.1 128.2" stroke-width="5.6"/>
+<rect class="ba" x="885.4" y="285.6" width="4.0" height="4.0" />
+<rect class="ba" x="885.4" y="252.6" width="4.0" height="4.0" />
+<path class="co0" d="M884.8 271.1 L876.2 271.1" stroke-width="6.0"/><path class="co" d="M884.8 271.1 L876.2 271.1" stroke-width="4.6"/>
+<rect class="ba" x="700.6" y="285.6" width="4.0" height="4.0" />
+<rect class="ba" x="700.6" y="252.6" width="4.0" height="4.0" />
+<path class="co0" d="M705.2 271.1 L713.8 271.1" stroke-width="6.0"/><path class="co" d="M705.2 271.1 L713.8 271.1" stroke-width="4.6"/>
+<text class="t" x="724.0" y="365.2" text-anchor="start">crans, tous les 2,5 cm</text>
+<path class="l" d="M721.7 360.2 L703.9 306.7"/>
+<text class="t" x="809.9" y="205.1" text-anchor="start">dix plis</text>
+<text class="t" x="809.9" y="221.1" text-anchor="start">collés</text>
+<path class="l" d="M844.5 193.6 L881.5 178.7"/>
+<text class="h" x="12.0" y="418.0">Un pied, coupé en travers</text>
+<rect class="ca" x="209.9" y="719.9" width="86.4" height="4.0" />
+<rect class="ca" x="209.9" y="453.9" width="86.4" height="4.0" />
+<rect class="ca" x="217.8" y="457.9" width="4.0" height="262.0" />
+<rect class="gl" x="170.0" y="457.9" width="47.9" height="262.0" />
+<path class="ar" d="M170.0 432.0 L209.9 432.0 L209.9 447.6 L201.9 447.6 L201.9 464.3 L209.9 464.3 L209.9 480.8 L201.9 480.8 L201.9 497.6 L209.9 497.6 L209.9 514.1 L201.9 514.1 L201.9 530.8 L209.9 530.8 L209.9 547.3 L201.9 547.3 L201.9 564.1 L209.9 564.1 L209.9 580.6 L201.9 580.6 L201.9 597.3 L209.9 597.3 L209.9 613.8 L201.9 613.8 L201.9 630.6 L209.9 630.6 L209.9 647.1 L201.9 647.1 L201.9 663.8 L209.9 663.8 L209.9 680.3 L201.9 680.3 L201.9 697.1 L209.9 697.1 L209.9 713.6 L201.9 713.6 L201.9 730.3 L209.9 730.3 L209.9 752.5 L170.0 752.5 Z" />
+<line class="pl" x1="173.9" y1="432.0" x2="173.9" y2="752.5"/>
+<line class="pl" x1="177.9" y1="432.0" x2="177.9" y2="752.5"/>
+<line class="pl" x1="181.9" y1="432.0" x2="181.9" y2="752.5"/>
+<line class="pl" x1="185.9" y1="432.0" x2="185.9" y2="752.5"/>
+<line class="pl" x1="189.9" y1="432.0" x2="189.9" y2="752.5"/>
+<line class="pl" x1="193.9" y1="432.0" x2="193.9" y2="752.5"/>
+<line class="pl" x1="197.9" y1="432.0" x2="197.9" y2="752.5"/>
+<line class="pl" x1="201.9" y1="432.0" x2="201.9" y2="752.5"/>
+<rect class="ba" x="201.9" y="647.5" width="16.0" height="16.0" />
+<rect class="ba" x="201.9" y="514.5" width="16.0" height="16.0" />
+<circle class="cs" cx="166.0" cy="594.3" r="3.2"/>
+<circle class="cs" cx="166.0" cy="583.6" r="3.2"/>
+<rect class="ba" x="148.7" y="586.3" width="12.0" height="12.0" rx="3"/>
+<text class="t" x="308.9" y="460.9" text-anchor="start">plaque haute</text>
+<path class="l" d="M304.9 456.9 L295.0 455.9"/>
+<text class="t" x="308.9" y="524.8" text-anchor="start">barreau de hêtre,</text>
+<text class="t" x="308.9" y="540.8" text-anchor="start">entré dans un cran</text>
+<path class="l" d="M304.9 520.8 L211.2 522.4"/>
+<text class="t" x="308.9" y="599.3" text-anchor="start">paroi du puits</text>
+<path class="l" d="M304.9 595.3 L221.2 599.6"/>
+<text class="t" x="140.7" y="589.9" text-anchor="end">garrot</text>
+<path class="l" d="M143.7 590.3 L151.3 591.6"/>
+<text class="t" x="140.7" y="687.0" text-anchor="end">jambe</text>
+<text class="t" x="140.7" y="703.0" text-anchor="end">de l'arceau</text>
+<path class="l" d="M144.7 683.0 L177.9 682.0"/>
+<text class="h" x="446.9" y="418.0">Le même, vu de dessus</text>
+<rect class="ca" x="446.9" y="532.5" width="226.1" height="4.0" />
+<rect class="gl" x="500.1" y="484.6" width="26.6" height="47.9" />
+<rect class="gl" x="593.2" y="484.6" width="26.6" height="47.9" />
+<rect class="ba" x="526.8" y="516.5" width="66.5" height="16.0" />
+<rect class="ar" x="526.8" y="484.6" width="66.5" height="39.2" />
+<line class="pl" x1="526.8" y1="488.6" x2="593.2" y2="488.6"/>
+<line class="pl" x1="526.8" y1="492.6" x2="593.2" y2="492.6"/>
+<line class="pl" x1="526.8" y1="496.6" x2="593.2" y2="496.6"/>
+<line class="pl" x1="526.8" y1="500.6" x2="593.2" y2="500.6"/>
+<line class="pl" x1="526.8" y1="504.6" x2="593.2" y2="504.6"/>
+<line class="pl" x1="526.8" y1="508.6" x2="593.2" y2="508.6"/>
+<line class="pl" x1="526.8" y1="512.6" x2="593.2" y2="512.6"/>
+<line class="pl" x1="526.8" y1="516.5" x2="593.2" y2="516.5"/>
+<path class="co0" d="M494.8 513.9 L494.8 487.3 L529.4 480.0 L549.4 478.6 L570.6 481.3 L590.6 480.0 L625.2 487.3 L625.2 513.9" stroke-width="6.0"/><path class="co" d="M494.8 513.9 L494.8 487.3 L529.4 480.0 L549.4 478.6 L570.6 481.3 L590.6 480.0 L625.2 487.3 L625.2 513.9" stroke-width="4.6"/>
+<path class="co0" d="M494.8 513.9 L526.8 513.9" stroke-width="5.0"/><path class="co" d="M494.8 513.9 L526.8 513.9" stroke-width="3.6"/>
+<path class="co0" d="M625.2 513.9 L593.2 513.9" stroke-width="5.0"/><path class="co" d="M625.2 513.9 L593.2 513.9" stroke-width="3.6"/>
+<rect class="ba" x="554.7" y="468.0" width="47.9" height="8.0" rx="3"/>
+<text class="t" x="629.2" y="462.0" text-anchor="start">le bâton tord les deux brins</text>
+<path class="l" d="M625.2 458.0 L599.9 471.3"/>
+<text class="t" x="446.9" y="560.5" text-anchor="start">deux glissières collées à la paroi</text>
+<path class="l" d="M493.5 547.5 L513.5 528.5"/>
+<text class="h" x="440.0" y="615.0">Un bloc de tête, vu de dessus</text>
+<path class="bl" d="M459.0 638.0 L595.0 638.0 L625.0 647.0 L625.0 689.0 L595.0 698.0 L459.0 698.0 Z" />
+<rect class="ar" x="470.0" y="624.0" width="50.0" height="88.0" />
+<path class="pl" d="M470.0 704.0 H520.0"/>
+<path class="pl" d="M470.0 632.0 H520.0"/>
+<circle class="ca3" cx="629.0" cy="668.0" r="15.6"/><circle class="tu2" cx="629.0" cy="668.0" r="13.6"/><circle class="tu3" cx="629.0" cy="668.0" r="11.4"/>
+<path class="co0" d="M553.0 635.0 L595.0 635.0 L626.0 646.5 L635.3 650.6 L638.7 652.3 L641.7 654.6 L644.2 657.4 L646.0 660.7 L647.1 664.3 L647.5 668.0 L647.1 671.7 L646.0 675.3 L644.2 678.6 L641.7 681.4 L638.7 683.7 L635.3 685.4 L626.0 689.5 L595.0 701.0 L553.0 701.0 L553.0 635.0" stroke-width="6.5"/><path class="co" d="M553.0 635.0 L595.0 635.0 L626.0 646.5 L635.3 650.6 L638.7 652.3 L641.7 654.6 L644.2 657.4 L646.0 660.7 L647.1 664.3 L647.5 668.0 L647.1 671.7 L646.0 675.3 L644.2 678.6 L641.7 681.4 L638.7 683.7 L635.3 685.4 L626.0 689.5 L595.0 701.0 L553.0 701.0 L553.0 635.0" stroke-width="5.1"/>
+<text class="t" x="669.0" y="646.0" text-anchor="start">tige de selle ou douille,</text>
+<text class="t" x="669.0" y="662.0" text-anchor="start">sur du caoutchouc</text>
+<path class="l" d="M665.0 642.0 L641.0 662.0"/>
+<text class="t" x="669.0" y="694.0" text-anchor="start">quatre tours, en haut et en bas</text>
+<path class="l" d="M665.0 690.0 L641.0 684.5"/>
+<text class="t" x="525.0" y="726.0" text-anchor="start">bloc collé à l'arceau</text>
+<path class="l" d="M529.0 715.0 L535.0 694.0"/></svg>

@@ -32,8 +32,9 @@ python3 tools/translate.py learn sail/nacra580/synthese.html new.tsv
 python3 tools/translate.py build sail/nacra580/synthese.html          # writes en/sail/nacra580/synthese.html
 ```
 
-Built this way: `en/sail/` nacra-580-rando-3d, hc16-rando-nacelle, p160/maquette, nacra580/synthese and
-nacra580/greement; `en/dao/llm-et-dao/`. The bike pages are built in the private repository (below).
+Built this way: `en/bike/` aile, biblio, calculateur, construction, rendement and velo-prao-3d; `en/sail/`
+nacra-580-rando-3d, hc16-rando-nacelle, p160/maquette, nacra580/synthese and nacra580/greement;
+`en/dao/llm-et-dao/`.
 tools/make_nacra.py and tools/make_llm_dao.py run `build` themselves: a paragraph that is new or changed
 in the French source stays in French on the English page until it goes through `todo` and `learn`.
 
@@ -49,10 +50,11 @@ sail/nacra580/                 Nacra 5.80 Rando: synthesis and rig analysis page
 biplane/index.html            the Bi-Plane Sail section (Voile biplan): the Nacra 5.80 Rando pages, which stay in sail/
 sail/p160/                     E’vva’a (HC16 Rando, platform 160): 3D model and drawings, from the cao_hc160 repository
 sail/vendor/                   three.js (r128 and 0.160) and fonts for the 3D pages, served locally
-bike/, en/bike/               (CAT)AMIKE, private: each page asks for a password and decrypts itself in the browser (AES-GCM,
-                              key derived from the password by PBKDF2-SHA-256); its other files are encrypted (*.enc). Published
-                              from the private repository jdb666/amike, which keeps the sources; only bike/img/catamike.svg, the
-                              logo, and bike/vendor/ stay readable
+bike/*.html                   Amike and Catamike, or (CAT)AMIKE, under CC BY-NC-SA 4.0: AMIKE (AMa + bIKE), the sail bike, and
+                              CATAMIKE, its two-bike catamaran version; 3D model (velo-prao-3d.html), calculators, building the
+                              modules (construction.html), bibliography; logo bike/img/catamike.svg
+bike/construction/            its drawings (SVG), cutting files (DXF) and their ZIP; the scripts that draw them are not in this
+                              repository
 bike/vendor/                   three.js (r128) and fonts for the 3D model and the calculators, served locally
 404.html              page shown for unknown addresses (sends old addresses below tao/ to dao/)
 assets/site.css       styles (Alegreya, self-hosted in assets/fonts, SIL Open Font License)
@@ -106,8 +108,8 @@ http://localhost:8000.
 ## License
 
 Unless otherwise noted, the site is © 2026 jdb666, licensed under Creative Commons Attribution 4.0
-International (CC BY 4.0). The math section (`math/`, `en/math/`) stays © Inria, all rights reserved; the bike section
-(`bike/`, `en/bike/`), private, is © jdb666, all rights reserved; credited
-photos, quotations, and the libraries and fonts in the `vendor/` folders and `assets/fonts/` keep their own
-rights. Details in LICENSE.md. `tools/lang.py` puts the license link in the head of every page but the math and bike pages,
-and the license notice at the end of every page that has no colophon of its own.
+International (CC BY 4.0). The Amike and Catamike section (`bike/`, `en/bike/`) is licensed under Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0); the math section (`math/`, `en/math/`) stays
+© Inria, all rights reserved; credited photos, quotations, and the libraries and fonts in the `vendor/` folders and
+`assets/fonts/` keep their own rights. Details in LICENSE.md. `tools/lang.py` puts the license link in the head of every
+page but the math pages, and the license notice at the end of every page that has no colophon of its own.

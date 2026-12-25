@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 372" role="img" aria-label="Deux panneaux fendus à mi-hauteur, l'un par le haut, l'autre par le bas, s'emboîtent en croix ; les tenons traversent la plaque">
+<style>.b{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1.4}.c{fill:#f2c9a8;stroke:#a24d22;stroke-width:1.4}.pl{fill:#d9bf8f;stroke:#6b4f2c;stroke-width:1.4}.q{stroke:#2f7a8f;stroke-width:1.1;fill:none}.t{font:500 13px "IBM Plex Sans",sans-serif;fill:#14323f}.h{font:600 14px "IBM Plex Sans",sans-serif;fill:#14323f}.a{stroke:#14323f;stroke-width:1.4;fill:none;marker-end:url(#fl)}</style>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14323f"/></marker></defs>
+<text class="h" x="30.0" y="30.0" text-anchor="start">Paroi, fendue par le haut</text>
+<path class="b" d="M30 60 H140 V129.0 H150 V60 H270 V190 H30 Z"/>
+<rect class="b" x="70.0" y="54.0" width="26.0" height="6.0"/>
+<rect class="b" x="70.0" y="190.0" width="26.0" height="6.0"/>
+<rect class="b" x="220.0" y="54.0" width="26.0" height="6.0"/>
+<rect class="b" x="220.0" y="190.0" width="26.0" height="6.0"/>
+<text class="h" x="330.0" y="30.0" text-anchor="start">Couple, fendu par le bas</text>
+<path class="c" d="M330 60 H480 V190 H410 V121.0 H400 V190 H330 Z"/>
+<rect class="c" x="350.0" y="54.0" width="22.0" height="6.0"/>
+<rect class="c" x="350.0" y="190.0" width="22.0" height="6.0"/>
+<rect class="c" x="440.0" y="54.0" width="22.0" height="6.0"/>
+<rect class="c" x="440.0" y="190.0" width="22.0" height="6.0"/>
+<path class="a" d="M405 216 V246"/>
+<text class="t" x="420.0" y="238.0" text-anchor="start">il descend sur la paroi</text>
+<text class="h" x="600.0" y="30.0" text-anchor="start">Emboîtés, vus de dessus</text>
+<rect class="b" x="550.0" y="114.0" width="160.0" height="12.0"/>
+<rect class="c" x="614.0" y="50.0" width="12.0" height="150.0"/>
+<text class="t" x="716.0" y="125.0" text-anchor="start">paroi</text>
+<text class="t" x="632.0" y="58.0" text-anchor="start">couple</text>
+<text class="t" x="30.0" y="224.0" text-anchor="start">fentes de 3,3 mm de large et 100,5 mm de haut,</text>
+<text class="t" x="30.0" y="242.0" text-anchor="start">l'une par le haut, l'autre par le bas</text>
+<text class="h" x="30.0" y="291.0" text-anchor="start">Tenon : il traverse la plaque de 3 mm et dépasse de 1 mm, à poncer</text>
+<rect class="b" x="70.0" y="307.0" width="180.0" height="28.0"/>
+<rect class="pl" x="30.0" y="335.0" width="260.0" height="10.0"/>
+<rect class="b" x="140.0" y="335.0" width="40.0" height="13.0"/>
+<text class="t" x="300.0" y="344.0" text-anchor="start">plaque</text>
+<text class="t" x="260.0" y="325.0" text-anchor="start">paroi</text>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1132 497" role="img" aria-label="Une ligature entre deux modules : à gauche, vue de dessus ; à droite, coupée en travers par ses taquets">
+<title>Une ligature entre deux modules : à gauche, vue de dessus ; à droite, coupée en travers par ses taquets</title>
+<style>.p{fill:#efe2c6;stroke:#b39b74;stroke-width:1}.c{fill:#c99a5b;stroke:#6b4f2c;stroke-width:1}.b{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1}.tq{fill:#b9925a;stroke:#5c4322;stroke-width:1.2}.tb{fill:none;stroke:#5c4322;stroke-width:1;stroke-dasharray:4 3}.r{stroke:#b8471f;fill:none;stroke-linecap:round;stroke-linejoin:round}.ro{stroke:#7d2f12;fill:none;stroke-linecap:round;stroke-linejoin:round}.rs{fill:#e2703a;stroke:#7d2f12;stroke-width:.8}.l{stroke:#14323f;stroke-width:.8;fill:none}.f{stroke:#a98a57;stroke-width:.8}.j{stroke:#6b4f2c;stroke-width:1.6}.t{font:500 14px "IBM Plex Sans",sans-serif;fill:#14323f}.h{font:600 15px "IBM Plex Sans",sans-serif;fill:#14323f}</style>
+<text class="h" x="112.6" y="18" text-anchor="middle">module ama</text><text class="h" x="316.6" y="18" text-anchor="middle">roue-mât ou mât</text>
+<rect class="p" x="14.0" y="121.6" width="200.6" height="285.6"/><rect class="p" x="214.6" y="121.6" width="200.6" height="285.6"/>
+<path class="ro" d="M299.6 264.4 L299.6 220.2 L292.8 206.6 L279.2 189.6 L267.3 187.9 L245.2 188.8 L226.5 206.6 L214.6 206.6 L202.7 206.6 L184.0 188.8 L161.9 187.9 L150.0 189.6 L136.4 206.6 L129.6 220.2 L129.6 264.4" stroke-width="6.8"/><path class="r" d="M299.6 264.4 L299.6 220.2 L292.8 206.6 L279.2 189.6 L267.3 187.9 L245.2 188.8 L226.5 206.6 L214.6 206.6 L202.7 206.6 L184.0 188.8 L161.9 187.9 L150.0 189.6 L136.4 206.6 L129.6 220.2 L129.6 264.4" stroke-width="4.8" stroke="#e2703a"/>
+<path class="ro" d="M299.6 264.4 L299.6 308.6 L292.8 322.2 L279.2 339.2 L267.3 340.9 L245.2 340.0 L226.5 322.2 L214.6 322.2 L202.7 322.2 L184.0 340.0 L161.9 340.9 L150.0 339.2 L136.4 322.2 L129.6 308.6 L129.6 264.4" stroke-width="6.8"/><path class="r" d="M299.6 264.4 L299.6 308.6 L292.8 322.2 L279.2 339.2 L267.3 340.9 L245.2 340.0 L226.5 322.2 L214.6 322.2 L202.7 322.2 L184.0 340.0 L161.9 340.9 L150.0 339.2 L136.4 322.2 L129.6 308.6 L129.6 264.4" stroke-width="4.8" stroke="#e2703a"/>
+<path class="ro" d="M292.8 264.4 L292.8 220.2 L286.0 206.6 L279.2 196.4 L267.3 194.7 L245.2 195.5 L226.5 213.4 L214.6 213.4 L202.7 213.4 L184.0 195.5 L161.9 194.7 L150.0 196.4 L143.2 206.6 L136.4 220.2 L136.4 264.4" stroke-width="6.8"/><path class="r" d="M292.8 264.4 L292.8 220.2 L286.0 206.6 L279.2 196.4 L267.3 194.7 L245.2 195.5 L226.5 213.4 L214.6 213.4 L202.7 213.4 L184.0 195.5 L161.9 194.7 L150.0 196.4 L143.2 206.6 L136.4 220.2 L136.4 264.4" stroke-width="4.8" stroke="#e2703a"/>
+<path class="ro" d="M292.8 264.4 L292.8 308.6 L286.0 322.2 L279.2 332.4 L267.3 334.1 L245.2 333.2 L226.5 315.4 L214.6 315.4 L202.7 315.4 L184.0 333.2 L161.9 334.1 L150.0 332.4 L143.2 322.2 L136.4 308.6 L136.4 264.4" stroke-width="6.8"/><path class="r" d="M292.8 264.4 L292.8 308.6 L286.0 322.2 L279.2 332.4 L267.3 334.1 L245.2 333.2 L226.5 315.4 L214.6 315.4 L202.7 315.4 L184.0 333.2 L161.9 334.1 L150.0 332.4 L143.2 322.2 L136.4 308.6 L136.4 264.4" stroke-width="4.8" stroke="#e2703a"/>
+<path class="ro" d="M204.2 196.4 V332.4" stroke-width="6.8"/><path class="r" d="M204.2 196.4 V332.4" stroke-width="4.8" style="stroke:#c9582a"/>
+<path class="ro" d="M211.1 196.4 V332.4" stroke-width="6.8"/><path class="r" d="M211.1 196.4 V332.4" stroke-width="4.8" style="stroke:#c9582a"/>
+<path class="ro" d="M218.1 196.4 V332.4" stroke-width="6.8"/><path class="r" d="M218.1 196.4 V332.4" stroke-width="4.8" style="stroke:#c9582a"/>
+<path class="ro" d="M225.0 196.4 V332.4" stroke-width="6.8"/><path class="r" d="M225.0 196.4 V332.4" stroke-width="4.8" style="stroke:#c9582a"/>
+<path class="tq" d="M194.2 198.1 L153.4 198.1 Q129.6 198.1 129.6 221.9 L129.6 306.9 Q129.6 330.7 153.4 330.7 L194.2 330.7 Z"/>
+<path class="tb" d="M194.2 198.1 L163.6 198.1 Q139.8 198.1 139.8 221.9 L139.8 306.9 Q139.8 330.7 163.6 330.7 L194.2 330.7 Z"/>
+<circle class="b" cx="167.0" cy="301.8" r="8.5"/>
+<circle class="b" cx="167.0" cy="227.0" r="8.5"/>
+<path class="tq" d="M235.0 198.1 L275.8 198.1 Q299.6 198.1 299.6 221.9 L299.6 306.9 Q299.6 330.7 275.8 330.7 L235.0 330.7 Z"/>
+<path class="tb" d="M235.0 198.1 L265.6 198.1 Q289.4 198.1 289.4 221.9 L289.4 306.9 Q289.4 330.7 265.6 330.7 L235.0 330.7 Z"/>
+<circle class="b" cx="262.2" cy="301.8" r="8.5"/>
+<circle class="b" cx="262.2" cy="227.0" r="8.5"/>
+<path class="j" d="M214.6 121.6 V159.0 M214.6 369.8 V407.2"/>
+<rect class="c" x="623.2" y="425.8" width="156.4" height="5.1" />
+<rect class="c" x="623.2" y="85.8" width="156.4" height="5.1" />
+<rect class="c" x="774.5" y="90.9" width="5.1" height="334.9" />
+<rect class="b" x="706.5" y="90.9" width="68.0" height="42.5" />
+<rect class="tq" x="704.8" y="65.5" width="54.4" height="20.4" />
+<rect class="tq" x="694.6" y="55.2" width="64.6" height="10.2" />
+<rect class="b" x="723.5" y="55.2" width="17.0" height="74.8" />
+<circle class="rs" cx="701.4" cy="82.4" r="3.4"/>
+<circle class="rs" cx="694.6" cy="82.4" r="3.4"/>
+<circle class="rs" cx="701.4" cy="75.7" r="3.4"/>
+<circle class="rs" cx="694.6" cy="75.7" r="3.4"/>
+<circle class="rs" cx="701.4" cy="68.8" r="3.4"/>
+<rect class="b" x="706.5" y="383.3" width="68.0" height="42.5" />
+<rect class="tq" x="704.8" y="430.9" width="54.4" height="20.4" />
+<rect class="tq" x="694.6" y="451.3" width="64.6" height="10.2" />
+<rect class="b" x="723.5" y="386.8" width="17.0" height="74.8" />
+<circle class="rs" cx="701.4" cy="434.3" r="3.4"/>
+<circle class="rs" cx="694.6" cy="434.3" r="3.4"/>
+<circle class="rs" cx="701.4" cy="441.1" r="3.4"/>
+<circle class="rs" cx="694.6" cy="441.1" r="3.4"/>
+<circle class="rs" cx="701.4" cy="447.9" r="3.4"/>
+<rect class="c" x="779.6" y="425.8" width="156.4" height="5.1" />
+<rect class="c" x="779.6" y="85.8" width="156.4" height="5.1" />
+<rect class="c" x="779.6" y="90.9" width="5.1" height="334.9" />
+<rect class="b" x="784.7" y="90.9" width="68.0" height="42.5" />
+<rect class="tq" x="800.0" y="65.5" width="54.4" height="20.4" />
+<rect class="tq" x="800.0" y="55.2" width="64.6" height="10.2" />
+<rect class="b" x="818.7" y="55.2" width="17.0" height="74.8" />
+<circle class="rs" cx="857.8" cy="82.4" r="3.4"/>
+<circle class="rs" cx="864.6" cy="82.4" r="3.4"/>
+<circle class="rs" cx="857.8" cy="75.7" r="3.4"/>
+<circle class="rs" cx="864.6" cy="75.7" r="3.4"/>
+<circle class="rs" cx="857.8" cy="68.8" r="3.4"/>
+<rect class="b" x="784.7" y="383.3" width="68.0" height="42.5" />
+<rect class="tq" x="800.0" y="430.9" width="54.4" height="20.4" />
+<rect class="tq" x="800.0" y="451.3" width="64.6" height="10.2" />
+<rect class="b" x="818.7" y="386.8" width="17.0" height="74.8" />
+<circle class="rs" cx="857.8" cy="434.3" r="3.4"/>
+<circle class="rs" cx="864.6" cy="434.3" r="3.4"/>
+<circle class="rs" cx="857.8" cy="441.1" r="3.4"/>
+<circle class="rs" cx="864.6" cy="441.1" r="3.4"/>
+<circle class="rs" cx="857.8" cy="447.9" r="3.4"/>
+<rect class="tq" x="774.5" y="207.4" width="5.1" height="102.0" />
+<rect class="b" x="769.4" y="173.4" width="5.1" height="170.0" />
+<text class="t" x="433.2" y="63.3">taquet, collé et chevillé</text>
+<path class="l" d="M611.5 58.3 L699.7 62.0"/>
+<text class="t" x="433.2" y="94.7">cinq tours de cordage</text>
+<path class="l" d="M583.2 89.7 L689.5 77.3"/>
+<text class="t" x="433.2" y="147.3">tasseau, dans l'angle</text>
+<path class="l" d="M583.2 142.3 L713.3 114.8"/>
+<text class="t" x="433.2" y="243.0">pastille : elle place le</text>
+<path class="l" d="M604.4 238.0 L772.8 238.0"/>
+<text class="t" x="433.2" y="373.1">deux parois dos à dos</text>
+<path class="l" d="M583.2 368.1 L777.1 364.6"/>
+<text class="t" x="433.2" y="260.0">module, prend le cisaillement</text>
+<text class="t" x="948.0" y="94.2">plaque haute</text><path class="l" d="M944.0 89.2 L925.8 88.4"/>
+<text class="t" x="948.0" y="153.8">cheville de frêne</text><path class="l" d="M944.0 148.8 L834.0 111.3"/>
+<text class="t" x="948.0" y="212.4">tissu de verre</text><path class="l" d="M944.0 207.4 L784.7 207.4"/>
+<text class="t" x="948.0" y="432.6">plaque basse</text><path class="l" d="M944.0 427.6 L925.8 428.4"/>
+<text class="t" x="214.6" y="429.2" text-anchor="middle">au milieu, les tours en travers, qui serrent</text>
+</svg>

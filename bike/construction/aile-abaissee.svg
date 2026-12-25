@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 836 374" role="img" aria-label="AMIKE de côté, à l'échelle : trois ailes, hissées et abaissées">
+<title>AMIKE de côté, à l'échelle : trois ailes, hissées et abaissées</title>
+<style>.f{fill:#efe2c6;stroke:#b39b74;stroke-width:.8}.m{fill:#9aa7ad;stroke:#4d5b61;stroke-width:.8}.a{fill:#2f7a8f;fill-opacity:.25;stroke:#2f7a8f;stroke-width:1}.b{fill:#2f7a8f;fill-opacity:.42;stroke:#2f7a8f;stroke-width:1}.n{stroke:#2f7a8f;stroke-width:1.2}.ns{stroke:#1f5c6e;stroke-width:2.8}.sa{fill:#e2703a;stroke:#8f3d14;stroke-width:.6}.g{fill:none;stroke:#8d9699;stroke-linecap:round;stroke-linejoin:round}.gf{fill:#cdd3d5}.tu{stroke:#4d5b61;stroke-linecap:round;fill:none}.o{fill:none;stroke:#a24d22;stroke-width:1.6}.p{fill:#f2c9a8;stroke:#a24d22;stroke-width:1.2}.l{stroke:#14323f;stroke-width:.8;fill:none}.q{stroke:#14323f;stroke-width:1;fill:none}.v{fill:#14323f}.t{font:500 14px "IBM Plex Sans",sans-serif;fill:#14323f}.s{font:500 13px "IBM Plex Sans",sans-serif;fill:#14323f}.h{font:600 14.5px "IBM Plex Sans",sans-serif;fill:#14323f}.w{font:600 13px "IBM Plex Sans",sans-serif;fill:#a24d22}</style>
+<path class="q" d="M8 270 H828"/>
+<circle class="g" cx="88.0" cy="250.1" r="18.2" style="stroke-width:2.6"/>
+<circle class="g" cx="147.8" cy="250.1" r="18.2" style="stroke-width:2.6"/>
+<path class="g" d="M88.0 250.1 L112.5 254.6 L142.2 221.6 L102.8 224.4 L88.0 250.1" style="stroke-width:1.6"/>
+<path class="g" d="M112.5 254.6 L100.0 215.8" style="stroke-width:1.6"/>
+<path class="g" d="M147.8 250.1 L140.4 211.9" style="stroke-width:1.6"/>
+<path d="M99.4 213.0 L113.7 185.6" fill="none" stroke="#cdd3d5" stroke-width="13.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M113.7 186.8 L140.4 211.9" fill="none" stroke="#cdd3d5" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99.4 213.0 L116.5 234.7 L112.5 261.4" fill="none" stroke="#cdd3d5" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="gf" cx="118.2" cy="174.2" r="6.6"/>
+<rect class="f" x="65.2" y="241.5" width="103.7" height="11.4" />
+<circle class="g" cx="95.4" cy="258.6" r="9.7" style="stroke-width:2.9"/>
+<rect class="m" x="76.9" y="92.2" width="2.8" height="160.3" />
+<rect class="b" x="53.2" y="202.5" width="31.4" height="36.8" />
+<rect class="a" x="53.2" y="165.7" width="31.4" height="36.8" />
+<rect class="b" x="53.2" y="128.9" width="31.4" height="36.8" />
+<rect class="a" x="53.2" y="92.2" width="31.4" height="36.8" />
+<path class="tu" d="M21.3 115.0 L118.2 115.0" style="stroke-width:1.6"/>
+<rect class="b" x="10.2" y="92.9" width="14.8" height="44.2" />
+<rect class="v" x="115.9" y="112.4" width="4.6" height="5.1" />
+<circle class="g" cx="256.0" cy="250.1" r="18.2" style="stroke-width:2.6"/>
+<circle class="g" cx="315.9" cy="250.1" r="18.2" style="stroke-width:2.6"/>
+<path class="g" d="M256.0 250.1 L280.5 254.6 L310.1 221.6 L270.8 224.4 L256.0 250.1" style="stroke-width:1.6"/>
+<path class="g" d="M280.5 254.6 L268.0 215.8" style="stroke-width:1.6"/>
+<path class="g" d="M315.9 250.1 L308.4 211.9" style="stroke-width:1.6"/>
+<path d="M267.4 213.0 L281.6 185.6" fill="none" stroke="#cdd3d5" stroke-width="13.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M281.6 186.8 L308.4 211.9" fill="none" stroke="#cdd3d5" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M267.4 213.0 L284.5 234.7 L280.5 261.4" fill="none" stroke="#cdd3d5" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="gf" cx="286.2" cy="174.2" r="6.6"/>
+<rect class="f" x="233.2" y="241.5" width="103.7" height="11.4" />
+<circle class="g" cx="263.4" cy="258.6" r="9.7" style="stroke-width:2.9"/>
+<rect class="m" x="244.9" y="92.2" width="2.8" height="160.3" />
+<rect class="b" x="216.5" y="198.2" width="37.2" height="41.0" />
+<rect class="a" x="219.7" y="162.8" width="33.3" height="35.3" />
+<rect class="b" x="222.8" y="127.5" width="29.4" height="35.3" />
+<rect class="a" x="225.9" y="92.2" width="25.5" height="35.3" />
+<path class="tu" d="M189.3 115.0 L286.2 115.0" style="stroke-width:1.6"/>
+<rect class="b" x="178.2" y="92.9" width="14.8" height="44.2" />
+<rect class="v" x="283.9" y="112.4" width="4.6" height="5.1" />
+<circle class="g" cx="416.0" cy="250.1" r="18.2" style="stroke-width:2.6"/>
+<circle class="g" cx="475.9" cy="250.1" r="18.2" style="stroke-width:2.6"/>
+<path class="g" d="M416.0 250.1 L440.5 254.6 L470.1 221.6 L430.8 224.4 L416.0 250.1" style="stroke-width:1.6"/>
+<path class="g" d="M440.5 254.6 L428.0 215.8" style="stroke-width:1.6"/>
+<path class="g" d="M475.9 250.1 L468.4 211.9" style="stroke-width:1.6"/>
+<path d="M427.4 213.0 L441.6 185.6" fill="none" stroke="#cdd3d5" stroke-width="13.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M441.6 186.8 L468.4 211.9" fill="none" stroke="#cdd3d5" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M427.4 213.0 L444.5 234.7 L440.5 261.4" fill="none" stroke="#cdd3d5" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="gf" cx="446.2" cy="174.2" r="6.6"/>
+<rect class="f" x="393.2" y="241.5" width="103.7" height="11.4" />
+<circle class="g" cx="423.4" cy="258.6" r="9.7" style="stroke-width:2.9"/>
+<rect class="m" x="404.9" y="92.2" width="2.8" height="160.3" />
+<rect class="b" x="376.5" y="198.2" width="37.2" height="41.0" />
+<rect class="a" x="379.7" y="197.5" width="33.3" height="41.0" fill="none" style="fill:none" stroke-dasharray="4 2.5"/>
+<rect class="a" x="382.8" y="196.8" width="29.4" height="41.0" fill="none" style="fill:none" stroke-dasharray="4 2.5"/>
+<rect class="a" x="385.9" y="196.1" width="25.5" height="41.0" fill="none" style="fill:none" stroke-dasharray="4 2.5"/>
+<path class="tu" d="M349.3 213.6 L446.2 213.6" style="stroke-width:1.6"/>
+<rect class="b" x="338.2" y="191.5" width="14.8" height="44.2" />
+<rect class="v" x="443.9" y="211.0" width="4.6" height="5.1" />
+<circle class="g" cx="584.0" cy="250.1" r="18.2" style="stroke-width:2.6"/>
+<circle class="g" cx="643.9" cy="250.1" r="18.2" style="stroke-width:2.6"/>
+<path class="g" d="M584.0 250.1 L608.5 254.6 L638.1 221.6 L598.8 224.4 L584.0 250.1" style="stroke-width:1.6"/>
+<path class="g" d="M608.5 254.6 L596.0 215.8" style="stroke-width:1.6"/>
+<path class="g" d="M643.9 250.1 L636.4 211.9" style="stroke-width:1.6"/>
+<path d="M595.4 213.0 L609.6 185.6" fill="none" stroke="#cdd3d5" stroke-width="13.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M609.6 186.8 L636.4 211.9" fill="none" stroke="#cdd3d5" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M595.4 213.0 L612.5 234.7 L608.5 261.4" fill="none" stroke="#cdd3d5" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="gf" cx="614.2" cy="174.2" r="6.6"/>
+<rect class="f" x="561.2" y="241.5" width="103.7" height="11.4" />
+<circle class="g" cx="591.4" cy="258.6" r="9.7" style="stroke-width:2.9"/>
+<rect class="m" x="572.9" y="89.9" width="2.8" height="162.6" />
+<path class="tu" d="M553.5 239.2 L553.5 89.9" style="stroke-width:1.0"/>
+<rect class="a" x="549.2" y="92.2" width="31.4" height="147.1" />
+<path class="n" d="M580.6 239.2 L549.2 239.2"/>
+<path class="n" d="M580.6 227.0 L549.2 227.0"/>
+<path class="n" d="M580.6 214.7 L549.2 214.7"/>
+<path class="n" d="M580.6 202.5 L549.2 202.5"/>
+<path class="n" d="M580.6 190.2 L549.2 190.2"/>
+<path class="n" d="M580.6 177.9 L549.2 177.9"/>
+<path class="n" d="M580.6 165.7 L549.2 165.7"/>
+<path class="n" d="M580.6 153.4 L549.2 153.4"/>
+<path class="n" d="M580.6 141.2 L549.2 141.2"/>
+<path class="n" d="M580.6 128.9 L549.2 128.9"/>
+<path class="n" d="M580.6 116.7 L549.2 116.7"/>
+<path class="n" d="M580.6 104.4 L549.2 104.4"/>
+<path class="n" d="M580.6 92.2 L549.2 92.2"/>
+<path class="tu" d="M517.3 89.9 L614.2 89.9" style="stroke-width:1.6"/>
+<rect class="b" x="506.2" y="89.9" width="14.8" height="44.2" />
+<rect class="v" x="611.9" y="87.3" width="4.6" height="5.1" />
+<circle class="g" cx="744.0" cy="250.1" r="18.2" style="stroke-width:2.6"/>
+<circle class="g" cx="803.9" cy="250.1" r="18.2" style="stroke-width:2.6"/>
+<path class="g" d="M744.0 250.1 L768.5 254.6 L798.1 221.6 L758.8 224.4 L744.0 250.1" style="stroke-width:1.6"/>
+<path class="g" d="M768.5 254.6 L756.0 215.8" style="stroke-width:1.6"/>
+<path class="g" d="M803.9 250.1 L796.4 211.9" style="stroke-width:1.6"/>
+<path d="M755.4 213.0 L769.6 185.6" fill="none" stroke="#cdd3d5" stroke-width="13.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M769.6 186.8 L796.4 211.9" fill="none" stroke="#cdd3d5" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M755.4 213.0 L772.5 234.7 L768.5 261.4" fill="none" stroke="#cdd3d5" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="gf" cx="774.2" cy="174.2" r="6.6"/>
+<rect class="f" x="721.2" y="241.5" width="103.7" height="11.4" />
+<circle class="g" cx="751.4" cy="258.6" r="9.7" style="stroke-width:2.9"/>
+<rect class="m" x="732.9" y="89.9" width="2.8" height="162.6" />
+<path class="tu" d="M713.5 239.2 L713.5 89.9" style="stroke-width:1.0"/>
+<rect class="b" x="709.2" y="223.6" width="31.4" height="15.6" />
+<path class="l" d="M740.6 239.2 L709.2 239.2"/>
+<path class="l" d="M740.6 236.6 L709.2 236.6"/>
+<path class="l" d="M740.6 234.0 L709.2 234.0"/>
+<path class="l" d="M740.6 231.4 L709.2 231.4"/>
+<path class="l" d="M740.6 228.8 L709.2 228.8"/>
+<path class="l" d="M740.6 226.2 L709.2 226.2"/>
+<path class="l" d="M740.6 223.6 L709.2 223.6"/>
+<path class="tu" d="M677.3 89.9 L774.2 89.9" style="stroke-width:1.6"/>
+<rect class="b" x="666.2" y="89.9" width="14.8" height="44.2" />
+<rect class="v" x="771.9" y="87.3" width="4.6" height="5.1" />
+<text class="h" x="88.0" y="20.0" text-anchor="middle">Modules enfilés</text>
+<text class="s" x="88.0" y="38.0" text-anchor="middle">4 identiques, 3,0 kg</text>
+<path class="q" d="M14.0 48 H162.0"/>
+<text class="h" x="336.0" y="20.0" text-anchor="middle">Coques rigides emboîtées</text>
+<text class="s" x="336.0" y="38.0" text-anchor="middle">4 coques différentes, 3,8 à 4,3 kg</text>
+<path class="q" d="M182.0 48 H490.0"/>
+<text class="h" x="664.0" y="20.0" text-anchor="middle">Toile sur nervures coulissantes</text>
+<text class="s" x="664.0" y="38.0" text-anchor="middle">13 nervures de même contour, 2,5 kg</text>
+<path class="q" d="M510.0 48 H818.0"/>
+<text class="h" x="86.0" y="296.0" text-anchor="middle">hissée</text>
+<text class="s" x="86.0" y="316.0" text-anchor="middle">haut de l'aile 3,1 m</text>
+<text class="s" x="86.0" y="335.0" text-anchor="middle">rafale 30 km/h</text>
+<text class="h" x="254.0" y="296.0" text-anchor="middle">hissée</text>
+<text class="s" x="254.0" y="316.0" text-anchor="middle">haut de l'aile 3,1 m</text>
+<text class="s" x="254.0" y="335.0" text-anchor="middle">rafale 32 km/h</text>
+<text class="h" x="414.0" y="296.0" text-anchor="middle">abaissée</text>
+<text class="s" x="414.0" y="316.0" text-anchor="middle">haut de l'aile 1,3 m</text>
+<text class="s" x="414.0" y="335.0" text-anchor="middle">rafale 61 km/h</text>
+<text class="h" x="582.0" y="296.0" text-anchor="middle">hissée</text>
+<text class="s" x="582.0" y="316.0" text-anchor="middle">haut de l'aile 3,1 m</text>
+<text class="s" x="582.0" y="335.0" text-anchor="middle">rafale 29 km/h</text>
+<text class="h" x="742.0" y="296.0" text-anchor="middle">abaissée</text>
+<text class="s" x="742.0" y="316.0" text-anchor="middle">haut de l'aile 0,8 m</text>
+<text class="s" x="742.0" y="335.0" text-anchor="middle">rafale 53 km/h</text>
+<text class="w" x="410.3" y="158.9" text-anchor="middle">le balancier descend</text>
+<text class="s" x="418.0" y="364.0" text-anchor="middle">Rafale : celle qui soulève la roue d'ama, l'aile et la queue bloquées en travers du vent.</text>
+</svg>
