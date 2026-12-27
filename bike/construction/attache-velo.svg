@@ -1,49 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 948 766" role="img" aria-label="L'attache du vélo : deux arceaux en contreplaqué cintré, ligaturés sur la tige de selle et sur la douille de direction, dont les jambes descendent dans le puits ; quatre tirants en cordage"><title>L'attache du vélo : deux arceaux en contreplaqué cintré, ligaturés sur la tige de selle et sur la douille de direction, dont les jambes descendent dans le puits ; quatre tirants en cordage</title><style>.ca{fill:#c99a5b;stroke:#6b4f2c;stroke-width:.8}.ca2{fill:#efe2c6;stroke:#b39b74;stroke-width:.8}.ca3{fill:#3c3f41}.ar{fill:#d8a763;stroke:#6b4f2c;stroke-width:1.1;stroke-linejoin:round}.pl{fill:none;stroke:#a77b41;stroke-width:.6}.bl{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1.1}.gl{fill:#ead8b4;stroke:#a98a57;stroke-width:.9}.ba{fill:#b07f45;stroke:#5c4322;stroke-width:1}.tu{stroke:#8b9298;stroke-linecap:round}.tu2{fill:#9aa7ad;stroke:#4d5b61}.tu3{fill:#fff;stroke:#4d5b61;stroke-width:.8}.ro{fill:none;stroke:#5b5f62;stroke-width:8;stroke-opacity:.75}.ro2{fill:#5b5f62;fill-opacity:.55}.pe{fill:none;stroke:#9aa7ad;stroke-width:1;stroke-dasharray:4 4}.se{fill:#4a4e51}.mo{fill:#dfe9ec;stroke:#7e97a3;stroke-width:1}.bu{fill:none;stroke:#7e97a3;stroke-width:3}.co0{fill:none;stroke:#7d2f12;stroke-linecap:round;stroke-linejoin:round}.co{fill:none;stroke:#e2703a;stroke-linecap:round;stroke-linejoin:round}.cs{fill:#e2703a;stroke:#7d2f12;stroke-width:.8}.q{stroke:#14323f;stroke-width:1}.l{stroke:#14323f;stroke-width:.8;fill:none}.t{font:500 14px "IBM Plex Sans",sans-serif;fill:#14323f}.h{font:600 15px "IBM Plex Sans",sans-serif;fill:#14323f}</style><text class="h" x="12.0" y="22">De côté, le caisson coupé par son milieu</text>
-<line class="q" x1="17.2" y1="347.9" x2="614.6" y2="347.9"/>
-<path class="ca2" d="M17.2 269.3 L640.9 269.3 L610.7 216.9 L17.2 216.9 Z" />
-<circle class="ro" cx="148.2" cy="256.2" r="87.8"/>
-<circle class="ro" cx="423.3" cy="256.2" r="87.8"/>
-<line class="tu" x1="260.9" y1="277.2" x2="209.5" y2="118.7" stroke-width="8.0"/>
-<line class="tu" x1="216.4" y1="138.3" x2="397.1" y2="125.2" stroke-width="8.0"/>
-<line class="tu" x1="260.9" y1="277.2" x2="405.0" y2="159.3" stroke-width="8.0"/>
-<line class="tu" x1="395.8" y1="120.0" x2="406.3" y2="164.5" stroke-width="9.0"/>
-<line class="tu" x1="148.2" y1="256.2" x2="260.9" y2="277.2" stroke-width="5.0"/>
-<line class="tu" x1="148.2" y1="256.2" x2="216.4" y2="138.3" stroke-width="5.0"/>
-<line class="tu" x1="406.3" y1="164.5" x2="423.3" y2="256.2" stroke-width="6.0"/>
-<line class="tu" x1="209.5" y1="118.7" x2="203.3" y2="99.0" stroke-width="6.0"/>
-<line class="tu" x1="397.1" y1="125.2" x2="389.3" y2="80.7" stroke-width="6.0"/>
-<rect class="se" x="171.8" y="89.8" width="65.5" height="9.2" rx="5"/>
-<circle class="se" cx="389.3" cy="80.7" r="5"/><circle class="pe" cx="260.9" cy="277.2" r="44.5"/>
-<rect class="ca" x="17.2" y="216.5" width="21.0" height="0.8" />
-<rect class="ca" x="17.2" y="268.9" width="21.0" height="0.8" />
-<rect class="ca" x="17.2" y="216.9" width="1.0" height="52.4" />
-<rect class="ca" x="530.8" y="216.5" width="79.9" height="0.8" />
-<rect class="ca" x="530.8" y="268.9" width="110.2" height="0.8" />
-<rect class="ca" x="530.8" y="216.9" width="1.0" height="52.4" />
-<rect class="ca" x="37.2" y="216.9" width="1.0" height="52.4" />
-<path class="ca" d="M610.7 216.5 L611.8 216.5 L642.5 269.7 L641.3 269.7 Z" />
-<rect class="ar" x="167.9" y="114.7" width="13.1" height="162.4" />
-<rect class="bl" x="165.3" y="110.8" width="42.2" height="22.3" />
-<rect class="ar" x="167.9" y="114.7" width="13.1" height="7.9" />
-<path class="co0" d="M196.4 114.0 L214.3 114.0" stroke-width="7.0"/><path class="co" d="M196.4 114.0 L214.3 114.0" stroke-width="5.6"/>
-<path class="co0" d="M196.4 129.7 L214.3 129.7" stroke-width="7.0"/><path class="co" d="M196.4 129.7 L214.3 129.7" stroke-width="5.6"/>
-<rect class="ar" x="429.1" y="134.4" width="13.1" height="162.4" />
-<rect class="bl" x="402.6" y="130.5" width="42.2" height="22.3" />
-<rect class="ar" x="429.1" y="134.4" width="13.1" height="7.9" />
-<path class="co0" d="M413.6 133.6 L395.8 133.6" stroke-width="7.0"/><path class="co" d="M413.6 133.6 L395.8 133.6" stroke-width="5.6"/>
-<path class="co0" d="M413.6 149.3 L395.8 149.3" stroke-width="7.0"/><path class="co" d="M413.6 149.3 L395.8 149.3" stroke-width="5.6"/>
-<path class="co0" d="M153.5 253.6 L183.9 243.1" stroke-width="3.6"/><path class="co" d="M153.5 253.6 L183.9 243.1" stroke-width="2.2"/>
-<path class="co0" d="M153.5 253.6 L61.8 243.1" stroke-width="3.6"/><path class="co" d="M153.5 253.6 L61.8 243.1" stroke-width="2.2"/>
-<text class="t" x="43.4" y="70.2" text-anchor="start">ligature sur la tige de selle</text>
-<path class="l" d="M211.4 65.2 L204.6 112.1"/>
-<text class="t" x="253.0" y="51.9" text-anchor="start">ligature sur la douille</text>
-<text class="t" x="253.0" y="67.9" text-anchor="start">de direction</text>
-<path class="l" d="M403.0 46.9 L401.1 132.0"/>
-<text class="t" x="17.2" y="190.7" text-anchor="start">tirants, tendus</text>
-<path class="l" d="M69.6 194.6 L106.3 247.8"/>
-<text class="t" x="279.2" y="190.7" text-anchor="start">arceaux</text>
-<path class="l" d="M336.9 186.8 L429.9 185.5"/>
-<path class="l" d="M276.6 186.8 L182.3 175.0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 948 766" role="img" aria-label="L'attache du vélo : deux arceaux en contreplaqué cintré, ligaturés sur la tige de selle et sur la douille de direction, dont les jambes descendent dans le puits ; quatre tirants en cordage"><title>L'attache du vélo : deux arceaux en contreplaqué cintré, ligaturés sur la tige de selle et sur la douille de direction, dont les jambes descendent dans le puits ; quatre tirants en cordage</title><style>.ca{fill:#c99a5b;stroke:#6b4f2c;stroke-width:.8}.ca2{fill:#efe2c6;stroke:#b39b74;stroke-width:.8}.ca3{fill:#3c3f41}.ar{fill:#d8a763;stroke:#6b4f2c;stroke-width:1.1;stroke-linejoin:round}.pl{fill:none;stroke:#a77b41;stroke-width:.6}.bl{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1.1}.ta{fill:#b9925a;stroke:#5c4322;stroke-width:1}.gl{fill:#ead8b4;stroke:#a98a57;stroke-width:.9}.ba{fill:#b07f45;stroke:#5c4322;stroke-width:1}.tu{stroke:#8b9298;stroke-linecap:round}.tu2{fill:#9aa7ad;stroke:#4d5b61}.tu3{fill:#fff;stroke:#4d5b61;stroke-width:.8}.ro{fill:none;stroke:#5b5f62;stroke-width:8;stroke-opacity:.75}.ro2{fill:#5b5f62;fill-opacity:.55}.pe{fill:none;stroke:#9aa7ad;stroke-width:1;stroke-dasharray:4 4}.se{fill:#4a4e51}.mo{fill:#dfe9ec;stroke:#7e97a3;stroke-width:1}.bu{fill:none;stroke:#7e97a3;stroke-width:3}.co0{fill:none;stroke:#7d2f12;stroke-linecap:round;stroke-linejoin:round}.co{fill:none;stroke:#e2703a;stroke-linecap:round;stroke-linejoin:round}.cs{fill:#e2703a;stroke:#7d2f12;stroke-width:.8}.q{stroke:#14323f;stroke-width:1}.l{stroke:#14323f;stroke-width:.8;fill:none}.t{font:500 14px "IBM Plex Sans",sans-serif;fill:#14323f}.h{font:600 15px "IBM Plex Sans",sans-serif;fill:#14323f}</style><text class="h" x="12.0" y="22">De côté, le caisson coupé par son milieu</text>
+<line class="q" x1="14.5" y1="330.5" x2="617.2" y2="330.5"/>
+<path class="ca2" d="M15.3 207.0 L615.5 207.0 L615.5 214.4 L520.4 244.6 L515.5 246.2 L510.6 247.6 L505.6 248.9 L500.7 250.1 L495.7 251.2 L490.8 252.2 L485.9 253.1 L480.9 253.9 L476.0 254.5 L471.0 255.1 L466.1 255.6 L461.2 255.9 L456.2 256.2 L451.3 256.4 L446.3 256.4 L184.5 256.4 L179.6 256.4 L174.6 256.2 L169.7 255.9 L164.8 255.6 L159.8 255.1 L154.9 254.5 L149.9 253.9 L145.0 253.1 L140.1 252.2 L135.1 251.2 L130.2 250.1 L125.2 248.9 L120.3 247.6 L115.4 246.2 L110.4 244.6 L15.3 214.4 Z" />
+<circle class="ro" cx="167.6" cy="244.1" r="82.7"/>
+<circle class="ro" cx="427.0" cy="244.1" r="82.7"/>
+<line class="tu" x1="273.8" y1="263.8" x2="225.4" y2="114.4" stroke-width="8.0"/>
+<line class="tu" x1="231.8" y1="132.9" x2="402.3" y2="120.6" stroke-width="8.0"/>
+<line class="tu" x1="273.8" y1="263.8" x2="409.7" y2="152.7" stroke-width="8.0"/>
+<line class="tu" x1="401.0" y1="115.6" x2="410.9" y2="157.6" stroke-width="9.0"/>
+<line class="tu" x1="167.6" y1="244.1" x2="273.8" y2="263.8" stroke-width="5.0"/>
+<line class="tu" x1="167.6" y1="244.1" x2="231.8" y2="132.9" stroke-width="5.0"/>
+<line class="tu" x1="410.9" y1="157.6" x2="427.0" y2="244.1" stroke-width="6.0"/>
+<line class="tu" x1="225.4" y1="114.4" x2="219.5" y2="95.9" stroke-width="6.0"/>
+<line class="tu" x1="402.3" y1="120.6" x2="394.9" y2="78.6" stroke-width="6.0"/>
+<rect class="se" x="189.8" y="87.2" width="61.8" height="8.6" rx="5"/>
+<circle class="se" cx="394.9" cy="78.6" r="5"/><circle class="pe" cx="273.8" cy="263.8" r="42.0"/>
+<rect class="ca" x="15.3" y="206.6" width="48.2" height="0.7" />
+<path class="ca" d="M15.3 214.0 L63.5 229.3 L63.5 230.2 L15.3 214.8 Z" />
+<rect class="ca" x="61.0" y="207.0" width="1.0" height="22.7" />
+<rect class="ca" x="39.0" y="207.0" width="1.0" height="15.1" />
+<rect class="bl" x="15.3" y="207.4" width="7.4" height="8.2" />
+<rect class="ta" x="80.7" y="213.9" width="10.9" height="12.4" />
+<rect class="ca" x="567.4" y="206.6" width="48.2" height="0.7" />
+<path class="ca" d="M567.4 229.3 L615.5 214.0 L615.5 214.8 L567.4 230.2 Z" />
+<rect class="ca" x="568.9" y="207.0" width="1.0" height="22.7" />
+<rect class="ca" x="590.8" y="207.0" width="1.0" height="15.1" />
+<rect class="bl" x="608.1" y="207.4" width="7.4" height="8.2" />
+<rect class="ta" x="539.3" y="213.9" width="10.9" height="12.4" />
+<rect class="ar" x="186.1" y="110.7" width="12.3" height="153.1" />
+<rect class="bl" x="183.7" y="107.0" width="39.8" height="21.0" />
+<rect class="ar" x="186.1" y="110.7" width="12.3" height="7.4" />
+<path class="co0" d="M213.1 109.9 L229.9 109.9" stroke-width="7.0"/><path class="co" d="M213.1 109.9 L229.9 109.9" stroke-width="5.6"/>
+<path class="co0" d="M213.1 124.8 L229.9 124.8" stroke-width="7.0"/><path class="co" d="M213.1 124.8 L229.9 124.8" stroke-width="5.6"/>
+<rect class="ar" x="432.4" y="129.2" width="12.3" height="153.1" />
+<rect class="bl" x="407.4" y="125.5" width="39.8" height="21.0" />
+<rect class="ar" x="432.4" y="129.2" width="12.3" height="7.4" />
+<path class="co0" d="M417.8 128.5 L401.0 128.5" stroke-width="7.0"/><path class="co" d="M417.8 128.5 L401.0 128.5" stroke-width="5.6"/>
+<path class="co0" d="M417.8 143.3 L401.0 143.3" stroke-width="7.0"/><path class="co" d="M417.8 143.3 L401.0 143.3" stroke-width="5.6"/>
+<path class="co0" d="M172.6 241.6 L202.7 231.7" stroke-width="3.6"/><path class="co" d="M172.6 241.6 L202.7 231.7" stroke-width="2.2"/>
+<path class="co0" d="M172.6 241.6 L86.1 220.1" stroke-width="3.6"/><path class="co" d="M172.6 241.6 L86.1 220.1" stroke-width="2.2"/>
+<text class="t" x="68.8" y="68.7" text-anchor="start">ligature sur la tige de selle</text>
+<path class="l" d="M236.8 63.7 L220.7 108.2"/>
+<text class="t" x="266.4" y="51.4" text-anchor="start">ligature sur la douille</text>
+<text class="t" x="266.4" y="67.4" text-anchor="start">de direction</text>
+<path class="l" d="M406.4 46.4 L406.0 127.0"/>
+<text class="t" x="24.4" y="177.4" text-anchor="start">tirants, tendus</text>
+<path class="l" d="M78.7 181.1 L125.6 229.7"/>
+<text class="t" x="291.1" y="182.3" text-anchor="start">arceaux</text>
+<path class="l" d="M345.5 178.6 L433.1 177.4"/>
+<path class="l" d="M288.6 178.6 L199.7 167.5"/>
 <text class="h" x="663.0" y="22">L'arceau arrière, vu de devant</text>
 <line class="q" x1="656.4" y1="403.1" x2="933.6" y2="403.1"/>
 <rect class="ro2" x="787.1" y="172.1" width="15.8" height="231.0" rx="8"/>
@@ -77,8 +81,9 @@
 <rect class="ba" x="700.6" y="285.6" width="4.0" height="4.0" />
 <rect class="ba" x="700.6" y="252.6" width="4.0" height="4.0" />
 <path class="co0" d="M705.2 271.1 L713.8 271.1" stroke-width="6.0"/><path class="co" d="M705.2 271.1 L713.8 271.1" stroke-width="4.6"/>
-<text class="t" x="724.0" y="365.2" text-anchor="start">crans, tous les 2,5 cm</text>
-<path class="l" d="M721.7 360.2 L703.9 306.7"/>
+<text class="t" x="696.0" y="361.9" text-anchor="start">crans, tous</text>
+<text class="t" x="696.0" y="377.9" text-anchor="start">les 2,5 cm</text>
+<path class="l" d="M706.6 352.9 L703.9 306.7"/>
 <text class="t" x="809.9" y="205.1" text-anchor="start">dix plis</text>
 <text class="t" x="809.9" y="221.1" text-anchor="start">collés</text>
 <path class="l" d="M844.5 193.6 L881.5 178.7"/>

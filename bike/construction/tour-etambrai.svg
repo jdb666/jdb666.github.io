@@ -1,88 +1,113 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1161 706" role="img" aria-label="Emplanture et étambrai, en coupe par l'axe du mât : AMIKE à gauche, CATAMIKE et sa tour à droite">
-<title>Emplanture et étambrai, en coupe par l'axe du mât : AMIKE à gauche, CATAMIKE et sa tour à droite</title>
-<style>.f{fill:#efe2c6;stroke:#b39b74;stroke-width:.8}.c{fill:#c99a5b;stroke:#6b4f2c;stroke-width:1}.m{fill:#9aa7ad;stroke:#4d5b61;stroke-width:1}.b{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1}.p{fill:#f2c9a8;stroke:#a24d22;stroke-width:1}.a{fill:#2f7a8f;fill-opacity:.25;stroke:#2f7a8f}.d{stroke:#b8471f;stroke-width:2.4;fill:none;stroke-linejoin:round}.l{stroke:#14323f;stroke-width:.8;fill:none}.q{stroke:#14323f;stroke-width:1;fill:none}.fl{stroke:#14323f;stroke-width:1.6;fill:none;marker-end:url(#haut)}.t{font:500 14px "IBM Plex Sans",sans-serif;fill:#14323f}.s{font:500 13px "IBM Plex Sans",sans-serif;fill:#14323f}.n{font:500 13px "IBM Plex Sans",sans-serif;fill:#14323f;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.h{font:600 15.5px "IBM Plex Sans",sans-serif;fill:#14323f}.b2{font:600 14px "IBM Plex Sans",sans-serif;fill:#14323f}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1309 660" role="img" aria-label="Emplanture et étambrai, coupés par l'axe du mât : AMIKE à gauche, CATAMIKE et sa tour à droite">
+<title>Emplanture et étambrai, coupés par l'axe du mât : AMIKE à gauche, CATAMIKE et sa tour à droite</title>
+<style>.f{fill:#efe2c6;stroke:#b39b74;stroke-width:.8}.f2{fill:#f6eedd;stroke:#cdbb98;stroke-width:.8}.c{fill:#c99a5b;stroke:#6b4f2c;stroke-width:.9;stroke-linejoin:round}.b{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1}.j{fill:#dfc08a;stroke:#6b4f2c;stroke-width:1}.u{fill:#b9925a;stroke:#6b4f2c;stroke-width:1.2}.w{fill:#fff;stroke:#6b4f2c;stroke-width:1}.m{fill:#9aa7ad;stroke:#4d5b61;stroke-width:1}.m2{fill:#d5dbde;stroke:#9aa7ad;stroke-width:1}.e{fill:#c3ccd0;stroke:#4d5b61;stroke-width:1}.p{fill:#f2c9a8;stroke:#a24d22;stroke-width:1}.a{fill:#2f7a8f;fill-opacity:.25;stroke:#2f7a8f}.d{stroke:#b8471f;stroke-width:2.4;fill:none;stroke-linejoin:round}.co{fill:none;stroke:#b8471f;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.tq{fill:#b9925a;stroke:#5c4322;stroke-width:1}.fo{fill:#2f7a8f;fill-opacity:.82;stroke:#1f5666;stroke-width:1.2;stroke-linejoin:round}.pn{fill:none;stroke:#4a4e51;stroke-opacity:.85}.r{fill:none;stroke:#4d5b61;stroke-width:1.2}.ti{fill:none;stroke:#4d5b61;stroke-width:1.2;stroke-dasharray:6 4}.ct{fill:#3c3f41}.la{fill:none;stroke:#7a4a1c;stroke-linecap:butt}.la2{fill:none;stroke:#e0a35c;stroke-linecap:butt}.l{stroke:#14323f;stroke-width:.8;fill:none}.q{stroke:#14323f;stroke-width:1;fill:none}.fl{stroke:#14323f;stroke-width:1.6;fill:none;marker-end:url(#haut)}.t{font:500 14px "IBM Plex Sans",sans-serif;fill:#14323f}.s{font:500 13px "IBM Plex Sans",sans-serif;fill:#14323f}.h{font:600 15.5px "IBM Plex Sans",sans-serif;fill:#14323f}.b2{font:600 14px "IBM Plex Sans",sans-serif;fill:#14323f}</style>
 <defs><marker id="haut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14323f"/></marker></defs>
-<text class="h" x="14" y="20">AMIKE, module roue-mât</text>
-<text class="s" x="14" y="39">18,5 cm du pied à l'étambrai, pour 2,62 m au-dessus</text>
-<rect class="f" x="109.1" y="481.6" width="160.3" height="161.5"/>
-<rect class="f" x="269.4" y="481.6" width="130.0" height="161.5"/>
-<rect class="c" x="104.2" y="643.2" width="295.2" height="2.5"/>
-<rect class="c" x="111.6" y="638.2" width="155.4" height="4.9"/>
-<rect class="c" x="111.6" y="630.9" width="95.1" height="7.4"/>
-<rect class="c" x="247.7" y="630.9" width="19.3" height="7.4"/>
-<rect class="c" x="109.1" y="481.6" width="2.5" height="161.5"/>
-<rect class="c" x="267.0" y="481.6" width="2.5" height="161.5"/>
-<rect class="c" x="104.2" y="479.2" width="98.4" height="2.5"/>
-<rect class="c" x="111.6" y="481.6" width="91.0" height="4.9"/>
-<rect class="c" x="251.8" y="479.2" width="147.6" height="2.5"/>
-<rect class="c" x="251.8" y="481.6" width="15.2" height="4.9"/>
-<rect class="m" x="206.7" y="62.2" width="41.0" height="576.0"/>
-<rect class="b" x="208.3" y="477.5" width="37.7" height="160.7"/>
-<rect class="m" x="203.4" y="631.3" width="47.6" height="6.6"/>
-<rect class="p" x="202.6" y="476.7" width="4.1" height="12.3"/>
-<rect class="p" x="247.7" y="476.7" width="4.1" height="12.3"/>
-<path class="d" d="M227.2 62.2 V473.4"/><circle cx="227.2" cy="473.4" r="3.7" fill="#b8471f"/>
-<rect class="m" x="199.3" y="457.4" width="55.8" height="8.2"/>
-<rect class="m" x="199.3" y="447.6" width="55.8" height="9.8"/>
-<rect class="a" x="14.0" y="62.2" width="303.4" height="385.4"/>
-<path class="fl" d="M287.1 250.8 V168.8"/><text class="s" x="280.5" y="148.3" text-anchor="middle">il sort</text><text class="s" x="280.5" y="163.3" text-anchor="middle">par le haut</text>
-<line class="q" x1="387.9" y1="644.4" x2="394.5" y2="644.4"/>
-<line class="q" x1="387.9" y1="480.4" x2="394.5" y2="480.4"/>
-<line class="q" x1="387.9" y1="447.6" x2="394.5" y2="447.6"/>
-<line class="q" x1="154.2" y1="634.6" x2="154.2" y2="482.9"/>
-<line class="q" x1="149.3" y1="634.6" x2="159.1" y2="634.6"/>
-<line class="q" x1="149.3" y1="482.9" x2="159.1" y2="482.9"/>
-<text class="b2" x="161.2" y="562.7">18,5 cm</text>
-<text class="h" x="715" y="20">CATAMIKE, module mât</text>
-<text class="s" x="715" y="39">62,3 cm du pied à l'étambrai, pour 3,91 m au-dessus</text>
-<rect class="f" x="810.5" y="127.4" width="160.3" height="515.8"/>
-<rect class="c" x="805.6" y="643.2" width="295.2" height="2.5"/>
-<rect class="c" x="813.0" y="638.2" width="155.4" height="4.9"/>
-<rect class="c" x="813.0" y="630.9" width="86.9" height="7.4"/>
-<rect class="c" x="957.3" y="630.9" width="11.1" height="7.4"/>
-<rect class="c" x="810.5" y="127.4" width="2.5" height="515.8"/>
-<rect class="c" x="968.4" y="127.4" width="2.5" height="515.8"/>
-<rect class="c" x="971.0" y="479.2" width="129.8" height="2.5"/>
-<rect class="c" x="965.9" y="127.4" width="2.5" height="503.5"/>
-<rect class="c" x="813.0" y="127.4" width="2.5" height="503.5"/>
-<rect class="c" x="805.6" y="120.0" width="90.2" height="7.4"/>
-<rect class="c" x="961.4" y="120.0" width="14.3" height="7.4"/>
-<rect class="m" x="899.9" y="62.2" width="57.4" height="576.0"/>
-<rect class="b" x="901.5" y="589.0" width="54.1" height="49.2"/>
-<rect class="m" x="896.6" y="631.3" width="64.0" height="6.6"/>
-<rect class="p" x="895.8" y="117.5" width="4.1" height="12.3"/>
-<rect class="p" x="957.3" y="117.5" width="4.1" height="12.3"/>
-<path class="d" d="M928.6 62.2 V114.3"/><circle cx="928.6" cy="114.3" r="3.7" fill="#b8471f"/>
-<rect class="m" x="892.5" y="100.7" width="72.2" height="8.2"/>
-<rect class="m" x="892.5" y="90.9" width="72.2" height="9.8"/>
-<rect class="a" x="715.4" y="62.2" width="303.4" height="28.7"/>
-<line class="q" x1="1089.3" y1="644.4" x2="1095.9" y2="644.4"/>
-<line class="q" x1="1089.3" y1="480.4" x2="1095.9" y2="480.4"/>
-<line class="q" x1="1089.3" y1="123.7" x2="1095.9" y2="123.7"/>
-<line class="q" x1="1089.3" y1="90.9" x2="1095.9" y2="90.9"/>
-<line class="q" x1="847.4" y1="634.6" x2="847.4" y2="123.7"/>
-<line class="q" x1="842.5" y1="634.6" x2="852.3" y2="634.6"/>
-<line class="q" x1="842.5" y1="123.7" x2="852.3" y2="123.7"/>
-<text class="b2" x="854.4" y="383.1">62,3 cm</text>
-<text class="t" x="461.4" y="287.0">bas de l'aile, en tournant</text><path class="l" d="M456.4 282.0 L312.5 324.6"/>
-<text class="t" x="461.4" y="326.3">butée et collier, sur le mât</text><path class="l" d="M456.4 321.3 L255.1 454.2"/>
-<text class="t" x="461.4" y="365.7">drisse, qui sort vers le vélo</text><path class="l" d="M456.4 360.7 L230.5 473.4"/>
-<text class="t" x="461.4" y="405.0">manchon en POM, serré sur le mât</text><path class="l" d="M456.4 400.0 L251.0 480.8"/>
-<text class="t" x="461.4" y="444.4">plaque haute, plus deux plis</text><path class="l" d="M456.4 439.4 L260.0 484.1"/>
-<text class="t" x="461.4" y="534.6">bouchon de bois, dans le mât</text><path class="l" d="M456.4 529.6 L238.7 562.4"/>
-<text class="t" x="461.4" y="570.7">goupille, contre la rotation</text><path class="l" d="M456.4 565.7 L250.2 634.6"/>
-<text class="t" x="461.4" y="606.8">emplanture, cinq plis</text><path class="l" d="M456.4 601.8 L260.0 635.0"/>
-<text class="t" x="461.4" y="642.8">plaque basse</text><path class="l" d="M456.4 637.8 L325.6 644.0"/>
-<text class="t" x="701.4" y="116.4" text-anchor="end">tablette d'étambrai, 3 plis</text><path class="l" d="M706.4 111.4 L972.9 123.3"/>
-<text class="t" x="701.4" y="173.8" text-anchor="end">doublage des parois de la tour</text><path class="l" d="M706.4 168.8 L966.3 201.2"/>
-<text class="t" x="701.4" y="231.2" text-anchor="end">paroi de côté, d'un seul tenant</text><path class="l" d="M706.4 226.2 L839.6 234.4"/>
-<text class="n" x="400.5" y="649.4">0,30</text>
-<text class="n" x="400.5" y="489.4">0,50</text>
-<text class="n" x="400.5" y="447.6">0,54</text>
-<text class="n" x="400.5" y="666.4">m du sol</text>
-<text class="n" x="1101.9" y="649.4">0,30</text>
-<text class="n" x="1101.9" y="485.4">0,50</text>
-<text class="n" x="1101.9" y="132.7">0,935</text>
-<text class="n" x="1101.9" y="90.9">0,975</text>
-<text class="n" x="1101.9" y="666.4">m du sol</text>
+<text class="h" x="14.0" y="20.0" text-anchor="start">AMIKE, module roue-mât</text>
+<text class="s" x="14.0" y="39.0" text-anchor="start">18,5 cm du pied à l'étambrai, pour 2,62 m au-dessus</text>
+<rect class="f" x="87.7" y="450.3" width="357.2" height="149.7" />
+<rect class="f2" x="40.4" y="450.3" width="47.3" height="149.7" />
+<rect class="c" x="36.7" y="450.3" width="3.7" height="149.7" />
+<rect class="f2" x="444.9" y="450.3" width="47.3" height="149.7" />
+<rect class="c" x="492.2" y="450.3" width="3.7" height="149.7" />
+<rect class="c" x="29.3" y="600.1" width="474.1" height="2.3" />
+<rect class="c" x="173.2" y="595.5" width="186.2" height="4.6" />
+<rect class="c" x="173.2" y="588.7" width="74.1" height="6.8" />
+<rect class="c" x="285.3" y="588.7" width="74.1" height="6.8" />
+<rect class="c" x="170.9" y="450.3" width="2.3" height="149.7" />
+<rect class="c" x="359.4" y="450.3" width="2.3" height="149.7" />
+<rect class="c" x="29.3" y="448.1" width="214.2" height="2.3" />
+<rect class="c" x="173.2" y="450.3" width="70.3" height="4.6" />
+<rect class="c" x="289.1" y="448.1" width="214.2" height="2.3" />
+<rect class="c" x="289.1" y="450.3" width="70.3" height="4.6" />
+<rect class="m" x="247.3" y="61.6" width="38.0" height="533.9" />
+<rect class="b" x="248.8" y="446.5" width="35.0" height="149.0" />
+<rect class="m" x="244.3" y="589.0" width="44.1" height="6.1" />
+<rect class="p" x="243.5" y="445.8" width="3.8" height="11.4" />
+<rect class="p" x="285.3" y="445.8" width="3.8" height="11.4" />
+<path class="d" d="M266.3 61.6 L266.3 442.7" />
+<circle class="d" cx="266.3" cy="442.7" r="3.4" style="fill:#b8471f"/>
+<rect class="m" x="240.5" y="427.9" width="51.7" height="7.6" />
+<rect class="m" x="240.5" y="418.8" width="51.7" height="9.1" />
+<rect class="a" x="14.0" y="61.6" width="335.9" height="357.2" />
+<path class="fl" d="M400.1 297.2 V221.2"/>
+<text class="s" x="400.1" y="198.4" text-anchor="middle">il sort</text>
+<text class="s" x="400.1" y="213.4" text-anchor="middle">par le haut</text>
+<line class="q" x1="520.6" y1="601.2" x2="528.6" y2="601.2"/>
+<text class="s" x="532.6" y="606.2" text-anchor="start">0,30</text>
+<line class="q" x1="520.6" y1="449.2" x2="528.6" y2="449.2"/>
+<text class="s" x="532.6" y="458.2" text-anchor="start">0,50</text>
+<line class="q" x1="520.6" y1="418.8" x2="528.6" y2="418.8"/>
+<text class="s" x="532.6" y="418.8" text-anchor="start">0,54</text>
+<text class="s" x="532.6" y="622.2" text-anchor="start">m du sol</text>
+<line class="q" x1="105.2" y1="592.1" x2="105.2" y2="451.5" />
+<path class="q" d="M100.2 592.1 H110.2"/>
+<path class="q" d="M100.2 451.5 H110.2"/>
+<text class="b2" x="112.2" y="526.3" text-anchor="start">18,5 cm</text>
+<text class="h" x="876.6" y="20.0" text-anchor="start">CATAMIKE, module mât</text>
+<text class="s" x="876.6" y="39.0" text-anchor="start">62,3 cm du pied à l'étambrai, pour 3,91 m au-dessus</text>
+<rect class="f" x="876.6" y="450.3" width="358.7" height="149.7" />
+<rect class="f" x="978.9" y="122.0" width="154.3" height="478.0" />
+<rect class="c" x="876.6" y="600.1" width="358.7" height="2.3" />
+<rect class="c" x="981.1" y="595.5" width="149.7" height="4.6" />
+<rect class="c" x="981.1" y="588.7" width="48.3" height="6.8" />
+<rect class="c" x="1082.6" y="588.7" width="48.3" height="6.8" />
+<rect class="c" x="978.9" y="122.0" width="2.3" height="478.0" />
+<rect class="c" x="1130.9" y="122.0" width="2.3" height="478.0" />
+<rect class="c" x="876.6" y="448.1" width="102.1" height="2.3" />
+<rect class="c" x="981.1" y="122.0" width="2.3" height="466.6" />
+<rect class="c" x="974.3" y="115.2" width="51.3" height="6.8" />
+<rect class="c" x="1133.3" y="448.1" width="102.1" height="2.3" />
+<rect class="c" x="1128.6" y="122.0" width="2.3" height="466.6" />
+<rect class="c" x="1086.4" y="115.2" width="51.3" height="6.8" />
+<rect class="m" x="1029.4" y="61.6" width="53.2" height="533.9" />
+<rect class="b" x="1030.9" y="549.9" width="50.2" height="45.6" />
+<rect class="m" x="1026.4" y="589.0" width="59.3" height="6.1" />
+<rect class="p" x="1025.6" y="112.9" width="3.8" height="11.4" />
+<rect class="p" x="1082.6" y="112.9" width="3.8" height="11.4" />
+<path class="d" d="M1056.0 61.6 L1056.0 109.9" />
+<circle class="d" cx="1056.0" cy="109.9" r="3.4" style="fill:#b8471f"/>
+<rect class="m" x="1022.6" y="97.3" width="66.9" height="7.6" />
+<rect class="m" x="1022.6" y="88.2" width="66.9" height="9.1" />
+<rect class="a" x="876.6" y="61.6" width="263.0" height="26.6" />
+<line class="q" x1="1237.4" y1="601.2" x2="1245.4" y2="601.2"/>
+<text class="s" x="1249.4" y="606.2" text-anchor="start">0,30</text>
+<line class="q" x1="1237.4" y1="449.2" x2="1245.4" y2="449.2"/>
+<text class="s" x="1249.4" y="454.2" text-anchor="start">0,50</text>
+<line class="q" x1="1237.4" y1="118.6" x2="1245.4" y2="118.6"/>
+<text class="s" x="1249.4" y="127.6" text-anchor="start">0,935</text>
+<line class="q" x1="1237.4" y1="88.2" x2="1245.4" y2="88.2"/>
+<text class="s" x="1249.4" y="88.2" text-anchor="start">0,975</text>
+<text class="s" x="1249.4" y="622.2" text-anchor="start">m du sol</text>
+<line class="q" x1="958.7" y1="592.1" x2="958.7" y2="118.6" />
+<path class="q" d="M953.7 592.1 H963.7"/>
+<path class="q" d="M953.7 118.6 H963.7"/>
+<text class="b2" x="951.7" y="359.8" text-anchor="end">62,3 cm</text>
+<text class="t" x="592.6" y="265.7" text-anchor="start">bas de l'aile, en tournant</text>
+<path class="l" d="M587.6 260.7 L345.4 265.3"/>
+<text class="t" x="592.6" y="293.1" text-anchor="start">butée et collier, sur le mât</text>
+<path class="l" d="M587.6 288.1 L292.2 424.9"/>
+<text class="t" x="592.6" y="320.4" text-anchor="start">drisse, qui sort vers le vélo</text>
+<path class="l" d="M587.6 315.4 L269.4 442.7"/>
+<text class="t" x="592.6" y="347.8" text-anchor="start">manchon en POM, serré sur le mât</text>
+<path class="l" d="M587.6 342.8 L288.4 449.6"/>
+<text class="t" x="592.6" y="375.2" text-anchor="start">plaque haute, plus deux plis</text>
+<path class="l" d="M587.6 370.2 L353.0 452.6"/>
+<text class="t" x="592.6" y="487.6" text-anchor="start">couple, de chaque côté</text>
+<path class="l" d="M587.6 482.6 L361.3 472.0"/>
+<text class="t" x="592.6" y="515.0" text-anchor="start">bouchon de bois, dans le mât</text>
+<path class="l" d="M587.6 510.0 L277.0 502.4"/>
+<text class="t" x="592.6" y="542.4" text-anchor="start">goupille, contre la rotation</text>
+<path class="l" d="M587.6 537.4 L287.6 592.1"/>
+<text class="t" x="592.6" y="569.7" text-anchor="start">emplanture, cinq plis</text>
+<path class="l" d="M587.6 564.7 L353.0 592.5"/>
+<text class="t" x="592.6" y="597.1" text-anchor="start">plaque basse</text>
+<path class="l" d="M587.6 592.1 L492.7 600.8"/>
+<text class="t" x="862.6" y="106.1" text-anchor="end">tablette d'étambrai, 3 plis</text>
+<path class="l" d="M867.6 101.1 L1015.0 118.2"/>
+<text class="t" x="862.6" y="145.6" text-anchor="end">doublage des parois de la tour</text>
+<path class="l" d="M867.6 140.6 L983.0 167.6"/>
+<text class="t" x="862.6" y="185.2" text-anchor="end">cloison, d'un seul tenant</text>
+<path class="l" d="M867.6 180.2 L1005.8 251.6"/>
+<text class="t" x="862.6" y="224.7" text-anchor="end">couple, d'un seul tenant</text>
+<path class="l" d="M867.6 219.7 L979.2 304.8"/>
 </svg>

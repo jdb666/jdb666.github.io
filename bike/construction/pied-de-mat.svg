@@ -1,55 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 925 451" role="img" aria-label="Pied de mât d'AMIKE : à gauche, l'emplanture vue de dessus, l'avant à droite ; à droite, le mât emboîté, coupé en travers">
-<title>Pied de mât d'AMIKE : à gauche, l'emplanture vue de dessus, l'avant à droite ; à droite, le mât emboîté, coupé en travers</title>
-<style>.p{fill:#efe2c6;stroke:#b39b74;stroke-width:.8}.c{fill:#c99a5b;stroke:#6b4f2c;stroke-width:1}.j{fill:#dfc08a;stroke:#6b4f2c;stroke-width:1}.u{fill:#b9925a;stroke:#6b4f2c;stroke-width:1.2}.o{fill:#fff;stroke:#6b4f2c;stroke-width:1}.m{fill:#9aa7ad;stroke:#4d5b61;stroke-width:1}.b{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1}.ts{fill:#c99a5b;stroke:#6b4f2c;stroke-width:1}.pom{fill:#f2c9a8;stroke:#a24d22;stroke-width:1}.a{fill:#2f7a8f;fill-opacity:.25;stroke:#2f7a8f}.d{stroke:#b8471f;stroke-width:2.4;fill:none;stroke-linejoin:round}.l{stroke:#14323f;stroke-width:.8;fill:none}.q{stroke:#6b4f2c;stroke-width:.8;fill:none}.t{font:500 14px "IBM Plex Sans",sans-serif;fill:#14323f}.h{font:600 15px "IBM Plex Sans",sans-serif;fill:#14323f}</style>
-<text class="h" x="14" y="20">L'emplanture, vue de dessus</text>
-<text class="h" x="598" y="20">Le mât emboîté, coupé en travers</text>
-<rect class="p" x="14.7" y="90.9" width="318.1" height="284.0"/>
-<rect class="j" x="27.5" y="95.2" width="269.1" height="275.5"/>
-<rect class="c" x="23.2" y="370.6" width="309.6" height="4.3"/>
-<rect class="ts" x="27.5" y="313.9" width="56.8" height="56.8"/>
-<rect class="c" x="23.2" y="90.9" width="309.6" height="4.3"/>
-<rect class="c" x="296.6" y="95.2" width="4.3" height="275.5"/>
-<rect class="c" x="23.2" y="95.2" width="4.3" height="275.5"/>
-<path class="u" d="M262.9 239.9 L262.6 241.6 L262.1 243.3 L261.5 245.0 L260.9 246.7 L260.2 248.3 L259.4 249.8 L258.5 251.4 L257.6 252.9 L256.6 254.3 L255.5 255.7 L254.3 257.0 L253.1 258.3 L251.8 259.5 L250.5 260.7 L249.1 261.8 L247.7 262.8 L246.2 263.7 L244.6 264.6 L243.1 265.4 L241.5 266.1 L239.8 266.7 L238.1 267.3 L236.4 267.8 L234.7 268.1 L233.0 268.4 L231.2 268.7 L229.5 268.8 L227.7 268.8 L225.9 268.8 L224.2 268.7 L222.4 268.4 L220.7 268.1 L219.0 267.8 L217.3 267.3 L215.6 266.7 L214.0 266.1 L212.3 265.4 L210.8 264.6 L209.2 263.7 L207.8 262.8 L206.3 261.8 L204.9 260.7 L203.6 259.5 L202.3 258.3 L201.1 257.0 L199.9 255.7 L198.9 254.3 L197.8 252.9 L196.9 251.4 L196.0 249.8 L195.2 248.3 L194.5 246.7 L193.9 245.0 L193.3 243.3 L192.9 241.6 L192.5 239.9 L192.3 239.0 L185.1 239.0 L185.1 226.8 L192.3 226.8 L192.5 225.9 L192.9 224.2 L193.3 222.5 L193.9 220.8 L194.5 219.2 L195.2 217.5 L196.0 216.0 L196.9 214.4 L197.8 213.0 L198.9 211.5 L199.9 210.1 L201.1 208.8 L202.3 207.5 L203.6 206.3 L204.9 205.1 L206.3 204.1 L207.8 203.0 L209.2 202.1 L210.8 201.2 L212.3 200.4 L214.0 199.7 L215.6 199.1 L217.3 198.5 L219.0 198.1 L220.7 197.7 L222.4 197.4 L224.2 197.2 L225.9 197.0 L227.7 197.0 L229.5 197.0 L231.2 197.2 L233.0 197.4 L234.7 197.7 L236.4 198.1 L238.1 198.5 L239.8 199.1 L241.5 199.7 L243.1 200.4 L244.6 201.2 L246.2 202.1 L247.7 203.0 L249.1 204.1 L250.5 205.1 L251.8 206.3 L253.1 207.5 L254.3 208.8 L255.5 210.1 L256.6 211.5 L257.6 213.0 L258.5 214.4 L259.4 216.0 L260.2 217.5 L260.9 219.2 L261.5 220.8 L262.1 222.5 L262.6 224.2 L262.9 225.9 L263.1 226.8 L270.3 226.8 L270.3 239.0 L263.1 239.0 Z"/>
-<circle class="o" cx="227.7" cy="232.9" r="6.0"/>
-<rect class="p" x="614.7" y="134.7" width="279.7" height="279.7"/>
-<rect class="c" x="612.5" y="414.4" width="284.0" height="4.3"/>
-<rect class="c" x="612.5" y="134.7" width="4.3" height="279.7"/>
-<rect class="c" x="892.3" y="134.7" width="4.3" height="279.7"/>
-<rect class="j" x="616.8" y="405.9" width="275.5" height="8.5"/>
-<line class="q" x1="616.8" y1="410.2" x2="892.3" y2="410.2"/>
-<rect class="j" x="616.8" y="393.1" width="102.2" height="12.8"/>
-<line class="q" x1="616.8" y1="401.6" x2="719.0" y2="401.6"/>
-<line class="q" x1="616.8" y1="397.4" x2="719.0" y2="397.4"/>
-<rect class="j" x="790.0" y="393.1" width="102.2" height="12.8"/>
-<line class="q" x1="790.0" y1="401.6" x2="892.3" y2="401.6"/>
-<line class="q" x1="790.0" y1="397.4" x2="892.3" y2="397.4"/>
-<rect class="c" x="612.5" y="130.4" width="99.4" height="4.3"/>
-<rect class="j" x="616.8" y="134.7" width="95.1" height="8.5"/>
-<line class="q" x1="616.8" y1="138.9" x2="711.9" y2="138.9"/>
-<rect class="c" x="797.1" y="130.4" width="99.4" height="4.3"/>
-<rect class="j" x="797.1" y="134.7" width="95.1" height="8.5"/>
-<line class="q" x1="797.1" y1="138.9" x2="892.3" y2="138.9"/>
-<rect class="m" x="719.0" y="36.0" width="71.0" height="369.9"/>
-<rect class="b" x="721.9" y="127.6" width="65.3" height="278.3"/>
-<circle class="m" cx="754.5" cy="399.5" r="5.7"/>
-<rect class="pom" x="711.9" y="126.2" width="7.1" height="21.3"/>
-<rect class="pom" x="790.0" y="126.2" width="7.1" height="21.3"/>
-<path class="d" d="M754.5 36.0 V120.5 H601.9"/>
-<rect class="m" x="706.3" y="92.8" width="96.6" height="14.2"/>
-<rect class="m" x="706.3" y="75.8" width="96.6" height="17.0"/>
-<rect class="a" x="684.2" y="36.0" width="140.6" height="39.8"/>
-<text class="t" x="357.6" y="95">couple C1</text><path class="l" d="M353.6 90 L298.7 127.8"/>
-<text class="t" x="357.6" y="187">encoche de la goupille</text><path class="l" d="M353.6 182 L268.9 231.5"/>
-<text class="t" x="357.6" y="219">trou d'eau</text><path class="l" d="M353.6 214 L232.0 235.8"/>
-<text class="t" x="357.6" y="251">trou du mât</text><path class="l" d="M353.6 246 L253.3 259.9"/>
-<text class="t" x="357.6" y="283">pli percé</text><path class="l" d="M353.6 278 L276.0 312.4"/>
-<text class="t" x="357.6" y="315">poteau d'angle</text><path class="l" d="M353.6 310 L76.5 338.7"/>
-<text class="t" x="575.6" y="49" text-anchor="end">bas de l'aile</text><path class="l" d="M579.6 44 L689.2 47.4"/>
-<text class="t" x="575.6" y="77" text-anchor="end">butée, collier</text><path class="l" d="M579.6 72 L710.5 95.6"/>
-<text class="t" x="575.6" y="113" text-anchor="end">drisse, vers le vélo</text><path class="l" d="M579.6 108 L623.2 119.1"/>
-<text class="t" x="575.6" y="149" text-anchor="end">manchon en POM</text><path class="l" d="M579.6 144 L713.4 144.6"/>
-<text class="t" x="575.6" y="311" text-anchor="end">bouchon de bois</text><path class="l" d="M579.6 306 L737.5 314.3"/>
-<text class="t" x="575.6" y="347" text-anchor="end">goupille</text><path class="l" d="M579.6 342 L751.7 399.5"/>
-<text class="t" x="575.6" y="383" text-anchor="end">cinq plis, dont deux pleins</text><path class="l" d="M579.6 378 L631.7 404.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1087 487" role="img" aria-label="Pied de mât d'AMIKE : à gauche, l'emplanture vue de dessus ; à droite, le mât emboîté, coupé en travers">
+<title>Pied de mât d'AMIKE : à gauche, l'emplanture vue de dessus ; à droite, le mât emboîté, coupé en travers</title>
+<style>.f{fill:#efe2c6;stroke:#b39b74;stroke-width:.8}.f2{fill:#f6eedd;stroke:#cdbb98;stroke-width:.8}.c{fill:#c99a5b;stroke:#6b4f2c;stroke-width:.9;stroke-linejoin:round}.b{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1}.j{fill:#dfc08a;stroke:#6b4f2c;stroke-width:1}.u{fill:#b9925a;stroke:#6b4f2c;stroke-width:1.2}.w{fill:#fff;stroke:#6b4f2c;stroke-width:1}.m{fill:#9aa7ad;stroke:#4d5b61;stroke-width:1}.m2{fill:#d5dbde;stroke:#9aa7ad;stroke-width:1}.e{fill:#c3ccd0;stroke:#4d5b61;stroke-width:1}.p{fill:#f2c9a8;stroke:#a24d22;stroke-width:1}.a{fill:#2f7a8f;fill-opacity:.25;stroke:#2f7a8f}.d{stroke:#b8471f;stroke-width:2.4;fill:none;stroke-linejoin:round}.co{fill:none;stroke:#b8471f;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.tq{fill:#b9925a;stroke:#5c4322;stroke-width:1}.fo{fill:#2f7a8f;fill-opacity:.82;stroke:#1f5666;stroke-width:1.2;stroke-linejoin:round}.pn{fill:none;stroke:#4a4e51;stroke-opacity:.85}.r{fill:none;stroke:#4d5b61;stroke-width:1.2}.ti{fill:none;stroke:#4d5b61;stroke-width:1.2;stroke-dasharray:6 4}.ct{fill:#3c3f41}.la{fill:none;stroke:#7a4a1c;stroke-linecap:butt}.la2{fill:none;stroke:#e0a35c;stroke-linecap:butt}.l{stroke:#14323f;stroke-width:.8;fill:none}.q{stroke:#14323f;stroke-width:1;fill:none}.fl{stroke:#14323f;stroke-width:1.6;fill:none;marker-end:url(#haut)}.t{font:500 14px "IBM Plex Sans",sans-serif;fill:#14323f}.s{font:500 13px "IBM Plex Sans",sans-serif;fill:#14323f}.h{font:600 15.5px "IBM Plex Sans",sans-serif;fill:#14323f}.b2{font:600 14px "IBM Plex Sans",sans-serif;fill:#14323f}</style>
+<defs><marker id="haut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14323f"/></marker></defs>
+<text class="h" x="14.0" y="20.0" text-anchor="start">L'emplanture, vue de dessus</text>
+<rect class="f" x="14.0" y="110.1" width="452.6" height="213.1" />
+<rect class="j" x="50.4" y="124.0" width="379.8" height="172.1" />
+<rect class="c" x="14.0" y="296.1" width="452.6" height="4.7" />
+<rect class="c" x="14.0" y="119.4" width="452.6" height="4.7" />
+<rect class="c" x="45.8" y="124.0" width="4.7" height="172.1" />
+<rect class="c" x="430.2" y="124.0" width="4.7" height="172.1" />
+<path class="u" d="M278.8 210.7 L278.3 212.6 L277.8 214.5 L277.2 216.3 L276.5 218.1 L275.7 219.8 L274.9 221.6 L273.9 223.2 L272.9 224.9 L271.8 226.4 L270.6 228.0 L269.4 229.4 L268.0 230.8 L266.6 232.1 L265.2 233.4 L263.7 234.6 L262.1 235.7 L260.5 236.7 L258.8 237.7 L257.1 238.5 L255.3 239.3 L253.5 240.0 L251.7 240.6 L249.8 241.1 L248.0 241.5 L246.1 241.9 L244.1 242.1 L242.2 242.2 L240.3 242.3 L238.4 242.2 L236.5 242.1 L234.5 241.9 L232.6 241.5 L230.8 241.1 L228.9 240.6 L227.1 240.0 L225.3 239.3 L223.5 238.5 L221.8 237.7 L220.1 236.7 L218.5 235.7 L216.9 234.6 L215.4 233.4 L214.0 232.1 L212.6 230.8 L211.2 229.4 L210.0 228.0 L208.8 226.4 L207.7 224.9 L206.7 223.2 L205.7 221.6 L204.9 219.8 L204.1 218.1 L203.4 216.3 L202.8 214.5 L202.3 212.6 L201.8 210.7 L201.7 209.7 L193.8 209.7 L193.8 196.4 L201.7 196.4 L201.8 195.4 L202.3 193.5 L202.8 191.7 L203.4 189.9 L204.1 188.1 L204.9 186.3 L205.7 184.6 L206.7 182.9 L207.7 181.3 L208.8 179.7 L210.0 178.2 L211.2 176.7 L212.6 175.3 L214.0 174.0 L215.4 172.8 L216.9 171.6 L218.5 170.5 L220.1 169.4 L221.8 168.5 L223.5 167.6 L225.3 166.8 L227.1 166.2 L228.9 165.5 L230.8 165.0 L232.6 164.6 L234.5 164.3 L236.5 164.0 L238.4 163.9 L240.3 163.9 L242.2 163.9 L244.1 164.0 L246.1 164.3 L248.0 164.6 L249.8 165.0 L251.7 165.5 L253.5 166.2 L255.3 166.8 L257.1 167.6 L258.8 168.5 L260.5 169.4 L262.1 170.5 L263.7 171.6 L265.2 172.8 L266.6 174.0 L268.0 175.3 L269.4 176.7 L270.6 178.2 L271.8 179.7 L272.9 181.3 L273.9 182.9 L274.9 184.6 L275.7 186.3 L276.5 188.1 L277.2 189.9 L277.8 191.7 L278.3 193.5 L278.8 195.4 L278.9 196.4 L286.8 196.4 L286.8 209.7 L278.9 209.7 Z" />
+<circle class="w" cx="240.3" cy="203.1" r="6.6" />
+<text class="t" x="486.6" y="81.0" text-anchor="start">paroi extérieure E3</text>
+<path class="l" d="M481.6 76.5 L451.1 121.7"/>
+<text class="t" x="486.6" y="117.0" text-anchor="start">couple C2</text>
+<path class="l" d="M481.6 112.5 L432.5 162.8"/>
+<text class="t" x="486.6" y="189.0" text-anchor="start">encoche de la goupille</text>
+<path class="l" d="M481.6 184.5 L285.2 201.5"/>
+<text class="t" x="486.6" y="219.0" text-anchor="start">trou d'eau</text>
+<path class="l" d="M481.6 214.5 L245.0 206.2"/>
+<text class="t" x="486.6" y="249.0" text-anchor="start">trou du mât</text>
+<path class="l" d="M481.6 244.5 L268.2 231.0"/>
+<text class="t" x="486.6" y="279.0" text-anchor="start">pli percé</text>
+<path class="l" d="M481.6 274.5 L398.4 265.1"/>
+<text class="t" x="486.6" y="309.0" text-anchor="start">cloison L1</text>
+<path class="l" d="M481.6 304.5 L451.1 300.0"/>
+<text class="h" x="812.6" y="20.0" text-anchor="start">Le mât emboîté, coupé en travers</text>
+<rect class="f" x="875.4" y="143.7" width="176.7" height="305.4" />
+<rect class="c" x="839.0" y="449.1" width="224.8" height="4.7" />
+<rect class="c" x="873.1" y="143.7" width="4.7" height="305.4" />
+<rect class="c" x="1049.8" y="143.7" width="4.7" height="305.4" />
+<rect class="j" x="877.7" y="439.8" width="172.1" height="9.3" />
+<line class="q" x1="877.7" y1="444.4" x2="1049.8" y2="444.4" style="stroke:#6b4f2c;stroke-width:.8"/>
+<rect class="j" x="877.7" y="425.8" width="54.2" height="14.0" />
+<line class="q" x1="877.7" y1="435.1" x2="932.0" y2="435.1" style="stroke:#6b4f2c;stroke-width:.8"/>
+<line class="q" x1="877.7" y1="430.5" x2="932.0" y2="430.5" style="stroke:#6b4f2c;stroke-width:.8"/>
+<rect class="j" x="1009.5" y="425.8" width="40.3" height="14.0" />
+<line class="q" x1="1009.5" y1="435.1" x2="1049.8" y2="435.1" style="stroke:#6b4f2c;stroke-width:.8"/>
+<line class="q" x1="1009.5" y1="430.5" x2="1049.8" y2="430.5" style="stroke:#6b4f2c;stroke-width:.8"/>
+<rect class="c" x="812.6" y="139.1" width="111.6" height="4.7" />
+<rect class="j" x="877.7" y="143.7" width="46.5" height="9.3" />
+<line class="q" x1="877.7" y1="148.4" x2="924.2" y2="148.4" style="stroke:#6b4f2c;stroke-width:.8"/>
+<rect class="c" x="1017.2" y="139.1" width="46.5" height="4.7" />
+<rect class="j" x="1017.2" y="143.7" width="32.6" height="9.3" />
+<line class="q" x1="1017.2" y1="148.4" x2="1049.8" y2="148.4" style="stroke:#6b4f2c;stroke-width:.8"/>
+<rect class="m" x="932.0" y="36.0" width="77.5" height="403.8" />
+<rect class="b" x="935.1" y="136.0" width="71.3" height="303.8" />
+<circle class="m" cx="970.7" cy="432.8" r="6.2" />
+<rect class="p" x="924.2" y="134.4" width="7.8" height="23.2" />
+<rect class="p" x="1009.5" y="134.4" width="7.8" height="23.2" />
+<path class="d" d="M970.7 36.0 L970.7 128.2 L818.8 128.2" />
+<rect class="m" x="918.0" y="98.0" width="105.4" height="15.5" />
+<rect class="m" x="918.0" y="79.4" width="105.4" height="18.6" />
+<rect class="a" x="894.0" y="36.0" width="153.5" height="43.4" />
+<text class="s" x="815.7" y="249.9" text-anchor="start">couloir</text>
+<text class="s" x="815.7" y="264.9" text-anchor="start">de la</text>
+<text class="s" x="815.7" y="279.9" text-anchor="start">roue</text>
+<text class="t" x="792.6" y="51.0" text-anchor="end">bas de l'aile</text>
+<path class="l" d="M797.6 46.5 L899.4 48.4"/>
+<text class="t" x="792.6" y="81.0" text-anchor="end">butée, collier</text>
+<path class="l" d="M797.6 76.5 L922.6 101.1"/>
+<text class="t" x="792.6" y="117.0" text-anchor="end">drisse, vers le vélo</text>
+<path class="l" d="M797.6 112.5 L821.9 126.7"/>
+<text class="t" x="792.6" y="147.0" text-anchor="end">manchon en POM</text>
+<path class="l" d="M797.6 142.5 L925.8 154.6"/>
+<text class="t" x="792.6" y="177.0" text-anchor="end">deux plis de renfort</text>
+<path class="l" d="M797.6 172.5 L897.1 148.4"/>
+<text class="t" x="792.6" y="335.0" text-anchor="end">bouchon de bois</text>
+<path class="l" d="M797.6 330.5 L952.1 321.2"/>
+<text class="t" x="792.6" y="367.0" text-anchor="end">goupille</text>
+<path class="l" d="M797.6 362.5 L967.6 432.8"/>
+<text class="t" x="792.6" y="399.0" text-anchor="end">cinq plis, dont deux pleins</text>
+<path class="l" d="M797.6 394.5 L894.0 438.2"/>
 </svg>

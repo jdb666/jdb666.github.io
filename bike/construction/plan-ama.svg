@@ -1,78 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1306 714" role="img" aria-label="Module ama vu de dessus : parois (E), puits (P), couples et cloisons (C, L)">
-<title>Module ama vu de dessus : parois (E), puits (P), couples et cloisons (C, L)</title>
-<style>.p{fill:#efe2c6;stroke:#9c8056;stroke-width:1.2;fill-rule:evenodd}.f{fill:none;stroke:#9c8056;stroke-width:1.2;stroke-dasharray:5 4}.e{stroke:#6b4f2c;stroke-width:4;stroke-linecap:butt}.c{stroke:#D85A30;stroke-width:4;stroke-linecap:butt}.t{font:600 22px "IBM Plex Sans",sans-serif;fill:#14323f;text-anchor:middle;dominant-baseline:middle}.b{fill:#fff;stroke:#2f7a8f;stroke-width:1.2}.h{font:600 25px "IBM Plex Sans",sans-serif;fill:#14323f}.r{stroke:#2f7a8f;stroke-width:9;stroke-opacity:.45;stroke-linecap:butt}.m{fill:#d9bf8f;stroke:#6b4f2c;stroke-width:1}.mt{fill:#14323f}.al{fill:#c3ccd0;stroke:#4d5b61;stroke-width:1}.pn{fill:#5b5f62;fill-opacity:.8;stroke:#33373a}.am{fill:#e0a35c;stroke:#7a4a1c;stroke-width:.8}.ts{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1}.tq{fill:#b9925a;stroke:#5c4322;stroke-width:1}.fo{fill:#2f7a8f;stroke:#1f5666;stroke-width:1}.co{fill:none;stroke:#b8471f;stroke-width:2.4;stroke-linejoin:round}.mo{fill:#f0c878;stroke:#6b4f2c;stroke-width:1.4}.ac{stroke:#7e97a3;stroke-width:3;stroke-dasharray:2 5;fill:none}</style>
-<text class="h" x="58" y="24">Module ama vu de dessus : parois (E), puits (P), couples et cloisons (C, L)</text><text class="t" x="58" y="46" style="text-anchor:start;font-weight:500">en jaune, les parois inclinées de devant</text>
-<path class="p" d="M58.0 656.0 L1073.7 656.0 L1248.2 591.1 L1248.2 321.0 L915.0 196.3 L824.6 106.0 L148.0 106.0 L148.0 256.0 L58.0 256.0 Z M98.0 566.0 L128.0 596.0 L908.0 596.0 L998.0 576.0 L1038.0 516.0 L1038.0 396.0 L998.0 336.0 L908.0 316.0 L128.0 316.0 L98.0 346.0 Z M508.0 246.0 L768.0 246.0 L668.0 146.0 L508.0 146.0 Z"/>
-<path class="mo" d="M908.0 656.0 L1190.5 551.0 L1248.2 591.1 L1073.7 656.0 Z"/>
-<path class="mo" d="M1190.5 551.0 L1190.5 361.0 L1248.2 321.0 L1248.2 591.1 Z"/>
-<path class="mo" d="M1190.5 361.0 L883.0 246.0 L915.0 196.3 L1248.2 321.0 Z"/>
-<path class="mo" d="M883.0 246.0 L743.0 106.0 L824.6 106.0 L915.0 196.3 Z"/>
-<path class="f" d="M58.0 656.0 L908.0 656.0 L1190.5 551.0 L1190.5 361.0 L883.0 246.0 L743.0 106.0 L148.0 106.0 L148.0 256.0 L58.0 256.0 Z"/>
-<line class="e" x1="61.0" y1="652.2" x2="915.8" y2="652.2"/>
-<line class="e" x1="742.8" y1="106.8" x2="151.0" y2="106.8"/>
-<line class="e" x1="151.8" y1="106.0" x2="151.8" y2="260.5"/>
-<line class="e" x1="152.5" y1="259.8" x2="61.0" y2="259.8"/>
-<line class="e" x1="61.8" y1="259.0" x2="61.8" y2="653.0"/>
-<line class="e" x1="94.6" y1="344.1" x2="126.1" y2="312.6"/>
-<line class="e" x1="127.0" y1="312.2" x2="908.1" y2="312.2"/>
-<line class="e" x1="908.7" y1="312.3" x2="999.7" y2="332.5"/>
-<line class="e" x1="1000.6" y1="333.1" x2="1041.5" y2="394.5"/>
-<line class="e" x1="1041.8" y1="395.3" x2="1041.8" y2="516.7"/>
-<line class="e" x1="1041.5" y1="517.5" x2="1000.6" y2="578.9"/>
-<line class="e" x1="999.7" y1="579.5" x2="908.7" y2="599.7"/>
-<line class="e" x1="908.1" y1="599.8" x2="127.0" y2="599.8"/>
-<line class="e" x1="126.1" y1="599.4" x2="94.6" y2="567.9"/>
-<line class="e" x1="94.2" y1="567.0" x2="94.2" y2="345.0"/>
-<line class="c" x1="248.0" y1="313.0" x2="248.0" y2="106.0"/>
-<line class="c" x1="358.0" y1="313.0" x2="358.0" y2="106.0"/>
-<line class="c" x1="504.2" y1="313.0" x2="504.2" y2="106.0"/>
-<line class="c" x1="358.0" y1="599.0" x2="358.0" y2="653.0"/>
-<line class="c" x1="856.5" y1="599.0" x2="856.5" y2="653.0"/>
-<line class="c" x1="856.5" y1="313.0" x2="856.5" y2="220.5"/>
-<path class="ts" d="M152.5 107.5 L172.5 107.5 L172.5 127.5 L152.5 127.5 Z"/>
-<path class="tq" d="M142.0 112.0 L151.0 112.0 L151.0 131.0 L142.0 131.0 Z"/>
-<path class="tq" d="M266.0 112.0 L305.0 112.0 L305.0 131.0 L266.0 131.0 Z"/>
-<path class="co" d="M269.0 106.0 L264.0 112.0 L264.0 126.5 L268.0 131.5 L303.0 131.5 L307.0 126.5 L307.0 112.0 L302.0 106.0"/>
-<path class="tq" d="M513.5 112.0 L552.5 112.0 L552.5 131.0 L513.5 131.0 Z"/>
-<path class="co" d="M516.5 106.0 L511.5 112.0 L511.5 126.5 L515.5 131.5 L550.5 131.5 L554.5 126.5 L554.5 112.0 L549.5 106.0"/>
-<path class="ts" d="M345.5 599.0 L335.5 599.0 L335.5 581.0 L345.5 581.0 Z"/>
-<path class="ts" d="M370.5 599.0 L380.5 599.0 L380.5 581.0 L370.5 581.0 Z"/>
-<path class="fo" d="M345.5 596.0 L370.5 596.0 L370.5 581.0 L345.5 581.0 Z"/>
-<path class="ts" d="M345.5 313.0 L335.5 313.0 L335.5 331.0 L345.5 331.0 Z"/>
-<path class="ts" d="M370.5 313.0 L380.5 313.0 L380.5 331.0 L370.5 331.0 Z"/>
-<path class="fo" d="M345.5 316.0 L370.5 316.0 L370.5 331.0 L345.5 331.0 Z"/>
-<path class="ts" d="M844.0 599.0 L834.0 599.0 L834.0 581.0 L844.0 581.0 Z"/>
-<path class="ts" d="M869.0 599.0 L879.0 599.0 L879.0 581.0 L869.0 581.0 Z"/>
-<path class="fo" d="M844.0 596.0 L869.0 596.0 L869.0 581.0 L844.0 581.0 Z"/>
-<path class="ts" d="M844.0 313.0 L834.0 313.0 L834.0 331.0 L844.0 331.0 Z"/>
-<path class="ts" d="M869.0 313.0 L879.0 313.0 L879.0 331.0 L869.0 331.0 Z"/>
-<path class="fo" d="M844.0 316.0 L869.0 316.0 L869.0 331.0 L844.0 331.0 Z"/>
-<path class="tq" d="M132.0 599.0 L154.0 599.0 L154.0 587.0 L132.0 587.0 Z"/>
-<path class="tq" d="M132.0 313.0 L154.0 313.0 L154.0 325.0 L132.0 325.0 Z"/>
-<text class="t" x="488.4" y="675.2">E1</text>
-<text class="t" x="446.9" y="83.8">E6</text>
-<text class="t" x="128.8" y="183.2">E7</text>
-<text class="t" x="106.8" y="236.8">E8</text>
-<text class="t" x="38.8" y="456.0">E9</text>
-<text class="t" x="126.6" y="344.6">P1</text>
-<text class="t" x="517.5" y="335.2">P2</text>
-<text class="t" x="949.3" y="344.9">P3</text>
-<text class="t" x="1001.9" y="376.6">P4</text>
-<text class="t" x="1018.8" y="456.0">P5</text>
-<text class="t" x="1001.9" y="535.4">P6</text>
-<text class="t" x="949.3" y="567.1">P7</text>
-<text class="t" x="517.5" y="576.8">P8</text>
-<text class="t" x="126.6" y="567.4">P9</text>
-<text class="t" x="117.2" y="456.0">P10</text>
-<text class="t" x="236.0" y="209.5">C1</text>
-<text class="t" x="346.0" y="209.5">C2</text>
-<text class="t" x="492.2" y="209.5">C3</text>
-<text class="t" x="370.0" y="626.0">C4</text>
-<text class="t" x="868.5" y="626.0">C5</text>
-<text class="t" x="844.5" y="266.8">C6</text>
-<text class="t" x="1100.7" y="612.7">E2</text>
-<text class="t" x="1221.0" y="456.0">E3</text>
-<text class="t" x="1059.5" y="280.8">E4</text>
-<text class="t" x="839.4" y="164.5">E5</text>
-<line x1="58" y1="700.0" x2="308.0" y2="700.0" stroke="#14323f" stroke-width="2"/><text class="t" x="183.0" y="690.0">500 mm</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1331 654" role="img" aria-label="Module ama vu de dessus : parois du pourtour (E) et du puits (P), couples (C)">
+<title>Module ama vu de dessus : parois du pourtour (E) et du puits (P), couples (C)</title>
+<style>.p{fill:#efe2c6;stroke:#9c8056;stroke-width:1.2;fill-rule:evenodd}.f{fill:none;stroke:#9c8056;stroke-width:1.2;stroke-dasharray:5 4}.e{stroke:#6b4f2c;stroke-width:4;stroke-linecap:butt}.c{stroke:#D85A30;stroke-width:4;stroke-linecap:butt}.t{font:600 15px "IBM Plex Sans",sans-serif;fill:#14323f;text-anchor:middle;dominant-baseline:middle}.b{fill:#fff;stroke:#2f7a8f;stroke-width:1.2}.h{font:600 17px "IBM Plex Sans",sans-serif;fill:#14323f}.r{stroke:#2f7a8f;stroke-width:9;stroke-opacity:.45;stroke-linecap:butt}.m{fill:#d9bf8f;stroke:#6b4f2c;stroke-width:1}.mt{fill:#14323f}.pn{fill:#5b5f62;fill-opacity:.8;stroke:#33373a}.rl{fill:#2f7a8f;fill-opacity:.13;stroke:none}.am{fill:#e0a35c;stroke:#7a4a1c;stroke-width:.8}.ts{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1}.tq{fill:#b9925a;stroke:#5c4322;stroke-width:1}.fo{fill:#2f7a8f;stroke:#1f5666;stroke-width:1}.co{fill:none;stroke:#b8471f;stroke-width:2.4;stroke-linejoin:round}.mo{fill:#f0c878;stroke:#6b4f2c;stroke-width:1.4}</style>
+<text class="h" x="58" y="24">Module ama vu de dessus : parois du pourtour (E) et du puits (P), couples (C)</text><text class="t" x="58" y="46" style="text-anchor:start;font-weight:500">pareil devant et derrière ; en bleu pâle, la partie où la plaque du dessous se relève</text>
+<path class="p" d="M315.5 596.0 L1015.5 596.0 L1273.0 483.5 L1273.0 308.5 L988.0 106.0 L343.0 106.0 L58.0 308.5 L58.0 483.5 Z M155.5 456.0 L315.5 536.0 L1015.5 536.0 L1175.5 456.0 L1175.5 336.0 L1015.5 256.0 L315.5 256.0 L155.5 336.0 Z"/>
+<path class="rl" d="M315.5 596.0 L58.0 483.5 L58.0 308.5 L343.0 106.0 L400.5 106.0 L400.5 256.0 L315.5 256.0 L155.5 336.0 L155.5 456.0 L315.5 536.0 L400.5 536.0 L400.5 596.0 Z"/>
+<path class="rl" d="M988.0 106.0 L1273.0 308.5 L1273.0 483.5 L1015.5 596.0 L930.5 596.0 L930.5 536.0 L1015.5 536.0 L1175.5 456.0 L1175.5 336.0 L1015.5 256.0 L930.5 256.0 L930.5 106.0 Z"/>
+<path class="ts" d="M73.0 297.8 L73.0 490.1 L58.0 483.5 L58.0 308.5 Z"/>
+<path class="ts" d="M1258.0 490.1 L1258.0 297.8 L1273.0 308.5 L1273.0 483.5 Z"/>
+<line class="e" x1="316.7" y1="592.2" x2="1014.3" y2="592.2"/>
+<line class="e" x1="1015.1" y1="592.1" x2="1257.5" y2="486.2"/>
+<line class="e" x1="983.0" y1="107.0" x2="1257.4" y2="302.0"/>
+<line class="e" x1="982.1" y1="106.8" x2="348.9" y2="106.8"/>
+<line class="e" x1="348.0" y1="107.0" x2="73.6" y2="302.0"/>
+<line class="e" x1="315.9" y1="592.1" x2="73.5" y2="486.2"/>
+<line class="e" x1="314.2" y1="252.4" x2="152.4" y2="333.4"/>
+<line class="e" x1="315.0" y1="252.2" x2="1016.0" y2="252.2"/>
+<line class="e" x1="1016.8" y1="252.4" x2="1178.6" y2="333.4"/>
+<line class="e" x1="1179.2" y1="334.4" x2="1179.2" y2="457.6"/>
+<line class="e" x1="1016.8" y1="539.6" x2="1178.6" y2="458.6"/>
+<line class="e" x1="1016.0" y1="539.8" x2="315.0" y2="539.8"/>
+<line class="e" x1="314.2" y1="539.6" x2="152.4" y2="458.6"/>
+<line class="e" x1="151.8" y1="457.6" x2="151.8" y2="334.4"/>
+<line class="c" x1="416.2" y1="253.0" x2="416.2" y2="106.0"/>
+<line class="c" x1="505.5" y1="253.0" x2="505.5" y2="106.0"/>
+<line class="c" x1="825.5" y1="253.0" x2="825.5" y2="106.0"/>
+<line class="c" x1="914.8" y1="253.0" x2="914.8" y2="106.0"/>
+<line class="c" x1="416.2" y1="539.0" x2="416.2" y2="593.0"/>
+<line class="c" x1="914.8" y1="539.0" x2="914.8" y2="593.0"/>
+<line class="c" x1="107.0" y1="499.4" x2="107.0" y2="280.0"/>
+<line class="c" x1="1224.0" y1="499.4" x2="1224.0" y2="280.0"/>
+<path class="tq" d="M421.0 112.0 L460.0 112.0 L460.0 131.0 L421.0 131.0 Z"/>
+<path class="co" d="M424.0 106.0 L419.0 112.0 L419.0 126.5 L423.0 131.5 L458.0 131.5 L462.0 126.5 L462.0 112.0 L457.0 106.0"/>
+<path class="tq" d="M871.0 112.0 L910.0 112.0 L910.0 131.0 L871.0 131.0 Z"/>
+<path class="co" d="M874.0 106.0 L869.0 112.0 L869.0 126.5 L873.0 131.5 L908.0 131.5 L912.0 126.5 L912.0 112.0 L907.0 106.0"/>
+<path class="ts" d="M403.8 539.0 L393.8 539.0 L393.8 521.0 L403.8 521.0 Z"/>
+<path class="ts" d="M428.8 539.0 L438.8 539.0 L438.8 521.0 L428.8 521.0 Z"/>
+<path class="fo" d="M403.8 536.0 L428.8 536.0 L428.8 521.0 L403.8 521.0 Z"/>
+<path class="ts" d="M403.8 253.0 L393.8 253.0 L393.8 271.0 L403.8 271.0 Z"/>
+<path class="ts" d="M428.8 253.0 L438.8 253.0 L438.8 271.0 L428.8 271.0 Z"/>
+<path class="fo" d="M403.8 256.0 L428.8 256.0 L428.8 271.0 L403.8 271.0 Z"/>
+<path class="ts" d="M902.2 539.0 L892.2 539.0 L892.2 521.0 L902.2 521.0 Z"/>
+<path class="ts" d="M927.2 539.0 L937.2 539.0 L937.2 521.0 L927.2 521.0 Z"/>
+<path class="fo" d="M902.2 536.0 L927.2 536.0 L927.2 521.0 L902.2 521.0 Z"/>
+<path class="ts" d="M902.2 253.0 L892.2 253.0 L892.2 271.0 L902.2 271.0 Z"/>
+<path class="ts" d="M927.2 253.0 L937.2 253.0 L937.2 271.0 L927.2 271.0 Z"/>
+<path class="fo" d="M902.2 256.0 L927.2 256.0 L927.2 271.0 L902.2 271.0 Z"/>
+<path class="tq" d="M212.8 304.0 L190.4 315.2 L195.3 325.0 L217.7 313.9 Z"/>
+<path class="tq" d="M1118.2 304.0 L1140.6 315.2 L1135.7 325.0 L1113.3 313.9 Z"/>
+<path class="tq" d="M1118.2 488.0 L1140.6 476.8 L1135.7 467.0 L1113.3 478.1 Z"/>
+<path class="tq" d="M212.8 488.0 L190.4 476.8 L195.3 467.0 L217.7 478.1 Z"/>
+<text class="t" x="665.5" y="612.2">E1</text>
+<text class="t" x="1144.3" y="557.5">E2</text>
+<text class="t" x="1131.8" y="188.2">E3</text>
+<text class="t" x="665.5" y="86.8">E4</text>
+<text class="t" x="199.2" y="188.2">E3</text>
+<text class="t" x="186.7" y="557.5">E2</text>
+<text class="t" x="242.3" y="310.8">P3</text>
+<text class="t" x="665.5" y="272.2">P2</text>
+<text class="t" x="1088.7" y="310.8">P3</text>
+<text class="t" x="1159.2" y="396.0">P4</text>
+<text class="t" x="1088.7" y="481.2">P3</text>
+<text class="t" x="665.5" y="519.8">P1</text>
+<text class="t" x="242.3" y="481.2">P3</text>
+<text class="t" x="171.8" y="396.0">P4</text>
+<text class="t" x="399.2" y="179.5">C1</text>
+<text class="t" x="488.5" y="179.5">C1</text>
+<text class="t" x="842.5" y="179.5">C1</text>
+<text class="t" x="931.8" y="179.5">C1</text>
+<text class="t" x="399.2" y="566.0">C2</text>
+<text class="t" x="931.8" y="566.0">C2</text>
+<text class="t" x="90.0" y="389.7">C3</text>
+<text class="t" x="1241.0" y="389.7">C3</text>
+<line x1="58" y1="640.0" x2="308.0" y2="640.0" stroke="#14323f" stroke-width="2"/><text class="t" x="183.0" y="630.0">500 mm</text>
 </svg>

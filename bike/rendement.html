@@ -180,8 +180,8 @@ tbody tr.on td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
       <div class="field">
         <span class="lbl" id="side-l">Côté d'où vient le vent</span>
         <div class="seg" role="radiogroup" aria-labelledby="side-l">
-          <button type="button" id="sideL" role="radio" aria-checked="false">De gauche<small>module au vent</small></button>
-          <button type="button" id="sideR" role="radio" aria-checked="true">De droite<small>module sous le vent</small></button>
+          <button type="button" id="sideL" role="radio" aria-checked="false">De gauche<small>ama au vent</small></button>
+          <button type="button" id="sideR" role="radio" aria-checked="true">De droite<small>ama sous le vent</small></button>
         </div>
       </div>
       <p class="hint">Pour lire en watts l'aide de l'aile à la vitesse de ton choix, ouvre le <a href="calculateur.html">calculateur vélo à mât-aile</a>.</p>
@@ -245,7 +245,7 @@ tbody tr.on td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
       <h2>Hypothèses du modèle</h2>
       <ul>
         <li>Mât-aile 0,55 × 2,6 m (1,43 m², allongement 4,7), CL maxi 1,1, CD ≈ 1,2 en travers, incidence optimale à chaque vitesse. La came, à angle de queue fixe, fait un peu moins bien : en moyenne 1,3 km/h de moins par 20 km/h de vent.</li>
-        <li>Vélo, cycliste et AMIKE : 120 kg (vélo et cycliste 93 kg ; AMIKE environ 27 kg : caisson, pied de mât et cordages 11, aile, queue et contrepoids 5, roue d'ama, sa fourche, ses lattes et son frein 4, attache du vélo 3,5, lest 2, mât 1,5), Crr 0,0055, SCx 0,65 m². Vélo seul : 93 kg, Crr 0,005, SCx 0,50 m². Ama à gauche du vélo ; une fois le vélo retourné, elle est à droite, et les deux côtés s'échangent.</li>
+        <li>Vélo, cycliste et AMIKE : 120 kg (vélo et cycliste 93 kg ; AMIKE environ 27 kg : caisson, pied de mât et cordages 10,5, aile, queue et contrepoids 5, roue d'ama, sa fourche, ses lattes et son frein 4, attache du vélo 3,5, lest 2, mât 1,5), Crr 0,0055, SCx 0,65 m². Vélo seul : 93 kg, Crr 0,005, SCx 0,50 m². Ama à gauche du vélo ; une fois le vélo retourné, elle est à droite, et les deux côtés s'échangent.</li>
         <li>Traînée d'AMIKE : 0,15 m² de SCx d'après un calcul 3D de l'air, avec les bouts fins du caisson, retenus le 27 décembre 2026 ; avec des bouts hauts de 20 cm, c'était 0,25.</li>
         <li>L'air dérangé par le cycliste n'est pas compté. D'après le même calcul, par vent apparent à 40° de l'avant, il ajoute 12 % à la poussée de l'aile ama sous le vent et en retire 16 % ama au vent ; au-delà d'environ 50°, il en retire des deux côtés.</li>
         <li>Pas d'assistance électrique : AMIKE n'en prévoit pas depuis le 27 décembre 2026, soit 11 kg de moins. Celle d'un vélo qui en a déjà une s'arrête à 25 km/h.</li>
@@ -382,7 +382,7 @@ var MODEL=(function(){
   }
   function drawDetail(){
     var d=det,g=d.g,P0=d.P0,calm=P0<1e-6;
-    var dirTxt=(st.ga===0?'vent de face':st.ga===180?'vent arrière':'vent venant de '+(st.side===1?'gauche':'droite')+' à '+st.ga+'° de l\'avant')+(st.ga>0&&st.ga<180?(st.side===1?', module au vent':', module sous le vent'):'');
+    var dirTxt=(st.ga===0?'vent de face':st.ga===180?'vent arrière':'vent venant de '+(st.side===1?'gauche':'droite')+' à '+st.ga+'° de l\'avant')+(st.ga>0&&st.ga<180?(st.side===1?', ama au vent':', ama sous le vent'):'');
     $('detSub').textContent='Vent réel de '+st.vt+' km/h, '+dirTxt+', '+st.pp+' W aux pédales.';
     var o=d.opt,b=d.best;
     if(calm||!o){$('dOpt').textContent='–';$('dOpt2').textContent=calm?'air calme : l\'aile ne peut que freiner':'l\'aile ne donne rien dans cette direction';
@@ -419,7 +419,7 @@ var MODEL=(function(){
   /* ---------- tableau ---------- */
   function drawTable(){
     var rows='',arr=polarData[st.side];
-    $('tabSub').textContent='Vent réel de '+st.vt+' km/h, '+(st.side===1?'venant de gauche (module au vent)':'venant de droite (module sous le vent)')+', '+st.pp+' W aux pédales. Clique une ligne pour la voir sur la polaire.';
+    $('tabSub').textContent='Vent réel de '+st.vt+' km/h, '+(st.side===1?'venant de gauche (ama au vent)':'venant de droite (ama sous le vent)')+', '+st.pp+' W aux pédales. Clique une ligne pour la voir sur la polaire.';
     for(var ga=0;ga<=180;ga+=15){var e=arr[ga/5],o=e.opt;
       var rel=o&&e.offCp!=null?Math.max(0,Math.min(1,e.offCp/o.cp)):0;
       var costTxt=o?nf0.format(r0(o.Pm))+NB+'W':'–';

@@ -180,8 +180,8 @@ tbody tr.on td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
 <div class="field">
 <span class="lbl" id="side-l">Side the wind comes from</span>
 <div aria-labelledby="side-l" class="seg" role="radiogroup">
-<button aria-checked="false" id="sideL" role="radio" type="button">From the left<small>module to windward</small></button>
-<button aria-checked="true" id="sideR" role="radio" type="button">From the right<small>module to leeward</small></button>
+<button aria-checked="false" id="sideL" role="radio" type="button">From the left<small>ama to windward</small></button>
+<button aria-checked="true" id="sideR" role="radio" type="button">From the right<small>ama to leeward</small></button>
 </div>
 </div>
 <p class="hint">To read in watts the help from the wing at the speed of your choice, open the <a href="calculateur.html">wing-mast bike calculator</a>.</p>
@@ -239,7 +239,7 @@ tbody tr.on td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
 <h2>Model assumptions</h2>
 <ul>
 <li>Wing mast 0.55 × 2.6 m (1.43 m², aspect ratio 4.7), max CL 1.1, CD ≈ 1.2 broadside, best incidence at each speed. The cam, with its fixed tail angle, does slightly less well: on average 1.3 km/h less in 20 km/h of wind.</li>
-<li>Bike, rider and AMIKE: 120 kg (bike and rider 93 kg; AMIKE about 27 kg: case, mast foot and ropes 11, wing, tail and counterweight 5, ama wheel, its fork, slats and brake 4, bike attachment 3.5, ballast 2, mast 1.5), Crr 0.0055, CdA 0.65 m². Bike alone: 93 kg, Crr 0.005, CdA 0.50 m². Ama on the left of the bike; once the bike is turned round, it is on the right, and the two sides swap.</li>
+<li>Bike, rider and AMIKE: 120 kg (bike and rider 93 kg; AMIKE about 27 kg: case, mast foot and ropes 10.5, wing, tail and counterweight 5, ama wheel, its fork, slats and brake 4, bike attachment 3.5, ballast 2, mast 1.5), Crr 0.0055, CdA 0.65 m². Bike alone: 93 kg, Crr 0.005, CdA 0.50 m². Ama on the left of the bike; once the bike is turned round, it is on the right, and the two sides swap.</li>
 <li>Drag of AMIKE: 0.15 m² of CdA according to a 3D airflow calculation, with the slim ends of the case, chosen on 27 December 2026; with ends 20 cm deep, it was 0.25.</li>
 <li>The air disturbed by the rider is not counted. According to the same calculation, with the apparent wind at 40° from ahead, it adds 12% to the wing's thrust with the ama to leeward and takes 16% off it with the ama to windward; beyond about 50°, it takes some off on both sides.</li>
 <li>No electric assistance: AMIKE has planned none since 27 December 2026, which saves 11 kg. On a bike that already has some, it cuts out at 25 km/h.</li>
@@ -374,7 +374,7 @@ var MODEL=(function(){
   }
   function drawDetail(){
     var d=det,g=d.g,P0=d.P0,calm=P0<1e-6;
-    var dirTxt=(st.ga===0?'headwind':st.ga===180?'tailwind':'wind from the '+(st.side===1?'left':'right')+' at '+st.ga+'° off the bow')+(st.ga>0&&st.ga<180?(st.side===1?', module to windward':', module to leeward'):'');
+    var dirTxt=(st.ga===0?'headwind':st.ga===180?'tailwind':'wind from the '+(st.side===1?'left':'right')+' at '+st.ga+'° off the bow')+(st.ga>0&&st.ga<180?(st.side===1?', ama to windward':', ama to leeward'):'');
     $('detSub').textContent='True wind of '+st.vt+' km/h, '+dirTxt+', '+st.pp+' W at the pedals.';
     var o=d.opt,b=d.best;
     if(calm||!o){$('dOpt').textContent='–';$('dOpt2').textContent=calm?'calm air: the wing can only brake':'the wing gives nothing in this direction';
@@ -411,7 +411,7 @@ var MODEL=(function(){
   /* ---------- tableau ---------- */
   function drawTable(){
     var rows='',arr=polarData[st.side];
-    $('tabSub').textContent='True wind of '+st.vt+' km/h, '+(st.side===1?'from the left (module to windward)':'from the right (module to leeward)')+', '+st.pp+' W at the pedals. Click a row to see it on the polar.';
+    $('tabSub').textContent='True wind of '+st.vt+' km/h, '+(st.side===1?'from the left (ama to windward)':'from the right (ama to leeward)')+', '+st.pp+' W at the pedals. Click a row to see it on the polar.';
     for(var ga=0;ga<=180;ga+=15){var e=arr[ga/5],o=e.opt;
       var rel=o&&e.offCp!=null?Math.max(0,Math.min(1,e.offCp/o.cp)):0;
       var costTxt=o?nf0.format(r0(o.Pm))+NB+'W':'–';
