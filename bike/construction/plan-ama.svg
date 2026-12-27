@@ -1,13 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1306 714" role="img" aria-label="Module ama vu de dessus : parois (E), puits (P), couples et cloisons (C, L)">
 <title>Module ama vu de dessus : parois (E), puits (P), couples et cloisons (C, L)</title>
 <style>.p{fill:#efe2c6;stroke:#9c8056;stroke-width:1.2;fill-rule:evenodd}.f{fill:none;stroke:#9c8056;stroke-width:1.2;stroke-dasharray:5 4}.e{stroke:#6b4f2c;stroke-width:4;stroke-linecap:butt}.c{stroke:#D85A30;stroke-width:4;stroke-linecap:butt}.t{font:600 22px "IBM Plex Sans",sans-serif;fill:#14323f;text-anchor:middle;dominant-baseline:middle}.b{fill:#fff;stroke:#2f7a8f;stroke-width:1.2}.h{font:600 25px "IBM Plex Sans",sans-serif;fill:#14323f}.r{stroke:#2f7a8f;stroke-width:9;stroke-opacity:.45;stroke-linecap:butt}.m{fill:#d9bf8f;stroke:#6b4f2c;stroke-width:1}.mt{fill:#14323f}.al{fill:#c3ccd0;stroke:#4d5b61;stroke-width:1}.pn{fill:#5b5f62;fill-opacity:.8;stroke:#33373a}.am{fill:#e0a35c;stroke:#7a4a1c;stroke-width:.8}.ts{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1}.tq{fill:#b9925a;stroke:#5c4322;stroke-width:1}.fo{fill:#2f7a8f;stroke:#1f5666;stroke-width:1}.co{fill:none;stroke:#b8471f;stroke-width:2.4;stroke-linejoin:round}.mo{fill:#f0c878;stroke:#6b4f2c;stroke-width:1.4}.ac{stroke:#7e97a3;stroke-width:3;stroke-dasharray:2 5;fill:none}</style>
-<text class="h" x="58" y="24">Module ama vu de dessus : parois (E), puits (P), couples et cloisons (C, L)</text><text class="t" x="58" y="46" style="text-anchor:start;font-weight:500">en jaune, les parois inclinées de devant ; en pointillé, le pied de la bulle</text>
+<text class="h" x="58" y="24">Module ama vu de dessus : parois (E), puits (P), couples et cloisons (C, L)</text><text class="t" x="58" y="46" style="text-anchor:start;font-weight:500">en jaune, les parois inclinées de devant</text>
 <path class="p" d="M58.0 656.0 L1073.7 656.0 L1248.2 591.1 L1248.2 321.0 L915.0 196.3 L824.6 106.0 L148.0 106.0 L148.0 256.0 L58.0 256.0 Z M98.0 566.0 L128.0 596.0 L908.0 596.0 L998.0 576.0 L1038.0 516.0 L1038.0 396.0 L998.0 336.0 L908.0 316.0 L128.0 316.0 L98.0 346.0 Z M508.0 246.0 L768.0 246.0 L668.0 146.0 L508.0 146.0 Z"/>
 <path class="mo" d="M908.0 656.0 L1190.5 551.0 L1248.2 591.1 L1073.7 656.0 Z"/>
 <path class="mo" d="M1190.5 551.0 L1190.5 361.0 L1248.2 321.0 L1248.2 591.1 Z"/>
 <path class="mo" d="M1190.5 361.0 L883.0 246.0 L915.0 196.3 L1248.2 321.0 Z"/>
 <path class="mo" d="M883.0 246.0 L743.0 106.0 L824.6 106.0 L915.0 196.3 Z"/>
-<path class="ac" d="M798.0 656.0 L908.0 656.0 L1190.5 551.0 L1190.5 361.0 L908.0 256.0 L798.0 256.0"/>
 <path class="f" d="M58.0 656.0 L908.0 656.0 L1190.5 551.0 L1190.5 361.0 L883.0 246.0 L743.0 106.0 L148.0 106.0 L148.0 256.0 L58.0 256.0 Z"/>
 <line class="e" x1="61.0" y1="652.2" x2="915.8" y2="652.2"/>
 <line class="e" x1="742.8" y1="106.8" x2="151.0" y2="106.8"/>

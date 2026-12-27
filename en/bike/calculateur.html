@@ -241,7 +241,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <h2>How to read it</h2>
 <ul>
 <li>Above your pedalling line, the motor makes up the difference. Below it, the motor brakes and charges the battery. The low point of the blue curve is the speed of maximum regen.</li>
-<li>Crosswind: speeding up costs almost nothing, because the rising apparent wind pays for the extra drag. The blue curve stays flat while the grey one climbs.</li>
+<li>Crosswind: speeding up costs little, because the rising apparent wind pays for much of the extra drag. The blue curve climbs far less steeply than the grey one.</li>
 <li>Tailwind: riding faster than the wind brings the apparent wind ahead. The wing then feathers and the module is just weight.</li>
 <li>Maximum thrust is not the best setting: what counts is the power you must put in at the speed you want.</li>
 </ul>
@@ -249,9 +249,11 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <div>
 <h2>Model assumptions</h2>
 <ul>
-<li>Wing mast 0.55 × 2.6 m (1.43 m², aspect ratio 4.7), max CL 1.1, CD ≈ 1.2 broadside, best incidence at each speed. The cam, with its fixed tail angle, does slightly less well: on average 1.6 km/h less in 20 km/h of wind.</li>
+<li>Wing mast 0.55 × 2.6 m (1.43 m², aspect ratio 4.7), max CL 1.1, CD ≈ 1.2 broadside, best incidence at each speed. The cam, with its fixed tail angle, does slightly less well: on average 1.3 km/h less in 20 km/h of wind.</li>
 <li>Side force limited to 288 N with the ama to leeward, 78 N to windward: it is the ama that holds the vehicle, its wheel 0.68 m from the bike, battery and 2 kg of ballast at the bottom of the box; with 8 kg of extra luggage, 96 N to windward. The wing's centre of pressure is 1.86 m above ground. The ama is on the left of the bike; once the bike is turned round, it is on the right: wind from the left and wind from the right then have to be swapped.</li>
-<li>Bike, rider and AMIKE: 132 kg (bike and rider 93 kg; AMIKE about 28 kg: case, mast foot and ropes 11.3, wing, tail and counterweight 5.0, ama wheel, its fork, slats and brake 4.1, bike attachment 3.5, bubble 1.8, mast 1.5, cam and lever 0.4; electric rear end about 11 kg), Crr 0.0055, CdA 0.56 m² (AMIKE and bubble: +0.06 m², estimated). Bike alone: 93 kg, Crr 0.005, CdA 0.50 m².</li>
+<li>Bike, rider and AMIKE: 130 kg (bike and rider 93 kg; AMIKE about 26 kg: case, mast foot and ropes 11.3, wing, tail and counterweight 5.0, ama wheel, its fork, slats and brake 4.1, bike attachment 3.5, mast 1.5, cam and lever 0.4; electric rear end about 11 kg), Crr 0.0055, CdA 0.75 m². Bike alone: 93 kg, Crr 0.005, CdA 0.50 m².</li>
+<li>Drag of AMIKE: 0.25 m² of CdA, between 0.2 and 0.3 according to a 3D airflow calculation; it comes from the 20 cm deep edge of the case and from its open well. Until 27 December 2026, this page counted only 0.06, an assumption: its speeds have therefore gone down.</li>
+<li>The air disturbed by the rider is not counted. According to the same calculation, with the apparent wind at 40° from ahead, it adds 12% to the wing's thrust with the ama to leeward and takes 16% off it with the ama to windward; beyond about 50°, it takes some off on both sides.</li>
 <li>Direct-drive rear hub motor (Ozo RH212, the chosen kit): 1,000 W, about 240 N at the wheel at low speed (Ozo quotes 85 N·m on a 26-inch wheel for the FH212, the front version of the same motor), efficiency 80% when assisting, 70% when regenerating. Above 250 W or 25 km/h, AMIKE must be type-approved as a moped.</li>
 <li>Wing up. Folded and locked in line, it no longer trims to the wind: in calm air it drags as much as when feathered, 1.1 N; in a crosswind, it is a plate that pushes sideways.</li>
 <li>Steady wind at wing height, flat road, no gusts and no shelter: the figures are optimistic.</li>
@@ -264,7 +266,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 var MODEL=(function(){
   var RHO=1.225,G=9.81,S=1.43,AR=4.73,CD0=0.022,EO=0.85,CLM=1.1;
   var aL=2*Math.PI*AR/(2+Math.sqrt(AR*AR+4)),kI=1/(Math.PI*EO*AR);
-  var MOD={m:132,crr:0.0055,cda:0.56},NU={m:93,crr:0.005,cda:0.50};
+  var MOD={m:130,crr:0.0055,cda:0.75},NU={m:93,crr:0.005,cda:0.50};
   var LIM_LEE=288,LIM_WW=78;
   var MOT={pmax:1000,fmax:240,etaA:0.8,etaR:0.7};
   var KH=Math.log(1.86/0.03)/Math.log(10/0.03);
