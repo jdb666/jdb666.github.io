@@ -18,7 +18,7 @@
 <link href="/bike/img/catamike.svg" rel="icon" type="image/svg+xml"/>
 <style>
 :root{
-  /* Plan : réglages à gauche, résultat chiffré et vue de dessus à droite, puis choix du moteur et courbes en pleine largeur ; une colonne au téléphone. */
+  /* Plan : réglages à gauche, résultat chiffré et vue de dessus à droite, puis vitesse ou puissance et courbes en pleine largeur ; une colonne au téléphone. */
   --bg:#EFF4F0;
   --surface:#FFFFFF;
   --ink:#13202A;
@@ -160,7 +160,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <header>
 <div class="kicker">AMIKE · wing-mast side module</div>
 <h1>Wing-mast bike calculator</h1>
-<p class="lead">Here speed is not a setting: it comes out of the balance between what you put in (pedals and the rear hub motor), the thrust of the wing at its best setting and the resistance of the bike. Choose the wind and your power, then a motor setting.</p>
+<p class="lead">Here speed is not a setting: it comes out of the balance between what you put in, the thrust of the wing at its best setting and the resistance of the bike. Choose the wind and your power; choose a speed too, to read in watts the help that the wing gives there.</p>
 </header>
 <div class="top">
 <section aria-labelledby="h-reg" class="panel">
@@ -184,8 +184,8 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 </div>
 <div class="field">
 <div class="row"><label for="pp">Power at the pedals</label><output class="val" for="pp" id="ppO">100 W</output></div>
-<input id="pp" max="300" min="0" step="10" type="range" value="100"/>
-<div class="hint">100 W: a brisk ride. 200 W: a sporty pace.</div>
+<input id="pp" max="400" min="0" step="10" type="range" value="100"/>
+<div class="hint">100 W: a brisk ride. 200 W: a sporty pace. If the bike already has electric assistance, add the power of its motor, up to 25 km/h.</div>
 </div>
 </section>
 <section aria-labelledby="h-res" class="result">
@@ -197,7 +197,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 </div>
 <div class="cell"><div class="k">Apparent wind</div><div class="n" id="rVa">–</div><div class="s" id="rVa2"></div></div>
 <div class="cell"><div class="k">Wing thrust</div><div class="n" id="rF">–</div><div class="s" id="rF2"></div></div>
-<div class="cell"><div class="k">Rear hub motor</div><div class="n" id="rM">–</div><div class="s" id="rM2"></div></div>
+<div class="cell"><div class="k">Help from the wing</div><div class="n" id="rM">–</div><div class="s" id="rM2"></div></div>
 <div class="cell"><div class="k">Without module, same pedalling</div><div class="n" id="rN">–</div><div class="s" id="rN2"></div></div>
 </div>
 <div class="scheme">
@@ -207,32 +207,29 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 </section>
 </div>
 <section aria-labelledby="h-mot">
-<h2 id="h-mot">Motor setting</h2>
-<p class="sub">Each row is computed for the wind and the pedalling above. Click a row to show it. The motor changes your speed, so the apparent wind, so the thrust.</p>
+<h2 id="h-mot">Speed or power</h2>
+<p class="sub">Two readings, for the wind and the pedalling above. The help is what AMIKE saves you compared with a bike without the module, at the same speed, its weight and drag deducted; when negative, it costs more than it brings. Click a row to show it.</p>
 <div class="tscroll">
 <table>
-<thead><tr><th>Setting</th><th class="num">Speed</th><th class="num">Apparent wind</th><th class="num">Thrust</th><th class="num">Motor</th><th class="num">Battery</th></tr></thead>
+<thead><tr><th>Reading</th><th class="num">Speed</th><th class="num">Apparent wind</th><th class="num">Thrust</th><th class="num">To put in</th><th class="num">Bike without module</th><th class="num">Help</th></tr></thead>
 <tbody>
-<tr class="opt" data-mode="off"><td><label class="optname"><input checked="" name="mode" type="radio" value="off"/><span><b>Motor off</b><span class="s">You pedal alone, the wing helps.</span></span></label></td><td class="num" id="t-off-v"></td><td class="num" id="t-off-a"></td><td class="num" id="t-off-f"></td><td class="num" id="t-off-m"></td><td class="num" id="t-off-b"></td></tr>
-<tr class="opt" data-mode="set"><td><label class="optname"><input name="mode" type="radio" value="set"/><span><b>Chosen speed</b><span class="s">The motor helps or brakes to hold this speed.</span></span></label>
-<div class="vc"><input aria-label="Chosen speed" id="vs" max="50" min="2" step="0.5" type="range" value="25"/><output class="val" for="vs" id="vsO">25 km/h</output></div><span class="flag" id="t-set-x"></span></td>
-<td class="num" id="t-set-v"></td><td class="num" id="t-set-a"></td><td class="num" id="t-set-f"></td><td class="num" id="t-set-m"></td><td class="num" id="t-set-b"></td></tr>
-<tr class="opt" data-mode="reg"><td><label class="optname"><input name="mode" type="radio" value="reg"/><span><b>Max regen</b><span class="s">The speed at which the wind leaves the most surplus to recover.</span></span></label><span class="s" id="t-reg-i"></span><span class="flag" id="t-reg-x"></span></td><td class="num" id="t-reg-v"></td><td class="num" id="t-reg-a"></td><td class="num" id="t-reg-f"></td><td class="num" id="t-reg-m"></td><td class="num" id="t-reg-b"></td></tr>
-<tr class="opt" data-mode="thr"><td><label class="optname"><input name="mode" type="radio" value="thr"/><span><b>Max thrust</b><span class="s">You speed up (pedals and motor) as long as the thrust rises.</span></span></label><span class="s" id="t-thr-i"></span><span class="flag" id="t-thr-x"></span></td><td class="num" id="t-thr-v"></td><td class="num" id="t-thr-a"></td><td class="num" id="t-thr-f"></td><td class="num" id="t-thr-m"></td><td class="num" id="t-thr-b"></td></tr>
-<tr class="opt" data-mode="max"><td><label class="optname"><input name="mode" type="radio" value="max"/><span><b>Top speed</b><span class="s">Motor flat out (1,000 W, limited by its torque at low speed).</span></span></label><span class="flag" id="t-max-x"></span></td><td class="num" id="t-max-v"></td><td class="num" id="t-max-a"></td><td class="num" id="t-max-f"></td><td class="num" id="t-max-m"></td><td class="num" id="t-max-b"></td></tr>
+<tr class="opt" data-mode="off"><td><label class="optname"><input checked="" name="mode" type="radio" value="off"/><span><b>With your pedals</b><span class="s">The speed you hold, with the wing helping.</span></span></label></td><td class="num" id="t-off-v"></td><td class="num" id="t-off-a"></td><td class="num" id="t-off-f"></td><td class="num" id="t-off-p"></td><td class="num" id="t-off-n"></td><td class="num" id="t-off-m"></td></tr>
+<tr class="opt" data-mode="set"><td><label class="optname"><input name="mode" type="radio" value="set"/><span><b>At the chosen speed</b><span class="s">The power it takes to hold it.</span></span></label>
+<div class="vc"><input aria-label="Chosen speed" id="vs" max="50" min="2" step="0.5" type="range" value="25"/><output class="val" for="vs" id="vsO">25 km/h</output></div><span class="s" id="t-set-x"></span></td>
+<td class="num" id="t-set-v"></td><td class="num" id="t-set-a"></td><td class="num" id="t-set-f"></td><td class="num" id="t-set-p"></td><td class="num" id="t-set-n"></td><td class="num" id="t-set-m"></td></tr>
 </tbody>
 </table>
 </div>
 </section>
 <section aria-label="Charts against bike speed" class="charts">
 <figure>
-<figcaption>Power needed against speed<span>With the wing at its best setting at each speed. Where the curve crosses your pedalling line is your speed with the motor off.</span></figcaption>
-<div class="legend"><span><i style="border-color:var(--wind)"></i>with module</span><span><i style="border-color:var(--muted);border-top-style:dashed"></i>bike without module</span><span><i style="border-color:var(--ink);border-top-style:dotted"></i>your pedals</span></div>
+<figcaption>Power needed against speed<span>With the wing at its best setting at each speed. Where the curve crosses your pedalling line is your speed.</span></figcaption>
+<div class="legend"><span><i style="border-color:var(--wind)"></i>with module</span><span><i style="border-color:var(--muted);border-top-style:dashed"></i>bike without module</span><span><i style="border-color:var(--ink);border-top-style:dotted"></i>your pedals</span><span><i style="border-color:var(--good)"></i>help from the wing</span></div>
 <div class="chart" id="chP"></div>
 </figure>
 <figure>
 <figcaption>Wing thrust against speed<span>What the wing pushes forward when you ride at this speed, however you hold it.</span></figcaption>
-<div class="legend"><span><i style="border-color:var(--accent)"></i>wing thrust</span><span>side force limit: 288 N with the ama to leeward, 78 N to windward</span></div>
+<div class="legend"><span><i style="border-color:var(--accent)"></i>wing thrust</span><span>side force limit: 264 N with the ama to leeward, 65 N to windward</span></div>
 <div class="chart" id="chF"></div>
 </figure>
 </section>
@@ -240,7 +237,8 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <div>
 <h2>How to read it</h2>
 <ul>
-<li>Above your pedalling line, the motor makes up the difference. Below it, the motor brakes and charges the battery. The low point of the blue curve is the speed of maximum regen.</li>
+<li>The gap between the grey curve and the blue one is the help from the wing at that speed. Where the blue one runs above, with no wind or against the wind, AMIKE costs more than it brings.</li>
+<li>Below zero, the wing pushes harder than everything that brakes: speed up, brake, or take in a reef.</li>
 <li>Crosswind: speeding up costs little, because the rising apparent wind pays for much of the extra drag. The blue curve climbs far less steeply than the grey one.</li>
 <li>Tailwind: riding faster than the wind brings the apparent wind ahead. The wing then feathers and the module is just weight.</li>
 <li>Maximum thrust is not the best setting: what counts is the power you must put in at the speed you want.</li>
@@ -250,11 +248,11 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <h2>Model assumptions</h2>
 <ul>
 <li>Wing mast 0.55 × 2.6 m (1.43 m², aspect ratio 4.7), max CL 1.1, CD ≈ 1.2 broadside, best incidence at each speed. The cam, with its fixed tail angle, does slightly less well: on average 1.3 km/h less in 20 km/h of wind.</li>
-<li>Side force limited to 288 N with the ama to leeward, 78 N to windward: it is the ama that holds the vehicle, its wheel 0.68 m from the bike, battery and 2 kg of ballast at the bottom of the box; with 8 kg of extra luggage, 96 N to windward. The wing's centre of pressure is 1.86 m above ground. The ama is on the left of the bike; once the bike is turned round, it is on the right: wind from the left and wind from the right then have to be swapped.</li>
-<li>Bike, rider and AMIKE: 130 kg (bike and rider 93 kg; AMIKE about 26 kg: case, mast foot and ropes 11.3, wing, tail and counterweight 5.0, ama wheel, its fork, slats and brake 4.1, bike attachment 3.5, mast 1.5, cam and lever 0.4; electric rear end about 11 kg), Crr 0.0055, CdA 0.75 m². Bike alone: 93 kg, Crr 0.005, CdA 0.50 m².</li>
-<li>Drag of AMIKE: 0.25 m² of CdA, between 0.2 and 0.3 according to a 3D airflow calculation; it comes from the 20 cm deep edge of the case and from its open well. Until 27 December 2026, this page counted only 0.06, an assumption: its speeds have therefore gone down.</li>
+<li>Side force limited to 264 N with the ama to leeward, 65 N to windward: it is the ama that holds the vehicle, its wheel 0.68 m from the bike, 2 kg of ballast at the bottom of the box; with 5 litres of water added, 78 N to windward. The wing's centre of pressure is 1.86 m above ground. The ama is on the left of the bike; once the bike is turned round, it is on the right: wind from the left and wind from the right must then be swapped.</li>
+<li>Bike, rider and AMIKE: 120 kg (bike and rider 93 kg; AMIKE about 27 kg: case, mast foot and ropes 11, wing, tail and counterweight 5, ama wheel, its fork, slats and brake 4, bike attachment 3.5, ballast 2, mast 1.5), Crr 0.0055, CdA 0.65 m². Bike alone: 93 kg, Crr 0.005, CdA 0.50 m².</li>
+<li>Drag of AMIKE: 0.15 m² of CdA according to a 3D airflow calculation, with the slim ends of the case, chosen on 27 December 2026; with ends 20 cm deep, it was 0.25.</li>
 <li>The air disturbed by the rider is not counted. According to the same calculation, with the apparent wind at 40° from ahead, it adds 12% to the wing's thrust with the ama to leeward and takes 16% off it with the ama to windward; beyond about 50°, it takes some off on both sides.</li>
-<li>Direct-drive rear hub motor (Ozo RH212, the chosen kit): 1,000 W, about 240 N at the wheel at low speed (Ozo quotes 85 N·m on a 26-inch wheel for the FH212, the front version of the same motor), efficiency 80% when assisting, 70% when regenerating. Above 250 W or 25 km/h, AMIKE must be type-approved as a moped.</li>
+<li>No electric assistance: AMIKE has planned none since 27 December 2026, which saves 11 kg. On a bike that already has some, it cuts out at 25 km/h.</li>
 <li>Wing up. Folded and locked in line, it no longer trims to the wind: in calm air it drags as much as when feathered, 1.1 N; in a crosswind, it is a plate that pushes sideways.</li>
 <li>Steady wind at wing height, flat road, no gusts and no shelter: the figures are optimistic.</li>
 </ul>
@@ -266,9 +264,8 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 var MODEL=(function(){
   var RHO=1.225,G=9.81,S=1.43,AR=4.73,CD0=0.022,EO=0.85,CLM=1.1;
   var aL=2*Math.PI*AR/(2+Math.sqrt(AR*AR+4)),kI=1/(Math.PI*EO*AR);
-  var MOD={m:130,crr:0.0055,cda:0.75},NU={m:93,crr:0.005,cda:0.50};
-  var LIM_LEE=288,LIM_WW=78;
-  var MOT={pmax:1000,fmax:240,etaA:0.8,etaR:0.7};
+  var MOD={m:120,crr:0.0055,cda:0.65},NU={m:93,crr:0.005,cda:0.50};
+  var LIM_LEE=264,LIM_WW=65;
   var KH=Math.log(1.86/0.03)/Math.log(10/0.03);
   function polar(a){var sg=a<0?-1:1,x=Math.abs(a),CL=aL*x,CD,stall=false;
     if(CL<=CLM){CD=CD0+kI*CL*CL;}else{stall=true;var CN=1.2*Math.sin(x);CL=CN*Math.cos(x);CD=CD0+CN*Math.sin(x);}
@@ -286,7 +283,6 @@ var MODEL=(function(){
       [b.a+stp,b.a-stp].forEach(function(a2){var e3=ev(a2);if(!e3.ok&&e3.fy>b.fy){var A=b.a,B=a2;for(k=0;k<16;k++){var mid=(A+B)/2;if(ev(mid).ok)A=mid;else B=mid;}var eA=ev(A);if(eA.ok&&eA.fy>b.fy)b=eA;}});}
     var Rm=MOD.crr*MOD.m*G+0.5*RHO*MOD.cda*Va*head,Rn=NU.crr*NU.m*G+0.5*RHO*NU.cda*Va*head;
     return {v:v,Va:Va,phw:phw,beta:Math.atan2(W.Vt*Math.sin(W.gam),head),wx:wx,wy:wy,w:b,F:b.fy,Rm:Rm,Rn:Rn,Pm:(Rm-b.fy)*v,Pn:Rn*v,lim:b.fx>=0?LIM_WW:LIM_LEE};}
-  function motorLim(v){return Math.min(MOT.pmax,MOT.fmax*v);}
   var DV=0.25/3.6,NG=320; /* grille 0 → 80 km/h */
   function analyse(W,Pped){
     var grid=[],i;for(i=0;i<=NG;i++)grid.push(point(W,i*DV));
@@ -294,18 +290,8 @@ var MODEL=(function(){
           for(var k=0;k<22;k++){var m=(lo+hi)/2,pm=point(W,m);if(pm[key]-tg(m)>=0)hi=m;else lo=m;}return (lo+hi)/2;}}return null;}
     var vOff=cross('Pm',function(){return Pped;});
     var vNu=cross('Pn',function(){return Pped;});
-    var vMax=cross('Pm',function(v){return Pped+motorLim(v);});
-    var iR=-1,iF=-1;
-    for(i=1;i<grid.length;i++){var g=grid[i],pmot=g.Pm-Pped,lim=motorLim(g.v);
-      if(g.v>80/3.6+1e-9)break;
-      if(-g.Pm>=2&&pmot>=-lim&&(iR<0||-g.Pm>-grid[iR].Pm))iR=i;
-      if(vOff!=null&&g.v>=vOff-1e-9&&pmot<=lim&&(iF<0||g.F>grid[iF].F+1e-9))iF=i;}
-    var vThr=null;
-    if(vOff!=null){var pOff=point(W,vOff);vThr=(iF>0&&grid[iF].F>pOff.F+0.05)?grid[iF].v:vOff;if(Math.max(pOff.F,iF>0?grid[iF].F:-1e9)<0.5)vThr=null;}
-    return {grid:grid,vOff:vOff,vNu:vNu,vMax:vMax,vReg:iR>0?grid[iR].v:null,vThr:vThr,surplus:iR>0?-grid[iR].Pm:0};}
-  function motor(W,Pped,v){var p=point(W,v),pm=p.Pm-Pped,lim=motorLim(v),bat=pm>0?-pm/MOT.etaA:-pm*MOT.etaR;
-    return {p:p,pm:pm,bat:bat,force:v>0?pm/v:0,over:Math.abs(pm)>lim+0.5,overP:Math.abs(pm)>MOT.pmax+0.5};}
-  return {point:point,analyse:analyse,motor:motor,KH:KH,MOT:MOT,LIM_LEE:LIM_LEE,LIM_WW:LIM_WW};
+    return {grid:grid,vOff:vOff,vNu:vNu};}
+  return {point:point,analyse:analyse,KH:KH,LIM_LEE:LIM_LEE,LIM_WW:LIM_WW};
 })();
 </script>
 <script>
@@ -320,40 +306,33 @@ var MODEL=(function(){
   function sgnW(x){var v=r0(x);return (v>0?'+':v<0?'−':'')+nf0.format(Math.abs(v))+' W';}
   function deg(a){return nf0.format(r0(a*180/Math.PI))+'°';}
   var NBSP=' ';
-  var LAB={off:'Motor off',set:'Chosen speed',reg:'Max regen',thr:'Max thrust',max:'Top speed'};
+  var LAB={off:'With your pedals',set:'At the chosen speed'};
   var res=null;
 
   function W(){return {Vt:st.vt/3.6,gam:st.ga*Math.PI/180,side:st.side};}
-  function vOf(mode,A){return mode==='off'?A.vOff:mode==='set'?st.vs/3.6:mode==='reg'?A.vReg:mode==='thr'?A.vThr:A.vMax;}
+  function vOf(mode,A){return mode==='off'?A.vOff:st.vs/3.6;}
 
   function compute(){
     var w=W(),A=MODEL.analyse(w,st.pp),rows={};
-    ['off','set','reg','thr','max'].forEach(function(m){var v=vOf(m,A);rows[m]=v==null?null:MODEL.motor(w,st.pp,v);});
+    ['off','set'].forEach(function(m){var v=vOf(m,A);if(v==null){rows[m]=null;return;}var p=MODEL.point(w,v);rows[m]={p:p,aide:p.Pn-p.Pm};});
     res={w:w,A:A,rows:rows};
   }
 
-  function motorText(o){
-    if(Math.abs(o.pm)<0.5)return {n:'0 W',s:'off',cls:''};
-    if(o.pm>0)return {n:'+'+nf0.format(r0(o.pm))+' W',s:'assist · battery −'+nf0.format(r0(-o.bat))+' W',cls:'warn'};
-    return {n:'−'+nf0.format(r0(-o.pm))+' W',s:'regen · battery +'+nf0.format(r0(o.bat))+' W',cls:'good'};
-  }
+  function watts(x){var v=r0(x);return (v<0?'−':'')+nf0.format(Math.abs(v))+' W';}
 
   function fillTable(){
-    ['off','set','reg','thr','max'].forEach(function(m){
-      var o=res.rows[m],x=$('t-'+m+'-x');
-      if(!o){['v','a','f','m','b'].forEach(function(c){$('t-'+m+'-'+c).textContent='–';});
-        if(x)x.textContent=m==='reg'?'The wind leaves no surplus: nothing to recover.':m==='thr'?'The wing gives no thrust at these speeds.':m==='off'?'':'Out of the motor’s reach.';
-        if(m==='reg')$('t-reg-i').textContent='';if(m==='thr')$('t-thr-i').textContent='';
-        if(m==='off'&&res.A.vOff==null)$('t-off-v').textContent='> 80 km/h';return;}
+    ['off','set'].forEach(function(m){
+      var o=res.rows[m];
+      if(!o){['v','a','f','p','n','m'].forEach(function(c){$('t-'+m+'-'+c).textContent='–';});$('t-off-v').textContent='> 80 km/h';return;}
       $('t-'+m+'-v').textContent=kmh(o.p.v)+NBSP+'km/h';
       $('t-'+m+'-a').textContent=nf0.format(r0(o.p.Va*3.6))+NBSP+'km/h';
       $('t-'+m+'-f').textContent=nf0.format(r0(o.p.F))+NBSP+'N';
-      $('t-'+m+'-m').textContent=Math.abs(o.pm)<0.5?'0 W':sgnW(o.pm);
-      $('t-'+m+'-b').textContent=Math.abs(o.bat)<0.5?'0 W':sgnW(o.bat);
-      if(x){x.textContent=o.over?(o.overP?'Beyond the motor’s 1,000 W.':'Beyond the motor’s torque (≈ 240 N at the wheel).'):'';}
-      if(m==='reg')$('t-reg-i').textContent='Wind surplus: '+nf0.format(r0(res.A.surplus))+' W'+(st.pp>0?', the rest comes from your pedals.':'.');
-      if(m==='thr')$('t-thr-i').textContent=res.A.vOff!=null&&Math.abs(o.p.v-res.A.vOff)<0.1/3.6?'Speeding up does not raise the thrust: same point as with the motor off.':'';
+      $('t-'+m+'-p').textContent=watts(o.p.Pm);
+      $('t-'+m+'-n').textContent=watts(o.p.Pn);
+      $('t-'+m+'-m').textContent=sgnW(o.aide);
     });
+    var q=res.rows.set.p.Pm,d=r0(q-st.pp);
+    $('t-set-x').textContent=q<-0.5?'The wing pushes too hard for this speed: brake, or take in a reef.':d>0?'Short by '+nf0.format(d)+' W at the pedals.':d<0?'To spare: '+nf0.format(-d)+' W.':'';
     document.querySelectorAll('tr.opt').forEach(function(tr){var on=tr.dataset.mode===st.mode;tr.classList.toggle('on',on);tr.querySelector('input').checked=on;});
   }
 
@@ -361,18 +340,18 @@ var MODEL=(function(){
     var o=res.rows[st.mode],A=res.A;
     $('rMode').textContent=LAB[st.mode];
     if(!o){['rV','rVa','rF','rM'].forEach(function(id){$(id).textContent='–';});
-      $('rV2').textContent=st.mode==='reg'?'No wind surplus in these conditions.':st.mode==='thr'?'The wing gives no thrust at these speeds.':'This setting does not exist in these conditions.';
+      $('rV2').textContent='More than 80 km/h in these conditions.';
       $('rVa2').textContent='';$('rF2').textContent='';$('rM2').textContent='';drawScheme(null);fillNu(null);return;}
     var p=o.p,wb=p.w;
     $('rV').innerHTML=kmh(p.v)+'<small>km/h</small>';
-    $('rV2').textContent='with '+st.pp+' W at the pedals'+(Math.abs(o.pm)<0.5?'':o.pm>0?' and '+nf0.format(r0(o.pm))+' W from the motor':', motor regenerating ('+nf0.format(r0(-o.pm))+' W)');
+    $('rV2').textContent=st.mode==='off'?'with '+st.pp+' W at the pedals':p.Pm>0.5?'putting in '+watts(p.Pm):'putting in nothing';
     $('rVa').innerHTML=nf0.format(r0(p.Va*3.6))+'<small>km/h</small>';
     $('rVa2').textContent=p.Va<0.15?'no wind felt':'from '+deg(p.beta)+' off the bow';
     $('rF').innerHTML=nf0.format(r0(p.F))+'<small>N</small>';
     var regime=p.Va<0.15?'no apparent wind':wb.stall&&Math.abs(wb.a)>1.05?'wing across the wind, parachute effect':Math.abs(wb.a)<0.01?'wing feathered':'angle of attack '+deg(Math.abs(wb.a));
     $('rF2').textContent=regime+' · side force '+nf0.format(r0(Math.abs(wb.fx)))+' / '+p.lim+' N';
-    var mt=motorText(o);$('rM').innerHTML=mt.n.replace(' W','<small>W</small>');$('rM2').textContent=mt.s+(o.over?' · beyond the limits':'');
-    $('rM').style.color=mt.cls==='good'?'var(--good)':mt.cls==='warn'?'var(--warn)':'';
+    $('rM').innerHTML=sgnW(o.aide).replace(' W','<small>W</small>');$('rM').style.color=o.aide>0.5?'var(--good)':o.aide<-0.5?'var(--warn)':'';
+    $('rM2').textContent=p.Pm<0.5&&p.Pn<0.5?'nothing to put in, with or without module':'it takes '+watts(Math.max(0,p.Pm))+' instead of '+watts(Math.max(0,p.Pn))+' without module';
     fillNu(o);drawScheme(o);
   }
   function fillNu(o){
@@ -380,7 +359,7 @@ var MODEL=(function(){
     if(A.vNu==null){$('rN').textContent='> 80';$('rN2').textContent='';return;}
     $('rN').innerHTML=kmh(A.vNu)+'<small>km/h</small>';
     if(A.vOff!=null){var d=(A.vOff-A.vNu)*3.6;
-      $('rN2').textContent=Math.abs(d)<0.05?'same speed as with the module, motor off':(d>0?'the module gains ':'the module costs ')+nf1.format(Math.abs(d))+' km/h, motor off';}
+      $('rN2').textContent=Math.abs(d)<0.05?'same speed as with the module':(d>0?'the module gains ':'the module costs ')+nf1.format(Math.abs(d))+' km/h';}
     else $('rN2').textContent='';
   }
 
@@ -404,7 +383,7 @@ var MODEL=(function(){
     (cfg.hlines||[]).forEach(function(h){if(h.label&&h.y>=cfg.y0&&h.y<=cfg.y1)s+='<text class="m-lab2 halo" x="'+(Wd-m.r-4)+'" y="'+(Y(h.y)-6).toFixed(1)+'" text-anchor="end">'+h.label+'</text>';});
     (cfg.marks||[]).forEach(function(k){if(k.y<cfg.y0||k.y>cfg.y1||k.x<cfg.x0||k.x>cfg.x1)return;var cx=X(k.x),cy=Y(k.y);
       s+='<circle class="'+(k.big?'m-dot':'m-small')+'" cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(k.big?6:4.5)+'"/>';
-      if(k.label){var right=cx>m.l+iw*0.62,tx=right?cx-10:cx+10,ty=cy+(k.dy||-10);ty=Math.max(m.t+10,Math.min(Ht-m.b-6,ty));
+      if(k.label){var right=(k.left&&cx>m.l+95)||cx>m.l+iw*0.62,tx=right?cx-10:cx+10,ty=cy+(k.dy||-10);ty=Math.max(m.t+10,Math.min(Ht-m.b-6,ty));
         s+='<text class="'+(k.cls||'m-lab')+' halo" x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="'+(right?'end':'start')+'">'+k.label+'</text>';}});
     el.innerHTML=s+'</svg>';
   }
@@ -415,17 +394,14 @@ var MODEL=(function(){
     var mn=Math.min.apply(null,pm.map(function(q){return q[1];}));
     var y0=Math.max(-400,Math.min(-50,Math.floor(mn/50)*50)),y1=Math.min(900,Math.max(250,Math.ceil((st.pp+250)/50)*50));
     var marks=[],gaps=[];
-    if(A.vOff!=null&&st.mode!=='off')marks.push({x:A.vOff*3.6,y:st.pp,label:'motor off',cls:'m-lab2',dy:-10});
-    if(A.vNu!=null)marks.push({x:A.vNu*3.6,y:st.pp,label:'without module',cls:'m-lab2',dy:18});
-    if(A.vReg!=null&&st.mode!=='reg'){var pr=MODEL.point(res.w,A.vReg);marks.push({x:A.vReg*3.6,y:pr.Pm,label:'max regen',cls:'m-lab2',dy:18});}
-    if(o){var x=o.p.v*3.6;if(Math.abs(o.pm)>=0.5)gaps.push({x:x,ya:st.pp,yb:o.p.Pm,cls:o.pm>0?'gap-warn':'gap-good'});
-      var lab=Math.abs(o.pm)<0.5?LAB[st.mode]+' : '+kmh(o.p.v)+' km/h':(o.pm>0?'motor +':'regen ')+nf0.format(r0(Math.abs(o.pm)))+' W';
-      marks.push({x:x,y:o.p.Pm,big:true,label:lab,cls:'m-lab',dy:o.pm>0?18:-12});}
+    if(A.vOff!=null&&st.mode!=='off')marks.push({x:A.vOff*3.6,y:st.pp,label:'with your pedals',cls:'m-lab2',dy:-10});
+    if(A.vNu!=null)marks.push({x:A.vNu*3.6,y:st.pp,label:'without module',cls:'m-lab2',dy:18,left:true});
+    if(o){var x=o.p.v*3.6;if(Math.abs(o.aide)>=0.5)gaps.push({x:x,ya:o.p.Pn,yb:o.p.Pm,cls:o.aide>0?'gap-good':'gap-warn'});
+      marks.push({x:x,y:o.p.Pm,big:true,label:st.mode==='off'?kmh(o.p.v)+' km/h with your pedals':(o.aide>=0?'help of ':'cost of ')+nf0.format(r0(Math.abs(o.aide)))+' W',cls:'m-lab',dy:o.aide>0?20:-12});}
     chart($('chP'),{id:'cp',aria:'Power needed against speed',x0:0,x1:60,y0:y0,y1:y1,ystep:niceStep(y1-y0,6),ylab:'power (W)',
       series:[{pts:pn,cls:'c-nu'},{pts:pm,cls:'c-mod'}],hlines:[{y:st.pp,cls:'c-ped',label:'your pedals: '+st.pp+' W'}],gaps:gaps,marks:marks});
     var fF=g.map(function(p){return [p.v*3.6,p.F];}),fmax=Math.max.apply(null,fF.map(function(q){return q[1];})),fmin=Math.min.apply(null,fF.map(function(q){return q[1];}));
     var Y1=Math.max(10,Math.ceil(fmax*1.15/5)*5),Y0=Math.min(0,Math.floor(fmin/5)*5),mk=[];
-    if(A.vThr!=null&&st.mode!=='thr'){var pt=MODEL.point(res.w,A.vThr);mk.push({x:A.vThr*3.6,y:pt.F,label:'max thrust',cls:'m-lab2',dy:-12});}
     if(o)mk.push({x:o.p.v*3.6,y:o.p.F,big:true,label:nf0.format(r0(o.p.F))+' N at '+kmh(o.p.v)+' km/h',cls:'m-lab',dy:18});
     chart($('chF'),{id:'cf',aria:'Wing thrust against speed',x0:0,x1:60,y0:Y0,y1:Y1,ystep:niceStep(Y1-Y0,5),ylab:'thrust (N)',
       series:[{pts:fF,cls:'c-F'}],areas:[{pts:fF,cls:'c-area'}],marks:mk});
@@ -441,8 +417,8 @@ var MODEL=(function(){
     var s='',svg=$('scheme');
     var bx=196,yF=88,yR=206,mx=108,my=143,ch=50;
     /* caisson symétrique d'avant en arrière, mât au milieu : plaque haute de la maquette 3D, 105 px par mètre */
-    s+='<path class="s-case" d="'+[[0.7,-0.4],[1.1,-0.225],[1.1,0.225],[0.645,0.58],[0.235,0.9],[-0.235,0.9],[-0.645,0.58],[-1.1,0.225],[-1.1,-0.225],[-0.7,-0.4]].map(function(q,i){return (i?'L':'M')+(bx-q[1]*105).toFixed(1)+','+(my-q[0]*105).toFixed(1);}).join('')+'Z"/>';
-    s+='<text class="s-txt2" x="'+(bx+9)+'" y="53">forward</text>'+arrowSVG(bx,60,bx,42,'s-true',1.4);
+    s+='<path class="s-case" d="'+[[0.7,-0.4],[1.215,-0.175],[1.215,0.175],[0.645,0.58],[0.235,0.9],[-0.235,0.9],[-0.645,0.58],[-1.215,0.175],[-1.215,-0.175],[-0.7,-0.4]].map(function(q,i){return (i?'L':'M')+(bx-q[1]*105).toFixed(1)+','+(my-q[0]*105).toFixed(1);}).join('')+'Z"/>';
+    s+='<text class="s-txt2" x="'+bx+'" y="11" text-anchor="middle">front</text>'+arrowSVG(bx,54,bx,28,'s-true',1.4);
     s+='<rect class="s-wheel" x="'+(bx-5)+'" y="'+(yF-24)+'" width="10" height="48" rx="5"/><rect class="s-wheel" x="'+(bx-5)+'" y="'+(yR-24)+'" width="10" height="48" rx="5"/>';
     s+='<line class="s-bike" x1="'+bx+'" y1="'+yF+'" x2="'+bx+'" y2="'+yR+'"/><line class="s-bike" x1="'+(bx-15)+'" y1="'+(yF+14)+'" x2="'+(bx+15)+'" y2="'+(yF+14)+'"/>';
     s+='<ellipse class="s-rider" cx="'+bx+'" cy="'+(yF+58)+'" rx="15" ry="22"/>';

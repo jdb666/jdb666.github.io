@@ -17,7 +17,7 @@
 <link rel="icon" href="/bike/img/catamike.svg" type="image/svg+xml">
 <style>
 :root{
-  /* Plan : réglages à gauche, résultat chiffré et vue de dessus à droite, puis choix du moteur et courbes en pleine largeur ; une colonne au téléphone. */
+  /* Plan : réglages à gauche, résultat chiffré et vue de dessus à droite, puis vitesse ou puissance et courbes en pleine largeur ; une colonne au téléphone. */
   --bg:#EFF4F0;
   --surface:#FFFFFF;
   --ink:#13202A;
@@ -159,7 +159,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
   <header>
     <div class="kicker">AMIKE · module latéral à mât-aile</div>
     <h1>Calculateur vélo à mât-aile</h1>
-    <p class="lead">Ici, la vitesse n'est pas un réglage : elle sort de l'équilibre entre ce que tu fournis (pédales et moteur-moyeu arrière), la poussée de l'aile réglée au mieux et la résistance du vélo. Choisis le vent et ta puissance, puis un réglage du moteur.</p>
+    <p class="lead">Ici, la vitesse n'est pas un réglage : elle sort de l'équilibre entre ce que tu fournis, la poussée de l'aile réglée au mieux et la résistance du vélo. Choisis le vent et ta puissance ; choisis aussi une vitesse, pour lire en watts l'aide que l'aile y apporte.</p>
   </header>
 
   <div class="top">
@@ -184,8 +184,8 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
       </div>
       <div class="field">
         <div class="row"><label for="pp">Puissance aux pédales</label><output class="val" id="ppO" for="pp">100 W</output></div>
-        <input type="range" id="pp" min="0" max="300" step="10" value="100">
-        <div class="hint">100 W : balade soutenue. 200 W : rythme sportif.</div>
+        <input type="range" id="pp" min="0" max="400" step="10" value="100">
+        <div class="hint">100 W : balade soutenue. 200 W : rythme sportif. Si le vélo a déjà une assistance, ajoute la puissance de son moteur, jusqu'à 25 km/h.</div>
       </div>
     </section>
 
@@ -198,7 +198,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
         </div>
         <div class="cell"><div class="k">Vent apparent</div><div class="n" id="rVa">–</div><div class="s" id="rVa2"></div></div>
         <div class="cell"><div class="k">Poussée de l'aile</div><div class="n" id="rF">–</div><div class="s" id="rF2"></div></div>
-        <div class="cell"><div class="k">Moteur-moyeu arrière</div><div class="n" id="rM">–</div><div class="s" id="rM2"></div></div>
+        <div class="cell"><div class="k">Aide de l'aile</div><div class="n" id="rM">–</div><div class="s" id="rM2"></div></div>
         <div class="cell"><div class="k">Sans module, mêmes pédales</div><div class="n" id="rN">–</div><div class="s" id="rN2"></div></div>
       </div>
       <div class="scheme">
@@ -209,19 +209,16 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
   </div>
 
   <section aria-labelledby="h-mot">
-    <h2 id="h-mot">Réglage du moteur</h2>
-    <p class="sub">Chaque ligne est calculée pour le vent et les pédales ci-dessus. Clique une ligne pour l'afficher. Le moteur change ta vitesse, donc le vent apparent, donc la poussée.</p>
+    <h2 id="h-mot">Vitesse ou puissance</h2>
+    <p class="sub">Deux lectures, pour le vent et les pédales ci-dessus. L'aide, c'est ce qu'AMIKE t'épargne par rapport à un vélo sans module, à la même vitesse, son poids et sa traînée déduits ; négative, il coûte plus qu'il ne rapporte. Clique une ligne pour l'afficher.</p>
     <div class="tscroll">
       <table>
-        <thead><tr><th>Réglage</th><th class="num">Vitesse</th><th class="num">Vent apparent</th><th class="num">Poussée</th><th class="num">Moteur</th><th class="num">Batterie</th></tr></thead>
+        <thead><tr><th>Lecture</th><th class="num">Vitesse</th><th class="num">Vent apparent</th><th class="num">Poussée</th><th class="num">À fournir</th><th class="num">Vélo sans module</th><th class="num">Aide</th></tr></thead>
         <tbody>
-          <tr class="opt" data-mode="off"><td><label class="optname"><input type="radio" name="mode" value="off" checked><span><b>Moteur coupé</b><span class="s">Tu pédales seul, l'aile aide.</span></span></label></td><td class="num" id="t-off-v"></td><td class="num" id="t-off-a"></td><td class="num" id="t-off-f"></td><td class="num" id="t-off-m"></td><td class="num" id="t-off-b"></td></tr>
-          <tr class="opt" data-mode="set"><td><label class="optname"><input type="radio" name="mode" value="set"><span><b>Vitesse choisie</b><span class="s">Le moteur aide ou freine pour tenir cette vitesse.</span></span></label>
-            <div class="vc"><input type="range" id="vs" min="2" max="50" step="0.5" value="25" aria-label="Vitesse choisie"><output class="val" id="vsO" for="vs">25 km/h</output></div><span class="flag" id="t-set-x"></span></td>
-            <td class="num" id="t-set-v"></td><td class="num" id="t-set-a"></td><td class="num" id="t-set-f"></td><td class="num" id="t-set-m"></td><td class="num" id="t-set-b"></td></tr>
-          <tr class="opt" data-mode="reg"><td><label class="optname"><input type="radio" name="mode" value="reg"><span><b>Recharge maxi</b><span class="s">La vitesse où le vent laisse le plus de surplus à récupérer.</span></span></label><span class="s" id="t-reg-i"></span><span class="flag" id="t-reg-x"></span></td><td class="num" id="t-reg-v"></td><td class="num" id="t-reg-a"></td><td class="num" id="t-reg-f"></td><td class="num" id="t-reg-m"></td><td class="num" id="t-reg-b"></td></tr>
-          <tr class="opt" data-mode="thr"><td><label class="optname"><input type="radio" name="mode" value="thr"><span><b>Poussée maxi</b><span class="s">Tu accélères (pédales et moteur) tant que la poussée monte.</span></span></label><span class="s" id="t-thr-i"></span><span class="flag" id="t-thr-x"></span></td><td class="num" id="t-thr-v"></td><td class="num" id="t-thr-a"></td><td class="num" id="t-thr-f"></td><td class="num" id="t-thr-m"></td><td class="num" id="t-thr-b"></td></tr>
-          <tr class="opt" data-mode="max"><td><label class="optname"><input type="radio" name="mode" value="max"><span><b>Vitesse maxi</b><span class="s">Moteur à fond (1 000 W, limité par son couple à basse vitesse).</span></span></label><span class="flag" id="t-max-x"></span></td><td class="num" id="t-max-v"></td><td class="num" id="t-max-a"></td><td class="num" id="t-max-f"></td><td class="num" id="t-max-m"></td><td class="num" id="t-max-b"></td></tr>
+          <tr class="opt" data-mode="off"><td><label class="optname"><input type="radio" name="mode" value="off" checked><span><b>Avec tes pédales</b><span class="s">La vitesse que tu tiens, l'aile aidant.</span></span></label></td><td class="num" id="t-off-v"></td><td class="num" id="t-off-a"></td><td class="num" id="t-off-f"></td><td class="num" id="t-off-p"></td><td class="num" id="t-off-n"></td><td class="num" id="t-off-m"></td></tr>
+          <tr class="opt" data-mode="set"><td><label class="optname"><input type="radio" name="mode" value="set"><span><b>À la vitesse choisie</b><span class="s">La puissance qu'il faut fournir pour la tenir.</span></span></label>
+            <div class="vc"><input type="range" id="vs" min="2" max="50" step="0.5" value="25" aria-label="Vitesse choisie"><output class="val" id="vsO" for="vs">25 km/h</output></div><span class="s" id="t-set-x"></span></td>
+            <td class="num" id="t-set-v"></td><td class="num" id="t-set-a"></td><td class="num" id="t-set-f"></td><td class="num" id="t-set-p"></td><td class="num" id="t-set-n"></td><td class="num" id="t-set-m"></td></tr>
         </tbody>
       </table>
     </div>
@@ -229,13 +226,13 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 
   <section class="charts" aria-label="Courbes selon la vitesse du vélo">
     <figure>
-      <figcaption>Puissance à fournir selon la vitesse<span>Avec l'aile réglée au mieux à chaque vitesse. Là où la courbe croise ta ligne de pédales, c'est ta vitesse moteur coupé.</span></figcaption>
-      <div class="legend"><span><i style="border-color:var(--wind)"></i>avec module</span><span><i style="border-color:var(--muted);border-top-style:dashed"></i>vélo sans module</span><span><i style="border-color:var(--ink);border-top-style:dotted"></i>tes pédales</span></div>
+      <figcaption>Puissance à fournir selon la vitesse<span>Avec l'aile réglée au mieux à chaque vitesse. Là où la courbe croise ta ligne de pédales, c'est ta vitesse.</span></figcaption>
+      <div class="legend"><span><i style="border-color:var(--wind)"></i>avec module</span><span><i style="border-color:var(--muted);border-top-style:dashed"></i>vélo sans module</span><span><i style="border-color:var(--ink);border-top-style:dotted"></i>tes pédales</span><span><i style="border-color:var(--good)"></i>aide de l'aile</span></div>
       <div class="chart" id="chP"></div>
     </figure>
     <figure>
       <figcaption>Poussée de l'aile selon la vitesse<span>Ce que l'aile pousse vers l'avant quand tu roules à cette vitesse, quelle que soit la façon dont tu la tiens.</span></figcaption>
-      <div class="legend"><span><i style="border-color:var(--accent)"></i>poussée de l'aile</span><span>limite d'effort latéral : 288 N ama sous le vent, 78 N au vent</span></div>
+      <div class="legend"><span><i style="border-color:var(--accent)"></i>poussée de l'aile</span><span>limite d'effort latéral : 264 N ama sous le vent, 65 N au vent</span></div>
       <div class="chart" id="chF"></div>
     </figure>
   </section>
@@ -244,7 +241,8 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
     <div>
       <h2>Comment lire</h2>
       <ul>
-        <li>Au-dessus de ta ligne de pédales, le moteur complète. En dessous, il freine et recharge la batterie. Le creux de la courbe bleue est la vitesse de recharge maxi.</li>
+        <li>L'écart entre la courbe grise et la bleue, c'est l'aide de l'aile à cette vitesse. Là où la bleue passe au-dessus, sans vent ou contre le vent, AMIKE coûte plus qu'il ne rapporte.</li>
+        <li>Sous zéro, l'aile pousse plus que tout ce qui freine : on accélère, on freine ou on prend un ris.</li>
         <li>Vent de travers : accélérer coûte peu, car le vent apparent qui monte paie une bonne part de la traînée en plus. La courbe bleue monte bien moins vite que la grise.</li>
         <li>Vent arrière : rouler plus vite que le vent fait passer le vent apparent sur l'avant. L'aile se met alors en drapeau et le module ne fait que peser.</li>
         <li>La poussée maxi n'est pas le meilleur réglage : ce qui compte, c'est la puissance que tu dois fournir à la vitesse que tu veux.</li>
@@ -254,11 +252,11 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
       <h2>Hypothèses du modèle</h2>
       <ul>
         <li>Mât-aile 0,55 × 2,6 m (1,43 m², allongement 4,7), CL maxi 1,1, CD ≈ 1,2 en travers, incidence optimale à chaque vitesse. La came, à angle de queue fixe, fait un peu moins bien : en moyenne 1,3 km/h de moins par 20 km/h de vent.</li>
-        <li>Effort latéral limité à 288 N ama sous le vent, 78 N au vent : c'est l'ama qui retient le véhicule, sa roue à 0,68 m du vélo, batterie et 2 kg de lest au fond du coffre ; avec 8 kg de bagages en plus, 96 N au vent. L'aile a son centre de poussée à 1,86 m du sol. L'ama est à gauche du vélo ; une fois le vélo retourné, elle est à droite : il faut alors échanger vent de gauche et vent de droite.</li>
-        <li>Vélo, cycliste et AMIKE : 130 kg (vélo et cycliste 93 kg ; AMIKE environ 26 kg : caisson, pied de mât et cordages 11,3, aile, queue et contrepoids 5,0, roue d'ama, sa fourche, ses lattes et son frein 4,1, attache du vélo 3,5, mât 1,5, came et levier 0,4 ; train arrière électrique environ 11 kg), Crr 0,0055, SCx 0,75 m². Vélo seul : 93 kg, Crr 0,005, SCx 0,50 m².</li>
-        <li>Traînée d'AMIKE : 0,25 m² de SCx, entre 0,2 et 0,3 d'après un calcul 3D de l'air ; elle vient de la tranche du caisson, haute de 20 cm, et de son puits ouvert. Jusqu'au 27 décembre 2026, cette page n'en comptait que 0,06, une supposition : ses vitesses ont donc baissé.</li>
+        <li>Effort latéral limité à 264 N ama sous le vent, 65 N au vent : c'est l'ama qui retient le véhicule, sa roue à 0,68 m du vélo, 2 kg de lest au fond du coffre ; avec 5 litres d'eau en plus, 78 N au vent. L'aile a son centre de poussée à 1,86 m du sol. L'ama est à gauche du vélo ; une fois le vélo retourné, elle est à droite : il faut alors échanger vent de gauche et vent de droite.</li>
+        <li>Vélo, cycliste et AMIKE : 120 kg (vélo et cycliste 93 kg ; AMIKE environ 27 kg : caisson, pied de mât et cordages 11, aile, queue et contrepoids 5, roue d'ama, sa fourche, ses lattes et son frein 4, attache du vélo 3,5, lest 2, mât 1,5), Crr 0,0055, SCx 0,65 m². Vélo seul : 93 kg, Crr 0,005, SCx 0,50 m².</li>
+        <li>Traînée d'AMIKE : 0,15 m² de SCx d'après un calcul 3D de l'air, avec les bouts fins du caisson, retenus le 27 décembre 2026 ; avec des bouts hauts de 20 cm, c'était 0,25.</li>
         <li>L'air dérangé par le cycliste n'est pas compté. D'après le même calcul, par vent apparent à 40° de l'avant, il ajoute 12 % à la poussée de l'aile ama sous le vent et en retire 16 % ama au vent ; au-delà d'environ 50°, il en retire des deux côtés.</li>
-        <li>Moteur-moyeu arrière à entraînement direct (Ozo RH212, kit retenu) : 1 000 W, environ 240 N à la roue à basse vitesse (Ozo annonce 85 N·m sur une roue de 26 pouces pour le FH212, version avant du même moteur), rendement 80 % en assistance, 70 % en recharge. Au-delà de 250 W ou de 25 km/h, AMIKE doit être réceptionné comme cyclomoteur.</li>
+        <li>Pas d'assistance électrique : AMIKE n'en prévoit pas depuis le 27 décembre 2026, soit 11 kg de moins. Celle d'un vélo qui en a déjà une s'arrête à 25 km/h.</li>
         <li>Aile debout. Repliée, verrouillée dans l'axe, elle ne se règle plus sur le vent : en air calme, elle traîne comme en drapeau, 1,1 N ; par vent de travers, c'est une plaque qui pousse de côté.</li>
         <li>Vent régulier à hauteur d'aile, route plate, ni rafales ni abri : les chiffres sont optimistes.</li>
       </ul>
@@ -271,9 +269,8 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 var MODEL=(function(){
   var RHO=1.225,G=9.81,S=1.43,AR=4.73,CD0=0.022,EO=0.85,CLM=1.1;
   var aL=2*Math.PI*AR/(2+Math.sqrt(AR*AR+4)),kI=1/(Math.PI*EO*AR);
-  var MOD={m:130,crr:0.0055,cda:0.75},NU={m:93,crr:0.005,cda:0.50};
-  var LIM_LEE=288,LIM_WW=78;
-  var MOT={pmax:1000,fmax:240,etaA:0.8,etaR:0.7};
+  var MOD={m:120,crr:0.0055,cda:0.65},NU={m:93,crr:0.005,cda:0.50};
+  var LIM_LEE=264,LIM_WW=65;
   var KH=Math.log(1.86/0.03)/Math.log(10/0.03);
   function polar(a){var sg=a<0?-1:1,x=Math.abs(a),CL=aL*x,CD,stall=false;
     if(CL<=CLM){CD=CD0+kI*CL*CL;}else{stall=true;var CN=1.2*Math.sin(x);CL=CN*Math.cos(x);CD=CD0+CN*Math.sin(x);}
@@ -291,7 +288,6 @@ var MODEL=(function(){
       [b.a+stp,b.a-stp].forEach(function(a2){var e3=ev(a2);if(!e3.ok&&e3.fy>b.fy){var A=b.a,B=a2;for(k=0;k<16;k++){var mid=(A+B)/2;if(ev(mid).ok)A=mid;else B=mid;}var eA=ev(A);if(eA.ok&&eA.fy>b.fy)b=eA;}});}
     var Rm=MOD.crr*MOD.m*G+0.5*RHO*MOD.cda*Va*head,Rn=NU.crr*NU.m*G+0.5*RHO*NU.cda*Va*head;
     return {v:v,Va:Va,phw:phw,beta:Math.atan2(W.Vt*Math.sin(W.gam),head),wx:wx,wy:wy,w:b,F:b.fy,Rm:Rm,Rn:Rn,Pm:(Rm-b.fy)*v,Pn:Rn*v,lim:b.fx>=0?LIM_WW:LIM_LEE};}
-  function motorLim(v){return Math.min(MOT.pmax,MOT.fmax*v);}
   var DV=0.25/3.6,NG=320; /* grille 0 → 80 km/h */
   function analyse(W,Pped){
     var grid=[],i;for(i=0;i<=NG;i++)grid.push(point(W,i*DV));
@@ -299,18 +295,8 @@ var MODEL=(function(){
           for(var k=0;k<22;k++){var m=(lo+hi)/2,pm=point(W,m);if(pm[key]-tg(m)>=0)hi=m;else lo=m;}return (lo+hi)/2;}}return null;}
     var vOff=cross('Pm',function(){return Pped;});
     var vNu=cross('Pn',function(){return Pped;});
-    var vMax=cross('Pm',function(v){return Pped+motorLim(v);});
-    var iR=-1,iF=-1;
-    for(i=1;i<grid.length;i++){var g=grid[i],pmot=g.Pm-Pped,lim=motorLim(g.v);
-      if(g.v>80/3.6+1e-9)break;
-      if(-g.Pm>=2&&pmot>=-lim&&(iR<0||-g.Pm>-grid[iR].Pm))iR=i;
-      if(vOff!=null&&g.v>=vOff-1e-9&&pmot<=lim&&(iF<0||g.F>grid[iF].F+1e-9))iF=i;}
-    var vThr=null;
-    if(vOff!=null){var pOff=point(W,vOff);vThr=(iF>0&&grid[iF].F>pOff.F+0.05)?grid[iF].v:vOff;if(Math.max(pOff.F,iF>0?grid[iF].F:-1e9)<0.5)vThr=null;}
-    return {grid:grid,vOff:vOff,vNu:vNu,vMax:vMax,vReg:iR>0?grid[iR].v:null,vThr:vThr,surplus:iR>0?-grid[iR].Pm:0};}
-  function motor(W,Pped,v){var p=point(W,v),pm=p.Pm-Pped,lim=motorLim(v),bat=pm>0?-pm/MOT.etaA:-pm*MOT.etaR;
-    return {p:p,pm:pm,bat:bat,force:v>0?pm/v:0,over:Math.abs(pm)>lim+0.5,overP:Math.abs(pm)>MOT.pmax+0.5};}
-  return {point:point,analyse:analyse,motor:motor,KH:KH,MOT:MOT,LIM_LEE:LIM_LEE,LIM_WW:LIM_WW};
+    return {grid:grid,vOff:vOff,vNu:vNu};}
+  return {point:point,analyse:analyse,KH:KH,LIM_LEE:LIM_LEE,LIM_WW:LIM_WW};
 })();
 </script>
 
@@ -326,40 +312,33 @@ var MODEL=(function(){
   function sgnW(x){var v=r0(x);return (v>0?'+':v<0?'−':'')+nf0.format(Math.abs(v))+' W';}
   function deg(a){return nf0.format(r0(a*180/Math.PI))+'°';}
   var NBSP=' ';
-  var LAB={off:'Moteur coupé',set:'Vitesse choisie',reg:'Recharge maxi',thr:'Poussée maxi',max:'Vitesse maxi'};
+  var LAB={off:'Avec tes pédales',set:'À la vitesse choisie'};
   var res=null;
 
   function W(){return {Vt:st.vt/3.6,gam:st.ga*Math.PI/180,side:st.side};}
-  function vOf(mode,A){return mode==='off'?A.vOff:mode==='set'?st.vs/3.6:mode==='reg'?A.vReg:mode==='thr'?A.vThr:A.vMax;}
+  function vOf(mode,A){return mode==='off'?A.vOff:st.vs/3.6;}
 
   function compute(){
     var w=W(),A=MODEL.analyse(w,st.pp),rows={};
-    ['off','set','reg','thr','max'].forEach(function(m){var v=vOf(m,A);rows[m]=v==null?null:MODEL.motor(w,st.pp,v);});
+    ['off','set'].forEach(function(m){var v=vOf(m,A);if(v==null){rows[m]=null;return;}var p=MODEL.point(w,v);rows[m]={p:p,aide:p.Pn-p.Pm};});
     res={w:w,A:A,rows:rows};
   }
 
-  function motorText(o){
-    if(Math.abs(o.pm)<0.5)return {n:'0 W',s:'coupé',cls:''};
-    if(o.pm>0)return {n:'+'+nf0.format(r0(o.pm))+' W',s:'assistance · batterie −'+nf0.format(r0(-o.bat))+' W',cls:'warn'};
-    return {n:'−'+nf0.format(r0(-o.pm))+' W',s:'recharge · batterie +'+nf0.format(r0(o.bat))+' W',cls:'good'};
-  }
+  function watts(x){var v=r0(x);return (v<0?'−':'')+nf0.format(Math.abs(v))+' W';}
 
   function fillTable(){
-    ['off','set','reg','thr','max'].forEach(function(m){
-      var o=res.rows[m],x=$('t-'+m+'-x');
-      if(!o){['v','a','f','m','b'].forEach(function(c){$('t-'+m+'-'+c).textContent='–';});
-        if(x)x.textContent=m==='reg'?'Le vent ne laisse aucun surplus : rien à recharger.':m==='thr'?'L\'aile ne pousse pas à ces vitesses.':m==='off'?'':'Hors de portée du moteur.';
-        if(m==='reg')$('t-reg-i').textContent='';if(m==='thr')$('t-thr-i').textContent='';
-        if(m==='off'&&res.A.vOff==null)$('t-off-v').textContent='> 80 km/h';return;}
+    ['off','set'].forEach(function(m){
+      var o=res.rows[m];
+      if(!o){['v','a','f','p','n','m'].forEach(function(c){$('t-'+m+'-'+c).textContent='–';});$('t-off-v').textContent='> 80 km/h';return;}
       $('t-'+m+'-v').textContent=kmh(o.p.v)+NBSP+'km/h';
       $('t-'+m+'-a').textContent=nf0.format(r0(o.p.Va*3.6))+NBSP+'km/h';
       $('t-'+m+'-f').textContent=nf0.format(r0(o.p.F))+NBSP+'N';
-      $('t-'+m+'-m').textContent=Math.abs(o.pm)<0.5?'0 W':sgnW(o.pm);
-      $('t-'+m+'-b').textContent=Math.abs(o.bat)<0.5?'0 W':sgnW(o.bat);
-      if(x){x.textContent=o.over?(o.overP?'Au-delà des 1 000 W du moteur.':'Au-delà du couple du moteur (≈ 240 N à la roue).'):'';}
-      if(m==='reg')$('t-reg-i').textContent='Surplus du vent : '+nf0.format(r0(res.A.surplus))+' W'+(st.pp>0?', le reste vient de tes pédales.':'.');
-      if(m==='thr')$('t-thr-i').textContent=res.A.vOff!=null&&Math.abs(o.p.v-res.A.vOff)<0.1/3.6?'Accélérer ne fait pas monter la poussée : même point que moteur coupé.':'';
+      $('t-'+m+'-p').textContent=watts(o.p.Pm);
+      $('t-'+m+'-n').textContent=watts(o.p.Pn);
+      $('t-'+m+'-m').textContent=sgnW(o.aide);
     });
+    var q=res.rows.set.p.Pm,d=r0(q-st.pp);
+    $('t-set-x').textContent=q<-0.5?'L\'aile pousse trop pour cette vitesse : freine, ou prends un ris.':d>0?'Il manque '+nf0.format(d)+' W à tes pédales.':d<0?'Il te reste '+nf0.format(-d)+' W.':'';
     document.querySelectorAll('tr.opt').forEach(function(tr){var on=tr.dataset.mode===st.mode;tr.classList.toggle('on',on);tr.querySelector('input').checked=on;});
   }
 
@@ -367,18 +346,18 @@ var MODEL=(function(){
     var o=res.rows[st.mode],A=res.A;
     $('rMode').textContent=LAB[st.mode];
     if(!o){['rV','rVa','rF','rM'].forEach(function(id){$(id).textContent='–';});
-      $('rV2').textContent=st.mode==='reg'?'Pas de surplus de vent dans ces conditions.':st.mode==='thr'?'L\'aile ne pousse pas à ces vitesses.':'Ce réglage n\'existe pas dans ces conditions.';
+      $('rV2').textContent='Plus de 80 km/h dans ces conditions.';
       $('rVa2').textContent='';$('rF2').textContent='';$('rM2').textContent='';drawScheme(null);fillNu(null);return;}
     var p=o.p,wb=p.w;
     $('rV').innerHTML=kmh(p.v)+'<small>km/h</small>';
-    $('rV2').textContent='avec '+st.pp+' W aux pédales'+(Math.abs(o.pm)<0.5?'':o.pm>0?' et '+nf0.format(r0(o.pm))+' W de moteur':', moteur en recharge ('+nf0.format(r0(-o.pm))+' W)');
+    $('rV2').textContent=st.mode==='off'?'avec '+st.pp+' W aux pédales':p.Pm>0.5?'en fournissant '+watts(p.Pm):'sans rien fournir';
     $('rVa').innerHTML=nf0.format(r0(p.Va*3.6))+'<small>km/h</small>';
     $('rVa2').textContent=p.Va<0.15?'aucun vent ressenti':'vient de '+deg(p.beta)+' de l\'avant';
     $('rF').innerHTML=nf0.format(r0(p.F))+'<small>N</small>';
     var regime=p.Va<0.15?'pas de vent apparent':wb.stall&&Math.abs(wb.a)>1.05?'aile en travers, effet parachute':Math.abs(wb.a)<0.01?'aile en drapeau':'incidence '+deg(Math.abs(wb.a));
     $('rF2').textContent=regime+' · latéral '+nf0.format(r0(Math.abs(wb.fx)))+' / '+p.lim+' N';
-    var mt=motorText(o);$('rM').innerHTML=mt.n.replace(' W','<small>W</small>');$('rM2').textContent=mt.s+(o.over?' · hors limites':'');
-    $('rM').style.color=mt.cls==='good'?'var(--good)':mt.cls==='warn'?'var(--warn)':'';
+    $('rM').innerHTML=sgnW(o.aide).replace(' W','<small>W</small>');$('rM').style.color=o.aide>0.5?'var(--good)':o.aide<-0.5?'var(--warn)':'';
+    $('rM2').textContent=p.Pm<0.5&&p.Pn<0.5?'rien à fournir, avec ou sans module':'il faut '+watts(Math.max(0,p.Pm))+' au lieu de '+watts(Math.max(0,p.Pn))+' sans module';
     fillNu(o);drawScheme(o);
   }
   function fillNu(o){
@@ -386,7 +365,7 @@ var MODEL=(function(){
     if(A.vNu==null){$('rN').textContent='> 80';$('rN2').textContent='';return;}
     $('rN').innerHTML=kmh(A.vNu)+'<small>km/h</small>';
     if(A.vOff!=null){var d=(A.vOff-A.vNu)*3.6;
-      $('rN2').textContent=Math.abs(d)<0.05?'même vitesse qu\'avec le module, moteur coupé':(d>0?'le module fait gagner ':'le module fait perdre ')+nf1.format(Math.abs(d))+' km/h, moteur coupé';}
+      $('rN2').textContent=Math.abs(d)<0.05?'même vitesse qu\'avec le module':(d>0?'le module fait gagner ':'le module fait perdre ')+nf1.format(Math.abs(d))+' km/h';}
     else $('rN2').textContent='';
   }
 
@@ -410,7 +389,7 @@ var MODEL=(function(){
     (cfg.hlines||[]).forEach(function(h){if(h.label&&h.y>=cfg.y0&&h.y<=cfg.y1)s+='<text class="m-lab2 halo" x="'+(Wd-m.r-4)+'" y="'+(Y(h.y)-6).toFixed(1)+'" text-anchor="end">'+h.label+'</text>';});
     (cfg.marks||[]).forEach(function(k){if(k.y<cfg.y0||k.y>cfg.y1||k.x<cfg.x0||k.x>cfg.x1)return;var cx=X(k.x),cy=Y(k.y);
       s+='<circle class="'+(k.big?'m-dot':'m-small')+'" cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(k.big?6:4.5)+'"/>';
-      if(k.label){var right=cx>m.l+iw*0.62,tx=right?cx-10:cx+10,ty=cy+(k.dy||-10);ty=Math.max(m.t+10,Math.min(Ht-m.b-6,ty));
+      if(k.label){var right=(k.left&&cx>m.l+95)||cx>m.l+iw*0.62,tx=right?cx-10:cx+10,ty=cy+(k.dy||-10);ty=Math.max(m.t+10,Math.min(Ht-m.b-6,ty));
         s+='<text class="'+(k.cls||'m-lab')+' halo" x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="'+(right?'end':'start')+'">'+k.label+'</text>';}});
     el.innerHTML=s+'</svg>';
   }
@@ -421,17 +400,14 @@ var MODEL=(function(){
     var mn=Math.min.apply(null,pm.map(function(q){return q[1];}));
     var y0=Math.max(-400,Math.min(-50,Math.floor(mn/50)*50)),y1=Math.min(900,Math.max(250,Math.ceil((st.pp+250)/50)*50));
     var marks=[],gaps=[];
-    if(A.vOff!=null&&st.mode!=='off')marks.push({x:A.vOff*3.6,y:st.pp,label:'moteur coupé',cls:'m-lab2',dy:-10});
-    if(A.vNu!=null)marks.push({x:A.vNu*3.6,y:st.pp,label:'sans module',cls:'m-lab2',dy:18});
-    if(A.vReg!=null&&st.mode!=='reg'){var pr=MODEL.point(res.w,A.vReg);marks.push({x:A.vReg*3.6,y:pr.Pm,label:'recharge maxi',cls:'m-lab2',dy:18});}
-    if(o){var x=o.p.v*3.6;if(Math.abs(o.pm)>=0.5)gaps.push({x:x,ya:st.pp,yb:o.p.Pm,cls:o.pm>0?'gap-warn':'gap-good'});
-      var lab=Math.abs(o.pm)<0.5?LAB[st.mode]+' : '+kmh(o.p.v)+' km/h':(o.pm>0?'moteur +':'recharge ')+nf0.format(r0(Math.abs(o.pm)))+' W';
-      marks.push({x:x,y:o.p.Pm,big:true,label:lab,cls:'m-lab',dy:o.pm>0?18:-12});}
+    if(A.vOff!=null&&st.mode!=='off')marks.push({x:A.vOff*3.6,y:st.pp,label:'avec tes pédales',cls:'m-lab2',dy:-10});
+    if(A.vNu!=null)marks.push({x:A.vNu*3.6,y:st.pp,label:'sans module',cls:'m-lab2',dy:18,left:true});
+    if(o){var x=o.p.v*3.6;if(Math.abs(o.aide)>=0.5)gaps.push({x:x,ya:o.p.Pn,yb:o.p.Pm,cls:o.aide>0?'gap-good':'gap-warn'});
+      marks.push({x:x,y:o.p.Pm,big:true,label:st.mode==='off'?kmh(o.p.v)+' km/h avec tes pédales':(o.aide>=0?'aide de ':'coût de ')+nf0.format(r0(Math.abs(o.aide)))+' W',cls:'m-lab',dy:o.aide>0?20:-12});}
     chart($('chP'),{id:'cp',aria:'Puissance à fournir selon la vitesse',x0:0,x1:60,y0:y0,y1:y1,ystep:niceStep(y1-y0,6),ylab:'puissance (W)',
       series:[{pts:pn,cls:'c-nu'},{pts:pm,cls:'c-mod'}],hlines:[{y:st.pp,cls:'c-ped',label:'tes pédales : '+st.pp+' W'}],gaps:gaps,marks:marks});
     var fF=g.map(function(p){return [p.v*3.6,p.F];}),fmax=Math.max.apply(null,fF.map(function(q){return q[1];})),fmin=Math.min.apply(null,fF.map(function(q){return q[1];}));
     var Y1=Math.max(10,Math.ceil(fmax*1.15/5)*5),Y0=Math.min(0,Math.floor(fmin/5)*5),mk=[];
-    if(A.vThr!=null&&st.mode!=='thr'){var pt=MODEL.point(res.w,A.vThr);mk.push({x:A.vThr*3.6,y:pt.F,label:'poussée maxi',cls:'m-lab2',dy:-12});}
     if(o)mk.push({x:o.p.v*3.6,y:o.p.F,big:true,label:nf0.format(r0(o.p.F))+' N à '+kmh(o.p.v)+' km/h',cls:'m-lab',dy:18});
     chart($('chF'),{id:'cf',aria:'Poussée de l\'aile selon la vitesse',x0:0,x1:60,y0:Y0,y1:Y1,ystep:niceStep(Y1-Y0,5),ylab:'poussée (N)',
       series:[{pts:fF,cls:'c-F'}],areas:[{pts:fF,cls:'c-area'}],marks:mk});
@@ -447,8 +423,8 @@ var MODEL=(function(){
     var s='',svg=$('scheme');
     var bx=196,yF=88,yR=206,mx=108,my=143,ch=50;
     /* caisson symétrique d'avant en arrière, mât au milieu : plaque haute de la maquette 3D, 105 px par mètre */
-    s+='<path class="s-case" d="'+[[0.7,-0.4],[1.1,-0.225],[1.1,0.225],[0.645,0.58],[0.235,0.9],[-0.235,0.9],[-0.645,0.58],[-1.1,0.225],[-1.1,-0.225],[-0.7,-0.4]].map(function(q,i){return (i?'L':'M')+(bx-q[1]*105).toFixed(1)+','+(my-q[0]*105).toFixed(1);}).join('')+'Z"/>';
-    s+='<text class="s-txt2" x="'+(bx+9)+'" y="53">avant</text>'+arrowSVG(bx,60,bx,42,'s-true',1.4);
+    s+='<path class="s-case" d="'+[[0.7,-0.4],[1.215,-0.175],[1.215,0.175],[0.645,0.58],[0.235,0.9],[-0.235,0.9],[-0.645,0.58],[-1.215,0.175],[-1.215,-0.175],[-0.7,-0.4]].map(function(q,i){return (i?'L':'M')+(bx-q[1]*105).toFixed(1)+','+(my-q[0]*105).toFixed(1);}).join('')+'Z"/>';
+    s+='<text class="s-txt2" x="'+bx+'" y="11" text-anchor="middle">avant</text>'+arrowSVG(bx,54,bx,28,'s-true',1.4);
     s+='<rect class="s-wheel" x="'+(bx-5)+'" y="'+(yF-24)+'" width="10" height="48" rx="5"/><rect class="s-wheel" x="'+(bx-5)+'" y="'+(yR-24)+'" width="10" height="48" rx="5"/>';
     s+='<line class="s-bike" x1="'+bx+'" y1="'+yF+'" x2="'+bx+'" y2="'+yR+'"/><line class="s-bike" x1="'+(bx-15)+'" y1="'+(yF+14)+'" x2="'+(bx+15)+'" y2="'+(yF+14)+'"/>';
     s+='<ellipse class="s-rider" cx="'+bx+'" cy="'+(yF+58)+'" rx="15" ry="22"/>';
