@@ -245,8 +245,8 @@ tbody tr.on td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
       <h2>Hypothèses du modèle</h2>
       <ul>
         <li>Mât-aile 0,55 × 2,6 m (1,43 m², allongement 4,7), CL maxi 1,1, CD ≈ 1,2 en travers, incidence optimale à chaque vitesse. La came, à angle de queue fixe, fait un peu moins bien : en moyenne 1,3 km/h de moins par 20 km/h de vent.</li>
-        <li>Vélo, cycliste et AMIKE : 121 kg (vélo et cycliste 93 kg ; AMIKE environ 28 kg : caisson, pied de mât et cordages 11, aile, queue et contrepoids 5, roue d'ama, sa fourche, ses lattes et son frein 4, attache du vélo 3,5, lest 2, mât 1,5, petite roue et sa fourche 1,3), Crr 0,0055, SCx 0,65 m². Vélo seul : 93 kg, Crr 0,005, SCx 0,50 m². Ama à gauche du vélo ; une fois le vélo retourné, elle est à droite, et les deux côtés s'échangent.</li>
-        <li>Traînée d'AMIKE : 0,15 m² de SCx d'après un calcul 3D de l'air, avec les bouts fins du caisson, retenus le 27 décembre 2026 ; avec des bouts hauts de 20 cm, c'était 0,25.</li>
+        <li>Vélo, cycliste et AMIKE : 121 kg (vélo et cycliste 93 kg ; AMIKE environ 28 kg : caisson, pied de mât et cordages 11, aile, queue et contrepoids 5, roue d'ama, sa fourche, ses lattes et son frein 4, attache du vélo 3,5, lest 2, mât 1,5, petite roue et sa fourche 1,3), Crr 0,0055, SCx 0,67 m². Vélo seul : 93 kg, Crr 0,005, SCx 0,50 m². Ama à gauche du vélo ; une fois le vélo retourné, elle est à droite, et les deux côtés s'échangent.</li>
+        <li>Traînée d'AMIKE : 0,15 m² de SCx pour le caisson, d'après un calcul 3D de l'air, avec les bouts fins retenus le 27 décembre 2026 ; avec des bouts hauts de 20 cm, c'était 0,25. La petite roue et sa fourche ajoutent 0,02 m², estimés d'après leur surface de face : environ 4 W à 25 km/h sans vent.</li>
         <li>L'air dérangé par le cycliste n'est pas compté. D'après le même calcul, par vent apparent à 40° de l'avant, il ajoute 12 % à la poussée de l'aile ama sous le vent et en retire 16 % ama au vent ; au-delà d'environ 50°, il en retire des deux côtés.</li>
         <li>Pas d'assistance électrique : AMIKE n'en prévoit pas depuis le 27 décembre 2026, soit 11 kg de moins. Celle d'un vélo qui en a déjà une s'arrête à 25 km/h.</li>
         <li>Aile entière, sans ris.</li>
@@ -261,7 +261,7 @@ tbody tr.on td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
 var MODEL=(function(){
   var RHO=1.225,G=9.81,S=1.43,AR=4.73,CD0=0.022,EO=0.85,CLM=1.1;
   var aL=2*Math.PI*AR/(2+Math.sqrt(AR*AR+4)),kI=1/(Math.PI*EO*AR);
-  var MOD={m:121,crr:0.0055,cda:0.65},NU={m:93,crr:0.005,cda:0.50};
+  var MOD={m:121,crr:0.0055,cda:0.67},NU={m:93,crr:0.005,cda:0.50};
   var LIM_LEE=274,LIM_WW=61;
   var KH=Math.log(1.86/0.03)/Math.log(10/0.03);
   function polar(a){var sg=a<0?-1:1,x=Math.abs(a),CL=aL*x,CD,stall=false;

@@ -239,8 +239,8 @@ tbody tr.on td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
 <h2>Model assumptions</h2>
 <ul>
 <li>Wing mast 0.55 × 2.6 m (1.43 m², aspect ratio 4.7), max CL 1.1, CD ≈ 1.2 broadside, best incidence at each speed. The cam, with its fixed tail angle, does slightly less well: on average 1.3 km/h less in 20 km/h of wind.</li>
-<li>Bike, rider and AMIKE: 121 kg (bike and rider 93 kg; AMIKE about 28 kg: case, mast foot and ropes 11, wing, tail and counterweight 5, ama wheel, its fork, slats and brake 4, bike attachment 3.5, ballast 2, mast 1.5, small wheel and its fork 1.3), Crr 0.0055, CdA 0.65 m². Bike alone: 93 kg, Crr 0.005, CdA 0.50 m². Ama on the left of the bike; once the bike is turned round, it is on the right, and the two sides swap.</li>
-<li>Drag of AMIKE: 0.15 m² of CdA according to a 3D airflow calculation, with the slim ends of the case, chosen on 27 December 2026; with ends 20 cm deep, it was 0.25.</li>
+<li>Bike, rider and AMIKE: 121 kg (bike and rider 93 kg; AMIKE about 28 kg: case, mast foot and ropes 11, wing, tail and counterweight 5, ama wheel, its fork, slats and brake 4, bike attachment 3.5, ballast 2, mast 1.5, small wheel and its fork 1.3), Crr 0.0055, CdA 0.67 m². Bike alone: 93 kg, Crr 0.005, CdA 0.50 m². Ama on the left of the bike; once the bike is turned round, it is on the right, and the two sides swap.</li>
+<li>Drag of AMIKE: 0.15 m² of CdA for the case, according to a 3D airflow calculation, with the slim ends chosen on 27 December 2026; with ends 20 cm deep, it was 0.25. The small wheel and its fork add 0.02 m², estimated from their frontal area: about 4 W at 25 km/h without wind.</li>
 <li>The air disturbed by the rider is not counted. According to the same calculation, with the apparent wind at 40° from ahead, it adds 12% to the wing's thrust with the ama to leeward and takes 16% off it with the ama to windward; beyond about 50°, it takes some off on both sides.</li>
 <li>No electric assistance: AMIKE has planned none since 27 December 2026, which saves 11 kg. On a bike that already has some, it cuts out at 25 km/h.</li>
 <li>Full wing, no reef.</li>
@@ -254,7 +254,7 @@ tbody tr.on td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
 var MODEL=(function(){
   var RHO=1.225,G=9.81,S=1.43,AR=4.73,CD0=0.022,EO=0.85,CLM=1.1;
   var aL=2*Math.PI*AR/(2+Math.sqrt(AR*AR+4)),kI=1/(Math.PI*EO*AR);
-  var MOD={m:121,crr:0.0055,cda:0.65},NU={m:93,crr:0.005,cda:0.50};
+  var MOD={m:121,crr:0.0055,cda:0.67},NU={m:93,crr:0.005,cda:0.50};
   var LIM_LEE=274,LIM_WW=61;
   var KH=Math.log(1.86/0.03)/Math.log(10/0.03);
   function polar(a){var sg=a<0?-1:1,x=Math.abs(a),CL=aL*x,CD,stall=false;

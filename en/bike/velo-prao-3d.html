@@ -92,7 +92,7 @@ h1 .logo{height:1.15em;width:auto;vertical-align:-0.2em;margin-right:0.35em}
 <section class="notes">
 <h2>What to look at</h2>
 <ul>
-<li><b>Going the other way.</b> The “Turn the bike round” button shows it. Undo the twisted ropes and the ties, fold down two props, and lift the bike out with its hoops; put it back facing the other way, and move the small wheel to the other well. The case, the mast and the wing do not move: the ama was on the left of the bike, it is on the right. On the way out as on the way back, the ama can thus stay on the same side of the wind. A Pacific proa keeps it to windward; here, it is better to leeward: AMIKE then takes 274 N of side force instead of 61, and the wing 13° of incidence instead of 8. At 25 km/h, in 17 to 35 km/h of wind, it would save on average 80 to 85 W near Paris or Quimper, with the ama to leeward, on roads at an angle of 35 to 150° to the wind, and about 40 W counting all roads, because against the wind it costs power; with the ama to windward, it would cost more than it brings. The bike and its hoops weigh about 21 kg, to be lifted by 60 cm: better with two people.</li>
+<li><b>Going the other way.</b> The “Turn the bike round” button shows it. Undo the twisted ropes and the ties, fold down two props, and lift the bike out with its hoops; put it back facing the other way, and move the small wheel to the other well. The case, the mast and the wing do not move: the ama was on the left of the bike, it is on the right. On the way out as on the way back, the ama can thus stay on the same side of the wind. A Pacific proa keeps it to windward; here, it is better to leeward: AMIKE then takes 274 N of side force instead of 61, and the wing 13° of incidence instead of 8. At 25 km/h, in 17 to 35 km/h of wind, it would save on average 75 to 80 W near Paris or Quimper, with the ama to leeward, on roads at an angle of 35 to 150° to the wind, and about 35 W counting all roads, because against the wind it costs power; with the ama to windward, it would cost more than it brings. The bike and its hoops weigh about 21 kg, to be lifted by 60 cm: better with two people.</li>
 <li><b>Mast in the middle.</b> The mast is at mid-length, and so is the ama wheel: otherwise, the machine would not behave the same both ways. The mast is outboard, 0.84 m from the bike, and the wheel between it and the bike, at 0.68 m. The wing is therefore beside the rider, and no longer behind. Two panels of the cloth, from 1.40 to 1.85 m above ground, are transparent, to see that way. When stopped, with the wind from the ama, the trailing edge passes about ten centimetres from the rider's arm.</li>
 <li><b>Seen from above.</b> The thrust starts from the wing, goes through the top plate and the walls of the case, then pushes the bike through four rope ties, low down.</li>
 <li><b>Holding the bike.</b> Two hoops in bent plywood sit over the bike like a bell: one's block is lashed to the seat post, the other's to the head tube. Their legs go down into the well, between two guides. Their rack hooks onto two rungs, one notch every 2.5 cm, and a twisted rope presses them in place: this sets the height of the case, front and rear. The hoops carry the weight and hold sideways. The thrust goes lower, through four crossed ties, two forwards and two backwards, from the rear of the frame to the case. To take the bike out, undo the twisted ropes and the ties, and lift it with its hoops, which are identical and fit either place; the “Holding the bike” button shows it. You can steer to 60° without the front wheel touching the hoop.</li>
@@ -727,7 +727,7 @@ const arAma=new THREE.ArrowHelper(V(0,1,0),V(XS,0,(WRO+0.13)*SIDE),0.45,CO,0.1,0
 const arVel=new THREE.ArrowHelper(V(1,0,0),V(0.02,0.35,0.3*SIDE),0.45,CO,0.1,0.06);fG.add(arVel);
 const dTmp=new THREE.Vector3();
 const labels=[];
-/* pres : la vue de près où l'étiquette se montre d'elle-même */
+/* pres : la vue de près à laquelle l'étiquette appartient ; elle y passe avant les autres */
 const SUSP=1,TIRANT=2,PIED=3,ATTACHE=4,DIRECTION=5,TOURNER=6,HABIT=7,PETITE=8;
 function L(text,pos,force,mode,pres){const d=document.createElement('div');d.className='lbl';d.textContent=text;wrap.appendChild(d);labels.push({d:d,pos:pos,force:!!force,mode:mode,pres:pres||0});}
 const pp=new THREE.Vector3(),lp=new THREE.Vector3(),upright=()=>mastTilt===0&&asmS<0&&tourS<0;
@@ -793,13 +793,13 @@ L('bungee downhaul',()=>wingG.localToWorld(lp.set(TGX[1]-0.05,0.03,0.06)),false,
 L('box',()=>pp.set(XS+0.2,0.38,0.43*SIDE));
 L('thrust',()=>mastG.localToWorld(pp.set(XM+sens*0.72,2.0+fGW.position.y,MZ+0.14*SIDE)),true);
 L('side force',()=>mastG.localToWorld(pp.set(XM-0.03,2.0+fGW.position.y,MZ+(sLat>0?0.72:-0.5)*SIDE)),true);
-let showF=true,showL=false,vue=0; /* vue : SUSP, TIRANT, PIED, ATTACHE ou DIRECTION quand un bouton s'approche d'un détail, avec ses étiquettes ; 0 sinon */
+let showF=true,showL=false,vue=0; /* vue : SUSP, TIRANT, PIED, ATTACHE ou DIRECTION quand un bouton s'approche d'un détail ; 0 sinon */
 /* Pour voir dans le caisson, les panneaux pâlissent dans les vues du pied de mât et de l'attache */
 function voir(v){vue=v;const f=v===PIED||v===ATTACHE||v===PETITE;mPly.opacity=f?0.2:0.5;mCpl.opacity=f?0.13:0.6;mFour.opacity=v===PIED?0.4:0.62;mTas.opacity=v===PIED&&cat?0.25:1;mVit.opacity=v===PIED||v===SUSP?0.07:0.13;mToile.opacity=v===HABIT?0.3:0.8;mToile.depthWrite=v!==HABIT;if(v!==HABIT&&habOut.textContent)habOut.textContent='';velG.visible=bike2.visible=fixB.visible=v!==HABIT;if(toile&&tPas.length)placeToile();applyWing();mRider.opacity=v===ATTACHE||v===DIRECTION?0.12:v===HABIT?0.06:0.32;if(v!==DIRECTION&&dirS>=0){dirS=-1;braquer(0);applyWing();}}
-/* Étiquettes : la plus proche d'abord ; celle qui en recouvrirait une autre attend qu'on s'approche */
-function placeLabels(){const w=W(),h=H(),vus=[],pris=[];labels.forEach(o=>{if(!(showL||(vue&&o.pres===vue))||(o.force&&(!showF||!upright()||neutre))||(o.mode&&!o.mode())){o.d.style.display='none';return;}
+/* Étiquettes, masquées tant que la case n'est pas cochée : celles de la vue de près, puis la plus proche d'abord ; celle qui en recouvrirait une autre attend qu'on s'approche */
+function placeLabels(){const w=W(),h=H(),vus=[],pris=[];labels.forEach(o=>{if(!showL||(o.force&&(!showF||!upright()||neutre))||(o.mode&&!o.mode())){o.d.style.display='none';return;}
   const p=o.pos().clone().project(camera);if(p.z>1){o.d.style.display='none';return;}vus.push([o,(p.x+1)/2*w,(1-p.y)/2*h,p.z]);});
-  vus.sort((a,b)=>a[3]-b[3]).forEach(([o,x,y])=>{o.d.style.display='block';if(!o.w){o.w=o.d.offsetWidth;o.h=o.d.offsetHeight;}
+  vus.sort((a,b)=>(vue?(b[0].pres===vue)-(a[0].pres===vue):0)||a[3]-b[3]).forEach(([o,x,y])=>{o.d.style.display='block';if(!o.w){o.w=o.d.offsetWidth;o.h=o.d.offsetHeight;}
     const r=[x-o.w/2-2,y-o.h-2,x+o.w/2+2,y+2];if(pris.some(q=>r[0]<q[2]&&q[0]<r[2]&&r[1]<q[3]&&q[1]<r[3])){o.d.style.display='none';return;}
     pris.push(r);o.d.style.left=x+'px';o.d.style.top=y+'px';});}
 const target0=V(0.5,1.5,0.4*SIDE),target=target0.clone();let az=0.75*SIDE,el=0.3,rad=7;

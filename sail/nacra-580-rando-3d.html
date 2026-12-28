@@ -1014,7 +1014,7 @@ if (!renderer || !window.THREE) {
   $('b-abri').addEventListener('click', () => montrerAbri(true)); $('b-abri-v').addEventListener('click', () => montrerAbri(false));
 
   // ---------- couches visibles
-  const VIS = { coques: true, transparence: false, plateforme: true, appendices: true, greement: true, voiles: true, ecoutes: true, cv: true, equipage: true, flottaison: true, capote: true, bancs: true, coffre: true };   // (15/10) coffre, bancs et capote font partie du bateau : visibles d’entrée
+  const VIS = { coques: true, transparence: false, plateforme: true, appendices: true, greement: true, voiles: true, ecoutes: true, cv: true, equipage: true, flottaison: true, capote: true, bancs: true, coffre: true, etiquettes: false };   // (15/10) coffre, bancs et capote font partie du bateau : visibles d’entrée
   function visib() {
     for (const k of ['coques', 'plateforme', 'appendices', 'flottaison']) if (G[k]) G[k].visible = VIS[k];
     if (G.coques) G.coques.traverse(o => { if (o.material) { o.material.transparent = VIS.transparence; o.material.opacity = VIS.transparence ? .32 : 1; o.material.depthWrite = !VIS.transparence; o.material.needsUpdate = true; } });
@@ -1163,7 +1163,7 @@ if (!renderer || !window.THREE) {
   document.querySelectorAll('#choix-gre button').forEach(b => b.addEventListener('click', () => choixGre(b.dataset.rig)));
 
   const COUCHES = [['coques', 'Coques', '#F4F1EA'], ['transparence', 'Coques transparentes', '#DCE3E6'], ['plateforme', 'Poutres, trampoline', '#9AA3A8'], ['appendices', 'Dérives, safrans', '#E9E2D0'],
-                   ['greement', 'Gréement', '#3A4045'], ['voiles', 'Voiles', '#F7F3E7'], ['ecoutes', 'Écoutes', '#2F6FB0'], ['cv', 'Centres véliques', BLEU], ['equipage', 'Équipage', '#2F4B66'], ['capote', 'Capote', '#7E878D'], ['bancs', 'Bancs', '#C9B48A'], ['coffre', 'Coffre, moteur, batterie', '#33414A'], ['flottaison', 'Flottaison', '#5F9DB6']];
+                   ['greement', 'Gréement', '#3A4045'], ['voiles', 'Voiles', '#F7F3E7'], ['ecoutes', 'Écoutes', '#2F6FB0'], ['cv', 'Centres véliques', BLEU], ['equipage', 'Équipage', '#2F4B66'], ['capote', 'Capote', '#7E878D'], ['bancs', 'Bancs', '#C9B48A'], ['coffre', 'Coffre, moteur, batterie', '#33414A'], ['flottaison', 'Flottaison', '#5F9DB6'], ['etiquettes', 'Étiquettes', '#8A979C']];
   const couches = $('couches');
   for (const [k, lib, c] of COUCHES) {
     const b = document.createElement('button'); b.className = 'puce'; b.type = 'button'; b.id = 'c-' + k;
@@ -1187,11 +1187,11 @@ if (!renderer || !window.THREE) {
   function fond() { renderer.setClearColor(getComputedStyle(document.documentElement).getPropertyValue('--viewer').trim() || '#E7EDF0'); }
   function taille() { const w = vue.clientWidth, h = vue.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / Math.max(1, h); cam.updateProjectionMatrix(); dessine(); }
   const pv = new THREE.Vector3();
-  function etiquettes() {                                                     // étiquettes des centres véliques et du centre de dérive
+  function etiquettes() {                                                     // étiquettes des centres véliques, du centre de dérive et de l'équipage : masquées d'entrée
     const w = vue.clientWidth, h = vue.clientHeight;
     for (const l of LBL) {
       pv.copy(l.p).project(cam);
-      const vis = G[l.gr].visible && l.on && pv.z < 1 && Math.abs(pv.x) < .98 && Math.abs(pv.y) < .98;
+      const vis = VIS.etiquettes && G[l.gr].visible && l.on && pv.z < 1 && Math.abs(pv.x) < .98 && Math.abs(pv.y) < .98;
       l.d.hidden = !vis;
       if (vis) { l.d.style.left = ((pv.x + 1) / 2 * w) + 'px'; l.d.style.top = ((1 - pv.y) / 2 * h) + 'px'; }
     }

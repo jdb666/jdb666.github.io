@@ -171,6 +171,7 @@ dd { margin: 0; font-family: var(--font-data); font-variant-numeric: tabular-num
           <label><input type="checkbox" id="aff-haubans" checked> Haubans de tête</label>
           <label><input type="checkbox" id="aff-plateforme" checked> Poutres, longerons, pièces d'angle</label>
           <label><input type="checkbox" id="aff-aretes" checked> Arêtes</label>
+          <label><input type="checkbox" id="aff-etiquettes"> Étiquettes (nom de la pièce sous le pointeur)</label>
         </div>
       </section>
       <section aria-labelledby="t-piece">
@@ -604,7 +605,7 @@ bouton.addEventListener('click', () => {
 });
 
 // affichage
-const ids = ['aff-nacelle', 'aff-livarde', 'aff-ouvert', 'aff-couvercles', 'aff-coupe-nac', 'aff-rameur', 'aff-coupe', 'aff-coques', 'aff-haubans', 'aff-plateforme', 'aff-aretes', 'aff-coupe-tr'];
+const ids = ['aff-nacelle', 'aff-livarde', 'aff-ouvert', 'aff-couvercles', 'aff-coupe-nac', 'aff-rameur', 'aff-coupe', 'aff-coques', 'aff-haubans', 'aff-plateforme', 'aff-aretes', 'aff-coupe-tr', 'aff-etiquettes'];
 const cases = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
 const transparent = (n, oui, a) => n.traverse(o => { if (o.isMesh) {
   o.material.transparent = oui; o.material.opacity = oui ? a : 1; o.material.depthWrite = !oui; o.material.needsUpdate = true; } });
@@ -632,7 +633,7 @@ function appliquerAffichage() {
 }
 Object.values(cases).forEach(c => c.addEventListener('change', appliquerAffichage));
 
-// survol : nom de la pièce
+// survol : nom de la pièce, dans la fiche ; sur la maquette aussi si la case Étiquettes est cochée
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), etiq = document.getElementById('etiquette'), fiche = document.getElementById('piece');
 let ptrEvt = null;
 function viser(e) {
@@ -642,7 +643,7 @@ function viser(e) {
   const hit = ray.intersectObjects(vis, false).find(h => !(h.object.material.clippingPlanes || []).some(p => p.distanceToPoint(h.point) < 0) && h.object.material.opacity > 0.5);
   if (!hit) { etiq.hidden = true; return; }
   const inf = infoPiece(hit.object.name); if (!inf) { etiq.hidden = true; return; }
-  etiq.textContent = inf.titre + inf.cote; etiq.style.left = (e.clientX - r.left) + 'px'; etiq.style.top = (e.clientY - r.top) + 'px'; etiq.hidden = false;
+  etiq.textContent = inf.titre + inf.cote; etiq.style.left = (e.clientX - r.left) + 'px'; etiq.style.top = (e.clientY - r.top) + 'px'; etiq.hidden = !cases['aff-etiquettes'].checked;
   fiche.innerHTML = ''; const s = document.createElement('strong'); s.textContent = inf.titre + inf.cote; const d = document.createElement('span'); d.textContent = inf.detail;
   fiche.append(s, d);
 }
