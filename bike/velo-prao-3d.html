@@ -78,7 +78,7 @@ h1 .logo{height:1.15em;width:auto;vertical-align:-0.2em;margin-right:0.35em}
 <div class="row" id="rMods" hidden><label for="mods">Modules d'aile</label><input type="range" id="mods" min="2" max="8" step="1" value="4"><span class="out" id="modsOut">4</span><button type="button" id="asm">Monter l'aile</button><span id="asmOut" aria-live="polite"></span><span id="modsInfo" aria-live="polite"></span></div>
 <div class="row"><label for="susp">Suspension de l'ama</label><input type="range" id="susp" min="0" max="45" step="1" value="0"><span class="out" id="suspOut">0 mm</span><button type="button" id="vsusp">Voir la suspension</button><span id="suspInfo" aria-live="polite"></span></div>
 <div class="row" role="group" aria-labelledby="sensLab"><span class="lab" id="sensLab">Sens de marche</span><button type="button" id="tour">Retourner le vélo</button><span id="tourOut" aria-live="polite">ama à gauche du vélo</span></div>
-<div class="row" role="group" aria-labelledby="presLab"><span class="lab" id="presLab">Voir de près</span><button type="button" id="vhab">Habiller l'aile</button><button type="button" id="vpied">Pied de mât</button><button type="button" id="vatt">Attache du vélo</button><button type="button" id="vdir">Directions liées</button><span id="habOut" aria-live="polite"></span></div>
+<div class="row" role="group" aria-labelledby="presLab"><span class="lab" id="presLab">Voir de près</span><button type="button" id="vhab">Habiller l'aile</button><button type="button" id="vpied">Pied de mât</button><button type="button" id="vatt">Attache du vélo</button><button type="button" id="vpr">Petite roue</button><button type="button" id="vdir">Directions liées</button><span id="habOut" aria-live="polite"></span></div>
 <div class="row"><label class="chk"><input type="checkbox" id="lbls">Étiquettes</label><label class="chk"><input type="checkbox" id="forces" checked>Efforts</label><label class="chk"><input type="checkbox" id="cat">CATAMIKE, deux vélos</label><span class="views"><button type="button" id="v34">3/4</button><button type="button" id="vback">Arrière</button><button type="button" id="vtop">Dessus</button><button type="button" id="vside">Côté</button></span></div>
 <p class="legend"><span><i style="background:#D9622F"></i>cordages, drisse, sandow et efforts</span><span><i style="background:#E8B04A"></i>came de la queue et son cordon</span><span><i style="background:#F4F8F5;box-shadow:inset 0 0 0 1px #B4B2A9"></i>toile</span><span><i style="background:#1D9E75"></i>queue et aile en modules</span><span><i style="background:#5F5E5A"></i>mât, plateau et balancier</span><span><i style="background:#EEEADF;box-shadow:inset 0 0 0 1px #B4B2A9"></i>bagues en POM</span><span><i style="background:#C9A46E"></i>caisson et nervures en contreplaqué</span><span><i style="background:#B4B2A9"></i>cycliste</span></p>
 </section>
@@ -94,26 +94,27 @@ h1 .logo{height:1.15em;width:auto;vertical-align:-0.2em;margin-right:0.35em}
 <section class="notes">
 <h2>Ce qu'il faut regarder</h2>
 <ul>
-<li><b>Changer de sens.</b> Le bouton « Retourner le vélo » le montre. On défait les garrots et les tirants, on déplie deux béquilles, et l'on sort le vélo avec ses arceaux ; on le repose dans l'autre sens. Le caisson, le mât et l'aile ne bougent pas : l'ama était à gauche du vélo, elle est à droite. À l'aller comme au retour, on garde ainsi l'ama du même côté du vent. Un prao du Pacifique la garde au vent ; ici, mieux vaut la garder sous le vent : AMIKE y admet 264&nbsp;N d'effort latéral au lieu de 65, et l'aile y prend 13° d'incidence au lieu de 8. À 25&nbsp;km/h, par 17 à 35&nbsp;km/h de vent, elle ferait gagner en moyenne 80 à 85&nbsp;W près de Paris ou de Quimper, avec l'ama sous le vent, sur les routes qui font un angle de 35 à 150° avec le vent, et environ 40&nbsp;W en comptant toutes les routes, car contre le vent elle coûte ; avec l'ama au vent, elle coûterait plus qu'elle ne rapporte. Le vélo et ses arceaux pèsent environ 21&nbsp;kg, à lever de 60&nbsp;cm : mieux vaut être deux.</li>
+<li><b>Changer de sens.</b> Le bouton « Retourner le vélo » le montre. On défait les garrots et les tirants, on déplie deux béquilles, et l'on sort le vélo avec ses arceaux ; on le repose dans l'autre sens, et l'on change la petite roue de puits. Le caisson, le mât et l'aile ne bougent pas : l'ama était à gauche du vélo, elle est à droite. À l'aller comme au retour, on garde ainsi l'ama du même côté du vent. Un prao du Pacifique la garde au vent ; ici, mieux vaut la garder sous le vent : AMIKE y admet 274&nbsp;N d'effort latéral au lieu de 61, et l'aile y prend 13° d'incidence au lieu de 8. À 25&nbsp;km/h, par 17 à 35&nbsp;km/h de vent, elle ferait gagner en moyenne 80 à 85&nbsp;W près de Paris ou de Quimper, avec l'ama sous le vent, sur les routes qui font un angle de 35 à 150° avec le vent, et environ 40&nbsp;W en comptant toutes les routes, car contre le vent elle coûte ; avec l'ama au vent, elle coûterait plus qu'elle ne rapporte. Le vélo et ses arceaux pèsent environ 21&nbsp;kg, à lever de 60&nbsp;cm : mieux vaut être deux.</li>
 <li><b>Mât au milieu.</b> Le mât est au milieu de la longueur, et la roue d'ama aussi : sinon, l'engin ne se comporterait pas pareil dans les deux sens. Le mât est dehors, à 0,84&nbsp;m du vélo, et la roue entre lui et le vélo, à 0,68&nbsp;m. L'aile est donc à côté du cycliste, et non plus derrière lui. Deux panneaux de la toile, de 1,40 à 1,85&nbsp;m du sol, sont transparents, pour voir de ce côté. À l'arrêt, par vent venu de l'ama, le bord de fuite passe à une dizaine de centimètres du bras du cycliste.</li>
 <li><b>Vue de dessus.</b> La poussée part du mât-aile, passe par la plaque haute et les parois du caisson, puis pousse le vélo par quatre tirants en cordage, en bas.</li>
 <li><b>Attache du vélo.</b> Deux arceaux en contreplaqué cintré coiffent le vélo, en cloche : le bloc de l'un est ligaturé sur la tige de selle, celui de l'autre sur la douille de direction. Leurs jambes descendent dans le puits, entre deux glissières. Leur crémaillère s'accroche à deux barreaux, un cran tous les 2,5&nbsp;cm, et un garrot de cordage les plaque : on règle ainsi la hauteur du caisson, à l'avant et à l'arrière. Les arceaux portent, et tiennent de côté. La poussée passe plus bas, par quatre tirants croisés, deux vers l'avant et deux vers l'arrière, de l'arrière du cadre au caisson. Pour le sortir, on défait les garrots et les tirants, et on le soulève avec ses arceaux, qui sont identiques et vont à l'une ou l'autre place ; le bouton « Attache du vélo » le montre. On peut braquer à 60° sans que la roue avant touche l'arceau.</li>
 <li><b>Orientation de l'aile.</b> L'aile pivote autour du mât, qui ne tourne pas, avec son balancier, comme lorsqu'elle se règle sur le vent apparent. Vers −90°, la queue passe au-dessus du cycliste ; les tirets marquent le cercle de 1,2&nbsp;m de rayon qu'elle balaie.</li>
 <li><b>Queue : un angle fixe, une came et un seul levier.</b> L'angle de la queue est réglé une fois pour toutes ; seul son sens doit changer, avec le côté d'où vient le vent. Un anneau fixé en tête de mât, la came, s'en charge : un galet roule dessus et pousse la queue par une tringle. Quand le vent vient du côté du vélo, la queue est braquée de 9°, soit 13° d'incidence ; quand il vient de l'ama, de 5,5° dans l'autre sens, soit 8°, parce qu'AMIKE supporte alors moins d'effort. Le curseur « Orientation de l'aile » montre la queue changer de sens en passant par 0°. Il ne reste au cycliste qu'un levier, au cintre, qui met l'aile au neutre : cordon lâché ou rompu, la queue revient dans l'axe et l'aile ne pousse plus. L'anneau a trois étages : une came pour chaque sens de marche et, entre les deux, un rond, celui du neutre. Quand on a retourné le vélo, on accroche au levier l'autre cordon, qui amène l'autre came, et la queue braque à l'inverse. Le réglage et ce qu'il fait gagner sont dans la <a href="aile.html#queue">page de l'aile</a>.</li>
-<li><b>Aile en toile, hissée.</b> Une toile habille treize nervures en contreplaqué, dix-neuf sur CATAMIKE, une tous les 21,5&nbsp;cm, qui coulissent et tournent sur le mât. La drisse monte dans le mât, passe sur des poulies en tête et tient la nervure du haut par deux brins ; en bas, elle sort du mât juste au-dessus de la plaque haute, ou de la tablette de CATAMIKE, et va à un taquet, près du cycliste. On la hisse à la main. C'est le tirant bas qui tend la toile, à 500&nbsp;N : deux anneaux de sandow, passés sous le plateau et sur les tiges de la nervure du bas ; le bouton « Voir le tirant bas » s'en approche. Quatre nervures plus épaisses, en bas, en haut et aux deux ris, tiennent cette tension ; un tube au bord de fuite les aligne. Sous le plateau, un collier, une surliure de cordage collée au mât, entre deux butées à aiguilles, le retient. Fermée par sa fermeture éclair et tendue, la toile travaille comme un tube : c'est elle qui empêche l'aile de se vriller.</li>
+<li><b>Aile en toile, hissée.</b> Une toile habille treize nervures en contreplaqué, dix-neuf sur CATAMIKE, une tous les 21,5&nbsp;cm, qui coulissent et tournent sur le mât. La drisse monte dans le mât, passe sur des poulies en tête et tient la nervure du haut par deux brins ; en bas, elle sort du mât juste au-dessus de la plaque haute, ou du fourreau de CATAMIKE, et va à un taquet, près du cycliste. On la hisse à la main. C'est le tirant bas qui tend la toile, à 500&nbsp;N : deux anneaux de sandow, passés sous le plateau et sur les tiges de la nervure du bas ; le bouton « Voir le tirant bas » s'en approche. Quatre nervures plus épaisses, en bas, en haut et aux deux ris, tiennent cette tension ; un tube au bord de fuite les aligne. Sous le plateau, un collier, une surliure de cordage collée au mât, entre deux butées à aiguilles, le retient. Fermée par sa fermeture éclair et tendue, la toile travaille comme un tube : c'est elle qui empêche l'aile de se vriller.</li>
 <li><b>Habiller l'aile : une fermeture éclair, des passants, des œillets.</b> Ce montage remplace un laçage, impossible à faire de l'intérieur. La toile s'ouvre de haut en bas au bord de fuite. On la présente par l'avant : à chaque nervure, un œillet prend sur une dent du nez. On la rabat des deux côtés : trois passants de sangle par côté, cousus à l'intérieur, glissent dans des crochets découpés dans la nervure, à 12, 27 et 47&nbsp;% de la corde ; les quatre nervures épaisses, qui prennent la tension du sandow, en ont six. Puis on ferme : les mailles s'appuient sur le bout des nervures, et la toile se tend. Rien à ajouter aux nervures. D'après le calcul, à 40&nbsp;km/h de vent apparent et 13° d'incidence, avec une toile coupée 2&nbsp;mm trop large, les accroches ramènent l'écart au profil de 11 à 5&nbsp;mm, et la traînée du profil baisse d'un cinquième. La fermeture porte 320&nbsp;N par mètre à 60&nbsp;km/h ; en spirale, taille 5, elle en tient plus de cinquante fois autant. Elle reste fermée quand on abaisse la toile, et se plie avec elle. Le bouton « Habiller l'aile » montre le montage.</li>
-<li><b>Prendre un ris, abaisser.</b> Le curseur prend un ris, puis deux, puis abaisse tout, mât debout : la toile se replie sur le plateau, et deux anneaux plus longs tirent la nervure de ris. Tout abaissé, le haut de l'aile passe de 3,12 à 0,81&nbsp;m. Ama au vent, AMIKE admet une rafale prise à contre de 26&nbsp;km/h toile entière, 31 avec un ris, 38 avec deux et 46 toile abaissée. L'étude, le réglage de la toile et le plan des nervures sont dans la <a href="construction.html#aile-qu-on-abaisse">construction des modules</a>.</li>
+<li><b>Prendre un ris, abaisser.</b> Le curseur prend un ris, puis deux, puis abaisse tout, mât debout : la toile se replie sur le plateau, et deux anneaux plus longs tirent la nervure de ris. Tout abaissé, le haut de l'aile passe de 3,12 à 0,81&nbsp;m. Ama au vent, elle reste au sol jusqu'à une rafale prise à contre de 25&nbsp;km/h toile entière, 30 avec un ris, 37 avec deux et 45 toile abaissée. L'étude, le réglage de la toile et le plan des nervures sont dans la <a href="construction.html#aile-qu-on-abaisse">construction des modules</a>.</li>
 <li><b>Balancier, en tête de mât.</b> La queue de 0,20&nbsp;m² est à 1&nbsp;m derrière le mât ; l'aile prend 1,44 fois son angle. Avec l'aile en toile, le balancier est tout en haut, à 3,2&nbsp;m, et la queue pend dessous : il ne descend pas quand on abaisse la toile. Avec les modules, il est vers 2,7&nbsp;m. Le contrepoids, à 0,70&nbsp;m devant le mât, 1,0&nbsp;kg avec la toile et 1,3 avec les modules, ramène le centre de gravité de l'aile sur son axe.</li>
-<li><b>Pied de mât et étambrai.</b> Le mât va jusqu'en haut. Il ne tourne pas, et ne bascule pas non plus : la toile se hisse et s'abaisse mât debout. Il descend par le haut dans un trou rond, l'étambrai, puis s'emboîte dans un second, l'emplanture : cinq plis collés sur la plaque basse d'une paroi à l'autre, deux pleins et trois percés. Le bord des deux trous le tient, sans aucune ferrure. Une goupille en frêne, en travers de son talon, entre dans deux encoches et l'empêche de tourner ; un bout, de son collier à un taquet, l'empêche de se soulever. Sur AMIKE, l'étambrai est la plaque haute, épaissie à 9&nbsp;mm autour du mât, à 18,5&nbsp;cm du pied ; l'aile commence à 0,54&nbsp;m du sol, 4&nbsp;cm au-dessus du caisson. Sur CATAMIKE, dont le mât est plus haut et plus chargé, c'est une tablette en haut d'une tour, à 62&nbsp;cm du pied, et l'aile commence à 0,975&nbsp;m. Pour sortir le mât, on le soulève de 20&nbsp;cm, ou de 64 sur CATAMIKE, plutôt à deux. Le bouton « Pied de mât » s'approche, soulève le mât et le remet.</li>
-<li><b>L'autre aile, en modules enfilés.</b> Elle se choisit sous la maquette. Elle est faite de modules identiques de 0,645&nbsp;m d'envergure et 0,55&nbsp;m de corde, environ 0,75&nbsp;kg chacun. On sort le mât et on le couche, on y enfile les modules, puis on le relève et on l'emboîte : le bouton « Monter l'aile » le montre. Chaque module tourne autour du mât sur deux bagues en POM ; les deux crabots de la bague du haut entrent dans les encoches de la bague du bas du module suivant, et les modules tournent d'un bloc. Pour prendre un ris, on s'arrête, on sort le mât et on retire des modules ; des entretoises, de simples tubes, prennent leur place au-dessus, et le balancier reste en tête de mât : posé sur une aile de 2 modules, il tournerait à 1,43&nbsp;m du sol, à hauteur des épaules du cycliste. Ama au vent, AMIKE admet une rafale prise à contre de 27&nbsp;km/h avec 4 modules, 31 avec 3 et 36 avec 2. En ajouter augmente la surface et l'allongement, mais avec 6 modules, 2,13&nbsp;m² et 4,41&nbsp;m de haut, il faut un mât de 70&nbsp;mm, une queue de 0,30&nbsp;m², et AMIKE seul n'admettrait plus qu'une rafale de 19&nbsp;km/h : c'est pour CATAMIKE. 8 modules demanderaient un mât de 80&nbsp;mm, trop gros pour un profil de 0,55&nbsp;m de corde.</li>
-<li><b>Coffre, dans la poutre de l'ama.</b> Il est au milieu, entre le vélo et la roue d'ama. On y entre par une trappe de 30&nbsp;×&nbsp;18&nbsp;cm, qu'un sandow tient fermée. Chaque kilo chargé ajoute environ 2,3&nbsp;N de marge d'effort latéral, ama au vent. Un jour où il faut rouler ainsi, 5 litres d'eau au fond font monter la limite de 65 à 78&nbsp;N ; on les vide ensuite.</li>
+<li><b>Pied de mât et étambrai.</b> Le mât va jusqu'en haut. Il ne tourne pas, et ne bascule pas non plus : la toile se hisse et s'abaisse mât debout. Il descend par le haut dans un trou rond, l'étambrai, puis s'emboîte dans un second, l'emplanture : cinq plis collés sur la plaque basse d'une paroi à l'autre, deux pleins et trois percés. Le bord des deux trous le tient, sans aucune ferrure. Une goupille en frêne, en travers de son talon, entre dans deux encoches et l'empêche de tourner ; un bout, de son collier à un taquet, l'empêche de se soulever. Sur AMIKE, l'étambrai est la plaque haute, épaissie à 9&nbsp;mm autour du mât, à 18,5&nbsp;cm du pied ; l'aile commence à 0,54&nbsp;m du sol, 4&nbsp;cm au-dessus du caisson. Sur CATAMIKE, dont le mât est plus haut et plus chargé, le mât s'emboîte de 63&nbsp;cm dans un fourreau : un tube en verre-époxy de 2&nbsp;mm, moulé sur le mât lui-même, du fond du caisson à 0,94&nbsp;m du sol. Quatre équerres verticales en contreplaqué, de 15&nbsp;cm à la base, le tiennent ; ce sont le haut de la cloison et du couple du caisson, qui traversent la plaque haute. Le talon du mât, fendu, se pose sur un jonc qui l'empêche de tourner. L'aile commence à 0,975&nbsp;m. Pour sortir le mât, on le soulève de 20&nbsp;cm, ou de 64 sur CATAMIKE, plutôt à deux. Le bouton « Pied de mât » s'approche, soulève le mât et le remet.</li>
+<li><b>L'autre aile, en modules enfilés.</b> Elle se choisit sous la maquette. Elle est faite de modules identiques de 0,645&nbsp;m d'envergure et 0,55&nbsp;m de corde, environ 0,75&nbsp;kg chacun. On sort le mât et on le couche, on y enfile les modules, puis on le relève et on l'emboîte : le bouton « Monter l'aile » le montre. Chaque module tourne autour du mât sur deux bagues en POM ; les deux crabots de la bague du haut entrent dans les encoches de la bague du bas du module suivant, et les modules tournent d'un bloc. Pour prendre un ris, on s'arrête, on sort le mât et on retire des modules ; des entretoises, de simples tubes, prennent leur place au-dessus, et le balancier reste en tête de mât : posé sur une aile de 2 modules, il tournerait à 1,43&nbsp;m du sol, à hauteur des épaules du cycliste. Ama au vent, elle reste au sol jusqu'à une rafale prise à contre de 26&nbsp;km/h avec 4 modules, 30 avec 3 et 35 avec 2. En ajouter augmente la surface et l'allongement, mais avec 6 modules, 2,13&nbsp;m² et 4,41&nbsp;m de haut, il faut un mât de 70&nbsp;mm, une queue de 0,30&nbsp;m², et AMIKE seul n'admettrait plus qu'une rafale de 18&nbsp;km/h : c'est pour CATAMIKE. 8 modules demanderaient un mât de 80&nbsp;mm, trop gros pour un profil de 0,55&nbsp;m de corde.</li>
+<li><b>Coffre, dans la poutre de l'ama.</b> Il est au milieu, entre le vélo et la roue d'ama. On y entre par une trappe de 30&nbsp;×&nbsp;18&nbsp;cm, qu'un sandow tient fermée. Chaque kilo chargé ajoute environ 2,3&nbsp;N de marge d'effort latéral, ama au vent. Un jour où il faut rouler ainsi, 5 litres d'eau au fond font monter la limite de 61 à 74&nbsp;N ; on les vide ensuite.</li>
 <li><b>Pas d'assistance électrique.</b> AMIKE n'en prévoit pas : ni moteur, ni batterie, soit 11&nbsp;kg et environ 1&nbsp;200&nbsp;€ de pièces de moins que dans la version précédente. Si le vélo en a déjà une, on la garde telle quelle, batterie sur le vélo : rien à débrancher pour le retourner. Son moteur sert surtout contre le vent et en côte. S'il récupère au freinage, il retient aussi l'engin quand l'aile pousse trop ; sinon, on prend un ris.</li>
-<li><b>Roue d'ama, de récupération, sur des lattes.</b> Toute roue à axe traversant y va, de 12 à 16 pouces : vélo d'enfant, vélo pliant, remorque. Une petite fourche en contreplaqué la tient des deux côtés, son axe calé dans une encoche de chaque joue ; trois encoches étagées suivent le diamètre de la roue. La fourche tourne sur une charnière en cordage, lacée en huit, comme les safrans des Tiki ; elle marche dans les deux sens, tirée ou poussée. Au-dessus de l'axe, chaque joue pousse un paquet de trois lattes de sommier, couché le long du couloir et centré sur la roue ; les bouts des lattes butent sous deux couples identiques. La roue porte environ 180&nbsp;N coffre vide et 300&nbsp;N avec 20&nbsp;kg de bagages, et s'enfonce de 6 et 11&nbsp;mm ; une butée en caoutchouc arrête les lattes à 45&nbsp;mm, vers 1&nbsp;230&nbsp;N. Une latte de moins de chaque côté assouplit d'un tiers. L'essieu est 60&nbsp;cm devant l'axe arrière du vélo, au lieu de 13 : dans les virages serrés, la roue ripe un peu et la direction durcit. Le frein est l'étrier à patins du vélo d'enfant.</li>
+<li><b>Roue d'ama, de récupération, sur des lattes.</b> Toute roue à axe traversant y va, de 12 à 16 pouces : vélo d'enfant, vélo pliant, remorque. Une petite fourche en contreplaqué la tient des deux côtés, son axe calé dans une encoche de chaque joue ; trois encoches étagées suivent le diamètre de la roue. La fourche tourne sur une charnière en cordage, lacée en huit, comme les safrans des Tiki ; elle marche dans les deux sens, tirée ou poussée. Au-dessus de l'axe, chaque joue pousse un paquet de trois lattes de sommier, couché le long du couloir et centré sur la roue ; les bouts des lattes butent sous deux couples identiques. La roue porte environ 170&nbsp;N coffre vide et 290&nbsp;N avec 20&nbsp;kg de bagages, et s'enfonce de 6 et 11&nbsp;mm ; une butée en caoutchouc arrête les lattes à 45&nbsp;mm, vers 1&nbsp;230&nbsp;N. Une latte de moins de chaque côté assouplit d'un tiers. L'essieu est 60&nbsp;cm devant l'axe arrière du vélo, au lieu de 13 : dans les virages serrés, la roue ripe un peu et la direction durcit. Le frein est l'étrier à patins du vélo d'enfant.</li>
 <li><b>Trois modules.</b> Le caisson est en contreplaqué de peuplier léger de 3&nbsp;mm enduit d'époxy : deux plaques, à 30 et 50&nbsp;cm du sol au milieu, reliées par des parois de 3&nbsp;mm ; celle du dessous remonte aux deux bouts. Le module ama, sans roue ni mât, est l'anneau autour du vélo et la poutre de l'ama, avec le coffre, jusqu'à 0,58&nbsp;m du vélo. Il a les mêmes bouts devant et derrière, les mêmes pieds d'arceaux et les mêmes taquets : un seul modèle à construire, pour les deux bords. Le vélo y est pris dans un puits central, laissé libre pour les roues, la direction et le pédalage, et tenu par ses deux arceaux. AMIKE y ligature le module roue-mât, large de 32&nbsp;cm : une cloison y sépare le couloir de la roue, côté vélo, et celui du mât, dehors. AMIKE fait ainsi 1,31&nbsp;m de large et 2,43&nbsp;m de long, et ses plaques tiennent dans des panneaux de 2,50&nbsp;m. La jonction est la même pour le module mât de CATAMIKE : les deux parois de bout sont dos à dos, et quatre ligatures, deux en haut et deux en bas, les serrent l'une contre l'autre. Chacune fait cinq tours de cordage de 4&nbsp;mm derrière deux taquets collés, un par module, puis des tours en travers qui la tendent, comme les poutres d'un Tiki sur ses coques.</li>
-<li><b>Caisson allégé.</b> Les parois pèsent plus que les plaques. Le caisson ne garde donc que la poutre de l'ama, deux bandes en diagonale et l'anneau autour du vélo, avec la paroi du puits évidée du côté opposé à l'ama. Pour AMIKE, il pèserait 10,6&nbsp;kg en peuplier léger de 3&nbsp;mm, trappe, pied de mât et étambrai compris : les parois de bout, plus basses, compensent les évidements des plaques, refermés pour que l'air n'y entre pas et que les bouts fins restent raides.</li>
-<li><b>Deux bouts fins : dessus plat, dessous relevé.</b> Le caisson garde 20&nbsp;cm d'épaisseur sur 1,06&nbsp;m, au milieu, là où sont les arceaux, les ligatures, la roue et le mât. Au-delà, la plaque du dessous remonte, d'abord en arc de 94&nbsp;cm de rayon, puis tout droit, jusqu'à 3&nbsp;cm sous celle du dessus ; un barreau de pin ferme chaque bout, à 47&nbsp;cm du sol. Une seule plaque se cintre ; l'autre reste plate, et le caisson se monte dessus, à l'envers, sur une table. D'après un calcul 3D de l'air, avec le cycliste, il ajoute 0,15&nbsp;m² de SCx, au lieu de 0,25 avec des bouts de 20&nbsp;cm : 20&nbsp;W de moins à 25&nbsp;km/h sans vent. Un couple de plus à chaque bout empêche la plaque de voiler. Calculé en entier aux éléments finis, le caisson reste raide : sous un choc de 1&nbsp;000&nbsp;N à la roue d'ama, il bouge de 2,2&nbsp;mm au plus. Pas de bulle devant le guidon : les jours de vent, elle prendrait à l'aile 7 à 20&nbsp;% de sa poussée.</li>
-<li><b>Effort latéral et virages.</b> L'effort latéral pousse le caisson vers l'extérieur, et l'ama retient tout le véhicule : 65&nbsp;N ama au vent, avec l'aile en toile et 2&nbsp;kg de lest au fond du coffre, et 264&nbsp;N sous le vent avant qu'une roue ne décolle, autant dans un sens que dans l'autre. C'étaient 78&nbsp;N au vent avec la batterie, retirée du coffre le 27 décembre 2026. Avec 8&nbsp;kg de bagages, on remonte à 83&nbsp;N ; avec un ris, à 79. Le vélo ne penche pas : dans les virages du côté de l'ama, le tricycle bascule dès 0,11&nbsp;g, soit 11,8&nbsp;km/h dans un virage de 10&nbsp;m de rayon ; avec 20&nbsp;kg dans le coffre, à 0,17&nbsp;g, soit 14,8&nbsp;km/h.</li>
-<li><b>CATAMIKE.</b> La case CATAMIKE montre deux modules ama identiques, l'un tourné d'un demi-tour, et le module mât ligaturé entre eux, à la place des deux modules roue-mât : un caisson de 0,48&nbsp;m de large qui porte, en plein milieu, la tour d'étambrai du grand mât, de 70&nbsp;mm, avec une aile de 2,13&nbsp;m² au lieu de 1,42 : 18 panneaux de toile au lieu de 12, ou 6 modules au lieu de 4. Les vélos sont à 1,64&nbsp;m l'un de l'autre et l'engin fait 2,44&nbsp;m de large ; il roule sur les quatre roues des vélos. Les deux directions sont liées, comme les deux safrans d'un catamaran : une palette de contreplaqué est ligaturée sous chaque cintre, et une perche en bois de 28&nbsp;mm relie les deux, tenue par une cheville à chaque bout (bouton « Directions liées »). Chacun garde son guidon et ses freins. Le mât est entre les deux cyclistes, à 0,82&nbsp;m de chaque vélo : en tournant, l'aile passe à une dizaine de centimètres des bras. Avec environ 230&nbsp;kg, il faudrait à peu près 620&nbsp;N à hauteur d'aile pour soulever un vélo ; c'est le mât qui limite : il est compté pour 435&nbsp;N à hauteur d'aile, soit une rafale de 54&nbsp;km/h prise à contre, queue comprise. Les calculateurs restent ceux d'AMIKE.</li>
+<li><b>Caisson allégé.</b> Les parois pèsent plus que les plaques. Le caisson ne garde donc que la poutre de l'ama, deux bandes en diagonale et l'anneau autour du vélo. Pour AMIKE, il pèserait 11&nbsp;kg en peuplier léger de 3&nbsp;mm, trappe, pied de mât, étambrai et puits de la petite roue compris : les parois de bout, plus basses, compensent les évidements des plaques, refermés pour que l'air n'y entre pas et que les bouts fins restent raides.</li>
+<li><b>Deux bouts fins : dessus plat, dessous relevé.</b> Le caisson garde 20&nbsp;cm d'épaisseur sur 1,06&nbsp;m, au milieu, là où sont les arceaux, les ligatures, la roue et le mât. Au-delà, la plaque du dessous remonte, d'abord en arc de 94&nbsp;cm de rayon, puis tout droit, jusqu'à 3&nbsp;cm sous celle du dessus ; un barreau de pin ferme chaque bout, à 47&nbsp;cm du sol. Une seule plaque se cintre ; l'autre reste plate, et le caisson se monte dessus, à l'envers, sur une table. D'après un calcul 3D de l'air, avec le cycliste, il ajoute 0,15&nbsp;m² de SCx, au lieu de 0,25 avec des bouts de 20&nbsp;cm : 20&nbsp;W de moins à 25&nbsp;km/h sans vent. Un couple de plus à chaque bout empêche la plaque de voiler. Calculé en entier aux éléments finis, le caisson reste raide : sous un choc de 1&nbsp;000&nbsp;N à la roue d'ama, il bouge de 2,1&nbsp;mm au plus. Pas de bulle devant le guidon : les jours de vent, elle prendrait à l'aile 7 à 20&nbsp;% de sa poussée.</li>
+<li><b>Effort latéral et virages.</b> L'effort latéral pousse le caisson vers l'extérieur, et l'ama retient tout le véhicule : 61&nbsp;N ama au vent, avec l'aile en toile et 2&nbsp;kg de lest au fond du coffre, et 274&nbsp;N sous le vent avant qu'une roue ne décolle, autant dans un sens que dans l'autre. Avec 8&nbsp;kg de bagages, on monte à 79&nbsp;N au vent ; avec un ris, à 75. Le vélo ne penche pas : dans les virages du côté de l'ama, elle se lève dès 0,10&nbsp;g, soit 11&nbsp;km/h à 10&nbsp;m de rayon et 20 à 30&nbsp;m ; avec 20&nbsp;kg dans le coffre, à 0,17&nbsp;g, soit 15&nbsp;km/h à 10&nbsp;m. La petite roue prend alors le relais.</li>
+<li><b>Petite roue, sous le bord libre.</b> Une roue de trottinette de 20&nbsp;cm, à 1,5&nbsp;cm du sol. Elle ne touche que si l'ama se lève : dans un virage de ce côté-là, ou par une rafale venue de l'ama. D'après le calcul, AMIKE tient alors jusqu'à 21&nbsp;km/h dans un virage de 10&nbsp;m de rayon et 37 à 30&nbsp;m, au lieu de 12 et 20 sans elle, et une rafale prise à contre de 46&nbsp;km/h au lieu de 26. Sa fourche monte par-dessous dans un puits du caisson, 12&nbsp;cm derrière le milieu ; quand on retourne le vélo, on la met dans l'autre. Le bouton « Petite roue » s'en approche ; <a href="construction.html#petite-roue">la construction</a> en donne les plans. Elle ne rend pas AMIKE bon pour la route : rien n'est encore essayé, et les premiers essais se font sur un terrain fermé ou une plage autorisée. CATAMIKE n'en a pas besoin.</li>
+<li><b>CATAMIKE.</b> La case CATAMIKE montre deux modules ama identiques, l'un tourné d'un demi-tour, et le module mât ligaturé entre eux, à la place des deux modules roue-mât : un caisson de 0,48&nbsp;m de large qui porte, en plein milieu, le fourreau du grand mât, de 70&nbsp;mm, tenu par quatre équerres, avec une aile de 2,13&nbsp;m² au lieu de 1,42 : 18 panneaux de toile au lieu de 12, ou 6 modules au lieu de 4. Les vélos sont à 1,64&nbsp;m l'un de l'autre et l'engin fait 2,44&nbsp;m de large ; il roule sur les quatre roues des vélos. Les deux directions sont liées, comme les deux safrans d'un catamaran : une palette de contreplaqué est ligaturée sous chaque cintre, et une perche en bois de 28&nbsp;mm relie les deux, tenue par une cheville à chaque bout (bouton « Directions liées »). Chacun garde son guidon et ses freins. Le mât est entre les deux cyclistes, à 0,82&nbsp;m de chaque vélo : en tournant, l'aile passe à une dizaine de centimètres des bras. Avec environ 230&nbsp;kg, il faudrait à peu près 620&nbsp;N à hauteur d'aile pour soulever un vélo ; c'est le mât qui limite : il est compté pour 435&nbsp;N à hauteur d'aile, soit une rafale de 54&nbsp;km/h prise à contre, queue comprise. Les calculateurs restent ceux d'AMIKE.</li>
 </ul>
 <p>Maquette de principe : le tracé des cordages y est indicatif. Le caisson est celui de la page de <a href="construction.html">construction</a>, qui donne ses plans et ses fichiers de découpe. Les chiffres sont calculés pour cette forme, pas mesurés : rien de tout cela n'a encore été construit ni essayé.</p>
 </section>
@@ -189,11 +190,12 @@ let sens=1;
 /* tourG tourne autour du milieu du caisson et emporte ce qui part avec le vélo : le vélo et ses arceaux */
 const tourG=new THREE.Group();tourG.position.x=XS;scene.add(tourG);
 const velG=new THREE.Group();velG.position.x=-XS;tourG.add(velG);velG.add(bike);
-/* Le mât sur chaque version : son talon, au fond de l'emplanture, le plan moyen de la plaque ou de la tablette d'étambrai, le bas de l'aile,
+/* Le mât sur chaque version : son talon, au fond de l'emplanture, le plan moyen de l'étambrai, plaque ou collier, le bas de l'aile,
    son rayon. L'emplanture : cinq plis collés sur la plaque basse, deux pleins (pf) et trois percés, en tout pl. Sur AMIKE, l'étambrai est la
-   plaque haute, épaissie ; sur CATAMIKE, une tablette en haut d'une tour. Rectangle qui l'entoure, en plan : x avant, w vers l'ama ; wm : l'axe du mât. */
+   plaque haute, épaissie, entre deux couples et deux parois : x0 à x1, w0 à w1. Sur CATAMIKE, un fourreau, tube en verre-époxy moulé sur le mât, le tient du
+   fond du caisson à eta, et quatre équerres le tiennent : f, son rayon dehors ; b, leur base ; h, leur largeur en haut. wm : l'axe du mât. */
 const TA={pied:0.3075,eta:0.5,wb:0.54,R:0.025,pf:0.006,pl:0.015,x0:XS-0.12,x1:XS+0.12,w0:0.7805,w1:0.8925,wm:0.84};
-const TC={pied:0.3075,eta:0.935,wb:0.975,R:0.035,pf:0.006,pl:0.015,x0:XS-0.1,x1:XS+0.1,w0:0.72,w1:0.92,wm:0.82,tour:true};
+const TC={pied:0.3075,eta:0.935,wb:0.975,R:0.035,f:0.0375,b:0.15,h:0.012,wm:0.82};
 let PIV=TA.pied,WB=TA.wb,MZ=TA.wm*SIDE;
 /* Module roue-mât d'AMIKE : deux couloirs côte à côte, la roue d'ama, suspendue et freinée, du côté du vélo, le mât dehors, tous deux au milieu
    de la longueur. CATAMIKE ne l'a pas. */
@@ -454,13 +456,12 @@ function faireBalancier(nm,pend){
 const ringL=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0x5F5E5A,dashSize:0.06,gapSize:0.05}));mastG.add(ringL);
 buildWing(4);
 /* Bas de la drisse : elle sort du mât par un œillet, juste au-dessus de l'étambrai, et court sur la plaque haute, sous l'aile, jusqu'à un taquet
-   près du cycliste, à 26 cm du milieu, à côté de la trappe du coffre ; sur CATAMIKE, elle passe d'abord sur une poulie, au bord de la tablette. Rien à défaire
+   près du cycliste, à 26 cm du milieu, à côté de la trappe du coffre ; sur CATAMIKE, elle y descend tout droit, par-dessus le bord arrondi du collier. Rien à défaire
    dans le caisson pour sortir le mât */
 const drG=new THREE.Group();modG.add(drG);
-const [drA,drC]=[[V(XM,0.5115,TA.wm*SIDE),V(XM-0.26,0.524,0.37*SIDE)],[V(XM,0.9465,TC.wm*SIDE),V(XM-0.085,0.9465,0.705*SIDE),V(XM-0.26,0.524,0.37*SIDE)]].map((q,n)=>{const g=new THREE.Group();drG.add(g);
+const [drA,drC]=[[V(XM,0.5115,TA.wm*SIDE),V(XM-0.26,0.524,0.37*SIDE)],[V(XM,0.9475,TC.wm*SIDE),V(XM-0.0326,0.9425,0.7636*SIDE),V(XM-0.26,0.524,0.37*SIDE)]].map((q,n)=>{const g=new THREE.Group();drG.add(g);
   q.slice(1).forEach((b,i)=>tube(q[i],b,0.0025,mDr,g));
   const u=q[1].clone().sub(q[0]).normalize(),o=new THREE.Mesh(new THREE.TorusGeometry(0.0055,0.0022,8,20),mPOM);o.quaternion.setFromUnitVectors(V(0,0,1),u);o.position.copy(q[0]).addScaledVector(u,(n?TC:TA).R+0.001);g.add(o);
-  if(n){const p=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.008,20),mAcier);p.rotation.z=Math.PI/2;p.position.set(XM-0.085,0.9365,0.705*SIDE);g.add(p);}
   const b=q[q.length-2],c=q[q.length-1],t=new THREE.Group();t.position.set(c.x,0.502,c.z);t.rotation.y=Math.atan2(b.z-c.z,c.x-b.x);g.add(t);
   [[0.05,0.012,0.018,0.006],[0.1,0.009,0.012,0.022]].forEach(([l,h,w,yy])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(l,h,w),mMod);m.position.y=yy;t.add(m);});
   tube(V(-0.013,0.01,0),V(-0.013,0.022,0),0.005,mMod,t);tube(V(0.013,0.01,0),V(0.013,0.022,0),0.005,mMod,t);return g;});
@@ -469,7 +470,7 @@ drC.visible=false;
    du côté où est le guidon dans son sens de marche, de part et d'autre de la trappe. On accroche au levier du cintre celui du sens où l'on roule ; il y tire la came
    qu'il faut, et l'aile est au neutre quand il est lâché */
 const cmdG=new THREE.Group(),levG=new THREE.Group();modG.add(cmdG);
-[[[0.012,0.514,TA.wm],[0.285,0.507,0.32]],[[0.012,0.949,TC.wm],[0.05,0.95,0.70],[0.285,0.53,0.36],[0.285,0.507,0.32]]].forEach((q,n)=>{const g=new THREE.Group();g.name=n?'C':'A';cmdG.add(g);
+[[[0.012,0.514,TA.wm],[0.285,0.507,0.32]],[[0.012,0.948,TC.wm],[0.0322,0.9425,0.7636],[0.285,0.507,0.32]]].forEach((q,n)=>{const g=new THREE.Group();g.name=n?'C':'A';cmdG.add(g);
   [1,-1].forEach(d=>{const p=q.map(([a,y,w])=>V(XM+d*a,y,w*SIDE));p.slice(1).forEach((b,i)=>tube(p[i],b,0.0018,d>0?mCame:mCame2,g));});});
 {[1,-1].forEach(d=>{const o=new THREE.Mesh(new THREE.TorusGeometry(0.01,0.0025,8,20),mPOM);o.position.set(XM+d*0.285,0.508,0.32*SIDE);cmdG.add(o);});
   /* le levier passe d'un bout à l'autre avec le guidon : levG est retourné avec le sens de marche */
@@ -480,7 +481,7 @@ const cmdG=new THREE.Group(),levG=new THREE.Group();modG.add(cmdG);
    par des parois de 3 mm, en peuplier léger ; l'anneau autour du vélo et la poutre de l'ama, avec le coffre, jusqu'à 0,58 m du vélo. Il est pareil devant
    et derrière : le vélo s'y pose dans un sens ou dans l'autre, dans un puits central (roues, direction, pédalage), et l'ama passe ainsi de sa gauche à sa
    droite. AMIKE y ligature le module roue-mât. CATAMIKE ligature à sa place le module mât, entre deux modules ama identiques, l'un tourné d'un
-   demi-tour, vélos à 1,64 m l'un de l'autre. Allégé : la paroi du puits est évidée du côté opposé à l'ama. Coordonnées en plan : s depuis le milieu du caisson, w vers l'ama. */
+   demi-tour, vélos à 1,64 m l'un de l'autre. Parois pleines ; deux puits pour la petite roue, contre le bord libre. Coordonnées en plan : s depuis le milieu du caisson, w vers l'ama. */
 const boxG=new THREE.Group();scene.add(boxG);
 const amaBox=new THREE.Group();boxG.add(amaBox);
 /* CATAMIKE : un second module ama, tourné d'un demi-tour, et le module mât entre les deux, à la place des deux modules roue-mât */
@@ -496,15 +497,16 @@ const decale=(P,bords,d)=>{const n=P.length,D=P.map((a,i)=>{const b=P[(i+1)%n],l
 const WELL=[S(-1.02,-0.12),S(-0.7,-0.28),S(0.7,-0.28),S(1.02,-0.12),S(1.02,0.12),S(0.7,0.28),S(-0.7,0.28),S(-1.02,0.12)];
 const AMAW=[S(-0.243,WRO-0.075),S(0.255,WRO-0.075),S(0.255,WRO+0.075),S(-0.243,WRO+0.075)]; /* passage de la roue et de sa fourche */
 const arc=(cx,cw,r,a0,a1,n)=>{const q=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;q.push([cx+r*Math.cos(a),cw+r*Math.sin(a)]);}return q;};
-/* Trou rond de l'étambrai, où passe le mât avec son manchon ; trou de l'emplanture, avec les deux encoches de la goupille du talon */
+/* Trou rond de l'étambrai d'AMIKE, où passe le mât avec son manchon ; trou de l'emplanture, avec les deux encoches de la goupille du talon */
 const trou=c=>arc(XM,c.wm,c.R+0.0053,0,2*Math.PI,40).slice(1),encoche=c=>{const r=c.R+0.0003,e=0.0033,a=Math.asin(e/r),x=r+0.0047;
   return arc(XM,c.wm,r,a,Math.PI-a,20).concat([[XM-x,c.wm+e],[XM-x,c.wm-e]],arc(XM,c.wm,r,Math.PI+a,2*Math.PI-a,20),[[XM+x,c.wm-e],[XM+x,c.wm+e]]);};
-/* Le module roue-mât prolonge les deux diagonales du module ama. Sur CATAMIKE, la plaque haute du module mât est percée pour la tour, dont les parois
-   montent jusqu'à la tablette */
+/* Le module roue-mât prolonge les deux diagonales du module ama. Sur CATAMIKE, la plaque haute du module mât est percée pour le fourreau, et fendue en croix
+   pour les équerres, qui sont le haut des cloisons et des couples du caisson */
 const WMB=[S(-SJ,JW),S(SJ,JW),S(SX,WX),S(-SX,WX)]; /* le même contour pour ses deux plaques : ses bouts sont droits */
 const KJ=Math.hypot(SN-SJ,JW-0.225)/(JW-0.225)*DP; /* avancée de la plaque haute du module mât sur la basse, le long d'un bord droit */
 const CMB=[S(-SJ,JW),S(SJ,JW),S(SJ,D-JW),S(-SJ,D-JW)],CMBB=decale(CMB,[1,3],KJ);
-const TOUR=[[TC.x0-0.004,TC.w0-0.004],[TC.x1+0.004,TC.w0-0.004],[TC.x1+0.004,TC.w1+0.004],[TC.x0-0.004,TC.w1+0.004]];
+const CROIX=(()=>{const q=[],e=0.0034,a=TC.f+0.0004,A=Math.asin(e/a),l=TC.f+TC.b+0.001;for(let k=0;k<4;k++){const t=k*Math.PI/2,P=(x,y)=>[XM+x*Math.cos(t)-y*Math.sin(t),TC.wm+x*Math.sin(t)+y*Math.cos(t)];
+  q.push(P(l,-e),P(l,e));for(let i=0;i<=8;i++){const u=A+(Math.PI/2-2*A)*i/8;q.push(P(a*Math.cos(u),a*Math.sin(u)));}}return q;})();
 const sWm=w=>SJ-(w-JW)*(SJ-SX)/(WX-JW); /* demi-longueur du module roue-mât, en haut, à la distance w du vélo */
 const poly=pts=>pts.map(p=>new THREE.Vector2(p[0],p[1]*SIDE));
 const PT=0.01;
@@ -574,19 +576,34 @@ function coupleLattes(x,e,par){const s=new THREE.Shape(),a=JW+0.007,b=WP-0.003;[
   const l=new THREE.LineSegments(new THREE.EdgesGeometry(g,20),lPly);l.position.copy(m.position);par.add(l);
   boite(0.006,0.06,0.18,x+e*0.006,0.4245,WRO*SIDE,mTas,par);}
 /* Module ama : la paroi du bout de poutre est en retrait de 4 mm, pour qu'un autre module s'y appuie paroi contre paroi */
-plaqueRelevee([WELL],OUT,amaBox);plate(0.50,[WELL],OUT,amaBox);
+/* Deux puits, contre le bord libre, à 12 cm du milieu : la petite roue va dans celui de derrière (tools/petite_roue.py) */
+const PRS=0.12,PRW=0.34,PRO=[-1,1].map(e=>[[e*PRS-0.058,-PRW-0.04],[e*PRS+0.058,-PRW-0.04],[e*PRS+0.058,-PRW+0.04],[e*PRS-0.058,-PRW+0.04]].map(([a,w])=>S(a,w)));
+plaqueRelevee([WELL,...PRO],OUT,amaBox);plate(0.50,[WELL],OUT,amaBox);
 OUT.forEach((a,i)=>{if(i===2||i===6)return;const b=OUT[(i+1)%8],r=i===4?0.004:0;paroiB([a[0],a[1]-r],[b[0],b[1]-r],amaBox);});
 /* Aux deux bouts : un barreau de pin entre les plaques, et un couple en travers, pour que la plaque ne voile pas */
 [1,-1].forEach(e=>{boite(0.03,0.022,0.35,XS+e*(BN-0.016),0.4845,0,mTas,amaBox);paroiB(S(e*1.117,-0.21),S(e*1.117,0.236),amaBox);});
-/* Parois du puits, évidée du côté opposé à l'ama, pleines derrière les pieds des arceaux */
-WELL.forEach((a,i)=>paroiB(a,WELL[(i+1)%WELL.length],amaBox,i===1?[[0.27,1.13]]:null));
+/* Parois du puits du vélo, pleines */
+WELL.forEach((a,i)=>paroiB(a,WELL[(i+1)%WELL.length],amaBox));
 [-0.4985,-0.32,0.32,0.4985].forEach(a=>wall(XS+a,0.28,XS+a,JW-0.008,false,amaBox));   /* couples de la poutre, pleins : derrière les pieds des arceaux, et au droit des couples des lattes */
 [-0.4985,0.4985].forEach(a=>wall(XS+a,-0.28,XS+a,-0.4,false,amaBox));                 /* couples du côté opposé, derrière les pieds des arceaux */
+[-1,1].forEach(e=>[-1,1].forEach(k=>{const x=XS+e*PRS+k*0.06;wall(x,-0.28,x,-0.4,false,amaBox);                       /* les deux couples de chaque puits, et leurs tasseaux */
+  boite(0.012,0.012,0.102,x+k*0.0075,0.3075,-PRW*SIDE,mTas,amaBox);[-1,1].forEach(q=>boite(0.012,0.197,0.012,x-k*0.0075,0.4,(-PRW+q*0.045)*SIDE,mTas,amaBox));}));
 taquets(amaBox,JW,-1,LIGN);
 /* Pieds des arceaux : dans le puits, deux glissières et deux barreaux par pied ; aux deux bouts, les taquets des tirants */
 const PX=[0.1,1.097];
 PX.forEach(x=>[1,-1].forEach(k=>{[-1,1].forEach(e=>boite(0.02,0.197,0.036,x+e*0.035,0.4,k*0.268,mTas,amaBox));[0.35,0.45].forEach(y=>boite(0.05,0.012,0.012,x,y,k*0.28,mHet,amaBox));}));
 [1,-1].forEach(e=>[1,-1].forEach(k=>{boite(0.05,0.05,0.022,XS+e*0.9285,0.447,k*0.153,mTaq,amaBox).rotation.y=e*k*Math.atan2(0.16,0.32);}));
+/* La petite roue, sous le bord libre : une roue de trottinette de 20 cm, à 1,5 cm du sol, entre les deux joues d'une fourche qui monte dans le puits. Elle ne porte que si
+   l'ama se lève. Quand le vélo est retourné, elle change de puits. CATAMIKE n'en a pas besoin. */
+const prG=new THREE.Group();modG.add(prG);prG.position.z=-PRW*SIDE;
+{const y=0.115,t=new THREE.Mesh(new THREE.TorusGeometry(0.085,0.015,12,48),mTire),c=(ra,h,m,z)=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(ra,ra,h,40),m);q.rotation.x=Math.PI/2;q.position.set(0,y,z);prG.add(q);};
+  t.position.y=y;prG.add(t);c(0.074,0.01,mFrame,0);c(0.013,0.033,mMod,0);[-1,1].forEach(k=>{c(0.03,0.009,mBois,k*0.0215);c(0.007,0.006,mFrame,k*0.041);});tube(V(0,y,-0.049),V(0,y,0.049),0.004,mFrame,prG);
+  const sh=new THREE.Shape();[[-0.003137,0.08315],[-0.01225,0.08544],[-0.01778,0.08839],[-0.02474,0.0947],[-0.02956,0.1028],[-0.076,0.2645],[-0.076,0.2925],[-0.057,0.2925],[-0.057,0.478],[0.057,0.478],[0.057,0.2925],[0.076,0.2925],[0.076,0.2645],[0.02956,0.1028],[0.02474,0.0947],[0.01778,0.08839],[0.009289,0.08438],[0.003137,0.08315]].forEach((a,i)=>i?sh.lineTo(a[0],a[1]):sh.moveTo(a[0],a[1]));
+  const g=new THREE.ExtrudeGeometry(sh,{depth:0.012,bevelEnabled:false});[-1,1].forEach(k=>{const m=new THREE.Mesh(g,mFork);m.position.z=k*0.032-0.006;prG.add(m);
+    boite(0.003,0.26,0.052,k*0.05,0.34,0,mBois,prG);boite(0.019,0.006,0.076,k*0.0665,0.2955,0,mTaq,prG);});
+  tube(V(0,0.456,-0.038),V(0,0.456,0.038),0.005,mHet,prG);[-0.003,0.003].forEach(z=>corde([V(0,0.456,z),V(0,0.48,z),V(0,0.506,z)],0.002,prG));tube(V(0,0.5085,-0.03),V(0,0.5085,0.03),0.005,mHet,prG);}
+/* e : le sens du vélo ; d : de combien la fourche est descendue, quand elle passe d'un puits à l'autre */
+const poserPR=(x,d)=>{prG.position.x=XS+x*PRS;prG.position.y=-(d||0);};poserPR(-1);
 /* Trappe du coffre, 30 x 18 cm (tools/make_construction.py) : le couvercle déborde de 22 mm ; un sandow en boucle passe sous deux baguettes et serre ses bords.
    Rien ne dépasse de plus de 15 mm : l'aile tourne 4 cm au-dessus de la plaque */
 {const a=0.172,b=0.112,R=0.052,q=new THREE.Shape(),zt=0.433*SIDE;q.moveTo(-a+R,-b);q.lineTo(a-R,-b);q.absarc(a-R,-b+R,R,-Math.PI/2,0);q.lineTo(a,b-R);q.absarc(a-R,b-R,R,0,Math.PI/2);
@@ -610,34 +627,38 @@ taquets(wmBox,JW,1,LIGN);ligatures(wmBox,JW);
 /* Le second module ama est le même que le premier, tourné d'un demi-tour */
 const ama2=amaBox.clone();ama2.rotation.y=Math.PI;ama2.position.set(2*XS,0,D*SIDE);catG.add(ama2);
 
-/* Module mât de CATAMIKE, sans roue, à la place des deux modules roue-mât : un caisson de 0,48 m entre les bouts des deux poutres. Deux couples et
-   deux cloisons s'y croisent au milieu et montent en tour jusqu'à la tablette d'étambrai du grand mât */
+/* Module mât de CATAMIKE, sans roue, à la place des deux modules roue-mât : un caisson de 0,48 m entre les bouts des deux poutres. Une cloison en long et un
+   couple en travers s'arrêtent au fourreau du mât, au milieu ; ils dépassent la plaque haute en quatre équerres verticales (tools/fourreau.py) */
 const mmodG=new THREE.Group();catG.add(mmodG);
-plate(0.30,[],CMB,mmodG);plate(0.50,[TOUR],CMBB,mmodG);
+plate(0.30,[],CMB,mmodG);plate(0.50,[CROIX],CMBB,mmodG);
 enLong(JW+0.004,SJ+KJ,SJ,mmodG);enLong(D-JW-0.004,SJ+KJ,SJ,mmodG);[1,3].forEach(i=>{const j=(i+1)%4;incline(CMBB[i],CMBB[j],CMB[i],CMB[j],mmodG);});
-[TC.x0,TC.x1].forEach(x=>wall(x,JW+0.008,x,D-JW-0.008,false,mmodG));[TC.w0,TC.w1].forEach(w=>enLong(w,SJ+KJ,SJ,mmodG));
+[1,-1].forEach(e=>{planche([V(XS+e*TC.f,0.495,WJ*SIDE),V(XS+e*(SJ+KJ),0.495,WJ*SIDE),V(XS+e*SJ,0.305,WJ*SIDE),V(XS+e*TC.f,0.305,WJ*SIDE)],0.006,mCpl,mmodG);
+  wall(XS,WJ+e*TC.f,XS,WJ+e*(WJ-JW-0.008),false,mmodG);});
 [[JW,1],[D-JW,-1]].forEach(([w,q])=>{taquets(mmodG,w,q,LIGN);ligatures(mmodG,w);});
-/* L'étambrai, percé d'un trou rond. Sur AMIKE, c'est la plaque haute, épaissie de deux plis par-dessous. Sur CATAMIKE, une tablette de trois
-   plis en haut de la tour, dont les quatre parois montent de la plaque basse et sont doublées. L'emplanture : cinq plis collés
-   sur la plaque basse d'une paroi à l'autre, deux pleins et trois percés, où s'emboîte le talon du mât (tools/pied_de_mat.py). */
+/* L'étambrai d'AMIKE, percé d'un trou rond : la plaque haute, épaissie de deux plis par-dessous. L'emplanture : cinq plis collés sur la plaque basse d'une
+   paroi à l'autre, deux pleins et trois percés, où s'emboîte le talon du mât (tools/pied_de_mat.py). */
 const mPlan=M(0xB98F55,{roughness:0.75}),mPlein=M(0x7E5B2F,{roughness:0.8}),retG=new THREE.Group();modG.add(retG); /* retG : ce qui retient le mât en place */
-const mTour=M(0xB08A55,{transparent:true,opacity:0.72,depthWrite:false,side:THREE.DoubleSide});
 function shapeXW(pts){const s=new THREE.Shape();pts.forEach((p,i)=>{if(i)s.lineTo(p[0],p[1]*SIDE);else s.moveTo(p[0],p[1]*SIDE);});return s;}
 function slab(pts,y0,th,mat,par,trou){const s=shapeXW(pts);if(trou)s.holes.push(new THREE.Path(poly(trou)));
   const g=new THREE.ExtrudeGeometry(s,{depth:th,bevelEnabled:false});g.rotateX(Math.PI/2);
   const m=new THREE.Mesh(g,mat);m.position.y=y0+th;m.renderOrder=2;par.add(m);return m;}
 function etambrai(par,c){
-  const X0=c.x0,t=0.006,d=0.0075,plis=[[X0+0.005,c.w0+0.005],[c.x1-0.005,c.w0+0.005],[c.x1-0.005,c.w1-0.005],[X0+0.005,c.w1-0.005]];
-  if(c.tour){const top=c.eta-0.0045,h=top-0.5,y=0.5+h/2;
-    const bx=(lx,lz,x,z)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(lx,h,lz),mTour);b.position.set(x,y,z);b.renderOrder=2;par.add(b);};
-    [c.w0,c.w1].forEach(w=>bx(c.x1-X0,t,(X0+c.x1)/2,w*SIDE));[c.x1,X0].forEach(x=>bx(t,c.w1-c.w0,x,(c.w0+c.w1)/2*SIDE));
-    slab([[X0-d,c.w0-d],[c.x1+d,c.w0-d],[c.x1+d,c.w1+d],[X0-d,c.w1+d]],top,0.009,mMod,par,trou(c));}                    /* tablette */
-  else slab(plis,0.5-PT/2-0.006,0.006,mPlan,par,trou(c));                                       /* deux plis sous la plaque haute */
+  const X0=c.x0,plis=[[X0+0.005,c.w0+0.005],[c.x1-0.005,c.w0+0.005],[c.x1-0.005,c.w1-0.005],[X0+0.005,c.w1-0.005]];
+  slab(plis,0.5-PT/2-0.006,0.006,mPlan,par,trou(c));                                       /* deux plis sous la plaque haute */
   slab(plis,0.3015,c.pf,mPlein,par);slab(plis,0.3015+c.pf,c.pl-c.pf,mPlan,par,encoche(c));      /* emplanture */
-  /* un bout retient le mât, de son collier à un piton de la plaque ou de la tablette */
-  const yd=c.tour?c.eta+0.0045:0.5+PT/2,a=V(XM-c.R-0.012,c.wb-0.024,c.wm*SIDE),b=V(XM-c.R-0.055,yd+0.006,c.wm*SIDE);
+  /* un bout retient le mât, de son collier à un piton de la plaque */
+  const yd=0.5+PT/2,a=V(XM-c.R-0.012,c.wb-0.024,c.wm*SIDE),b=V(XM-c.R-0.055,yd+0.006,c.wm*SIDE);
   const g=new THREE.Group();retG.add(g);tube(a,b,0.002,mDr,g);boite(0.03,0.01,0.02,b.x-0.004,yd+0.004,b.z,mTaq,par);return g;}
-const retA=etambrai(wmodG,TA),retC=etambrai(mmodG,TC);
+/* Le pied de mât de CATAMIKE : le fourreau, posé sur un pli plein et pris dans deux plis percés, au fond ; un jonc en travers, qui entre dans la fente du talon du
+   mât ; quatre équerres de 6 mm entre deux tissus de verre ; un collier de trois plis autour du haut du fourreau (tools/make_construction.py) */
+const mFour=M(0xCFD9BE,{transparent:true,opacity:0.62,roughness:0.35,side:THREE.DoubleSide,depthWrite:false}),mEq=M(0xD3AE72,{roughness:0.7});
+function fourreau(par,c){const rd=(R,n)=>arc(XM,c.wm,R,0,2*Math.PI,n||48).slice(1),y1=c.eta-0.0045,h=y1+0.009-0.3045,z=c.wm*SIDE;
+  slab(rd(0.075),0.3015,0.003,mPlein,par);slab(rd(0.075),0.3045,0.006,mPlan,par,rd(c.f+0.0003));tube(V(XM-c.f-0.004,0.3085,z),V(XM+c.f+0.004,0.3085,z),0.004,mHet,par);
+  const t=new THREE.Mesh(new THREE.CylinderGeometry(c.f,c.f,h,48,1,true),mFour);t.position.set(XM,0.3045+h/2,z);t.renderOrder=2;par.add(t);
+  [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const P=(d,y)=>V(XM+a*d,y,z+b*d);planche([P(c.f,0.495),P(c.f+c.b,0.495),P(c.f+c.h,y1),P(c.f,y1)],0.0065,mEq,par);});
+  slab(rd(c.f+0.025),y1,0.009,mMod,par,rd(c.f+0.0002));
+  const g=new THREE.Group();retG.add(g);tube(V(XM-c.R-0.012,c.wb-0.024,z),V(XM-c.f-0.027,y1+0.002,z),0.002,mDr,g);tube(V(XM-c.f-0.027,y1+0.002,z),V(XM-c.f-0.013,y1-0.045,z),0.002,mDr,g);return g;}
+const retA=etambrai(wmodG,TA),retC=fourreau(mmodG,TC);
 /* Attache du vélo, sans métal (tools/attache.py). Deux arceaux identiques en contreplaqué cintré coiffent le vélo : un bloc de bois se ligature sur la
    tige de selle, l'autre sur la douille de direction. Leurs jambes descendent dans le puits entre deux glissières ; leur crémaillère s'accroche à deux
    barreaux, un garrot de cordage les plaque. Ils portent, et tiennent de côté. En bas, quatre tirants en cordage, de l'arrière du cadre au caisson,
@@ -710,14 +731,18 @@ const arVel=new THREE.ArrowHelper(V(1,0,0),V(0.02,0.35,0.3*SIDE),0.45,CO,0.1,0.0
 const dTmp=new THREE.Vector3();
 const labels=[];
 /* pres : la vue de près où l'étiquette se montre d'elle-même */
-const SUSP=1,TIRANT=2,PIED=3,ATTACHE=4,DIRECTION=5,TOURNER=6,HABIT=7;
+const SUSP=1,TIRANT=2,PIED=3,ATTACHE=4,DIRECTION=5,TOURNER=6,HABIT=7,PETITE=8;
 function L(text,pos,force,mode,pres){const d=document.createElement('div');d.className='lbl';d.textContent=text;wrap.appendChild(d);labels.push({d:d,pos:pos,force:!!force,mode:mode,pres:pres||0});}
 const pp=new THREE.Vector3(),lp=new THREE.Vector3(),upright=()=>mastTilt===0&&asmS<0&&tourS<0;
 const vp=(x,y,z)=>velG.localToWorld(pp.set(x,y,z)),ap=(x,y,z)=>amaG.localToWorld(pp.set(x,y,z)); /* point pris sur le vélo, qui se retourne ; dans le couloir de la roue */
+L('petite roue : elle porte si l\'ama se lève',()=>pp.set(prG.position.x-0.02,0.20,-(PRW+0.03)*SIDE),false,()=>!cat&&attS<0,PETITE);
+L('fourche, dans son puits',()=>pp.set(prG.position.x+0.03,0.40,-(PRW+0.04)*SIDE),false,()=>!cat&&vue===PETITE,PETITE);
+L('cordage et cabillot',()=>pp.set(prG.position.x,0.525,-PRW*SIDE),false,()=>!cat&&vue===PETITE,PETITE);
+L('second puits, pour l\'autre sens',()=>pp.set(2*XS-prG.position.x,0.505,-PRW*SIDE),false,()=>!cat&&(vue===PETITE||vue===TOURNER),PETITE);
 L('module ama',()=>pp.set(XS-0.9,0.56,0.3*SIDE));
 L('couples',()=>pp.set(XS-0.32,0.4,0.43*SIDE));
-L('tablette d\'étambrai',()=>pp.set(XM+0.12,TC.eta+0.03,(WJ+0.12)*SIDE),false,()=>cat);
-L('tour d\'étambrai',()=>pp.set(XM-0.12,0.66,(WJ-0.12)*SIDE),false,()=>cat);
+L('fourreau du mât, en verre-époxy',()=>pp.set(XM+0.03,TC.eta-0.10,(WJ+0.05)*SIDE),false,()=>cat,PIED);
+L('équerre verticale',()=>pp.set(XM-0.12,0.66,WJ*SIDE),false,()=>cat,PIED);
 L('étambrai : la plaque haute, épaissie',()=>pp.set(XM+0.1,TA.eta+0.006,(TA.wm+0.03)*SIDE),false,()=>!cat,PIED);
 L('arceaux',()=>vp(1.12,0.76,0.2*SIDE*sens),false,()=>vue!==ATTACHE);
 L('ligature sur la tige de selle',()=>vp(0.24,0.93,0),false,()=>vue===ATTACHE,ATTACHE);
@@ -754,10 +779,11 @@ L('mât-aile',()=>wingG.localToWorld(pp.set(-0.3,0.55*NM*MS,0)));
 L('balancier',()=>wingG.localToWorld(lp.set(-0.75,BY+0.06,0)),false,upright);
 L('queue',()=>wingG.localToWorld(lp.set(-1.02,toile?BY-0.5:BY+0.25,0)),false,upright);
 L('contrepoids',()=>wingG.localToWorld(lp.set(0.80,BY-0.14,0)),false,upright);
-L('emplanture',()=>pp.set(XM-0.06,0.33,MZ),false,()=>vue!==PIED,SUSP);
-L('emplanture : trois plis percés sur deux pleins',()=>pp.set(XM-0.1,0.32,MZ+0.05*SIDE),false,()=>vue===PIED,PIED);
+L('emplanture',()=>pp.set(XM-0.06,0.33,MZ),false,()=>vue!==PIED&&!cat,SUSP);
+L('emplanture : trois plis percés sur deux pleins',()=>pp.set(XM-0.1,0.32,MZ+0.05*SIDE),false,()=>vue===PIED&&!cat,PIED);
+L('le mât s\'y emboîte de 63 cm',()=>pp.set(XM-0.03,0.33,MZ+0.04*SIDE),false,()=>vue===PIED&&cat,PIED);
 L('cloison entre la roue et le mât',()=>pp.set(XM+0.24,0.44,WP*SIDE),false,()=>vue===PIED&&!cat,PIED);
-L('goupille du talon',()=>pp.set(XM+0.034,hingeG.position.y+0.012,MZ),false,()=>vue===PIED,PIED);
+L('goupille du talon',()=>pp.set(XM+0.034,hingeG.position.y+0.012,MZ),false,()=>vue===PIED&&!cat,PIED);
 L('retenue du mât',()=>pp.set(XM-0.075,(cat?TC.eta:TA.eta)+0.03,MZ),false,()=>vue===PIED,PIED);
 L('bagues en POM',()=>wingG.localToWorld(lp.set(0.06,MS,0)),false,()=>upright()&&!toile);
 L('nervures',()=>wingG.localToWorld(lp.set(0.13,rang(4,tPan.length,hC)+0.02,0)),false,()=>toile);
@@ -772,7 +798,7 @@ L('poussée',()=>mastG.localToWorld(pp.set(XM+sens*0.72,2.0+fGW.position.y,MZ+0.
 L('effort latéral',()=>mastG.localToWorld(pp.set(XM-0.03,2.0+fGW.position.y,MZ+(sLat>0?0.72:-0.5)*SIDE)),true);
 let showF=true,showL=false,vue=0; /* vue : SUSP, TIRANT, PIED, ATTACHE ou DIRECTION quand un bouton s'approche d'un détail, avec ses étiquettes ; 0 sinon */
 /* Pour voir dans le caisson, les panneaux pâlissent dans les vues du pied de mât et de l'attache */
-function voir(v){vue=v;const f=v===PIED||v===ATTACHE;mPly.opacity=f?0.2:0.5;mCpl.opacity=f?0.13:0.6;mTour.opacity=f?0.16:0.72;mTas.opacity=v===PIED&&cat?0.25:1;mVit.opacity=v===PIED||v===SUSP?0.07:0.13;mToile.opacity=v===HABIT?0.3:0.8;mToile.depthWrite=v!==HABIT;if(v!==HABIT&&habOut.textContent)habOut.textContent='';velG.visible=bike2.visible=fixB.visible=v!==HABIT;if(toile&&tPas.length)placeToile();applyWing();mRider.opacity=v===ATTACHE||v===DIRECTION?0.12:v===HABIT?0.06:0.32;if(v!==DIRECTION&&dirS>=0){dirS=-1;braquer(0);applyWing();}}
+function voir(v){vue=v;const f=v===PIED||v===ATTACHE||v===PETITE;mPly.opacity=f?0.2:0.5;mCpl.opacity=f?0.13:0.6;mFour.opacity=v===PIED?0.4:0.62;mTas.opacity=v===PIED&&cat?0.25:1;mVit.opacity=v===PIED||v===SUSP?0.07:0.13;mToile.opacity=v===HABIT?0.3:0.8;mToile.depthWrite=v!==HABIT;if(v!==HABIT&&habOut.textContent)habOut.textContent='';velG.visible=bike2.visible=fixB.visible=v!==HABIT;if(toile&&tPas.length)placeToile();applyWing();mRider.opacity=v===ATTACHE||v===DIRECTION?0.12:v===HABIT?0.06:0.32;if(v!==DIRECTION&&dirS>=0){dirS=-1;braquer(0);applyWing();}}
 /* Étiquettes : la plus proche d'abord ; celle qui en recouvrirait une autre attend qu'on s'approche */
 function placeLabels(){const w=W(),h=H(),vus=[],pris=[];labels.forEach(o=>{if(!(showL||(vue&&o.pres===vue))||(o.force&&(!showF||!upright()||neutre))||(o.mode&&!o.mode())){o.d.style.display='none';return;}
   const p=o.pos().clone().project(camera);if(p.z>1){o.d.style.display='none';return;}vus.push([o,(p.x+1)/2*w,(1-p.y)/2*h,p.z]);});
@@ -820,8 +846,8 @@ wingEl.addEventListener('input',applyWing);
 const camV=()=>neutre||tourS>=0?0:sens; /* étage de la came où l'on doit être */
 neuEl.addEventListener('change',()=>{neutre=neuEl.checked;if(reduceMo)camP=camV();applyWing();});
 /* Nombre de modules : surface, hauteur, et effort latéral admis avant basculement, ramené à une rafale de travers qui prend l'aile
-   à contre (CD 1,2). AMIKE : 127,0 N·m de moment de redressement module au vent, roue à 0,68 m, mât à 0,84 m, 2 kg de lest au fond du coffre compris, sans moteur ni batterie,
-   divisés par la hauteur du centre de poussée (68 N pour 4 modules). La rafale prend aussi en travers les entretoises et la queue ;
+   à contre (CD 1,2). AMIKE : 120,9 N·m de moment de redressement module au vent, roue à 0,68 m, mât à 0,84 m, 2 kg de lest au fond du coffre compris, sans moteur ni batterie, petite roue ôtée,
+   divisés par la hauteur du centre de poussée (65 N pour 4 modules). La rafale prend aussi en travers les entretoises et la queue ;
    un module remplacé par son entretoise ôte 4,3 N·m de poids côté ama. CATAMIKE : il faudrait 230 kg × 0,82 m pour le basculer ; c'est le mât
    qui limite, compté pour 435 N à 2,94 m du sol, soit 872 N·m à l'étambrai (mât de 70 mm ; 1,31 fois plus en 80 mm). */
 const MAT=872;
@@ -831,17 +857,17 @@ function limite(m,h,A,nm){if(!cat)return{N:m/h,v:3.6*Math.sqrt(2*m/(1.225*1.2*A(
 const modsEl=document.getElementById('mods'),modsOut=document.getElementById('modsOut'),modsInfo=document.getElementById('modsInfo');
 function setMods(n){modsEl.value=n;modsOut.textContent=n;buildWing(n);applyWing();fGW.position.y=WB+0.03+MS*n/2-1.94;
   const S=0.55*MS*n,h=WB+0.03+MS*n/2,nm=ML/MS,Se=(nm<=4?0.063:0.083)*MS*(nm-n),he=WB+0.03+MS*(n+nm)/2,
-    {N:lim,v}=limite(127.0-4.3*(nm-n),h,z=>S*(h-z)+Se*(he-z)+0.05*nm*(WB+BY-z),nm);
+    {N:lim,v}=limite(120.9-4.3*(nm-n),h,z=>S*(h-z)+Se*(he-z)+0.05*nm*(WB+BY-z),nm);
   modsInfo.textContent=nf(S,2)+' m², '+nf(WB+MS*n,2)+' m de haut ; '+(cat?'CATAMIKE, limité par le mât':'AMIKE, ama au vent')+' : '+Math.round(lim).toLocaleString('fr-FR')+' N admis, '+(v>80?'au-delà d\'une rafale de 80 km/h prise à contre':'soit une rafale de '+Math.round(v)+' km/h prise à contre');}
 modsEl.addEventListener('input',e=>setMods(+e.target.value));
 setMods(4);
-/* Aile en toile : 2,5 kg au lieu de 3,0 et un contrepoids allégé, d'où 120,2 N·m ; deux ris. La rafale prend aussi en travers la pile, le mât,
+/* Aile en toile : 2,5 kg au lieu de 3,0 et un contrepoids allégé, d'où 114,0 N·m ; deux ris. La rafale prend aussi en travers la pile, le mât,
    le tube de fuite et la drisse restés nus, et la queue (tools/toile.py) */
 const toileEl=document.getElementById('toile'),hissEl=document.getElementById('hiss'),hissOut=document.getElementById('hissOut'),haff=document.getElementById('haff'),vtir=document.getElementById('vtir'),toileInfo=document.getElementById('toileInfo');
 const CRANS=['abaissée','2 ris','1 ris','entière'];
 function hisser(c){const nb=tPan.length,nm=ML/MS,k=c*nb/3;hT=k;hissEl.value=c;hissOut.textContent=CRANS[c];hissEl.setAttribute('aria-valuetext',CRANS[c]);haff.textContent=c>0?'Abaisser':'Hisser';if(reduceMo){hC=k;placeToile();}
   const w0=WB+0.03,hs=k*PAST,p=pil(nb-k,nb),S=0.55*hs,h=w0+p+hs/2,top=w0+p+hs+(k?0:EPB),reste=w0+ML+0.03-top,
-    {v}=limite(120.2,h,z=>S*(h-z)+0.55*p*(w0+p/2-z)+((nm<=4?0.05:0.07)+0.022)*reste*(top+reste/2-z)+0.05*nm*(WB+BY-tS/2*Math.sqrt(nm/4)-z),nm);
+    {v}=limite(114.0,h,z=>S*(h-z)+0.55*p*(w0+p/2-z)+((nm<=4?0.05:0.07)+0.022)*reste*(top+reste/2-z)+0.05*nm*(WB+BY-tS/2*Math.sqrt(nm/4)-z),nm);
   fGW.position.y=h-1.94;
   toileInfo.textContent=(k>0?nf(S,2)+' m² de toile, ':'Toile abaissée, ')+nf(top-0.03,2)+' m de haut ; '+(cat?'CATAMIKE, limité par le mât':'AMIKE, ama au vent')+' : '+(v>80?'au-delà d\'une rafale de 80 km/h prise à contre':'rafale de '+Math.round(v)+' km/h prise à contre')+', queue comprise';
   applyWing();}
@@ -873,7 +899,7 @@ function asmPlace(){let t0=0,txt='';
     else if(it==='bal'){balG.visible=on;balG.position.y=BY+(ML-BY+0.3)*(1-eo(u));if(run)txt='on enfile le balancier…';}
     else{const dy=(ML-it*MS+0.15)*(1-eo(u));wParts[it].forEach(m=>{m.visible=on;m.position.y=m.userData.y0+dy;});if(run)txt=it<NM?'on enfile le module '+(it+1)+' sur '+NM+'…':'on enfile une entretoise…';}});
   applyWing();if(txt!==asmTxt){asmTxt=txt;asmOut.textContent=txt;}}
-function asmLock(on){[wingEl,modsEl,asmBtn,catEl,toileEl,enfilEl,neuEl,tourBtn,habBtn,hissEl,haff,document.getElementById('vatt'),document.getElementById('vdir')].forEach(e=>{e.disabled=on;});tourBtn.disabled=on||cat;habBtn.disabled=on||!toile;}
+function asmLock(on){[wingEl,modsEl,asmBtn,catEl,toileEl,enfilEl,neuEl,tourBtn,habBtn,hissEl,haff,document.getElementById('vatt'),document.getElementById('vpr'),document.getElementById('vdir')].forEach(e=>{e.disabled=on;});tourBtn.disabled=on||cat;habBtn.disabled=on||!toile;}
 function asmEnd(){asmS=-1;mastTilt=0;wParts.forEach(ps=>ps.forEach(m=>{m.visible=true;m.position.y=m.userData.y0;}));balG.visible=true;balG.position.y=BY;
   asmLock(false);asmTxt='';asmOut.textContent='';applyWing();}
 asmBtn.addEventListener('click',()=>{if(asmS>=0)return;asmSeq=['down'];for(let i=0;i<wParts.length;i++)asmSeq.push(i);asmSeq.push('bal','up');
@@ -885,8 +911,11 @@ const views={v34:[0.75*SIDE,0.3,7],vback:[Math.PI,0.1,7],vtop:[Math.PI,1.45,5.6]
 Object.keys(views).forEach(id=>document.getElementById(id).addEventListener('click',()=>{if(habS>=0)finHab();if(attS>=0){attS=-1;setAtt(0,true);applyWing();}az=views[id][0];el=views[id][1];rad=views[id][2]*(cat?1.45:1);target.copy(target0);setCam();voir(0);}));
 /* De près : le pied du mât, vu du dehors, par-dessus la paroi, le mât qu'on soulève et qu'on remet ; l'attache du vélo, à travers le caisson, le vélo
    qui sort avec ses arceaux et revient */
-document.getElementById('vpied').addEventListener('click',()=>{if(tourS>=0||habS>=0)return;az=SIDE*(Math.PI/2+0.5);el=0.62;rad=(cat?0.95:0.85)*Math.max(1,1.15/camera.aspect);target.set(XM-0.03,0.4,MZ+0.01*SIDE);setCam();voir(PIED);if(!reduceMo&&asmS<0)piedS=0;});
+document.getElementById('vpied').addEventListener('click',()=>{if(tourS>=0||habS>=0)return;az=cat?-0.55:SIDE*(Math.PI/2+0.5);el=cat?0.26:0.62;rad=(cat?1.75:0.85)*Math.max(1,1.15/camera.aspect);target.set(XM-(cat?0:0.03),cat?0.64:0.4,MZ+0.01*SIDE);setCam();voir(PIED);if(!reduceMo&&asmS<0)piedS=0;});
 document.getElementById('vatt').addEventListener('click',()=>{if(tourS>=0||habS>=0)return;az=-SIDE*(Math.PI/2-0.4);el=0.42;rad=2.5*Math.max(1,1.15/camera.aspect);target.set(0.45,0.6,0);setCam();voir(ATTACHE);if(!reduceMo&&asmS<0){attS=0;applyWing();}});
+/* La petite roue, vue du bord libre, un peu de l'arrière */
+document.getElementById('vpr').addEventListener('click',()=>{if(tourS>=0||habS>=0)return;if(cat){catEl.checked=false;setCat(false);}if(attS>=0){attS=-1;setAtt(0,true);applyWing();}piedS=-1;
+  az=-SIDE*(Math.PI/2+0.5*sens);el=0.13;rad=1.35*Math.max(1,1.15/camera.aspect);target.set(prG.position.x+0.05*sens,0.27,-PRW*SIDE);setCam();voir(PETITE);});
 /* Les deux directions de CATAMIKE, vues de devant et d'en haut : les guidons tournent ensemble, d'un bord puis de l'autre */
 document.getElementById('vdir').addEventListener('click',()=>{if(tourS>=0||habS>=0)return;if(!cat){catEl.checked=true;setCat(true);}if(attS>=0){attS=-1;setAtt(0,true);}
   az=0.32*SIDE;el=0.72;rad=2.9*Math.max(1,1.25/camera.aspect);target.set(0.95,0.72,WJ*SIDE);setCam();voir(DIRECTION);if(!reduceMo)dirS=0;applyWing();});
@@ -895,9 +924,10 @@ document.getElementById('vdir').addEventListener('click',()=>{if(tourS>=0||habS>
 const DTOUR=10.4,CLE=[[0.6,0,0,0],[1.9,0.62,0,0],[3.0,0.62,1.4,0],[3.8,0,1.4,0],[6.0,0,1.4,1],[6.8,0.62,1.4,1],[7.9,0.62,0,1],[9.4,0,0,1]]; /* instant, levée, écart, demi-tour */
 let aile0=20,aile1=80; /* pour la démonstration, l'aile se met dans un vent de travers, qui ne change pas quand le vélo se retourne */
 function placerTour(t){const w=ease(Math.min(1,t/1.2));wingEl.value=Math.round(aile0+(aile1-aile0)*w);applyWing();let a=[0,0,0,0],b=null;for(const k of CLE){if(t<k[0]){b=k;break;}a=k;}const u=b?ease((t-a[0])/(b[0]-a[0])):0,v=i=>b?a[i]+u*(b[i]-a[i]):a[i];
-  setAtt(v(1),t<0.5||t>9.9,v(2));tourG.rotation.y=(sens>0?0:Math.PI)+Math.PI*v(3);}
+  setAtt(v(1),t<0.5||t>9.9,v(2));tourG.rotation.y=(sens>0?0:Math.PI)+Math.PI*v(3);
+  const u1=f=>ease(Math.max(0,Math.min(1,f)));poserPR(-sens*(1-2*u1((t-4.4)/1.0)),0.25*(u1((t-3.6)/0.8)-u1((t-5.4)/0.8)));} /* pendant ce temps, la petite roue passe dans l'autre puits */
 /* Pose le vélo dans un sens : +1, l'ama à sa gauche ; -1, à sa droite */
-function poser(e){sens=e;tourG.rotation.y=e>0?0:Math.PI;levG.scale.x=e;arPou.setDirection(V(e,0,0));arVel.setDirection(V(e,0,0));arVel.position.x=XS+e*(0.02-XS);
+function poser(e){sens=e;poserPR(-e);tourG.rotation.y=e>0?0:Math.PI;levG.scale.x=e;arPou.setDirection(V(e,0,0));arVel.setDirection(V(e,0,0));arVel.position.x=XS+e*(0.02-XS);
   tourBtn.textContent=e>0?'Retourner le vélo':'Le remettre dans l\'autre sens';tourOut.textContent=e>0?'ama à gauche du vélo':'ama à droite du vélo';}
 function finTour(){tourS=-1;voir(0);poser(-sens);setAtt(0,true);asmLock(false);if(reduceMo)camP=camV();applyWing();}
 const tourOut=document.getElementById('tourOut');
@@ -912,7 +942,7 @@ suspEl.addEventListener('input',()=>{suspS=-1;showSusp(+suspEl.value/1000);});
 vsusp.addEventListener('click',()=>{if(tourS>=0||habS>=0)return;az=SIDE*(Math.PI/2-0.42);el=0.16;rad=1.75*Math.max(1,1.15/camera.aspect);target.set(XS+0.02,0.36,WRO*SIDE);setCam();voir(SUSP);if(!reduceMo)suspS=0;});
 /* CATAMIKE : le second module ama et le module mât à la place du module roue-mât ; la vue se recentre sur l'aile */
 const catEl=document.getElementById('cat');
-function setCat(on){cat=on;attS=tourS=-1;if(sens<0)poser(1);camP=camV();setAtt(0,true);tourBtn.disabled=on;MZ=(on?TC:TA).wm*SIDE;fGW.position.z=MZ-MA;catG.visible=palA.visible=on;wmodG.visible=!on;drA.visible=!on;drC.visible=on;arAma.visible=!on;suspS=-1;voir(0);showSusp(0);suspEl.disabled=vsusp.disabled=on;
+function setCat(on){cat=on;attS=tourS=-1;if(sens<0)poser(1);camP=camV();setAtt(0,true);tourBtn.disabled=on;MZ=(on?TC:TA).wm*SIDE;fGW.position.z=MZ-MA;catG.visible=palA.visible=on;wmodG.visible=prG.visible=!on;drA.visible=!on;drC.visible=on;arAma.visible=!on;suspS=-1;voir(0);showSusp(0);suspEl.disabled=vsusp.disabled=on;
   PIV=on?TC.pied:TA.pied;WB=on?TC.wb:TA.wb;piedS=-1;wingG.position.y=mastP.position.y=WB-PIV;
   if(toile)setToile(true);else setMods(on?6:4);
   target0.set(0.5,on?2.3:1.5,(on?WJ:0.4)*SIDE);grid.position.z=(on?WJ:0.5)*SIDE;rad=on?9.8:7;target.copy(target0);setCam();}
