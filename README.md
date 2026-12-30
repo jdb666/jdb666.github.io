@@ -7,7 +7,8 @@ Personal site: boats and bikes (`boats-bikes/`, a group of three subsections: Sa
 
 The site is in French at the root and in English under `en/`: the English version of `X.html` is
 `en/X.html`, the same page with its text translated. Images, PDFs, scripts and styles exist once, at
-the root; the English pages reach them by root paths (`/sail/img/…`). The PDFs are in French only.
+the root; the English pages reach them by root paths (`/sail/img/…`). The PDFs are in French only,
+except the draft article of `bike/`, in both languages.
 
 Every page carries an FR | EN switch at the top right (`assets/lang.css`, `assets/lang.js`). The French
 home page sends visitors who arrive from another site to `/en/` when the language they chose with the
@@ -53,6 +54,7 @@ sail/vendor/                   three.js (r128 and 0.160) and fonts for the 3D pa
 bike/*.html                   Amike and Catamike, or (CAT)AMIKE, under CC BY-NC-SA 4.0: AMIKE (AMa + bIKE), the sail bike, and
                               CATAMIKE, its two-bike catamaran version; 3D model (velo-prao-3d.html), calculators, building the
                               modules (construction.html), bibliography; logo bike/img/catamike.svg
+bike/amike-catalyst-*.pdf      draft of the article on (CAT)AMIKE for Catalyst, the journal of the AYRS, in French (-fr) and English (-en)
 bike/construction/            its drawings (SVG), cutting files (DXF) and their ZIP; the scripts that draw them are not in this
                               repository
 bike/vendor/                   three.js (r128) and fonts for the 3D model and the calculators, served locally
