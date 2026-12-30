@@ -1,31 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1331 654" role="img" aria-label="Module ama vu de dessus : parois du pourtour (E) et du puits (P), couples (C)">
 <title>Module ama vu de dessus : parois du pourtour (E) et du puits (P), couples (C)</title>
-<style>.p{fill:#efe2c6;stroke:#9c8056;stroke-width:1.2;fill-rule:evenodd}.f{fill:none;stroke:#9c8056;stroke-width:1.2;stroke-dasharray:5 4}.e{stroke:#6b4f2c;stroke-width:4;stroke-linecap:butt}.c{stroke:#D85A30;stroke-width:4;stroke-linecap:butt}.t{font:600 15px "IBM Plex Sans",sans-serif;fill:#14323f;text-anchor:middle;dominant-baseline:middle}.b{fill:#fff;stroke:#2f7a8f;stroke-width:1.2}.h{font:600 17px "IBM Plex Sans",sans-serif;fill:#14323f}.r{stroke:#2f7a8f;stroke-width:9;stroke-opacity:.45;stroke-linecap:butt}.m{fill:#d9bf8f;stroke:#6b4f2c;stroke-width:1}.mt{fill:#14323f}.pn{fill:#5b5f62;fill-opacity:.8;stroke:#33373a}.rl{fill:#2f7a8f;fill-opacity:.13;stroke:none}.am{fill:#e0a35c;stroke:#7a4a1c;stroke-width:.8}.ts{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1}.tq{fill:#b9925a;stroke:#5c4322;stroke-width:1}.fo{fill:#2f7a8f;stroke:#1f5666;stroke-width:1}.co{fill:none;stroke:#b8471f;stroke-width:2.4;stroke-linejoin:round}.mo{fill:#f0c878;stroke:#6b4f2c;stroke-width:1.4}</style>
+<style>.p{fill:#efe2c6;stroke:#9c8056;stroke-width:1.2;fill-rule:evenodd}.f{fill:none;stroke:#9c8056;stroke-width:1.2;stroke-dasharray:5 4}.e{stroke:#6b4f2c;stroke-width:4;stroke-linecap:butt}.c{stroke:#D85A30;stroke-width:4;stroke-linecap:butt}.t{font:600 15px "IBM Plex Sans",sans-serif;fill:#14323f;text-anchor:middle;dominant-baseline:middle}.b{fill:#fff;stroke:#2f7a8f;stroke-width:1.2}.h{font:600 17px "IBM Plex Sans",sans-serif;fill:#14323f}.r{stroke:#2f7a8f;stroke-width:9;stroke-opacity:.45;stroke-linecap:butt}.m{fill:#d9bf8f;stroke:#6b4f2c;stroke-width:1}.mt{fill:#14323f}.pn{fill:#5b5f62;fill-opacity:.8;stroke:#33373a}.rl{fill:#2f7a8f;fill-opacity:.13;stroke:none}.sd{fill:#b27ce3;stroke:#5b2a90;stroke-width:.6}.sv{fill:none;stroke:#8d44c6;stroke-width:3}.ts{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1}.tq{fill:#b9925a;stroke:#5c4322;stroke-width:1}.fo{fill:#2f7a8f;stroke:#1f5666;stroke-width:1}.co{fill:none;stroke:#b8471f;stroke-width:2.4;stroke-linejoin:round}.mo{fill:#f0c878;stroke:#6b4f2c;stroke-width:1.4}</style>
 <text class="h" x="58" y="24">Module ama vu de dessus : parois du pourtour (E) et du puits (P), couples (C)</text><text class="t" x="58" y="46" style="text-anchor:start;font-weight:500">pareil devant et derrière ; en bleu pâle, la partie où la plaque du dessous se relève ; ronds blancs : les évents</text>
 <path class="p" d="M315.5 596.0 L1015.5 596.0 L1273.0 483.5 L1273.0 308.5 L988.0 106.0 L343.0 106.0 L58.0 308.5 L58.0 483.5 Z M155.5 456.0 L315.5 536.0 L1015.5 536.0 L1175.5 456.0 L1175.5 336.0 L1015.5 256.0 L315.5 256.0 L155.5 336.0 Z M725.5 224.5 L729.4 224.0 L733.0 222.5 L736.1 220.1 L738.5 217.0 L740.0 213.4 L740.5 209.5 L740.5 149.5 L740.0 145.6 L738.5 142.0 L736.1 138.9 L733.0 136.5 L729.4 135.0 L725.5 134.5 L605.5 134.5 L601.6 135.0 L598.0 136.5 L594.9 138.9 L592.5 142.0 L591.0 145.6 L590.5 149.5 L590.5 209.5 L591.0 213.4 L592.5 217.0 L594.9 220.1 L598.0 222.5 L601.6 224.0 L605.5 224.5 Z"/>
 <path class="rl" d="M315.5 596.0 L58.0 483.5 L58.0 308.5 L343.0 106.0 L400.5 106.0 L400.5 256.0 L315.5 256.0 L155.5 336.0 L155.5 456.0 L315.5 536.0 L400.5 536.0 L400.5 596.0 Z"/>
 <path class="rl" d="M988.0 106.0 L1273.0 308.5 L1273.0 483.5 L1015.5 596.0 L930.5 596.0 L930.5 536.0 L1015.5 536.0 L1175.5 456.0 L1175.5 336.0 L1015.5 256.0 L930.5 256.0 L930.5 106.0 Z"/>
 <path class="ts" d="M73.0 297.8 L73.0 490.1 L58.0 483.5 L58.0 308.5 Z"/>
 <path class="ts" d="M1258.0 490.1 L1258.0 297.8 L1273.0 308.5 L1273.0 483.5 Z"/>
-<path class="f" d="M633.0 586.0 L578.0 586.0 L577.6 585.9 L577.2 585.8 L576.9 585.6 L576.7 585.2 L576.6 584.9 L576.5 584.5 L576.5 547.5 L576.6 547.1 L576.7 546.8 L576.9 546.4 L577.2 546.2 L577.6 546.1 L578.0 546.0 L633.0 546.0 L633.4 546.1 L633.8 546.2 L634.1 546.4 L634.3 546.8 L634.4 547.1 L634.5 547.5 L634.5 584.5 L634.4 584.9 L634.3 585.2 L634.1 585.6 L633.8 585.8 L633.4 585.9 Z"/>
-<path class="f" d="M753.0 586.0 L698.0 586.0 L697.6 585.9 L697.2 585.8 L696.9 585.6 L696.7 585.2 L696.6 584.9 L696.5 584.5 L696.5 547.5 L696.6 547.1 L696.7 546.8 L696.9 546.4 L697.2 546.2 L697.6 546.1 L698.0 546.0 L753.0 546.0 L753.4 546.1 L753.8 546.2 L754.1 546.4 L754.3 546.8 L754.4 547.1 L754.5 547.5 L754.5 584.5 L754.4 584.9 L754.3 585.2 L754.1 585.6 L753.8 585.8 L753.4 585.9 Z"/>
-<path class="ts" d="M582.2 585.5 L576.2 585.5 L576.2 591.5 L582.2 591.5 Z"/>
-<path class="ts" d="M582.2 546.5 L576.2 546.5 L576.2 540.5 L582.2 540.5 Z"/>
-<path class="ts" d="M574.8 591.5 L568.8 591.5 L568.8 540.5 L574.8 540.5 Z"/>
-<path class="ts" d="M628.8 585.5 L634.8 585.5 L634.8 591.5 L628.8 591.5 Z"/>
-<path class="ts" d="M628.8 546.5 L634.8 546.5 L634.8 540.5 L628.8 540.5 Z"/>
-<path class="ts" d="M636.2 591.5 L642.2 591.5 L642.2 540.5 L636.2 540.5 Z"/>
-<path class="ts" d="M702.2 585.5 L696.2 585.5 L696.2 591.5 L702.2 591.5 Z"/>
-<path class="ts" d="M702.2 546.5 L696.2 546.5 L696.2 540.5 L702.2 540.5 Z"/>
-<path class="ts" d="M694.8 591.5 L688.8 591.5 L688.8 540.5 L694.8 540.5 Z"/>
-<path class="ts" d="M748.8 585.5 L754.8 585.5 L754.8 591.5 L748.8 591.5 Z"/>
-<path class="ts" d="M748.8 546.5 L754.8 546.5 L754.8 540.5 L748.8 540.5 Z"/>
-<path class="ts" d="M756.2 591.5 L762.2 591.5 L762.2 540.5 L756.2 540.5 Z"/>
-<path class="pn" d="M555.5 573.5 L655.5 573.5 L655.5 558.5 L555.5 558.5 Z"/>
-<path class="fo" d="M577.0 585.0 L634.0 585.0 L634.0 579.0 L577.0 579.0 Z"/>
-<path class="ts" d="M579.8 579.0 L581.2 579.0 L581.2 553.0 L579.8 553.0 Z"/>
-<path class="fo" d="M577.0 553.0 L634.0 553.0 L634.0 547.0 L577.0 547.0 Z"/>
-<path class="ts" d="M629.8 579.0 L631.2 579.0 L631.2 553.0 L629.8 553.0 Z"/>
+<path class="f" d="M696.0 584.5 L695.9 584.9 L695.8 585.2 L695.6 585.6 L695.2 585.8 L694.9 585.9 L694.5 586.0 L636.5 586.0 L636.1 585.9 L635.8 585.8 L635.4 585.6 L635.2 585.2 L635.1 584.9 L635.0 584.5 L635.0 547.5 L635.1 547.1 L635.2 546.8 L635.4 546.4 L635.8 546.2 L636.1 546.1 L636.5 546.0 L694.5 546.0 L694.9 546.1 L695.2 546.2 L695.6 546.4 L695.8 546.8 L695.9 547.1 L696.0 547.5 Z"/>
+<path class="f" d="M524.5 584.5 L524.4 584.9 L524.3 585.2 L524.1 585.6 L523.8 585.8 L523.4 585.9 L523.0 586.0 L506.2 586.0 L505.9 585.9 L505.5 585.8 L505.2 585.6 L505.0 585.2 L504.8 584.9 L504.8 584.5 L504.8 547.5 L504.8 547.1 L505.0 546.8 L505.2 546.4 L505.5 546.2 L505.9 546.1 L506.2 546.0 L523.0 546.0 L523.4 546.1 L523.8 546.2 L524.1 546.4 L524.3 546.8 L524.4 547.1 L524.5 547.5 Z"/>
+<path class="f" d="M826.2 584.5 L826.2 584.9 L826.0 585.2 L825.8 585.6 L825.5 585.8 L825.1 585.9 L824.8 586.0 L808.0 586.0 L807.6 585.9 L807.2 585.8 L806.9 585.6 L806.7 585.2 L806.6 584.9 L806.5 584.5 L806.5 547.5 L806.6 547.1 L806.7 546.8 L806.9 546.4 L807.2 546.2 L807.6 546.1 L808.0 546.0 L824.8 546.0 L825.1 546.1 L825.5 546.2 L825.8 546.4 L826.0 546.8 L826.2 547.1 L826.2 547.5 Z"/>
+<path class="ts" d="M640.8 585.5 L634.8 585.5 L634.8 591.5 L640.8 591.5 Z"/>
+<path class="ts" d="M524.8 585.5 L518.8 585.5 L518.8 591.5 L524.8 591.5 Z"/>
+<path class="ts" d="M640.8 546.5 L634.8 546.5 L634.8 540.5 L640.8 540.5 Z"/>
+<path class="ts" d="M524.8 546.5 L518.8 546.5 L518.8 540.5 L524.8 540.5 Z"/>
+<path class="ts" d="M633.2 591.5 L627.2 591.5 L627.2 540.5 L633.2 540.5 Z"/>
+<path class="ts" d="M532.2 591.5 L526.2 591.5 L526.2 540.5 L532.2 540.5 Z"/>
+<path class="tq" d="M518.8 591.0 L506.2 591.0 L506.2 541.0 L518.8 541.0 Z"/>
+<path class="ts" d="M690.2 585.5 L696.2 585.5 L696.2 591.5 L690.2 591.5 Z"/>
+<path class="ts" d="M806.2 585.5 L812.2 585.5 L812.2 591.5 L806.2 591.5 Z"/>
+<path class="ts" d="M690.2 546.5 L696.2 546.5 L696.2 540.5 L690.2 540.5 Z"/>
+<path class="ts" d="M806.2 546.5 L812.2 546.5 L812.2 540.5 L806.2 540.5 Z"/>
+<path class="ts" d="M697.8 591.5 L703.8 591.5 L703.8 540.5 L697.8 540.5 Z"/>
+<path class="ts" d="M798.8 591.5 L804.8 591.5 L804.8 540.5 L798.8 540.5 Z"/>
+<path class="tq" d="M812.2 591.0 L824.8 591.0 L824.8 541.0 L812.2 541.0 Z"/>
+<path class="pn" d="M615.5 573.5 L715.5 573.5 L715.5 558.5 L615.5 558.5 Z"/>
+<path class="fo" d="M636.2 585.0 L694.8 585.0 L694.8 579.0 L636.2 579.0 Z"/>
+<path class="ts" d="M638.2 579.0 L639.8 579.0 L639.8 553.0 L638.2 553.0 Z"/>
+<path class="co" d="M636.2 584.0 L518.8 584.0"/>
+<path class="co" d="M636.2 548.0 L518.8 548.0"/>
+<path class="f" d="M628.0 586.0 L703.0 586.0 L703.0 594.5 L628.0 594.5 Z"/>
+<path class="f" d="M528.5 586.0 L497.5 586.0 L497.5 594.5 L528.5 594.5 Z"/>
+<path class="f" d="M802.5 586.0 L833.5 586.0 L833.5 594.5 L802.5 594.5 Z"/>
+<path class="fo" d="M636.2 553.0 L694.8 553.0 L694.8 547.0 L636.2 547.0 Z"/>
+<path class="ts" d="M691.2 579.0 L692.8 579.0 L692.8 553.0 L691.2 553.0 Z"/>
+<path class="co" d="M694.8 584.0 L812.2 584.0"/>
+<path class="co" d="M694.8 548.0 L812.2 548.0"/>
+<path class="f" d="M628.0 546.0 L703.0 546.0 L703.0 537.5 L628.0 537.5 Z"/>
+<path class="f" d="M528.5 546.0 L497.5 546.0 L497.5 537.5 L528.5 537.5 Z"/>
+<path class="f" d="M802.5 546.0 L833.5 546.0 L833.5 537.5 L802.5 537.5 Z"/>
 <line class="e" x1="316.7" y1="592.2" x2="1014.3" y2="592.2"/>
 <line class="e" x1="1015.1" y1="592.1" x2="1257.5" y2="486.2"/>
 <line class="e" x1="983.0" y1="107.0" x2="1257.4" y2="302.0"/>
@@ -46,10 +59,10 @@
 <line class="c" x1="914.8" y1="253.0" x2="914.8" y2="106.0"/>
 <line class="c" x1="416.2" y1="539.0" x2="416.2" y2="593.0"/>
 <line class="c" x1="914.8" y1="539.0" x2="914.8" y2="593.0"/>
-<line class="c" x1="575.5" y1="539.0" x2="575.5" y2="593.0"/>
-<line class="c" x1="635.5" y1="539.0" x2="635.5" y2="593.0"/>
-<line class="c" x1="695.5" y1="539.0" x2="695.5" y2="593.0"/>
-<line class="c" x1="755.5" y1="539.0" x2="755.5" y2="593.0"/>
+<line class="c" x1="525.5" y1="539.0" x2="525.5" y2="593.0"/>
+<line class="c" x1="634.0" y1="539.0" x2="634.0" y2="593.0"/>
+<line class="c" x1="697.0" y1="539.0" x2="697.0" y2="593.0"/>
+<line class="c" x1="805.5" y1="539.0" x2="805.5" y2="593.0"/>
 <line class="c" x1="107.0" y1="499.4" x2="107.0" y2="280.0"/>
 <line class="c" x1="1224.0" y1="499.4" x2="1224.0" y2="280.0"/>
 <path class="tq" d="M421.0 112.0 L460.0 112.0 L460.0 131.0 L421.0 131.0 Z"/>
@@ -78,21 +91,20 @@
 <circle class="b" cx="914.8" cy="179.5" r="3.6"/>
 <circle class="b" cx="416.2" cy="566.0" r="3.6"/>
 <circle class="b" cx="914.8" cy="566.0" r="3.6"/>
-<circle class="b" cx="575.5" cy="566.0" r="3.6"/>
-<circle class="b" cx="635.5" cy="566.0" r="3.6"/>
-<circle class="b" cx="695.5" cy="566.0" r="3.6"/>
-<circle class="b" cx="755.5" cy="566.0" r="3.6"/>
+<circle class="b" cx="525.5" cy="566.0" r="3.6"/>
+<circle class="b" cx="634.0" cy="566.0" r="3.6"/>
+<circle class="b" cx="697.0" cy="566.0" r="3.6"/>
+<circle class="b" cx="805.5" cy="566.0" r="3.6"/>
 <circle class="b" cx="107.0" cy="389.7" r="3.6"/>
 <circle class="b" cx="1224.0" cy="389.7" r="3.6"/>
 <path class="ts" d="M725.5 235.5 L732.2 234.6 L738.5 232.0 L743.9 227.9 L748.0 222.5 L750.6 216.2 L751.5 209.5 L751.5 149.5 L750.6 142.8 L748.0 136.5 L743.9 131.1 L738.5 127.0 L732.2 124.4 L725.5 123.5 L605.5 123.5 L598.8 124.4 L592.5 127.0 L587.1 131.1 L583.0 136.5 L580.4 142.8 L579.5 149.5 L579.5 209.5 L580.4 216.2 L583.0 222.5 L587.1 227.9 L592.5 232.0 L598.8 234.6 L605.5 235.5 Z"/><path class="f" d="M725.5 224.5 L729.4 224.0 L733.0 222.5 L736.1 220.1 L738.5 217.0 L740.0 213.4 L740.5 209.5 L740.5 149.5 L740.0 145.6 L738.5 142.0 L736.1 138.9 L733.0 136.5 L729.4 135.0 L725.5 134.5 L605.5 134.5 L601.6 135.0 L598.0 136.5 L594.9 138.9 L592.5 142.0 L591.0 145.6 L590.5 149.5 L590.5 209.5 L591.0 213.4 L592.5 217.0 L594.9 220.1 L598.0 222.5 L601.6 224.0 L605.5 224.5 Z"/>
 <path class="tq" d="M600.5 247.5 L730.5 247.5 L730.5 240.0 L600.5 240.0 Z"/>
 <path class="tq" d="M600.5 119.0 L730.5 119.0 L730.5 111.5 L600.5 111.5 Z"/>
-<path class="co" d="M620.5 240.0 L620.5 119.0"/>
-<path class="co" d="M710.5 240.0 L710.5 119.0"/>
+<path class="sv" d="M620.5 240.0 L620.5 119.0"/>
+<path class="sv" d="M710.5 240.0 L710.5 119.0"/>
 <text class="t" x="665.5" y="179.5">trappe</text>
-<text class="t" x="490.5" y="566.0">petite roue</text>
-<text class="t" x="725.5" y="566.0">puits</text>
-<circle class="b" cx="605.5" cy="566.0" r="3.6"/>
+<text class="t" x="570.5" y="563.0">petite roue</text>
+<circle class="b" cx="665.5" cy="566.0" r="3.6"/>
 <text class="t" x="665.5" y="612.2">E1</text>
 <text class="t" x="1144.3" y="557.5">E2</text>
 <text class="t" x="1131.8" y="188.2">E3</text>
@@ -113,7 +125,7 @@
 <text class="t" x="931.8" y="179.5">C1</text>
 <text class="t" x="399.2" y="566.0">C2</text>
 <text class="t" x="931.8" y="566.0">C2</text>
-<text class="t" x="772.5" y="566.0">C4</text>
+<text class="t" x="788.5" y="566.0">C4</text>
 <text class="t" x="90.0" y="389.7">C3</text>
 <text class="t" x="1241.0" y="389.7">C3</text>
 <line x1="58" y1="640.0" x2="308.0" y2="640.0" stroke="#14323f" stroke-width="2"/><text class="t" x="183.0" y="630.0">500 mm</text>

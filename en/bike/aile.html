@@ -149,12 +149,12 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <section aria-label="Settings" class="panel">
 <div class="grp">
 <div class="kicker">Control</div>
-<div class="field"><div class="row"><label for="dl">Tail angle</label><output class="val" id="dlO">9,5°</output></div><input id="dl" max="15" min="-15" step="0.5" type="range" value="9.5"/><div class="hint">This is what the cam gives, at the masthead: 9° or 5.5° (see below). Positive: the wing pulls to the right.</div></div>
+<div class="field"><div class="row"><label for="dl">Tail angle</label><output class="val" id="dlO">10,5°</output></div><input id="dl" max="15" min="-15" step="0.5" type="range" value="10.5"/><div class="hint">This is what the cam gives, at the masthead: 10.3° or 6.3° (see below). Positive: the wing pulls to the right.</div></div>
 <button class="btn" id="full" type="button">Set for 13° of angle of attack</button>
 </div>
 <div class="grp">
 <div class="kicker">Geometry</div>
-<div class="field"><div class="row"><label for="h">Pivot position</label><output class="val" id="hO">22 %</output></div><input id="h" max="35" min="10" step="1" type="range" value="22"/><div class="hint">As a percentage of the chord (0.55 m) from the leading edge.</div></div>
+<div class="field"><div class="row"><label for="h">Pivot position</label><output class="val" id="hO">20 %</output></div><input id="h" max="35" min="10" step="1" type="range" value="20"/><div class="hint">As a percentage of the chord (0.55 m) from the leading edge.</div></div>
 <div class="field"><div class="row"><label for="st">Tail area</label><output class="val" id="stO">0,20 m²</output></div><input id="st" max="0.40" min="0.05" step="0.01" type="range" value="0.20"/></div>
 <div class="field"><div class="row"><label for="lt">Tail boom length</label><output class="val" id="ltO">1,00 m</output></div><input id="lt" max="1.6" min="0.4" step="0.05" type="range" value="1.0"/><div class="hint">From the mast to the tail’s centre of pressure.</div></div>
 <div class="field"><div class="row"><label for="ht">Tail height</label><output class="val" id="htO">2,8 m</output></div><input id="ht" max="3.2" min="0.8" step="0.1" type="range" value="2.8"/></div>
@@ -206,26 +206,26 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <h2 id="queue-t">The tail: a fixed angle, a cam, a single lever</h2>
 <p>The tail angle is set once and for all. Its direction is not: when the wind changes side, the tail must swing to the other side, otherwise the wing pushes backwards. On a country road this happens all the time; a cam does it instead of the rider.</p>
 <figure>
-<img alt="The tail cam, seen from above: the wing on one side of the bike's axis, then on the other; the roller changes radius and sets the tail to 9° one way, 5.5° the other. In section, the masthead: the ring in service, cord tight, and in neutral, cord released." height="452" src="/bike/construction/came-queue.svg" width="1210"/>
+<img alt="The tail cam, seen from above: the wing on one side of the bike's axis, then on the other; the roller changes radius and sets the tail to 10.3° one way, 6.3° the other. In section, the masthead: the ring in service, cord tight, and in neutral, cord released." height="452" src="/bike/construction/came-queue.svg" width="1210"/>
 <p class="cap">Left, both sides, seen from above; the tail is drawn closer to fit in the figure. Right, a section of the masthead.</p>
 </figure>
-<p><strong>The cam.</strong> A ring, fixed at the masthead, does not turn. A roller follows it as it turns with the wing, and drives the tail through a push rod along the boom. When the wing passes the bike's axis, the roller changes radius and the tail changes direction by itself, within a few degrees. Wind from the bike's side: 9° of tail, 13° of incidence; the wing pushes towards the ama, which holds up to 274 N. Wind from the ama's side: 5.5° and 8°, because it lifts at 61 N.</p>
+<p><strong>The cam.</strong> A ring, fixed at the masthead, does not turn. A roller follows it as it turns with the wing, and drives the tail through a push rod along the boom. When the wing passes the bike's axis, the roller changes radius and the tail changes direction by itself, within a few degrees. Wind from the bike's side: 10.3° of tail, 13° of incidence; the wing pushes towards the ama, which holds up to 274 N. Wind from the ama's side: 6.3° and 8°, because it lifts at 61 N.</p>
 <p><strong>The lever.</strong> There is only one, on the handlebar, to put the wing in neutral: when stopped, in a village, when a truck comes the other way. Cord tight, the cam is in charge. Cord released, or broken, an elastic lifts the ring by 13 mm, the roller runs on a round part, the tail returns to the axis and the wing follows the wind without pushing.</p>
 <p><strong>When the bike is turned round.</strong> The ama moves to the other side of the bike, and the tail must be set the opposite way. The ring therefore has three levels: a cam for each direction of travel and, between the two, the round part, the neutral. The cord of the direction you ride in is hooked to the lever. The figure shows only one.</p>
 <div class="tab"><table>
 <thead><tr><th>Wind, 10 m above ground</th><th>10 km/h</th><th>15 km/h</th><th>20 km/h</th><th>25 km/h</th><th>30 km/h</th></tr></thead>
 <tbody>
 <tr><td>Bike alone</td><td>21.8 km/h</td><td>21.2 km/h</td><td>20.5 km/h</td><td>19.7 km/h</td><td>18.7 km/h</td></tr>
-<tr><td>Tail locked to one side only</td><td>18.0 km/h</td><td>17.3 km/h</td><td>16.4 km/h</td><td>15.1 km/h</td><td>13.7 km/h</td></tr>
-<tr class="on"><td>Cam, 8° and 13°</td><td>20.2 km/h</td><td>20.8 km/h</td><td>21.3 km/h</td><td>21.7 km/h</td><td>22.0 km/h</td></tr>
-<tr><td>Best incidence at every instant</td><td>20.6 km/h</td><td>21.7 km/h</td><td>22.6 km/h</td><td>23.1 km/h</td><td>23.2 km/h</td></tr>
+<tr><td>Tail locked to one side only</td><td>17.5 km/h</td><td>16.8 km/h</td><td>15.9 km/h</td><td>14.7 km/h</td><td>13.3 km/h</td></tr>
+<tr class="on"><td>Cam, 8° and 13°</td><td>19.5 km/h</td><td>20.0 km/h</td><td>20.4 km/h</td><td>20.7 km/h</td><td>20.8 km/h</td></tr>
+<tr><td>Best incidence at every instant</td><td>19.9 km/h</td><td>20.8 km/h</td><td>21.6 km/h</td><td>22.0 km/h</td><td>22.1 km/h</td></tr>
 <tr><td>100 km, bike alone</td><td>4 h 36</td><td>4 h 43</td><td>4 h 52</td><td>5 h 05</td><td>5 h 20</td></tr>
-<tr class="on"><td>100 km, with AMIKE and its cam</td><td>4 h 57</td><td>4 h 48</td><td>4 h 41</td><td>4 h 36</td><td>4 h 33</td></tr>
+<tr class="on"><td>100 km, with AMIKE and its cam</td><td>5 h 07</td><td>5 h 00</td><td>4 h 54</td><td>4 h 50</td><td>4 h 49</td></tr>
 </tbody>
 </table></div>
-<p class="cap">Average over all road directions, on the flat, in open country, 100 W at the pedals; 93 kg and a CdA of 0.50 m² for bike and rider, 121 kg and 0.67 m² with AMIKE. Calculated, not measured; the air disturbed by the rider is not counted.</p>
-<p>AMIKE therefore catches up with the bike alone at about 17 km/h of wind, and at about 15 if the ama is kept to leeward. In 30 km/h of wind, it saves 47 minutes over 100 km. These figures changed on 27 December 2026: the drag of the case, first assumed, was calculated; its two ends were then slimmed down, and the motor and battery, 11 kg, removed. Since 28 December, they also count the weight and drag of the small wheel. The cam loses 1.3 km/h to the ideal incidence, which no manual setting would hold either. Uphill, the extra 28 kg cost about three quarters of an hour per 1,000 m climbed, at 100 W.</p>
-<p>In 25 km/h of wind, there is a 29% margin of apparent wind left before the ama lifts, and 18% in 30 km/h: beyond 25, take in a reef. If it lifts anyway, the small wheel on the opposite side takes over. What keeps the wing from twisting between the tail, at the top, and its foot: <a href="construction.html#torsion">the cloth, closed and tensioned</a>.</p>
+<p class="cap">Average over all road directions, on the flat, in open country, 100 W at the pedals; 93 kg and a CdA of 0.50 m² for bike and rider, 122 kg and 0.74 m² with AMIKE. Calculated, not measured; the air disturbed by the rider is not counted.</p>
+<p>AMIKE therefore catches up with the bike alone at about 20 km/h of wind, and at about 17 if the ama is kept to leeward. In 30 km/h of wind, it saves half an hour over 100 km. These figures went down on 30 December 2026: the drag of the two hoops and the ama wheel, 0.07 m², had been forgotten. Without wind, at 25 km/h, it takes about 200 W with AMIKE, against 135 for the bike alone. The cam loses 1.2 km/h to the ideal incidence, which no manual setting would hold either. Uphill, the extra 29 kg cost about three quarters of an hour per 1,000 m climbed, at 100 W.</p>
+<p>In 25 km/h of wind, there is a 34% margin of apparent wind left before the ama lifts, and 23% in 30 km/h: beyond 25, take in a reef. If it lifts anyway, the small wheel on the opposite side takes over. What keeps the wing from twisting between the tail, at the top, and its foot: <a href="construction.html#torsion">the cloth, closed and tensioned</a>.</p>
 </section>
 <section aria-label="Reading and assumptions" class="notes">
 <div>
@@ -291,7 +291,7 @@ var WS=(function(){
   var $=function(id){return document.getElementById(id);},D=180/Math.PI;
   var nf0=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1}),nf2=new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
   function r0(x){var v=Math.round(x);return v===0?0:v;}
-  var st={dl:9.5,h:22,st:0.20,lt:1.0,ht:2.8,ep:0.45,mw:3.0,mt:0.47,dc:0.7,va:25,gs:15,dir:37};
+  var st={dl:10.5,h:20,st:0.20,lt:1.0,ht:2.8,ep:0.45,mw:3.0,mt:0.47,dc:0.7,va:25,gs:15,dir:37};
   function P(){return {h:st.h/100,St:st.st,lt:st.lt,eps:st.ep,mw:st.mw,mt:st.mt,mb:0.25,dcw:st.dc,delta:st.dl/D,ht:st.ht};}
   function labels(){$('dlO').textContent=nf1.format(st.dl)+'°';$('hO').textContent=st.h+' %';$('stO').textContent=nf2.format(st.st)+' m²';$('ltO').textContent=nf2.format(st.lt)+' m';
     $('htO').textContent=nf1.format(st.ht)+' m';$('epO').textContent=nf2.format(st.ep);$('mwO').textContent=nf1.format(st.mw)+' kg';$('mtO').textContent=nf2.format(st.mt)+' kg';$('dcO').textContent=nf2.format(st.dc)+' m';

@@ -1,16 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 761 324" role="img" aria-label="Module roue-mât vu de dessus : parois (E), cloison (L) et couples (C)">
 <title>Module roue-mât vu de dessus : parois (E), cloison (L) et couples (C)</title>
-<style>.p{fill:#efe2c6;stroke:#9c8056;stroke-width:1.2;fill-rule:evenodd}.f{fill:none;stroke:#9c8056;stroke-width:1.2;stroke-dasharray:5 4}.e{stroke:#6b4f2c;stroke-width:4;stroke-linecap:butt}.c{stroke:#D85A30;stroke-width:4;stroke-linecap:butt}.t{font:600 14px "IBM Plex Sans",sans-serif;fill:#14323f;text-anchor:middle;dominant-baseline:middle}.b{fill:#fff;stroke:#2f7a8f;stroke-width:1.2}.h{font:600 16px "IBM Plex Sans",sans-serif;fill:#14323f}.r{stroke:#2f7a8f;stroke-width:9;stroke-opacity:.45;stroke-linecap:butt}.m{fill:#d9bf8f;stroke:#6b4f2c;stroke-width:1}.mt{fill:#14323f}.pn{fill:#5b5f62;fill-opacity:.8;stroke:#33373a}.rl{fill:#2f7a8f;fill-opacity:.13;stroke:none}.am{fill:#e0a35c;stroke:#7a4a1c;stroke-width:.8}.ts{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1}.tq{fill:#b9925a;stroke:#5c4322;stroke-width:1}.fo{fill:#2f7a8f;stroke:#1f5666;stroke-width:1}.co{fill:none;stroke:#b8471f;stroke-width:2.4;stroke-linejoin:round}.mo{fill:#f0c878;stroke:#6b4f2c;stroke-width:1.4}</style>
-<text class="h" x="58" y="24">Module roue-mât vu de dessus : parois (E), cloison (L) et couples (C)</text><text class="t" x="58" y="46" style="text-anchor:start;font-weight:500">la roue, sa fourche et ses lattes ; derrière la cloison, le mât ; ronds blancs : les évents</text>
+<style>.p{fill:#efe2c6;stroke:#9c8056;stroke-width:1.2;fill-rule:evenodd}.f{fill:none;stroke:#9c8056;stroke-width:1.2;stroke-dasharray:5 4}.e{stroke:#6b4f2c;stroke-width:4;stroke-linecap:butt}.c{stroke:#D85A30;stroke-width:4;stroke-linecap:butt}.t{font:600 14px "IBM Plex Sans",sans-serif;fill:#14323f;text-anchor:middle;dominant-baseline:middle}.b{fill:#fff;stroke:#2f7a8f;stroke-width:1.2}.h{font:600 16px "IBM Plex Sans",sans-serif;fill:#14323f}.r{stroke:#2f7a8f;stroke-width:9;stroke-opacity:.45;stroke-linecap:butt}.m{fill:#d9bf8f;stroke:#6b4f2c;stroke-width:1}.mt{fill:#14323f}.pn{fill:#5b5f62;fill-opacity:.8;stroke:#33373a}.rl{fill:#2f7a8f;fill-opacity:.13;stroke:none}.sd{fill:#b27ce3;stroke:#5b2a90;stroke-width:.6}.sv{fill:none;stroke:#8d44c6;stroke-width:3}.ts{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1}.tq{fill:#b9925a;stroke:#5c4322;stroke-width:1}.fo{fill:#2f7a8f;stroke:#1f5666;stroke-width:1}.co{fill:none;stroke:#b8471f;stroke-width:2.4;stroke-linejoin:round}.mo{fill:#f0c878;stroke:#6b4f2c;stroke-width:1.4}</style>
+<text class="h" x="58" y="24">Module roue-mât vu de dessus : parois (E), cloison (L) et couples (C)</text><text class="t" x="58" y="46" style="text-anchor:start;font-weight:500">la roue, sa fourche et son sandow ; derrière la cloison, le mât ; ronds blancs : les évents</text>
 <path class="p" d="M58.0 266.0 L703.0 266.0 L498.0 106.0 L263.0 106.0 Z M395.6 136.0 L395.6 136.7 L395.6 137.5 L395.5 138.2 L395.4 139.0 L395.2 139.7 L395.0 140.4 L394.8 141.1 L394.5 141.8 L394.2 142.5 L393.9 143.1 L393.5 143.8 L393.1 144.4 L392.7 145.0 L392.2 145.6 L391.7 146.2 L391.2 146.7 L390.7 147.2 L390.1 147.7 L389.5 148.2 L388.9 148.6 L388.3 149.0 L387.6 149.4 L387.0 149.7 L386.3 150.0 L385.6 150.3 L384.9 150.5 L384.2 150.7 L383.5 150.9 L382.7 151.0 L382.0 151.1 L381.2 151.1 L380.5 151.1 L379.8 151.1 L379.0 151.1 L378.3 151.0 L377.5 150.9 L376.8 150.7 L376.1 150.5 L375.4 150.3 L374.7 150.0 L374.0 149.7 L373.4 149.4 L372.7 149.0 L372.1 148.6 L371.5 148.2 L370.9 147.7 L370.3 147.2 L369.8 146.7 L369.3 146.2 L368.8 145.6 L368.3 145.0 L367.9 144.4 L367.5 143.8 L367.1 143.1 L366.8 142.5 L366.5 141.8 L366.2 141.1 L366.0 140.4 L365.8 139.7 L365.6 139.0 L365.5 138.2 L365.4 137.5 L365.4 136.7 L365.4 136.0 L365.4 135.3 L365.4 134.5 L365.5 133.8 L365.6 133.0 L365.8 132.3 L366.0 131.6 L366.2 130.9 L366.5 130.2 L366.8 129.5 L367.1 128.9 L367.5 128.2 L367.9 127.6 L368.3 127.0 L368.8 126.4 L369.3 125.8 L369.8 125.3 L370.3 124.8 L370.9 124.3 L371.5 123.8 L372.1 123.4 L372.7 123.0 L373.4 122.6 L374.0 122.3 L374.7 122.0 L375.4 121.7 L376.1 121.5 L376.8 121.3 L377.5 121.1 L378.3 121.0 L379.0 120.9 L379.8 120.9 L380.5 120.9 L381.2 120.9 L382.0 120.9 L382.7 121.0 L383.5 121.1 L384.2 121.3 L384.9 121.5 L385.6 121.7 L386.3 122.0 L387.0 122.3 L387.6 122.6 L388.3 123.0 L388.9 123.4 L389.5 123.8 L390.1 124.3 L390.7 124.8 L391.2 125.3 L391.7 125.8 L392.2 126.4 L392.7 127.0 L393.1 127.6 L393.5 128.2 L393.9 128.9 L394.2 129.5 L394.5 130.2 L394.8 130.9 L395.0 131.6 L395.2 132.3 L395.4 133.0 L395.5 133.8 L395.6 134.5 L395.6 135.3 Z"/>
 <path class="m" d="M441.5 165.8 L441.5 110.8 L319.5 110.8 L319.5 165.8 Z"/>
-<path class="f" d="M259.0 253.5 L508.0 253.5 L508.0 178.5 L259.0 178.5 Z"/>
-<path class="ts" d="M249.0 264.5 L259.0 264.5 L259.0 167.5 L249.0 167.5 Z"/>
+<path class="f" d="M243.0 253.5 L508.0 253.5 L508.0 178.5 L243.0 178.5 Z"/>
+<path class="ts" d="M233.0 264.5 L243.0 264.5 L243.0 167.5 L233.0 167.5 Z"/>
 <path class="pn" d="M280.5 231.0 L480.5 231.0 L480.5 201.0 L280.5 201.0 Z"/>
-<path class="am" d="M210.5 232.8 L550.5 232.8 L550.5 259.2 L210.5 259.2 Z"/>
-<path class="fo" d="M365.5 241.5 L512.5 241.5 L512.5 250.5 L365.5 250.5 Z"/>
-<path class="am" d="M210.5 199.2 L550.5 199.2 L550.5 172.8 L210.5 172.8 Z"/>
-<path class="fo" d="M365.5 190.5 L512.5 190.5 L512.5 181.5 L365.5 181.5 Z"/>
+<path class="f" d="M223.0 256.0 L298.0 256.0 L298.0 264.5 L223.0 264.5 Z"/>
+<path class="f" d="M223.0 176.0 L298.0 176.0 L298.0 167.5 L223.0 167.5 Z"/>
+<path class="tq" d="M255.5 263.5 L265.5 263.5 L265.5 168.5 L255.5 168.5 Z"/>
+<path class="sd" d="M248.5 232.5 L265.5 232.5 L265.5 228.9 L248.5 228.9 Z"/>
+<path class="sd" d="M248.5 228.3 L265.5 228.3 L265.5 224.7 L248.5 224.7 Z"/>
+<path class="sd" d="M248.5 224.1 L265.5 224.1 L265.5 220.5 L248.5 220.5 Z"/>
+<path class="sd" d="M248.5 219.9 L265.5 219.9 L265.5 216.3 L248.5 216.3 Z"/>
+<path class="sd" d="M248.5 215.7 L265.5 215.7 L265.5 212.1 L248.5 212.1 Z"/>
+<path class="sd" d="M248.5 211.5 L265.5 211.5 L265.5 207.9 L248.5 207.9 Z"/>
+<path class="sd" d="M248.5 207.3 L265.5 207.3 L265.5 203.7 L248.5 203.7 Z"/>
+<path class="sd" d="M248.5 203.1 L265.5 203.1 L265.5 199.5 L248.5 199.5 Z"/>
+<path class="fo" d="M246.0 241.5 L512.5 241.5 L512.5 250.5 L246.0 250.5 Z"/>
+<path class="fo" d="M246.0 190.5 L512.5 190.5 L512.5 181.5 L246.0 181.5 Z"/>
 <path class="ts" d="M494.0 263.0 L514.0 263.0 L514.0 169.0 L494.0 169.0 Z"/>
 <path class="ts" d="M517.0 264.5 L537.0 264.5 L537.0 167.5 L517.0 167.5 Z"/>
 <path class="co" d="M524.5 257.2 L506.5 251.8 L524.5 246.2 L506.5 240.8 L524.5 235.2 L506.5 229.8 L524.5 224.2 L506.5 218.8 L524.5 213.2 L506.5 207.8 L524.5 202.2 L506.5 196.8 L524.5 191.2 L506.5 185.8 L524.5 180.2 L506.5 174.8"/>
@@ -28,6 +37,8 @@
 <path class="co" d="M139.0 266.0 L134.0 260.0 L134.0 245.5 L138.0 240.5 L173.0 240.5 L177.0 245.5 L177.0 260.0 L172.0 266.0"/>
 <path class="tq" d="M586.0 260.0 L625.0 260.0 L625.0 241.0 L586.0 241.0 Z"/>
 <path class="co" d="M589.0 266.0 L584.0 260.0 L584.0 245.5 L588.0 240.5 L623.0 240.5 L627.0 245.5 L627.0 260.0 L622.0 266.0"/>
+<circle class="b" cx="220.5" cy="216.0" r="3.6"/>
+<circle class="b" cx="540.5" cy="216.0" r="3.6"/>
 <circle class="b" cx="318.5" cy="138.2" r="3.6"/>
 <circle class="b" cx="442.5" cy="138.2" r="3.6"/>
 <text class="t" x="380.5" y="285.2">E1</text>
