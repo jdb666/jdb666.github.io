@@ -18,7 +18,7 @@ script string is translated as it stands between its quotes, escapes included.
 
 The memory, tools/i18n/en.tsv, has one segment per line: French, tab, English. After a French page is
 rebuilt or edited, `todo` lists only what changed, and `build` writes its English page again. In the
-English page the numbers of the scripts are formatted for English ('fr-FR' becomes 'en-GB', and
+English page a picture that has an English version beside it (NAME-en.png for NAME.png) takes it, and the numbers of the scripts are formatted for English ('fr-FR' becomes 'en-GB', and
 .replace('.', ',') goes).
 """
 
@@ -481,6 +481,11 @@ def build(rel):
             seg.apply(mem[seg.key])
         elif LETTERS.search(seg.key):
             missing.append(seg.key)
+    # a picture drawn in both languages: NAME.png in the French page, NAME-en.png, beside it, in the English one
+    for img in soup.find_all("img", src=re.compile(r"^/[^:]*\.(png|jpe?g|svg|webp)$")):
+        en = re.sub(r"(\.\w+)$", r"-en\1", img["src"])
+        if (ROOT / en[1:]).exists():
+            img["src"] = en
     if soup.html is not None:
         soup.html["lang"] = "en"
     (ROOT / en_rel).write_text(str(soup), encoding="utf-8")

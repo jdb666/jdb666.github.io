@@ -55,7 +55,7 @@ bike/*.html                   Amike and Catamike, or (CAT)AMIKE, under CC BY-NC-
                               CATAMIKE, its two-bike catamaran version; 3D model (velo-prao-3d.html), calculators, building the
                               modules (construction.html), bibliography; logo bike/img/catamike.svg
 bike/amike-catalyst-*.pdf      draft of the article on (CAT)AMIKE for Catalyst, the journal of the AYRS, in French (-fr) and English (-en)
-bike/construction/            its drawings (SVG), cutting files (DXF) and their ZIP; the scripts that draw them are not in this
+bike/construction/            its drawings (SVG, PNG), cutting files (DXF) and their ZIP; the scripts that draw them are not in this
                               repository
 bike/vendor/                   three.js (r128) and fonts for the 3D model and the calculators, served locally
 404.html              page shown for unknown addresses (sends old addresses below tao/ to dao/)
