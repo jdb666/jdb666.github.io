@@ -500,8 +500,8 @@ const trou=c=>arc(XM,c.wm,c.R+0.0053,0,2*Math.PI,40).slice(1),encoche=c=>{const 
 /* Le module roue-mât prolonge les deux diagonales du module ama. Sur CATAMIKE, la plaque haute du module mât est percée pour le fourreau, et fendue en croix
    pour les équerres, qui sont le haut des cloisons et des couples du caisson */
 const WMB=[S(-SJ,JW),S(SJ,JW),S(SX,WX),S(-SX,WX)]; /* le même contour pour ses deux plaques : ses bouts sont droits */
-const KJ=Math.hypot(SN-SJ,JW-0.225)/(JW-0.225)*DP; /* avancée de la plaque haute du module mât sur la basse, le long d'un bord droit */
-const CMB=[S(-SJ,JW),S(SJ,JW),S(SJ,D-JW),S(-SJ,D-JW)],CMBB=decale(CMB,[1,3],KJ);
+const SB=SJ-DP; /* demi-longueur de la plaque basse du module mât : ses deux bouts rentrent sous la plaque haute, qui a la longueur du bord du module ama */
+const CMBB=[S(-SJ,JW),S(SJ,JW),S(SJ,D-JW),S(-SJ,D-JW)],CMB=decale(CMBB,[1,3],-DP);
 const CROIX=(()=>{const q=[],e=0.0034,a=TC.f+0.0004,A=Math.asin(e/a),l=TC.f+TC.b+0.001;for(let k=0;k<4;k++){const t=k*Math.PI/2,P=(x,y)=>[XM+x*Math.cos(t)-y*Math.sin(t),TC.wm+x*Math.sin(t)+y*Math.cos(t)];
   q.push(P(l,-e),P(l,e));for(let i=0;i<=8;i++){const u=A+(Math.PI/2-2*A)*i/8;q.push(P(a*Math.cos(u),a*Math.sin(u)));}}return q;})();
 const sWm=w=>SJ-(w-JW)*(SJ-SX)/(WX-JW); /* demi-longueur du module roue-mât, en haut, à la distance w du vélo */
@@ -638,8 +638,8 @@ const ama2=amaBox.clone();ama2.rotation.y=Math.PI;ama2.position.set(2*XS,0,D*SID
    couple en travers s'arrêtent au fourreau du mât, au milieu ; ils dépassent la plaque haute en quatre équerres verticales (tools/fourreau.py) */
 const mmodG=new THREE.Group();catG.add(mmodG);
 plate(0.30,[],CMB,mmodG);plate(0.50,[CROIX],CMBB,mmodG);
-enLong(JW+0.004,SJ+KJ,SJ,mmodG);enLong(D-JW-0.004,SJ+KJ,SJ,mmodG);[1,3].forEach(i=>{const j=(i+1)%4;incline(CMBB[i],CMBB[j],CMB[i],CMB[j],mmodG);});
-[1,-1].forEach(e=>{planche([V(XS+e*TC.f,0.495,WJ*SIDE),V(XS+e*(SJ+KJ),0.495,WJ*SIDE),V(XS+e*SJ,0.305,WJ*SIDE),V(XS+e*TC.f,0.305,WJ*SIDE)],0.006,mCpl,mmodG);
+enLong(JW+0.004,SJ,SB,mmodG);enLong(D-JW-0.004,SJ,SB,mmodG);[1,3].forEach(i=>{const j=(i+1)%4;incline(CMBB[i],CMBB[j],CMB[i],CMB[j],mmodG);});
+[1,-1].forEach(e=>{planche([V(XS+e*TC.f,0.495,WJ*SIDE),V(XS+e*SJ,0.495,WJ*SIDE),V(XS+e*SB,0.305,WJ*SIDE),V(XS+e*TC.f,0.305,WJ*SIDE)],0.006,mCpl,mmodG);
   wall(XS,WJ+e*TC.f,XS,WJ+e*(WJ-JW-0.008),false,mmodG);});
 [[JW,1],[D-JW,-1]].forEach(([w,q])=>{taquets(mmodG,w,q,LIGN);ligatures(mmodG,w);});
 /* L'étambrai d'AMIKE, percé d'un trou rond : la plaque haute, épaissie de deux plis par-dessous. L'emplanture : cinq plis collés sur la plaque basse d'une

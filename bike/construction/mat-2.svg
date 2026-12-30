@@ -3,28 +3,6 @@
 <style>.p{fill:#e8d3ac;stroke:#6b4f2c;stroke-width:2.2;fill-rule:evenodd}.c{fill:#fff;stroke:#2f7a8f;stroke-width:2}.t{font:600 26px "IBM Plex Sans",sans-serif;fill:#14323f;text-anchor:middle;dominant-baseline:middle}.h{font:600 34px "IBM Plex Sans",sans-serif;fill:#14323f}</style>
 <text class="h" x="0" y="-22">Module mât de CATAMIKE, panneau 2 sur 2 : 2500 × 1220, CP 3 mm</text>
 <rect x="0" y="0" width="2500.0" height="1220.0" fill="#f6f1e7" stroke="#9a8f7f" stroke-width="3"/>
-<path class="p" d="M10.0 577.0 L22.0 577.0 L160.0 1006.0 L160.0 1009.0 L212.0 1009.0 L212.0 1105.5 L208.8 1105.5 L208.8 1206.0 L131.0 1206.0 L131.0 1210.0 L91.0 1210.0 L91.0 1206.0 L48.0 1206.0 L48.0 1196.5 L10.0 1196.5 L10.0 1010.0 L10.0 1009.0 Z"/>
-<circle class="c" cx="185.0" cy="1031.0" r="2.00"/>
-<circle class="c" cx="23.0" cy="622.0" r="3.00"/>
-<path class="p" d="M302.0 1210.0 L290.0 1210.0 L152.0 781.0 L152.0 778.0 L100.0 778.0 L100.0 681.5 L103.2 681.5 L103.2 581.0 L181.0 581.0 L181.0 577.0 L221.0 577.0 L221.0 581.0 L264.0 581.0 L264.0 590.5 L302.0 590.5 L302.0 777.0 L302.0 778.0 Z"/>
-<circle class="c" cx="127.0" cy="756.0" r="2.00"/>
-<circle class="c" cx="289.0" cy="1165.0" r="3.00"/>
-<path class="p" d="M350.0 1210.0 L510.5 1210.0 L510.5 1013.0 L462.0 1013.0 L462.0 1010.0 L324.0 581.0 L312.0 581.0 L312.0 1200.5 L350.0 1200.5 Z"/>
-<circle class="c" cx="325.0" cy="626.0" r="3.00"/>
-<circle class="c" cx="487.0" cy="1035.0" r="2.00"/>
-<path class="p" d="M560.5 581.0 L400.0 581.0 L400.0 778.0 L448.5 778.0 L448.5 781.0 L586.5 1210.0 L598.5 1210.0 L598.5 590.5 L560.5 590.5 Z"/>
-<circle class="c" cx="585.5" cy="1165.0" r="3.00"/>
-<circle class="c" cx="423.5" cy="756.0" r="2.00"/>
-<path class="p" d="M646.0 1210.0 L806.5 1210.0 L806.5 1013.0 L758.0 1013.0 L758.0 1010.0 L620.0 581.0 L608.0 581.0 L608.0 1200.5 L646.0 1200.5 Z"/>
-<circle class="c" cx="621.0" cy="626.0" r="3.00"/>
-<circle class="c" cx="783.0" cy="1035.0" r="2.00"/>
-<path class="p" d="M816.0 1013.0 L1003.7 1013.0 L1003.7 1013.0 L1645.1 1013.0 L1645.1 1113.5 L1648.4 1113.5 L1648.4 1013.0 L2292.7 1013.0 L2292.7 1013.0 L2480.4 1013.0 L2292.7 1210.0 L2292.7 1210.0 L2292.7 1210.0 L1003.7 1210.0 L1003.7 1210.0 L1003.7 1210.0 Z"/>
-<path class="p" d="M702.0 807.0 L889.7 807.0 L889.7 807.0 L1531.1 807.0 L1531.1 907.5 L1534.4 907.5 L1534.4 807.0 L2178.7 807.0 L2178.7 807.0 L2366.4 807.0 L2178.7 1004.0 L2178.7 1004.0 L2178.7 1004.0 L889.7 1004.0 L889.7 1004.0 L889.7 1004.0 Z"/>
-<text class="t" x="73.1" y="952.8" style="font-size:30px">M-C1</text>
-<text class="t" x="238.9" y="834.2" style="font-size:30px">M-C1</text>
-<text class="t" x="374.0" y="954.5" style="font-size:30px">M-DE</text>
-<text class="t" x="536.5" y="836.5" style="font-size:30px">M-DE</text>
-<text class="t" x="670.0" y="954.5" style="font-size:30px">M-DE</text>
-<text class="t" x="1648.2" y="1136.1" style="font-size:30px">M-E1</text>
-<text class="t" x="1534.2" y="930.1" style="font-size:30px">M-E1</text>
+<path class="p" d="M10.0 1013.0 L125.5 1013.0 L125.5 1013.0 L651.4 1013.0 L651.4 1113.5 L654.6 1113.5 L654.6 1013.0 L1183.5 1013.0 L1183.5 1013.0 L1299.0 1013.0 L1183.5 1210.0 L1183.5 1210.0 L1183.5 1210.0 L125.5 1210.0 L125.5 1210.0 L125.5 1210.0 Z"/>
+<text class="t" x="654.5" y="1136.1" style="font-size:30px">M-E1</text>
 </svg>
