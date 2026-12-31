@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 761 424" role="img" aria-label="Module mât vu de dessus : parois (E), cloison (L) et couple (C) en deux moitiés">
+<!--
+Copyright 2026 Jean-David Benamou (jdb666)
+SPDX-License-Identifier: CERN-OHL-S-2.0
+This source describes Open Hardware and is licensed under the CERN-OHL-S v2 (https://ohwr.org/cern_ohl_s_v2.txt).
+You may redistribute and modify this source and make products using it under the terms of the CERN-OHL-S v2.
+This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY,
+SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions.
+Source location: https://jdb666.github.io/bike/construction.html
+As per CERN-OHL-S v2 section 4, should You produce hardware based on this source, You must where practicable
+maintain the Source Location visible on the product, its packaging or its documentation.
+-->
 <title>Module mât vu de dessus : parois (E), cloison (L) et couple (C) en deux moitiés</title>
 <style>.p{fill:#efe2c6;stroke:#9c8056;stroke-width:1.2;fill-rule:evenodd}.f{fill:none;stroke:#9c8056;stroke-width:1.2;stroke-dasharray:5 4}.e{stroke:#6b4f2c;stroke-width:4;stroke-linecap:butt}.c{stroke:#D85A30;stroke-width:4;stroke-linecap:butt}.t{font:600 14px "IBM Plex Sans",sans-serif;fill:#14323f;text-anchor:middle;dominant-baseline:middle}.b{fill:#fff;stroke:#2f7a8f;stroke-width:1.2}.h{font:600 16px "IBM Plex Sans",sans-serif;fill:#14323f}.r{stroke:#2f7a8f;stroke-width:9;stroke-opacity:.45;stroke-linecap:butt}.m{fill:#d9bf8f;stroke:#6b4f2c;stroke-width:1}.mt{fill:#14323f}.pn{fill:#5b5f62;fill-opacity:.8;stroke:#33373a}.rl{fill:#2f7a8f;fill-opacity:.13;stroke:none}.sd{fill:#b27ce3;stroke:#5b2a90;stroke-width:.6}.sv{fill:none;stroke:#8d44c6;stroke-width:3}.ts{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1}.tq{fill:#b9925a;stroke:#5c4322;stroke-width:1}.fo{fill:#2f7a8f;stroke:#1f5666;stroke-width:1}.co{fill:none;stroke:#b8471f;stroke-width:2.4;stroke-linejoin:round}.mo{fill:#f0c878;stroke:#6b4f2c;stroke-width:1.4}</style>
 <text class="h" x="58" y="24">Module mât vu de dessus : parois (E), cloison (L) et couple (C) en deux moitiés</text><text class="t" x="58" y="46" style="text-anchor:start;font-weight:500">en bleu, les quatre équerres du mât ; en jaune, les parois inclinées ; <tspan x="58" dy="20">en tirets, la plaque basse ; ronds blancs : les évents</tspan></text>

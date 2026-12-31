@@ -51,12 +51,13 @@ sail/nacra580/                 Nacra 5.80 Rando: synthesis and rig analysis page
 biplane/index.html            the Bi-Plane Sail section (Voile biplan): the Nacra 5.80 Rando pages, which stay in sail/
 sail/p160/                     E’vva’a (HC16 Rando, platform 160): 3D model and drawings, from the cao_hc160 repository
 sail/vendor/                   three.js (r128 and 0.160) and fonts for the 3D pages, served locally
-bike/*.html                   Amike and Catamike, or (CAT)AMIKE, under CC BY-NC-SA 4.0: AMIKE (AMa + bIKE), the sail bike, and
+bike/*.html                   Amike and Catamike, or (CAT)AMIKE: AMIKE (AMa + bIKE), the sail bike, and
                               CATAMIKE, its two-bike catamaran version; 3D model (velo-prao-3d.html), calculators, building the
                               modules (construction.html), bibliography; logo bike/img/catamike.svg
 bike/amike-catalyst-*.pdf      draft of the article on (CAT)AMIKE for Catalyst, the journal of the AYRS, in French (-fr) and English (-en)
-bike/construction/            its drawings (SVG, PNG), cutting files (DXF) and their ZIP; the scripts that draw them are not in this
-                              repository
+bike/construction/            its drawings (SVG, PNG), cutting files (DXF) and their ZIP, under CERN-OHL-S 2.0 (NOTICE.txt, full text in
+                              CERN-OHL-S-2.0.txt), like construction.html and the 3D model; the scripts that draw them are not in
+                              this repository
 bike/vendor/                   three.js (r128) and fonts for the 3D model and the calculators, served locally
 404.html              page shown for unknown addresses (sends old addresses below tao/ to dao/)
 assets/site.css       styles (Alegreya, self-hosted in assets/fonts, SIL Open Font License)
@@ -110,8 +111,9 @@ http://localhost:8000.
 ## License
 
 Unless otherwise noted, the site is © 2026 jdb666, licensed under Creative Commons Attribution 4.0
-International (CC BY 4.0). The Amike and Catamike section (`bike/`, `en/bike/`) is licensed under Creative Commons
-Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0); the math section (`math/`, `en/math/`) stays
-© Inria, all rights reserved; credited photos, quotations, and the libraries and fonts in the `vendor/` folders and
+International (CC BY 4.0). In the Amike and Catamike section (`bike/`, `en/bike/`), the plans, the building page, the
+cutting files and the 3D model are open hardware, under the CERN Open Hardware Licence version 2, strongly reciprocal
+(CERN-OHL-S-2.0); everything else is under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The
+math section (`math/`, `en/math/`) stays © Inria, all rights reserved; credited photos, quotations, and the libraries and fonts in the `vendor/` folders and
 `assets/fonts/` keep their own rights. Details in LICENSE.md. `tools/lang.py` puts the license link in the head of every
 page but the math pages, and the license notice at the end of every page that has no colophon of its own.

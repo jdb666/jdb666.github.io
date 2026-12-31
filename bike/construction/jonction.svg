@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1132 497" role="img" aria-label="Une ligature entre deux modules : à gauche, vue de dessus ; à droite, coupée en travers par ses taquets">
+<!--
+Copyright 2026 Jean-David Benamou (jdb666)
+SPDX-License-Identifier: CERN-OHL-S-2.0
+This source describes Open Hardware and is licensed under the CERN-OHL-S v2 (https://ohwr.org/cern_ohl_s_v2.txt).
+You may redistribute and modify this source and make products using it under the terms of the CERN-OHL-S v2.
+This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY,
+SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions.
+Source location: https://jdb666.github.io/bike/construction.html
+As per CERN-OHL-S v2 section 4, should You produce hardware based on this source, You must where practicable
+maintain the Source Location visible on the product, its packaging or its documentation.
+-->
 <title>Une ligature entre deux modules : à gauche, vue de dessus ; à droite, coupée en travers par ses taquets</title>
 <style>.p{fill:#efe2c6;stroke:#b39b74;stroke-width:1}.c{fill:#c99a5b;stroke:#6b4f2c;stroke-width:1}.b{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1}.tq{fill:#b9925a;stroke:#5c4322;stroke-width:1.2}.tb{fill:none;stroke:#5c4322;stroke-width:1;stroke-dasharray:4 3}.r{stroke:#b8471f;fill:none;stroke-linecap:round;stroke-linejoin:round}.ro{stroke:#7d2f12;fill:none;stroke-linecap:round;stroke-linejoin:round}.rs{fill:#e2703a;stroke:#7d2f12;stroke-width:.8}.l{stroke:#14323f;stroke-width:.8;fill:none}.f{stroke:#a98a57;stroke-width:.8}.j{stroke:#6b4f2c;stroke-width:1.6}.t{font:500 14px "IBM Plex Sans",sans-serif;fill:#14323f}.h{font:600 15px "IBM Plex Sans",sans-serif;fill:#14323f}</style>
 <text class="h" x="112.6" y="18" text-anchor="middle">module ama</text><text class="h" x="316.6" y="18" text-anchor="middle">roue-mât ou mât</text>

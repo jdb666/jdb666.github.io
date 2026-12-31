@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 372" role="img" aria-label="Deux panneaux fendus à mi-hauteur, l'un par le haut, l'autre par le bas, s'emboîtent en croix ; les tenons traversent la plaque">
+<!--
+Copyright 2026 Jean-David Benamou (jdb666)
+SPDX-License-Identifier: CERN-OHL-S-2.0
+This source describes Open Hardware and is licensed under the CERN-OHL-S v2 (https://ohwr.org/cern_ohl_s_v2.txt).
+You may redistribute and modify this source and make products using it under the terms of the CERN-OHL-S v2.
+This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY,
+SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions.
+Source location: https://jdb666.github.io/bike/construction.html
+As per CERN-OHL-S v2 section 4, should You produce hardware based on this source, You must where practicable
+maintain the Source Location visible on the product, its packaging or its documentation.
+-->
 <style>.b{fill:#ead8b4;stroke:#6b4f2c;stroke-width:1.4}.c{fill:#f2c9a8;stroke:#a24d22;stroke-width:1.4}.pl{fill:#d9bf8f;stroke:#6b4f2c;stroke-width:1.4}.q{stroke:#2f7a8f;stroke-width:1.1;fill:none}.t{font:500 13px "IBM Plex Sans",sans-serif;fill:#14323f}.h{font:600 14px "IBM Plex Sans",sans-serif;fill:#14323f}.a{stroke:#14323f;stroke-width:1.4;fill:none;marker-end:url(#fl)}</style>
 <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14323f"/></marker></defs>
 <text class="h" x="30.0" y="30.0" text-anchor="start">Paroi, fendue par le haut</text>

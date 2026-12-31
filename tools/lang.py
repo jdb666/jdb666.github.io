@@ -10,9 +10,9 @@ page X.html is en/X.html. Run this after adding, moving or editing a page:
                                           # same page, addresses of images, PDFs, scripts... rewritten
 
 On every page it writes two blocks between markers, so that running it again changes nothing:
-  - in <head>: the hreflang links between the two versions, the license link (CC BY 4.0; CC BY-NC-SA
-    4.0 on the bike pages, Amike and Catamike; none on the math pages, which stay © Inria: see
-    LICENSE.md), lang.css and lang.js, and on the French home page the redirection to /en/ of
+  - in <head>: the hreflang links between the two versions, the license link (CC BY 4.0; on the bike
+    pages, Amike and Catamike, CC BY-SA 4.0, or CERN-OHL-S 2.0 for the plans and the 3D model; none on
+    the math pages, which stay © Inria: see LICENSE.md), lang.css and lang.js, and on the French home page the redirection to /en/ of
     visitors whose browser is not set to French (only when they arrive from another site, and after
     the choice made with the switch);
   - after <body>: the FR | EN switch, the other language greyed out while that version is missing.
@@ -45,33 +45,44 @@ DETECT = ('<script>(function(){var r=document.referrer,l;'
 
 URL_ATTRS = r"href|src|poster|data-src|data-open"
 
-# The site is under CC BY 4.0, except the bike section, Amike and Catamike, which is under CC BY-NC-SA 4.0, and
-# the math section, which stays © Inria, all rights reserved (LICENSE.md)
+# The site is under CC BY 4.0, except the bike section, Amike and Catamike (plans, building page, cutting files and 3D
+# model under CERN-OHL-S 2.0, everything else under CC BY-SA 4.0), and the math section, which stays © Inria, all rights
+# reserved (LICENSE.md)
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
-LICENSE_BIKE = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+LICENSE_BIKE = "https://creativecommons.org/licenses/by-sa/4.0/"
+LICENSE_PLANS = "/bike/construction/CERN-OHL-S-2.0.txt"
+PLANS = {"bike/construction.html", "bike/velo-prao-3d.html"}
+_OHL = f'<a href="{LICENSE_PLANS}">CERN-OHL-S 2.0</a>'
+_BIKE = {"fr": f'<a href="{LICENSE_BIKE}deed.fr">CC BY-SA 4.0</a> et {_OHL}', "en": f'<a href="{LICENSE_BIKE}">CC BY-SA 4.0</a> and {_OHL}'}
 # Pages without a colophon (calculators, 3D models, generated pages) get the same notice at the end of <body>
 LICENCE_TEXT = {
     "fr": ('Tout le contenu de ce site est sous licence <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.fr">'
-           'Creative Commons Attribution 4.0 (CC BY 4.0)</a>, sauf la section Amike et Catamike, sous licence '
-           '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a>, et la section maths, '
+           'Creative Commons Attribution 4.0 (CC BY 4.0)</a>, sauf la section Amike et Catamike, sous licences '
+           f'{_BIKE["fr"]}, et la section maths, '
            '© Inria, tous droits réservés ; les photos et citations d’autres auteurs restent à eux. © 2026 jdb666.'),
     "en": ('All content on this site is licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">'
            'Creative Commons Attribution 4.0 (CC BY 4.0)</a>, except the Amike and Catamike section, licensed under '
-           '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, and the math section, '
+           f'{_BIKE["en"]}, and the math section, '
            '© Inria, all rights reserved; photos and quotations by others remain theirs. © 2026 jdb666.'),
     "fr-math": ('La section maths est © 2026 Inria, tous droits réservés ; le reste du site est sous licence '
                 '<a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, sauf la section Amike et Catamike, '
-                'sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a>.'),
+                f'sous licences {_BIKE["fr"]}.'),
     "en-math": ('The math section is © 2026 Inria, all rights reserved; the rest of the site is licensed under '
                 '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, except the Amike and Catamike section, '
-                'licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.'),
-    "fr-bike": ('La section Amike et Catamike est sous licence <a rel="license" '
-                'href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">Creative Commons Attribution, Pas d’utilisation '
-                'commerciale, Partage dans les mêmes conditions 4.0 (CC BY-NC-SA 4.0)</a> ; les photos et citations d’autres '
-                'auteurs restent à eux. © 2026 jdb666.'),
-    "en-bike": ('The Amike and Catamike section is licensed under <a rel="license" '
-                'href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike '
-                '4.0 (CC BY-NC-SA 4.0)</a>; photos and quotations by others remain theirs. © 2026 jdb666.'),
+                f'licensed under {_BIKE["en"]}.'),
+    "fr-bike": (f'La section Amike et Catamike est sous licence <a rel="license" href="{LICENSE_BIKE}deed.fr">Creative Commons '
+                'Attribution, Partage dans les mêmes conditions 4.0 (CC BY-SA 4.0)</a>, sauf les plans, les fichiers de découpe et la '
+                f'maquette 3D, sous licence {_OHL} ; les photos et citations d’autres auteurs restent à eux. © 2026 jdb666.'),
+    "en-bike": (f'The Amike and Catamike section is licensed under <a rel="license" href="{LICENSE_BIKE}">Creative Commons '
+                'Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a>, except the plans, the cutting files and the 3D model, licensed under '
+                f'{_OHL}; photos and quotations by others remain theirs. © 2026 jdb666.'),
+    "fr-plans": (f'Plans, fichiers de découpe et maquette 3D : matériel libre, sous licence <a rel="license" href="{LICENSE_PLANS}">'
+                 'CERN-OHL-S 2.0</a>, sans aucune garantie. Les autres textes et images de la section Amike et Catamike sont sous '
+                 f'licence <a href="{LICENSE_BIKE}deed.fr">CC BY-SA 4.0</a> ; les photos et citations d’autres auteurs restent à eux. '
+                 '© 2026 jdb666.'),
+    "en-plans": (f'Plans, cutting files and 3D model: open hardware, licensed under <a rel="license" href="{LICENSE_PLANS}">'
+                 'CERN-OHL-S 2.0</a>, without any warranty. The other texts and images of the Amike and Catamike section are licensed '
+                 f'under <a href="{LICENSE_BIKE}">CC BY-SA 4.0</a>; photos and quotations by others remain theirs. © 2026 jdb666.'),
 }
 
 
@@ -245,7 +256,8 @@ def head_block(rel, both):
                   f'<link rel="alternate" hreflang="en" href="{SITE}{url_of(en_rel)}">',
                   f'<link rel="alternate" hreflang="x-default" href="{SITE}{url_of(default)}">']
     if not fr_rel.startswith("math/"):
-        lines.append(f'<link rel="license" href="{LICENSE_BIKE if fr_rel.startswith("bike/") else LICENSE}">')
+        lic = LICENSE_PLANS if fr_rel in PLANS else LICENSE_BIKE if fr_rel.startswith("bike/") else LICENSE
+        lines.append(f'<link rel="license" href="{lic}">')
     lines.append('<link rel="stylesheet" href="/assets/lang.css">')
     lines.append('<script>if(window.self!==window.top)document.documentElement.classList.add("lang-framed");</script>')
     if rel == "index.html":
@@ -274,7 +286,8 @@ def switch_block(rel, both):
 def licence_block(rel):
     lang = lang_of(rel)
     fr_rel = rel[3:] if lang == "en" else rel
-    key = lang + ("-math" if fr_rel.startswith("math/") else "-bike" if fr_rel.startswith("bike/") else "")
+    key = lang + ("-math" if fr_rel.startswith("math/") else "-plans" if fr_rel in PLANS else
+                  "-bike" if fr_rel.startswith("bike/") else "")
     return f'<!-- lang:licence --><p class="lang-licence">{LICENCE_TEXT[key]}</p><!-- /lang:licence -->'
 
 

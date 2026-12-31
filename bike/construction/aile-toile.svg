@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 522" role="img" aria-label="Toile sur nervures coulissantes : l'aile de côté et une nervure en plan">
+<!--
+Copyright 2026 Jean-David Benamou (jdb666)
+SPDX-License-Identifier: CERN-OHL-S-2.0
+This source describes Open Hardware and is licensed under the CERN-OHL-S v2 (https://ohwr.org/cern_ohl_s_v2.txt).
+You may redistribute and modify this source and make products using it under the terms of the CERN-OHL-S v2.
+This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY,
+SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions.
+Source location: https://jdb666.github.io/bike/construction.html
+As per CERN-OHL-S v2 section 4, should You produce hardware based on this source, You must where practicable
+maintain the Source Location visible on the product, its packaging or its documentation.
+-->
 <title>Toile sur nervures coulissantes : l'aile de côté et une nervure en plan</title>
 <style>.f{fill:#efe2c6;stroke:#b39b74;stroke-width:.8}.m{fill:#9aa7ad;stroke:#4d5b61;stroke-width:.8}.a{fill:#2f7a8f;fill-opacity:.25;stroke:#2f7a8f;stroke-width:1}.b{fill:#2f7a8f;fill-opacity:.42;stroke:#2f7a8f;stroke-width:1}.n{stroke:#2f7a8f;stroke-width:1.2}.ns{stroke:#1f5c6e;stroke-width:2.8}.sa{fill:#e2703a;stroke:#8f3d14;stroke-width:.6}.g{fill:none;stroke:#8d9699;stroke-linecap:round;stroke-linejoin:round}.gf{fill:#cdd3d5}.tu{stroke:#4d5b61;stroke-linecap:round;fill:none}.o{fill:none;stroke:#a24d22;stroke-width:1.6}.p{fill:#f2c9a8;stroke:#a24d22;stroke-width:1.2}.l{stroke:#14323f;stroke-width:.8;fill:none}.q{stroke:#14323f;stroke-width:1;fill:none}.v{fill:#14323f}.t{font:500 14px "IBM Plex Sans",sans-serif;fill:#14323f}.s{font:500 13px "IBM Plex Sans",sans-serif;fill:#14323f}.h{font:600 14.5px "IBM Plex Sans",sans-serif;fill:#14323f}.w{font:600 13px "IBM Plex Sans",sans-serif;fill:#a24d22}</style>
 <text class="h" x="10.0" y="20.0" text-anchor="start">L'aile hissée, de côté</text>
