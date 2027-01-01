@@ -33,7 +33,7 @@ python3 tools/translate.py learn sail/nacra580/synthese.html new.tsv
 python3 tools/translate.py build sail/nacra580/synthese.html          # writes en/sail/nacra580/synthese.html
 ```
 
-Built this way: `en/bike/` aile, biblio, calculateur, construction, rendement and velo-prao-3d; `en/sail/`
+Built this way: `en/bike/` aile, biblio, calculateur, construction, queue, rendement and velo-prao-3d; `en/sail/`
 nacra-580-rando-3d, hc16-rando-nacelle, p160/maquette, nacra580/synthese and nacra580/greement;
 `en/dao/llm-et-dao/`.
 tools/make_nacra.py and tools/make_llm_dao.py run `build` themselves: a paragraph that is new or changed
@@ -52,8 +52,8 @@ biplane/index.html            the Bi-Plane Sail section (Voile biplan): the Nacr
 sail/p160/                     E’vva’a (HC16 Rando, platform 160): 3D model and drawings, from the cao_hc160 repository
 sail/vendor/                   three.js (r128 and 0.160) and fonts for the 3D pages, served locally
 bike/*.html                   Amike and Catamike, or (CAT)AMIKE: AMIKE (AMa + bIKE), the sail bike, and
-                              CATAMIKE, its two-bike catamaran version; 3D model (velo-prao-3d.html), calculators, building the
-                              modules (construction.html), bibliography; logo bike/img/catamike.svg
+                              CATAMIKE, its two-bike catamaran version; 3D model (velo-prao-3d.html), calculators, the
+                              tail lever in motion (queue.html), building the modules (construction.html), bibliography; logo bike/img/catamike.svg
 bike/amike-catalyst-*.pdf      draft of the article on (CAT)AMIKE for Catalyst, the journal of the AYRS, in French (-fr) and English (-en)
 bike/construction/            its drawings (SVG, PNG), cutting files (DXF) and their ZIP, under CERN-OHL-S 2.0 (NOTICE.txt, full text in
                               CERN-OHL-S-2.0.txt), like construction.html and the 3D model; the scripts that draw them are not in

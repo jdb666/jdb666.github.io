@@ -87,13 +87,13 @@ figure{margin:0;background:var(--surface);border:1px solid var(--line);border-ra
 figcaption{font:600 16px/1.25 var(--font-display);margin-bottom:2px}
 figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--muted);margin-top:2px}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
-.came{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;gap:12px;scroll-margin-top:16px}
-.came h2{font-size:21px}
-.came a{color:var(--wind)}
-.came p{margin:0;max-width:78ch}
-.came figure{border:0;padding:0;background:none}
-.came img{display:block;width:100%;height:auto;background:#fff;border-radius:8px;padding:10px;box-sizing:border-box}
-.came .cap{margin:6px 0 0}
+.fiche{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;gap:12px;scroll-margin-top:16px}
+.fiche h2{font-size:21px}
+.fiche a{color:var(--wind)}
+.fiche p{margin:0;max-width:78ch}
+.fiche figure{border:0;padding:0;background:none}
+.fiche img{display:block;width:100%;height:auto;background:#fff;border-radius:8px;padding:10px;box-sizing:border-box}
+.fiche .cap{margin:6px 0 0}
 .tab{overflow-x:auto}
 .tab table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 .tab th,.tab td{text-align:right;padding:7px 10px;border-top:1px solid var(--line);white-space:nowrap}
@@ -149,7 +149,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
     <section class="panel" aria-label="Réglages">
       <div class="grp">
         <div class="kicker">Commande</div>
-        <div class="field"><div class="row"><label for="dl">Angle de la queue</label><output class="val" id="dlO">10,5°</output></div><input type="range" id="dl" min="-15" max="15" step="0.5" value="10.5"><div class="hint">C'est ce que donne la came, en tête de mât : 10,3° ou 6,3° (voir plus bas). Positif : l'aile porte vers la droite.</div></div>
+        <div class="field"><div class="row"><label for="dl">Angle de la queue</label><output class="val" id="dlO">5,0°</output></div><input type="range" id="dl" min="-15" max="15" step="0.5" value="5"><div class="hint">Ce que donnent les deux butées du levier : 7° ou 5° (voir plus bas). Positif : l'aile porte vers la droite.</div></div>
         <button type="button" class="btn" id="full">Régler pour 13° d'incidence</button>
       </div>
       <div class="grp">
@@ -163,7 +163,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
       <div class="grp">
         <div class="kicker">Masses</div>
         <div class="field"><div class="row"><label for="mw">Masse de l'aile</label><output class="val" id="mwO">3,0 kg</output></div><input type="range" id="mw" min="1.5" max="6" step="0.1" value="3.0"></div>
-        <div class="field"><div class="row"><label for="mt">Queue, guignol et tringle</label><output class="val" id="mtO">0,47 kg</output></div><input type="range" id="mt" min="0.2" max="1.2" step="0.01" value="0.47"></div>
+        <div class="field"><div class="row"><label for="mt">Queue, ses deux bras et ses cordelettes</label><output class="val" id="mtO">0,47 kg</output></div><input type="range" id="mt" min="0.2" max="1.2" step="0.01" value="0.47"></div>
         <div class="field"><div class="row"><label for="dc">Bras du contrepoids</label><output class="val" id="dcO">0,70 m</output></div><input type="range" id="dc" min="0.15" max="0.7" step="0.05" value="0.7"><div class="hint">Devant le mât. Tube de queue compté à 0,25 kg/m.</div></div>
       </div>
       <div class="grp">
@@ -204,37 +204,37 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
     </div>
   </div>
 
-  <section class="came" id="queue" aria-labelledby="queue-t">
-    <h2 id="queue-t">La queue&nbsp;: un angle fixe, une came, un seul levier</h2>
-    <p>L'angle de la queue se règle une fois pour toutes. Son sens, non&nbsp;: quand le vent change de côté, la queue doit se braquer de l'autre côté, sinon l'aile pousse vers l'arrière. Sur une route de campagne, cela arrive sans arrêt&nbsp;; une came le fait à la place du cycliste.</p>
+  <section class="fiche" id="queue" aria-labelledby="queue-t">
+    <h2 id="queue-t">La queue&nbsp;: un levier, un sandow, deux butées</h2>
+    <p>L'angle de la queue se règle une fois pour toutes. Son sens, non&nbsp;: quand le vent change de côté, la queue doit se braquer de l'autre côté, sinon l'aile pousse vers l'arrière. Sur une route de campagne, cela arrive sans arrêt&nbsp;; un anneau de sandow le fait à la place du cycliste.</p>
     <figure>
-      <img src="/bike/construction/came-queue.png" alt="La came de la queue, en trois vues. En tête de mât : l'anneau, entre la nervure du haut et le balancier, le galet qui roule dessus et la tringle qui va à la queue. Vue de dessus : l'aile d'un côté de l'axe du vélo, puis de l'autre ; le galet change de rayon, 56 ou 42 mm, et braque la queue de 10,3° dans un sens, de 6,3° dans l'autre. En coupe : l'anneau et ses trois étages, raccordés en biseau, cordon tendu, cordon lâché, puis vélo retourné, l'autre cordon tendu." width="2000" height="1680">
-      <p class="cap">La tête de mât d'après la maquette 3D, les deux côtés vus de dessus, et l'anneau en coupe dans ses trois positions.</p>
+      <img src="/bike/construction/levier-queue.png" alt="Le levier de la queue. De côté, à l'échelle : sous le plateau de l'aile, le levier, son axe à 26 cm derrière le mât, sa goupille et ses butées ; l'anneau de sandow entoure le mât, la goupille et la bobine, posée sur le caisson à 17,5 cm derrière le mât. Vu de dessus, quatre situations : vent du côté du vélo, queue à 7° ; vent du côté de l'ama, queue à 5° dans l'autre sens ; cordon lâché, levier et queue dans l'axe ; vélo retourné, l'autre cordon tiré." width="2000" height="2160">
+      <p class="cap">Le pied de l'aile, puis quatre situations vues de dessus. Le <a href="queue.html">schéma animé</a> fait virer le vélo et tourner le vent&nbsp;; la <a href="velo-prao-3d.html">maquette 3D</a> montre le levier en volume.</p>
     </figure>
-    <p><strong>La came.</strong> Un anneau, fixé en tête de mât, ne tourne pas. Un galet le suit en tournant avec l'aile et commande la queue par une tringle, le long du balancier. Quand l'aile passe l'axe du vélo, le galet change de rayon et la queue change de sens, d'elle-même, en quelques degrés. Le vent vient du côté du vélo&nbsp;: 10,3° de queue, 13° d'incidence&nbsp;; l'aile pousse vers l'ama, qui tient jusqu'à 274&nbsp;N. Il vient du côté de l'ama&nbsp;: 6,3° et 8°, car l'ama se soulève dès 61&nbsp;N.</p>
-    <p><strong>Le levier.</strong> Il n'y en a qu'un, au guidon, pour mettre l'aile au neutre&nbsp;: à l'arrêt, dans un village, au croisement d'un camion. Cordon tendu, la came commande. Cordon lâché, ou cassé, un élastique fait monter l'anneau de 13&nbsp;mm, le galet roule sur un rond, la queue revient dans l'axe et l'aile suit le vent sans pousser.</p>
-    <p><strong>Quand on retourne le vélo.</strong> L'ama passe de l'autre côté du vélo, et la queue doit braquer à l'inverse. L'anneau a donc trois étages&nbsp;: une came pour chaque sens de marche et, entre les deux, le rond du neutre. On accroche au levier le cordon du sens où l'on roule. Les étages se raccordent en biseau, à 45° environ, et le galet est bombé&nbsp;: sans cela, il ne remonterait pas sur la came quand on retend le cordon.</p>
+    <p><strong>Le levier.</strong> Il pivote sous le plateau de l'aile et tourne avec elle. L'anneau de sandow entoure le mât, une goupille au bout du levier, et une bobine posée sur le caisson, derrière le mât. Quand l'aile passe d'un côté du vélo à l'autre, le sandow tire la goupille vers la bobine, donc de l'autre côté, jusqu'à une butée. Deux cordelettes montent dans l'aile, suivent le balancier et font tourner la queue du même angle. Un virage, une saute de vent ou un tour complet ne changent rien&nbsp;: l'anneau glisse autour du mât, et rien ne s'enroule.</p>
+    <p><strong>Les deux butées.</strong> C'est tout ce qu'il y a à régler. Le vent vient du côté du vélo&nbsp;: 7° de queue, 9° d'incidence&nbsp;; l'aile pousse vers l'ama, qui tient jusqu'à 274&nbsp;N. Il vient du côté de l'ama&nbsp;: 5° et 6°, car l'ama se soulève dès 61&nbsp;N.</p>
+    <p><strong>Le neutre.</strong> Un cordon, pris dans un taquet coinceur au guidon, tient la bobine à sa place. Un geste le libère&nbsp;: à l'arrêt, dans un village, au croisement d'un camion. La bobine revient alors contre le mât, le sandow remet le levier et la queue dans l'axe, et l'aile suit le vent sans pousser. Il en va de même si le cordon casse. Pour repartir, on retire à la main 14&nbsp;cm de cordon, avec 1,6&nbsp;kg d'effort au plus.</p>
+    <p><strong>Quand on retourne le vélo.</strong> L'ama passe de l'autre côté du vélo, et la queue doit braquer à l'inverse. Il y a donc une bobine et un cordon pour chaque sens de marche. On coince au guidon le cordon du sens où l'on roule, et l'on échange les deux butées. Réglées à 6° des deux côtés, elles n'auraient plus à être échangées&nbsp;: la vitesse serait la même, mais, par 20&nbsp;km/h de vent venu de l'ama, les pointes d'effort latéral monteraient d'environ 5&nbsp;N.</p>
     <div class="tab"><table>
       <thead><tr><th>Vent, à 10&nbsp;m du sol</th><th>10&nbsp;km/h</th><th>15&nbsp;km/h</th><th>20&nbsp;km/h</th><th>25&nbsp;km/h</th><th>30&nbsp;km/h</th></tr></thead>
       <tbody>
-      <tr><td>Vélo seul</td><td>21,8&nbsp;km/h</td><td>21,2&nbsp;km/h</td><td>20,5&nbsp;km/h</td><td>19,7&nbsp;km/h</td><td>18,7&nbsp;km/h</td></tr>
-      <tr><td>Queue bloquée d'un seul côté</td><td>17,5&nbsp;km/h</td><td>16,8&nbsp;km/h</td><td>15,9&nbsp;km/h</td><td>14,7&nbsp;km/h</td><td>13,3&nbsp;km/h</td></tr>
-      <tr class="on"><td>Came, 8° et 13°</td><td>19,5&nbsp;km/h</td><td>20,0&nbsp;km/h</td><td>20,4&nbsp;km/h</td><td>20,7&nbsp;km/h</td><td>20,8&nbsp;km/h</td></tr>
-      <tr><td>Meilleure incidence à chaque instant</td><td>19,9&nbsp;km/h</td><td>20,8&nbsp;km/h</td><td>21,6&nbsp;km/h</td><td>22,0&nbsp;km/h</td><td>22,1&nbsp;km/h</td></tr>
-      <tr><td>100&nbsp;km, vélo seul</td><td>4&nbsp;h 36</td><td>4&nbsp;h 43</td><td>4&nbsp;h 52</td><td>5&nbsp;h 05</td><td>5&nbsp;h 20</td></tr>
-      <tr class="on"><td>100&nbsp;km, avec AMIKE et sa came</td><td>5&nbsp;h 07</td><td>5&nbsp;h 00</td><td>4&nbsp;h 54</td><td>4&nbsp;h 50</td><td>4&nbsp;h 49</td></tr>
+      <tr><td>Vélo seul</td><td>21,7</td><td>21,2</td><td>20,5</td><td>19,6</td><td>18,3</td></tr>
+      <tr><td>AMIKE, l'ancienne came</td><td>19,2 à 19,8</td><td>19,4 à 20,4</td><td>19,4 à 20,9</td><td>19,1 à 21,2</td><td>18,7 à 21,0</td></tr>
+      <tr class="on"><td>AMIKE, le levier, 7° et 5°</td><td>19,5 à 19,8</td><td>19,6 à 20,4</td><td>19,8 à 20,9</td><td>19,9 à 21,1</td><td>19,5 à 20,8</td></tr>
+      <tr><td>Le même, avec une aile de 2&nbsp;m², à l'étude</td><td>19,9 à 20,3</td><td>20,4 à 21,5</td><td>21,0 à 22,2</td><td>21,4 à 22,6</td><td>21,2 à 22,5</td></tr>
+      <tr><td>Le même, avec une aile de 2,5&nbsp;m², à l'étude</td><td>20,3 à 20,7</td><td>21,2 à 22,3</td><td>21,9 à 23,1</td><td>22,4 à 23,6</td><td>22,4 à 23,6</td></tr>
       </tbody>
     </table></div>
-    <p class="cap">Moyenne sur toutes les directions de route, à plat, en rase campagne, 100&nbsp;W aux pédales&nbsp;; 93&nbsp;kg et 0,50&nbsp;m² de SCx pour le vélo et le cycliste, 122&nbsp;kg et 0,74&nbsp;m² avec AMIKE. Calculé, pas mesuré ; l'air dérangé par le cycliste n'est pas compté.</p>
-    <p>AMIKE rattrape donc le vélo seul vers 20&nbsp;km/h de vent, et vers 17 si l'on garde l'ama sous le vent. Par 30&nbsp;km/h, il gagne une demi-heure sur 100&nbsp;km. Ces chiffres ont baissé le 30&nbsp;décembre 2026&nbsp;: la traînée des deux arceaux et de la roue d'ama, 0,07&nbsp;m², avait été oubliée. Sans vent, à 25&nbsp;km/h, il faut environ 200&nbsp;W avec AMIKE, contre 135 au vélo seul. La came perd 1,2&nbsp;km/h sur l'incidence idéale, qu'aucun réglage à la main ne tiendrait non plus. En côte, les 29&nbsp;kg de plus coûtent environ trois quarts d'heure par 1&nbsp;000&nbsp;m montés, à 100&nbsp;W.</p>
-    <p>À 25&nbsp;km/h de vent, il reste 34&nbsp;% de marge en vent apparent avant que l'ama se soulève, et 23&nbsp;% à 30&nbsp;km/h&nbsp;: au-delà de 25, on prend un ris. S'il se soulève quand même, la petite roue du bord opposé prend le relais. Ce qui empêche l'aile de se vriller entre la queue, en haut, et son pied&nbsp;: <a href="/bike/construction.html#torsion">la toile, fermée et tendue</a>.</p>
+    <p class="cap">Vitesse moyenne, en km/h, sur toutes les directions de route, à plat, en rase campagne, dans un air agité, 100&nbsp;W aux pédales&nbsp;; 93&nbsp;kg et 0,50&nbsp;m² de SCx pour le vélo et le cycliste, 122&nbsp;kg et 0,74&nbsp;m² avec AMIKE. Premier chiffre&nbsp;: centre de poussée de l'aile au quart de la corde, comme plus haut. Second&nbsp;: profils calculés en air agité, centre de poussée entre 18 et 22&nbsp;% de la corde. Calculé, pas mesuré&nbsp;; l'air dérangé par le cycliste n'est pas compté.</p>
+    <p>Avec son aile de 1,43&nbsp;m², AMIKE rattrape donc le vélo seul entre 18 et 24&nbsp;km/h de vent, et entre 17 et 22 si l'on garde l'ama sous le vent. Par 30&nbsp;km/h, il gagne de 20 à 38&nbsp;minutes sur 100&nbsp;km. Par vent faible, il coûte plus qu'il ne rapporte&nbsp;: sans vent, à 25&nbsp;km/h, il faut environ 200&nbsp;W, contre 135 au vélo seul. Une aile de 2&nbsp;m² le rattraperait entre 14 et 18&nbsp;km/h de vent, une de 2,5&nbsp;m² entre 12 et 15. C'est la piste la plus prometteuse, mais ce n'est pas encore un plan&nbsp;: il reste à vérifier le mât, le lest et la place du cycliste. En côte, les 29&nbsp;kg de plus coûtent environ trois quarts d'heure par 1&nbsp;000&nbsp;m montés, à 100&nbsp;W. Ces chiffres ont changé le 1er&nbsp;janvier 2027&nbsp;: ils comptent désormais les rafales.</p>
+    <p>Les rafales comptent aussi de côté. Par 20&nbsp;km/h de vent venu de l'ama, l'effort latéral dépasse 59 à 67&nbsp;N pendant 1&nbsp;% du temps, contre 65 à 74 avec la came&nbsp;: l'ama, qui se soulève dès 61&nbsp;N, peut donc se lever un instant, et la petite roue du bord opposé prend le relais. Au-delà de 20&nbsp;km/h, de ce côté, on prend un ris. Ce qui empêche l'aile de se vriller entre la queue, en haut, et son pied&nbsp;: <a href="/bike/construction.html#torsion">la toile, fermée et tendue</a>. Les pièces, leurs cotes et le réglage du levier&nbsp;: <a href="/bike/construction.html#levier">la construction</a>.</p>
   </section>
 
   <section class="notes" aria-label="Lecture et hypothèses">
     <div>
       <h2>Ce que montre le modèle</h2>
       <ul>
-        <li>L'incidence est fixée par l'angle de la queue, quelle que soit la force du vent : c'est tout l'intérêt. Cet angle peut donc rester fixe ; seul son sens change, et la came s'en charge.</li>
+        <li>L'incidence est fixée par l'angle de la queue, quelle que soit la force du vent : c'est tout l'intérêt. Cet angle peut donc rester fixe ; seul son sens change, et le levier s'en charge.</li>
         <li>Le pivot en avant du centre de poussée et la queue rendent l'aile stable comme une girouette. Une marge de 5 à 15 % de corde est un bon compromis : trop peu, elle flotte ; trop, il faut beaucoup d'angle de queue.</li>
         <li>Le contrepoids n'est pas un détail : sans lui, l'accélération latérale d'un virage fait tourner l'aile de plusieurs degrés, voire la fait décrocher.</li>
         <li>La queue balaie un grand cercle. Quand le vent vient de gauche, côté module, elle passe au-dessus du vélo : monte-la au-dessus de la tête.</li>
@@ -296,7 +296,7 @@ var WS=(function(){
   var $=function(id){return document.getElementById(id);},D=180/Math.PI;
   var nf0=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1}),nf2=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
   function r0(x){var v=Math.round(x);return v===0?0:v;}
-  var st={dl:10.5,h:20,st:0.20,lt:1.0,ht:2.8,ep:0.45,mw:3.0,mt:0.47,dc:0.7,va:25,gs:15,dir:37};
+  var st={dl:5,h:20,st:0.20,lt:1.0,ht:2.8,ep:0.45,mw:3.0,mt:0.47,dc:0.7,va:25,gs:15,dir:37};
   function P(){return {h:st.h/100,St:st.st,lt:st.lt,eps:st.ep,mw:st.mw,mt:st.mt,mb:0.25,dcw:st.dc,delta:st.dl/D,ht:st.ht};}
   function labels(){$('dlO').textContent=nf1.format(st.dl)+'°';$('hO').textContent=st.h+' %';$('stO').textContent=nf2.format(st.st)+' m²';$('ltO').textContent=nf2.format(st.lt)+' m';
     $('htO').textContent=nf1.format(st.ht)+' m';$('epO').textContent=nf2.format(st.ep);$('mwO').textContent=nf1.format(st.mw)+' kg';$('mtO').textContent=nf2.format(st.mt)+' kg';$('dcO').textContent=nf2.format(st.dc)+' m';
@@ -343,7 +343,7 @@ var WS=(function(){
     var ux=-Math.sin(th),uy=-Math.cos(th);
     var tx=mx-ux*p.lt*S,ty=my-uy*p.lt*S;s+='<line class="s-boom" x1="'+mx+'" y1="'+my+'" x2="'+tx.toFixed(1)+'" y2="'+ty.toFixed(1)+'"/>';
     var dt=-sg*p.delta,tux=ux*Math.cos(dt)-uy*Math.sin(dt),tuy=ux*Math.sin(dt)+uy*Math.cos(dt);
-    s+='<path class="s-tail" d="'+foilPath(tx,ty,tux,tuy,d.ct*S,0.25,0.7)+'"/>';
+    s+='<path class="s-tail" d="'+foilPath(tx,ty,tux,tuy,d.ct*S,0.21,0.7)+'"/>';
     var cwx=mx+ux*p.dcw*S,cwy=my+uy*p.dcw*S;s+='<line class="s-boom" x1="'+mx+'" y1="'+my+'" x2="'+cwx.toFixed(1)+'" y2="'+cwy.toFixed(1)+'"/><circle class="s-cw" cx="'+cwx.toFixed(1)+'" cy="'+cwy.toFixed(1)+'" r="'+(4+Math.min(5,d.mcw)).toFixed(1)+'"/>';
     s+='<path class="s-wing" d="'+foilPath(mx,my,ux,uy,WS.C*S,p.h)+'"/>';
     s+='<circle cx="'+mx+'" cy="'+my+'" r="3" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>';

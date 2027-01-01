@@ -88,9 +88,9 @@ h1 .logo{height:1.15em;width:auto;vertical-align:-0.2em;margin-right:0.35em}
 <div class="row" hidden="" id="rMods"><label for="mods">Wing modules</label><input id="mods" max="8" min="2" step="1" type="range" value="4"/><span class="out" id="modsOut">4</span><button id="asm" type="button">Assemble the wing</button><span aria-live="polite" id="asmOut"></span><span aria-live="polite" id="modsInfo"></span></div>
 <div class="row"><label for="susp">Ama suspension</label><input id="susp" max="45" min="0" step="1" type="range" value="0"/><span class="out" id="suspOut">0 mm</span><button id="vsusp" type="button">Show the suspension</button><span aria-live="polite" id="suspInfo"></span></div>
 <div aria-labelledby="sensLab" class="row" role="group"><span class="lab" id="sensLab">Direction of travel</span><button id="tour" type="button">Turn the bike round</button><span aria-live="polite" id="tourOut">ama to the left of the bike</span></div>
-<div aria-labelledby="presLab" class="row" role="group"><span class="lab" id="presLab">Close-ups</span><button id="vhab" type="button">Cover the wing</button><button id="vpied" type="button">Mast foot</button><button id="vatt" type="button">Holding the bike</button><button id="vpr" type="button">Small wheel</button><button id="vdir" type="button">Linked steerings</button><span aria-live="polite" id="habOut"></span></div>
+<div aria-labelledby="presLab" class="row" role="group"><span class="lab" id="presLab">Close-ups</span><button id="vhab" type="button">Cover the wing</button><button id="vlev" type="button">Tail lever</button><button id="vpied" type="button">Mast foot</button><button id="vatt" type="button">Holding the bike</button><button id="vpr" type="button">Small wheel</button><button id="vdir" type="button">Linked steerings</button><span aria-live="polite" id="habOut"></span></div>
 <div class="row"><label class="chk"><input id="lbls" type="checkbox"/>Labels</label><label class="chk"><input checked="" id="forces" type="checkbox"/>Forces</label><label class="chk"><input id="cat" type="checkbox"/>CATAMIKE, two bikes</label><span class="views"><button id="v34" type="button">3/4</button><button id="vback" type="button">Rear</button><button id="vtop" type="button">Top</button><button id="vside" type="button">Side</button></span></div>
-<p class="legend"><span><i style="background:#D9622F"></i>ropes, halyard and forces</span><span><i style="background:#9C4FDB"></i>bungee cord</span><span><i style="background:#E8B04A"></i>tail cam and its cord</span><span><i style="background:#F4F8F5;box-shadow:inset 0 0 0 1px #B4B2A9"></i>cloth</span><span><i style="background:#1D9E75"></i>tail and modular wing</span><span><i style="background:#5F5E5A"></i>mast, platform and boom</span><span><i style="background:#EEEADF;box-shadow:inset 0 0 0 1px #B4B2A9"></i>POM bushings</span><span><i style="background:#C9A46E"></i>case and ribs in plywood</span><span><i style="background:#B4B2A9"></i>rider</span></p>
+<p class="legend"><span><i style="background:#D9622F"></i>ropes, halyard and forces</span><span><i style="background:#9C4FDB"></i>bungee</span><span><i style="background:#E8B04A"></i>neutral cords and their bobbins</span><span><i style="background:#F4F8F5;box-shadow:inset 0 0 0 1px #B4B2A9"></i>cloth</span><span><i style="background:#1D9E75"></i>tail, its lever, and wing in modules</span><span><i style="background:#5F5E5A"></i>mast, platform and boom</span><span><i style="background:#EEEADF;box-shadow:inset 0 0 0 1px #B4B2A9"></i>POM bushings</span><span><i style="background:#C9A46E"></i>plywood case and ribs</span><span><i style="background:#B4B2A9"></i>rider</span></p>
 </section>
 <style>
 .notes{display:grid;gap:10px;max-width:76ch}
@@ -103,17 +103,17 @@ h1 .logo{height:1.15em;width:auto;vertical-align:-0.2em;margin-right:0.35em}
 <section class="notes">
 <h2>What to look at</h2>
 <ul>
-<li><b>Going the other way.</b> The “Turn the bike round” button shows it. Undo the twisted ropes and the ties, fold down two props, and lift the bike out with its hoops; put it back facing the other way. The case, its two wheels, the mast and the wing do not move: the ama was on the left of the bike, it is on the right. On the way out as on the way back, the ama can thus stay on the same side of the wind. A Pacific proa keeps it to windward; here, it is better to leeward: AMIKE then takes 274 N of side force instead of 61, and the wing 13° of incidence instead of 8. At 25 km/h, in 17 to 35 km/h of wind, it would save on average 60 to 65 W near Paris or Quimper, with the ama to leeward, on roads at an angle of 35 to 150° to the wind, and about 20 W counting all roads, because against the wind it costs power; with the ama to windward, it would cost more than it brings. The bike and its hoops weigh about 21 kg, to be lifted by 60 cm: better with two people.</li>
+<li><b>Going the other way.</b> The “Turn the bike round” button shows it. Undo the twisted ropes and the ties, fold down two props, and lift the bike out with its hoops; put it back facing the other way. The case, its two wheels, the mast and the wing do not move: the ama was on the left of the bike, it is on the right. On the way out as on the way back, the ama can thus stay on the same side of the wind. A Pacific proa keeps it to windward; here, it is better to leeward: AMIKE then takes 274 N of side force instead of 61, and its tail is set to 7° instead of 5. At 25 km/h, on average over winds of 17 to 35 km/h, in gusty air, it would save 40 to 85 W with the ama to leeward, on roads at an angle of 35 to 150° to the wind, and 0 to 30 W counting all roads, because against the wind it costs power; with the ama to windward, it would bring next to nothing, counting all roads. The bike and its hoops weigh about 21 kg, to be lifted by 60 cm: better with two people.</li>
 <li><b>Mast in the middle.</b> The mast is at mid-length, and so is the ama wheel: otherwise, the machine would not behave the same both ways. The mast is outboard, 0.84 m from the bike, and the wheel between it and the bike, at 0.68 m. The wing is therefore beside the rider, and no longer behind. Two panels of the cloth, from 1.40 to 1.85 m above ground, are transparent, to see that way. When stopped, with the wind from the ama, the trailing edge passes about ten centimetres from the rider's arm.</li>
 <li><b>Seen from above.</b> The thrust starts from the wing, goes through the top plate and the walls of the case, then pushes the bike through four rope ties, low down.</li>
 <li><b>Holding the bike.</b> Two hoops in bent plywood sit over the bike like a bell: one's block is lashed to the seat post, the other's to the head tube. Their legs go down into the well, between two guides. Their rack hooks onto two rungs, one notch every 2.5 cm, and a twisted rope presses them in place: this sets the height of the case, front and rear. The hoops carry the weight and hold sideways. The thrust goes lower, through four crossed ties, two forwards and two backwards, from the rear of the frame to the case. To take the bike out, undo the twisted ropes and the ties, and lift it with its hoops, which are identical and fit either place; the “Holding the bike” button shows it. You can steer to 60° without the front wheel touching the hoop.</li>
 <li><b>Wing orientation.</b> The wing turns around the mast, which does not turn, with its boom, as when it trims itself to the apparent wind. Around −90°, the tail passes over the rider; the dashes mark the circle of 1.2 m radius that it sweeps.</li>
-<li><b>Tail: a fixed angle, a cam and a single lever.</b> The tail angle is set once and for all; only its direction has to change, with the side the wind comes from. A ring fixed at the masthead, the cam, takes care of it: a roller runs on it and pushes the tail through a rod. When the wind comes from the bike's side, the tail is set to 10.3°, giving 13° of incidence; when it comes from the ama, to 6.3° the other way, giving 8°, because AMIKE can then take less force. The “Wing orientation” slider shows the tail changing direction as it passes 0°. The rider is left with one lever, on the handlebar, which puts the wing in neutral: cord released or broken, the tail returns to the axis and the wing stops pushing. The ring has three levels, joined by bevels: a cam for each direction of travel and, between the two, a round part, the neutral. Once the bike is turned round, the other cord is hooked to the lever: it brings in the other cam, and the tail is set the opposite way. The setting and what it gains are on the <a href="aile.html#queue">wing page</a>.</li>
+<li><b>Tail: a lever, a bungee, two stops.</b> The tail angle is set once and for all; only its direction has to change, with the side the wind comes from. A ring of bungee cord takes care of it, at the foot of the wing. It goes round the mast, a bobbin that sits behind it on the case, and the tip of a small lever, under the wing. When the wing crosses from one side of the bike to the other, the bungee pulls the lever to the other side, up to its stop; two thin cords turn the tail by the same angle. Wind from the bike's side: 7°; from the ama's side: 5°, because AMIKE then takes less force. The “Tail lever” button shows it, from above. All that is left to the rider is a cord, held in a jam cleat on the handlebar, and one flick to put the wing in neutral: cord released or broken, the bungee brings the lever and the tail back in line, and the wing no longer pushes. Once the bike is turned round, cleat the other cord and swap the two stops. The setting and what it gains are on the <a href="aile.html#queue">wing page</a>; an <a href="queue.html">animated diagram</a> turns the bike and the wind.</li>
 <li><b>Cloth wing, hoisted.</b> A cloth covers thirteen plywood ribs, nineteen on CATAMIKE, one every 21.5 cm, which slide and turn on the mast. The halyard goes up inside the mast, over sheaves at the top, and holds the top rib by two strands; at the bottom, it leaves the mast just above the top plate, or CATAMIKE's socket, and goes to a cleat near the rider. It is hoisted by hand. The downhaul tensions the cloth, to 500 N: two rings of bungee cord, passed under the platform and over the rods of the bottom rib; the “Show the downhaul” button zooms in on it. Four thicker ribs, at the bottom, at the top and at the two reefs, take this tension; a tube at the trailing edge aligns them. Under the platform, a collar, a rope whipping glued to the mast between two needle thrust bearings, holds it. Closed by its zip and tensioned, the cloth works as a tube: it is what keeps the wing from twisting.</li>
 <li><b>Covering the wing: a zip, webbing loops, eyelets.</b> This replaces a lacing, impossible to do from the inside. The cloth opens from top to bottom at the trailing edge. It is offered up from the front: at each rib, an eyelet catches on a tooth at the nose. It is folded back on both sides: three webbing loops per side, sewn inside, slide into hooks cut in the rib, at 12, 27 and 47% of the chord; the four thick ribs, which take the tension of the bungee cord, have six. Then it is closed: the chain of the zip bears on the tips of the ribs, and the cloth tightens. Nothing to add to the ribs. By calculation, in 40 km/h of apparent wind at 13° of incidence, with a cloth cut 2 mm too large, the fastenings bring the gap to the profile from 11 down to 5 mm, and the profile drag drops by a fifth. The zip carries 320 N per metre at 60 km/h; a size 5 coil zip holds more than fifty times as much. It stays closed when the cloth is lowered, and folds with it. The “Cover the wing” button shows how it goes on.</li>
 <li><b>Reefing, lowering.</b> The slider takes one reef, then two, then lowers everything, with the mast up: the cloth folds onto the platform, and two longer rings pull the reef rib. With everything lowered, the top of the wing goes from 3.12 to 0.81 m. With the ama to windward, it stays on the ground up to a gust caught aback of 25 km/h with the full cloth, 30 with one reef, 37 with two and 45 with the cloth lowered. The study, the fitting of the cloth and the rib plan are in the <a href="construction.html#aile-qu-on-abaisse">construction of the modules</a>.</li>
 <li><b>Boom, at the masthead.</b> The 0.20 m² tail is 1 m behind the mast; the wing takes 1.26 times its angle. With the cloth wing, the boom is right at the top, at 3.2 m, and the tail hangs below it: it does not come down when the cloth is lowered. With the modules, it is at about 2.7 m. The counterweight, 0.70 m ahead of the mast, 1.0 kg with the cloth and 1.3 with the modules, brings the wing's centre of gravity back onto its axis.</li>
-<li><b>Mast foot and partner.</b> The mast goes all the way up. It does not turn, nor does it tilt: the cloth is hoisted and lowered with the mast up. It goes down from above into a round hole, the partner, then plugs into a second one, the step: five plies glued to the bottom plate from one wall to the other, two solid and three drilled. The edges of the two holes hold it, without any fitting. An ash pin across its heel enters two notches and keeps it from turning; a line, from its collar to a cleat, keeps it from lifting. On AMIKE, the partner is the top plate, thickened to 9 mm around the mast, 18.5 cm above the foot; the wing starts 0.54 m above ground, 4 cm above the case. On CATAMIKE, whose mast is taller and more heavily loaded, the mast plugs 63 cm deep into a socket: a 2 mm glass-epoxy tube, moulded on the mast itself, from the bottom of the case up to 0.94 m above ground. Four upright plywood brackets, 15 cm wide at the base, hold it; they are the top of the case's partition and frame, which pass through the top plate. The heel of the mast, slotted, sits on a rod that keeps it from turning. The wing starts at 0.975 m. To take the mast out, lift it by 20 cm, or 64 on CATAMIKE, preferably with two people. The “Mast foot” button zooms in, lifts the mast and puts it back.</li>
+<li><b>Mast foot and partner.</b> The mast goes all the way up. It does not turn, nor does it tilt: the cloth is hoisted and lowered with the mast up. It goes down from above into a round hole, the partner, then plugs into a second one, the step: five plies glued to the bottom plate from one wall to the other, two solid and three drilled. The edges of the two holes hold it, without any fitting. An ash pin across its heel enters two notches and keeps it from turning; a line, tied level with the plate and led to a cleat, keeps it from lifting. On AMIKE, the partner is the top plate, thickened to 9 mm around the mast, 18.5 cm above the foot; the wing starts 0.54 m above ground, 4 cm above the case. On CATAMIKE, whose mast is taller and more heavily loaded, the mast plugs 63 cm deep into a socket: a 2 mm glass-epoxy tube, moulded on the mast itself, from the bottom of the case up to 0.94 m above ground. Four upright plywood brackets, 15 cm wide at the base, hold it; they are the top of the case's partition and frame, which pass through the top plate. The heel of the mast, slotted, sits on a rod that keeps it from turning. The wing starts at 0.975 m. To take the mast out, lift it by 20 cm, or 64 on CATAMIKE, preferably with two people. The “Mast foot” button zooms in, lifts the mast and puts it back.</li>
 <li><b>The other wing, in threaded modules.</b> It is selected below the model. It is made of identical modules, 0.645 m in span and 0.55 m in chord, about 0.75 kg each. The mast is lifted out and laid down, the modules are threaded on it, then it is raised and plugged in: the “Assemble the wing” button shows it. Each module turns around the mast on two POM bushings; the two dogs of the top bushing enter the notches of the next module's bottom bushing, and the modules turn as one. To reef, stop, lift the mast out and remove modules; spacers, simple tubes, take their place above, and the boom stays at the masthead: sitting on a wing of 2 modules, it would turn 1.43 m above ground, at the rider's shoulder height. With the ama to windward, it stays on the ground up to a gust caught aback of 26 km/h with 4 modules, 30 with 3 and 35 with 2. Adding some increases the area and the aspect ratio, but with 6 modules, 2.13 m² and 4.41 m high, it takes a 70 mm mast, a 0.30 m² tail, and AMIKE alone would take no more than an 18 km/h gust: that is for CATAMIKE. 8 modules would need an 80 mm mast, too big for a profile of 0.55 m chord.</li>
 <li><b>Box, in the ama beam.</b> It is in the middle, between the bike and the ama wheel. You get in through a hatch of 30 × 18 cm, held shut by a bungee cord. Each kilo loaded adds about 2.3 N of side force margin, with the ama to windward. On a day when you have to ride that way, 5 litres of water at the bottom raise the limit from 61 to 74 N; empty them out afterwards.</li>
 <li><b>No electric assistance.</b> AMIKE does not plan any: no motor, no battery, which saves 11 kg and about €1,200 of parts compared with the previous version. If the bike already has some, it stays as it is, with its battery on the bike: nothing to unplug to turn it round. Its motor helps most against the wind and uphill. If it regenerates when braking, it also holds the machine back when the wing pushes too hard; otherwise, take in a reef. A lead for later: half a square metre of solar cells on top of the box, 120 W in full sun, and a motor that recharges when braking. According to a first calculation, with the shadow of the wing and of the rider counted, they would give about 370 Wh on an average July day in Quimper, and 50 in December; braking, much less.</li>
@@ -284,12 +284,13 @@ const mCat=new THREE.MeshStandardMaterial({map:catTex(),transparent:true,depthWr
 const fPts=(()=>{const N=24,q=[];for(let i=0;i<=N;i++){const t=0.5*(1-Math.cos(Math.PI*i/N));q.push([0.11-0.55*t,5*0.18*0.55*(0.2969*Math.sqrt(t)-0.126*t-0.3516*t*t+0.2843*t*t*t-0.1036*t*t*t*t)]);}return q;})();
 const foilZ=x=>{for(let i=1;i<fPts.length;i++){const a=fPts[i-1],b=fPts[i];if(x<=a[0]&&x>=b[0])return a[1]+(a[0]-x)/(a[0]-b[0])*(b[1]-a[1]);}return 0;};
 const ext=(s,d)=>{const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false});g.rotateX(-Math.PI/2);return g;};
-const hub=new THREE.Mesh(new THREE.BoxGeometry(0.58,0.012,0.07),mMod);hub.position.set(-0.165,-0.006,0);wingG.add(hub);
+const mPlat=M(0x5F5E5A,{transparent:true}),hub=new THREE.Mesh(new THREE.BoxGeometry(0.58,0.012,0.07),mPlat); /* le plateau, qu'on voit à travers quand on s'approche du levier */
+hub.position.set(-0.165,-0.006,0);wingG.add(hub);
 const latch=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.026,0.05),mHinge);latch.position.set(0.06,0.013,0);wingG.add(latch);
 const mastP=new THREE.Group();mastP.position.y=WB-PIV;hingeG.add(mastP); /* le mât ne tourne pas : l'aile tourne autour de lui */
 const wingP=new THREE.Group();wingG.add(wingP);
 let balG=new THREE.Group(),wParts=[]; /* pièces de chaque module d'aile, pour le montage animé */
-const tC=0.26,tS=0.775,tg=new THREE.ExtrudeGeometry(foilShape(tC,0.12,0.25*tC),{depth:tS,bevelEnabled:false});tg.rotateX(-Math.PI/2);tg.translate(0,-tS/2,0);
+const tC=0.26,tS=0.775,tg=new THREE.ExtrudeGeometry(foilShape(tC,0.12,0.055),{depth:tS,bevelEnabled:false});tg.rotateX(-Math.PI/2);tg.translate(0,-tS/2,0);
 /* Contrepoids, à 0,70 m devant le mât : il équilibre l'aile, la queue et le tube sur l'axe de pivot ; 1,3 kg pour 4 modules, 0,23 kg de plus par module, queue comprise */
 const cwMass=n=>(0.1625*n+0.275)/0.70;
 /* Aile en toile, hissée à la drisse : des nervures en contreplaqué, une tous les 21,5 cm (13 sur AMIKE, 19 sur CATAMIKE), coulissent et
@@ -299,7 +300,7 @@ const cwMass=n=>(0.1625*n+0.275)/0.70;
    plus basse, la tirent vers le bas et tendent la toile. Sous le plateau, un collier serré sur le mât, entre deux butées à aiguilles, le
    retient. Le balancier est en tête de mât et ne descend pas ; la queue pend dessous.
    hC : panneaux hissés ; hT : panneaux à atteindre. Calculs : tools/toile.py. */
-const mCame=M(0xE8B04A,{roughness:0.5}),mCame2=M(0xB9822A,{roughness:0.5});
+const mLev=M(0x1D9E75,{roughness:0.5}),mCor=M(0xE8B04A,{roughness:0.5}),mCor2=M(0xB9822A,{roughness:0.5}); /* mLev : le levier et ses cordelettes, de la couleur de la queue ; mCor : les cordons du neutre et leurs bobines */
 let toile=false,hT=12,hC=12,tRib=[],tPan=[],tZip=[],tPas=[],curs=null,tDr=[],tLogo=[],tAnn=[],habS=-1;
 const mAcier=M(0xAEB6BA,{metalness:0.5,roughness:0.35}),TGX=[0.056,-0.346],JB=0.012,PAST=0.215,XFU=-0.365,EPB=0.016,EPN=0.006,mToile=M(0xEAF3EE,{roughness:0.9,transparent:true,opacity:0.8,side:THREE.DoubleSide}),mFen=M(0xBFD9E2,{roughness:0.2,transparent:true,opacity:0.2,side:THREE.DoubleSide,depthWrite:false}),mRib=M(0xC9A46E,{roughness:0.75}),mDr=M(0xB8471F,{roughness:0.6});
 /* Contour de la toile, d'un bord de la fermeture éclair à l'autre en passant par le nez, et sa normale vers le dehors ; un panneau a trois rangs de points :
@@ -364,7 +365,7 @@ function vider(){wParts=[];tRib=[];tPan=[];tZip=[];tPas=[];curs=null;tDr=[];tLog
   [mastP,wingP].forEach(g=>{while(g.children.length){const c=g.children[0];g.remove(c);c.traverse(o=>{if(o.geometry&&!partage.has(o.geometry))o.geometry.dispose();});}});}
 /* Mât, de son talon jusqu'en haut : 50 mm pour 4 modules, 70 mm pour 5 ou 6, 80 mm au-delà ; une goupille en travers du talon, dans deux
    encoches de l'emplanture, l'empêche de tourner */
-function faireMat(nm){const r=nm<=4?0.025:nm<=6?0.035:0.04,y=PIV-WB; /* il dépasse l'aile de 78 mm : l'anneau de la came y coulisse, sous le balancier */
+function faireMat(nm){const r=nm<=4?0.025:nm<=6?0.035:0.04,y=PIV-WB; /* il dépasse l'aile de 78 mm, pour porter le balancier au-dessus de la nervure du haut */
   tube(V(0,y,0),V(0,ML+0.076,0),r,mMod,mastP);tube(V(-r-0.004,y+0.0045,0),V(r+0.004,y+0.0045,0),0.004,mHet,mastP);
   const cap=new THREE.Mesh(new THREE.CylinderGeometry(r-0.002,r,0.002,28),mMod);cap.position.set(0,ML+0.077,0);mastP.add(cap);return r;}
 /* Logo, des deux côtés, posé sur le profil, centré à la hauteur y */
@@ -372,10 +373,11 @@ function faireLogo(y){const xL=-0.16,sL=0.38;
   return [1,-1].map(s=>{const g=new THREE.PlaneGeometry(sL,sL,24,1),p=g.attributes.position;
     for(let j=0;j<p.count;j++){const x=xL+s*p.getX(j);p.setXYZ(j,x,y+p.getY(j),s*(foilZ(x)+0.002));}
     g.computeVertexNormals();const d=new THREE.Mesh(g,mCat);d.renderOrder=2;wingP.add(d);return d;});}
-function buildToile(){const nm=cat?6:4,nb=nm*3;vider();TGX[0]=cat?0.066:0.056;latch.position.set(-0.1,-0.0215,0);latch.scale.y=0.7;NM=nm;ML=nm*MS;BY=ML+0.095;const r=faireMat(nm);
-  /* Collier : une surliure de cordage, collée au mât, entre deux butées ; la contre-plaque du plateau ; en tête, une butée sous le balancier */
+function buildToile(){const nm=cat?6:4,nb=nm*3;vider();TGX[0]=cat?0.066:0.056;latch.position.set(0.1,-0.0176,0);latch.scale.y=0.4;NM=nm;ML=nm*MS;BY=ML+0.095;const r=faireMat(nm);
+  /* Collier : une surliure de cordage, collée au mât, entre deux butées ; la contre-plaque du plateau ; en tête, une butée sous le balancier. Il entre de
+     6 mm dans le plateau : dessous, au ras du mât, passent l'anneau de sandow, puis la drisse, à plat sur la plaque */
   const rond=(R,h,y,mat,g)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(R,R,h,28),mat);m.position.y=y;g.add(m);};
-  [-0.0138,-0.0288].forEach(y=>rond(r+0.016,0.003,y,mPOM,wingP));[-0.0253,-0.0213,-0.0173].forEach(y=>{[0.002,0.0055,0.009].forEach(d=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r+d,0.0021,6,32),mCord);m.rotation.x=Math.PI/2;m.position.y=y;mastP.add(m);});});rond(r+0.02,0.003,-0.0318,mMod,wingP);rond(0.02,0.003,ML+0.0795,mPOM,wingP);
+  [-0.0078,-0.0228].forEach(y=>rond(r+0.016,0.003,y,mPOM,wingP));[-0.0193,-0.0153,-0.0113].forEach(y=>{[0.002,0.0055,0.009].forEach(d=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r+d,0.0021,6,32),mCord);m.rotation.x=Math.PI/2;m.position.y=y;mastP.add(m);});});rond(r+0.02,0.003,-0.0258,mMod,wingP);rond(0.02,0.003,ML+0.0795,mPOM,wingP);
   tube(V(XFU,0,0),V(XFU,BY,0),0.008,mMod,wingP);
   for(let i=0;i<=nb;i++){const g=new THREE.Group(),bout=sandw(i,nb),m=new THREE.Mesh(bout?boutG:ribG,mRib);if(i===nb)m.position.y=-EPB;m.scale.set(1.004,1,1.012);g.add(m);
     const b=new THREE.Mesh(new THREE.CylinderGeometry(r+0.00425,r+0.00425,bout?EPB+0.004:0.014,24),mPOM);b.position.y=i===nb?-EPB/2:bout?EPB/2:0.007;g.add(b);
@@ -429,66 +431,87 @@ function buildWing(n){
 /* Balancier, à 0,4 m sous le haut du mât sur le module ou l'entretoise du haut, ou en tête de mât avec l'aile en toile, la queue pendue
    dessous : queue à 1 m derrière le mât, sa surface proportionnelle à celle de l'aile entière (0,20 m² pour 4 modules) ;
    contrepoids à 0,70 m devant. Il tourne avec l'aile.
-   L'angle de la queue vient d'une came, un anneau fixé en tête de mât, qui ne tourne pas : un galet roule dessus et pousse la queue par une
-   tringle le long du balancier. Vent venu du côté du vélo : 10,3°, soit 13° d'incidence ; vent venu de l'ama : 6,3° de l'autre côté, soit 8°. Le changement
-   se fait seul quand l'aile passe par l'axe du vélo. L'anneau a trois étages : en haut, la came d'un sens de marche ; au milieu, un rond, où deux
-   élastiques le ramènent dès qu'on lâche le cordon, la queue dans l'axe et l'aile au neutre ; en bas, la came de l'autre sens, qui braque la queue à
-   l'inverse. Les étages se raccordent en biseau, à 45° au plus raide : le galet, bombé, remonte seul sur la came quand on retend le cordon.
-   camP : 1, sens d'origine ; 0, neutre ; -1, vélo retourné. etages : hauteur depuis le galet, m, et came (1 ou -1) ou rond (0). */
-const CAM={r:0.047,k:0.05,h:0.013,etages:[[0.005,1],[-0.002,1],[-0.011,0],[-0.015,0],[-0.024,-1],[-0.031,-1]]},Q1=10.3,Q2=-6.3;let neutre=false,camG=null,camY=0,camP=1,galG=null,queueG=null,tringle=null,horn=null;
+   La queue se commande au pied de l'aile. Un levier droit pivote sous le plateau, à 26 cm derrière le mât : au bout de son bras avant, une goupille ; de part
+   et d'autre de son bras arrière, deux butées. Un anneau de sandow entoure le mât, la goupille et une bobine, que le cordon tient dans un trou de la plaque
+   haute, à 17,5 cm derrière le mât. Quand l'aile passe d'un côté du vélo à l'autre, le sandow tire le levier de l'autre côté, jusqu'à sa butée. Deux
+   cordelettes, nouées au bout avant, montent dans l'aile et suivent le balancier jusqu'aux deux bras de la queue, qui tourne du même angle : 7° quand le vent
+   vient du côté du vélo, 5° quand il vient de l'ama. Deux cordons, un par sens de marche, chacun avec sa bobine, toutes deux dans l'anneau : celle qu'on ne
+   tire pas revient contre le mât. Aucun des deux tiré : le sandow remet le levier dans l'axe, et l'aile est au neutre.
+   corP : 1, le cordon du sens d'origine ; 0, aucun ; -1, l'autre, vélo retourné. y : hauteurs depuis le bas de l'aile. */
+const LQ={fixe:0.175,pivot:0.26,av:0.06,ar:0.07,but:0.066,repos:0.034,oeil:0.02,y:-0.0155,ya:-0.030},Q1=7,Q2=-5;let neutre=false,corP=1,queueG=null,levQ=null,quG=null,anQ=null,corQ=[],butQ=[];const bobQ=[]; /* quG : tout ce qui suit l'aile */
 const angleQueue=a=>{const w=wrapDeg(a),t=4,l=x=>Math.max(-1,Math.min(1,x/t)),u=Math.abs(w)<90?l(w):l(Math.sign(w)*(180-Math.abs(w)));return (Q1+Q2)/2+u*(Q1-Q2)/2;}; /* angle de queue, en degrés, pour une orientation a de l'aile */
-const rCame=(a,e)=>CAM.r+CAM.k*Math.sin(e*angleQueue(a)*Math.PI/180);
-function faireCame(nm,pend){const y=ML+0.046;camG=new THREE.Group();camG.position.y=y;mastP.add(camG);camY=y;
-  /* repère du mât : l'aile orientée à a a son galet derrière elle ; la came lui présente le rayon rCame(a) */
-  const E=CAM.etages,n=180,P=(j,i)=>{const t=2*Math.PI*i/n,q=rCame(SIDE*t*180/Math.PI,E[j][1]);return [-q*Math.cos(t),E[j][0],q*Math.sin(t)];};
-  [[0,2,mCame],[2,3,mPOM],[3,5,mCame2]].forEach(([j0,j1,mat])=>{const v=[],tri=(...q)=>q.forEach(c=>v.push(...c));
-    for(let i=0;i<n;i++){for(let j=j0;j<j1;j++){tri(P(j,i),P(j+1,i),P(j+1,i+1));tri(P(j,i),P(j+1,i+1),P(j,i+1));}
-      if(j0===0)tri([0,E[0][0],0],P(0,i),P(0,i+1));if(j1===5)tri([0,E[5][0],0],P(5,i+1),P(5,i));}
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();camG.add(new THREE.Mesh(g,mat));});
-  galG=new THREE.Group();galG.position.y=y;wingP.add(galG);const w=new THREE.Mesh(new THREE.LatheGeometry([[0,-4.5],[6.4,-4.5],[7.6,-2.4],[8,0],[7.6,2.4],[6.4,4.5],[0,4.5]].map(([x,z])=>new THREE.Vector2(x/1e3,z/1e3)),20),mTire);w.position.x=-0.008;galG.add(w);
-  boite(0.03,0.006,0.012,-0.0245,0.008,0,mMod,galG);
-  tringle=new THREE.Mesh(new THREE.CylinderGeometry(0.0035,0.0035,1,10),mHinge);wingP.add(tringle);}
-/* Place le galet, la tringle et la queue pour l'orientation a de l'aile dans le repère du caisson ; entre deux étages, le galet suit le biseau */
-const biseau=p=>Math.sign(p)*Math.max(0,Math.min(1,(13*Math.abs(p)-2)/9));
-function placeCame(a){if(!camG||!queueG)return;const d=angleQueue(a)*biseau(camP);queueG.rotation.y=SIDE*d*Math.PI/180;camG.position.y=camY+CAM.h*(1-camP);
-  const x=-(CAM.r+CAM.k*Math.sin(d*Math.PI/180));galG.position.x=x;const t=queueG.rotation.y,yb=balG.position.y+0.026,
-    h=V(-1.0-CAM.k*Math.sin(t)*SIDE,yb,-CAM.k*Math.cos(t)*SIDE),g=V(x-0.03,camY+0.008,0);
-  const v=h.clone().sub(g);tringle.scale.y=v.length();tringle.position.copy(g).addScaledVector(v,0.5);tringle.quaternion.setFromUnitVectors(UP,v.normalize());}
+/* Anneau de sandow : l'enveloppe des ronds qu'il entoure, [x, z, rayon] ; à chaque direction, le point le plus loin, et un tour de six points autour */
+const AN=120,AK=6;
+function faireAnneau(){const g=new THREE.BufferGeometry(),I=[];['position','normal'].forEach(n=>g.setAttribute(n,new THREE.BufferAttribute(new Float32Array(3*AN*AK),3)));
+  for(let i=0;i<AN;i++)for(let k=0;k<AK;k++){const a=i*AK+k,b=((i+1)%AN)*AK+k,c=i*AK+(k+1)%AK,d=((i+1)%AN)*AK+(k+1)%AK;I.push(a,c,b,b,c,d);}
+  g.setIndex(I);const m=new THREE.Mesh(g,mSan);m.frustumCulled=false;return m;}
+function tendreAnneau(m,R,y,e){const p=m.geometry.attributes.position,n=m.geometry.attributes.normal;
+  for(let i=0;i<AN;i++){const t=2*Math.PI*i/AN,c=Math.cos(t),s=Math.sin(t);let b=-9,q=R[0];R.forEach(r=>{const h=r[0]*c+r[1]*s+r[2];if(h>b){b=h;q=r;}});
+    for(let k=0;k<AK;k++){const u=2*Math.PI*k/AK,x=Math.cos(u),v=Math.sin(u),j=i*AK+k;p.setXYZ(j,q[0]+(q[2]+e*x)*c,y+e*v,q[1]+(q[2]+e*x)*s);n.setXYZ(j,x*c,v,x*s);}}
+  p.needsUpdate=n.needsUpdate=true;}
+function faireLevier(){const haut=BY+0.024,o=LQ.oeil,rd=(r,h,x,y,z,mat,g)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,18),mat);m.position.set(x,y,z);g.add(m);return m;};
+  quG=new THREE.Group();wingP.add(quG);levQ=new THREE.Group();levQ.position.set(-LQ.pivot,LQ.y,0);quG.add(levQ);
+  boite(LQ.av+LQ.ar+0.006,0.005,0.008,(LQ.av-LQ.ar+0.006)/2,0,0,mLev,levQ);rd(0.0075,0.005,0,0,0,mLev,levQ);rd(0.004,0.022,0,0.004,0,mMod,levQ); /* le levier, son axe */
+  rd(0.004,0.0155,LQ.av,-0.0095,0,mMod,levQ);rd(0.0065,0.0015,LQ.av,-0.0175,0,mPOM,levQ); /* la goupille ; une rondelle y retient l'anneau */
+  butQ=[0,1].map(()=>rd(0.004,0.008,-LQ.pivot-LQ.but*0.995,-0.016,0,mHinge,quG));
+  anQ=faireAnneau();quG.add(anQ);
+  /* les deux cordelettes : du bout avant à un œillet du plateau, tout droit jusqu'au balancier, un second œillet, puis la queue */
+  corQ=[1,-1].map(k=>{[LQ.y+0.002,haut].forEach((y,i)=>{const t=new THREE.Mesh(new THREE.TorusGeometry(0.0038,0.0016,8,18),mPOM);if(i)t.rotation.y=Math.PI/2;else t.rotation.x=Math.PI/2;t.position.set(-LQ.pivot+LQ.av,y,k*o);quG.add(t);});
+    tube(V(-LQ.pivot+LQ.av,LQ.y,k*o),V(-LQ.pivot+LQ.av,haut,k*o),0.0014,mLev,quG);tube(V(-LQ.pivot+LQ.av,haut,0),V(-LQ.pivot+LQ.av,haut,k*o),0.003,mMod,quG);return [k,trait(0.0014,mLev,quG),trait(0.0014,mLev,quG)];});
+  tube(V(-LQ.pivot+LQ.av,BY,0),V(-LQ.pivot+LQ.av,haut,0),0.004,mMod,quG);}
+/* Met le levier, l'anneau, les cordelettes et la queue à leur place pour l'orientation a de l'aile dans le repère du caisson */
+function placeQueue(a){if(!levQ||!queueG)return;const d=SIDE*angleQueue(a)*corP*Math.PI/180,w=SIDE*a*Math.PI/180,l=LQ.av,g=LQ.av,xo=-LQ.pivot+LQ.av,haut=BY+0.024;
+  queueG.rotation.y=levQ.rotation.y=d;const bx=-LQ.pivot+l*Math.cos(d),bz=-l*Math.sin(d),R=(cat?TC:TA).R;
+  const e=[Math.max(0,corP),Math.max(0,-corP)].map(t=>LQ.repos+(LQ.fixe-LQ.repos)*t);
+  tendreAnneau(anQ,[[0,0,R+0.0015],[bx,bz,0.0055],[-e[0]*Math.cos(w),-e[0]*Math.sin(w),0.0075]].concat(cat?[]:[[e[1]*Math.cos(w),e[1]*Math.sin(w),0.0075]]),LQ.ya,0.0015);
+  const p=sens>0?[Q1,-Q2]:[-Q2,Q1];butQ.forEach((m,i)=>{m.position.z=(i?-1:1)*SIDE*(LQ.but*Math.sin(p[i]*Math.PI/180)+0.0081);}); /* vélo retourné, on échange les deux butées */
+  corQ.forEach(([k,u,v])=>{tendre(u,V(bx,LQ.y,bz),V(xo,LQ.y,k*LQ.oeil));tendre(v,V(xo,haut,k*LQ.oeil),V(-1.0+k*g*Math.sin(d),haut,k*g*Math.cos(d)));});
+  bobQ.forEach((m,i)=>{m.position.x=XM+(i?1:-1)*e[i];tendre(m.userData.q,V(XM+(i?1:-1)*e[i],m.userData.y,MZ),V(XM+(i?1:-1)*(LQ.fixe+0.0005),m.userData.y,MZ));m.userData.q.visible=e[i]<LQ.fixe-0.002;});}
 function faireBalancier(nm,pend){
   balG=new THREE.Group();balG.position.set(0,BY,0);wingP.add(balG);
   tube(V(0.73,0,0),V(-1.0,0,0),0.014,mMod,balG);
   const cw=new THREE.Mesh(new THREE.CylinderGeometry(0.042,0.042,0.06*(pend?0.72:1)*cwMass(nm)/cwMass(4),16),mTire);cw.rotation.z=Math.PI/2;cw.position.set(0.70,0,0);balG.add(cw);
-  /* la queue pivote sur un axe au bout du balancier ; un guignol de 5 cm la commande */
+  /* la queue pivote sur un axe au bout du balancier ; ses deux bras de 6 cm reçoivent les cordelettes */
   queueG=new THREE.Group();queueG.position.set(-1.0,0,0);balG.add(queueG);const tailG=new THREE.Group();tailG.position.y=pend?-tS/2*Math.sqrt(nm/4)-0.012:0;tailG.scale.setScalar(Math.sqrt(nm/4));queueG.add(tailG);
-  tailG.add(new THREE.Mesh(tg,mWing));tube(V(0,pend?-0.03:0.02,0),V(0,0.034,0),0.005,mMod,queueG);tube(V(0,0.026,0),V(0,0.026,-CAM.k*SIDE),0.004,mHinge,queueG);
-  faireCame(nm,pend);placeCame(+wingEl.value);
+  tailG.add(new THREE.Mesh(tg,mWing));tube(V(0,pend?-0.03:0.02,0),V(0,0.034,0),0.005,mMod,queueG);tube(V(0,0.024,-LQ.av-0.004),V(0,0.024,LQ.av+0.004),0.004,mLev,queueG);
+  faireLevier();placeQueue(+wingEl.value);
   /* Cercle que balaie la queue */
   const rr=1+0.2*Math.sqrt(nm/4),ring=[];for(let i=0;i<=96;i++){const a=i/96*2*Math.PI;ring.push(V(XM+rr*Math.cos(a),WB+BY,MZ+rr*Math.sin(a)));}
   ringL.geometry.dispose();ringL.geometry=new THREE.BufferGeometry().setFromPoints(ring);ringL.computeLineDistances();}
 const ringL=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0x5F5E5A,dashSize:0.06,gapSize:0.05}));mastG.add(ringL);
 buildWing(4);
-/* Bas de la drisse : elle sort du mât par un œillet, juste au-dessus de l'étambrai, et court sur la plaque haute, sous l'aile, jusqu'à un taquet
-   près du cycliste, à 26 cm du milieu, à côté de la trappe du coffre ; sur CATAMIKE, elle y descend tout droit, par-dessus le bord arrondi du collier. Rien à défaire
+/* Bas de la drisse : elle sort du mât par un œillet, juste au-dessus de l'étambrai, et court à plat sur la plaque haute, sous l'anneau de sandow, qu'un pontet
+   l'empêche de toucher, jusqu'à un taquet près du cycliste, à 26 cm du milieu, à côté de la trappe du coffre ; sur CATAMIKE, elle y descend tout droit, par-dessus le bord arrondi du collier. Rien à défaire
    dans le caisson pour sortir le mât */
 const drG=new THREE.Group();modG.add(drG);
-const [drA,drC]=[[V(XM,0.5115,TA.wm*SIDE),V(XM-0.26,0.524,0.37*SIDE)],[V(XM,0.9475,TC.wm*SIDE),V(XM-0.0326,0.9425,0.7636*SIDE),V(XM-0.26,0.524,0.37*SIDE)]].map((q,n)=>{const g=new THREE.Group();drG.add(g);
+const [drA,drC]=[[V(XM,0.5045,TA.wm*SIDE),V(XM-0.143,0.5045,0.5815*SIDE),V(XM-0.26,0.524,0.37*SIDE)],[V(XM,0.942,TC.wm*SIDE),V(XM-0.0326,0.9418,0.7636*SIDE),V(XM-0.26,0.524,0.37*SIDE)]].map((q,n)=>{const g=new THREE.Group();drG.add(g);
   q.slice(1).forEach((b,i)=>tube(q[i],b,0.0025,mDr,g));
-  const u=q[1].clone().sub(q[0]).normalize(),o=new THREE.Mesh(new THREE.TorusGeometry(0.0055,0.0022,8,20),mPOM);o.quaternion.setFromUnitVectors(V(0,0,1),u);o.position.copy(q[0]).addScaledVector(u,(n?TC:TA).R+0.001);g.add(o);
+  const u=q[1].clone().sub(q[0]).normalize(),o=new THREE.Mesh(new THREE.TorusGeometry(0.0042,0.0015,8,20),mPOM);if(!n)boite(0.012,0.004,0.03,q[1].x,0.509,q[1].z,mTaq,g).rotation.y=Math.atan2(0.143,0.2585)*-SIDE;o.quaternion.setFromUnitVectors(V(0,0,1),u);o.position.copy(q[0]).addScaledVector(u,(n?TC:TA).R+0.001);g.add(o);
   const b=q[q.length-2],c=q[q.length-1],t=new THREE.Group();t.position.set(c.x,0.502,c.z);t.rotation.y=Math.atan2(b.z-c.z,c.x-b.x);g.add(t);
   [[0.05,0.012,0.018,0.006],[0.1,0.009,0.012,0.022]].forEach(([l,h,w,yy])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(l,h,w),mMod);m.position.y=yy;t.add(m);});
   tube(V(-0.013,0.01,0),V(-0.013,0.022,0),0.005,mMod,t);tube(V(0.013,0.01,0),V(0.013,0.022,0),0.005,mMod,t);return g;});
 drC.visible=false;
-/* Cordons de la came : deux, un par sens de marche. Ils descendent dans le mât, en sortent à côté de la drisse et vont chacun à son œillet, au bord du puits,
-   du côté où est le guidon dans son sens de marche, de part et d'autre de la trappe. On accroche au levier du cintre celui du sens où l'on roule ; il y tire la came
-   qu'il faut, et l'aile est au neutre quand il est lâché */
-const cmdG=new THREE.Group(),levG=new THREE.Group();modG.add(cmdG);
-[[[0.012,0.514,TA.wm],[0.285,0.507,0.32]],[[0.012,0.948,TC.wm],[0.0322,0.9425,0.7636],[0.285,0.507,0.32]]].forEach((q,n)=>{const g=new THREE.Group();g.name=n?'C':'A';cmdG.add(g);
-  [1,-1].forEach(d=>{const p=q.map(([a,y,w])=>V(XM+d*a,y,w*SIDE));p.slice(1).forEach((b,i)=>tube(p[i],b,0.0018,d>0?mCame:mCame2,g));});});
-{[1,-1].forEach(d=>{const o=new THREE.Mesh(new THREE.TorusGeometry(0.01,0.0025,8,20),mPOM);o.position.set(XM+d*0.285,0.508,0.32*SIDE);cmdG.add(o);});
-  /* le levier passe d'un bout à l'autre avec le guidon : levG est retourné avec le sens de marche */
+/* Cordons du neutre : deux, un par sens de marche, chacun avec sa bobine, toutes deux dans l'anneau de sandow. Tiré, un cordon tient sa bobine dans un trou de la plaque haute,
+   derrière le mât. Il passe sous la plaque sur 6 cm, ressort au-delà du cercle que décrit la goupille, court à plat jusqu'au bord du puits et le longe jusqu'à l'œillet du
+   côté du guidon. Un taquet coinceur, au cintre, tient celui du sens où l'on roule ; lâché, il laisse le sandow ramener la bobine contre le mât, et l'aile est au neutre. Sur CATAMIKE, qui ne se retourne pas, il n'y en a
+   qu'un, et sa bobine est au bout d'un bras, collé au collier du fourreau */
+const cmdG=new THREE.Group(),levG=new THREE.Group(),bobA=new THREE.Group(),bobC=new THREE.Group();modG.add(cmdG);bobA.name='A';bobC.name='C';cmdG.add(bobA,bobC);
+const WN=0.302,LN=0.33,L2=0.235; /* les cordons, au bord du puits ; leurs œillets ; leur second trou */
+[1,-1].forEach((k,i)=>{const d=-k,m=i?mCor2:mCor,z=TA.wm*SIDE,y=0.487;
+  [[V(XM+d*LQ.fixe,0.503,z),V(XM+d*LQ.fixe,y,z)],[V(XM+d*LQ.fixe,y,z),V(XM+d*L2,y,z)],[V(XM+d*L2,y,z),V(XM+d*L2,0.5035,z)],[V(XM+d*L2,0.5035,z),V(XM+d*LN,0.506,(WN+0.004*k)*SIDE)],[V(XM+d*LN,0.506,(WN+0.004*k)*SIDE),V(XM-d*LN,0.506,(WN+0.004*k)*SIDE)]].forEach(([a,b])=>tube(a,b,0.0018,m,bobA));
+  [[0.0085,LQ.fixe],[0.0045,L2]].forEach(([q,l])=>{const t=new THREE.Mesh(new THREE.TorusGeometry(q,0.0022,8,24),mPOM);t.rotation.x=Math.PI/2;t.position.set(XM+d*l,0.502,z);bobA.add(t);});});
+{const z=TC.wm*SIDE,x=XM-LQ.fixe,y=0.9395;boite(0.155,0.009,0.03,XM-0.1175,y-0.0045,z,mTaq,bobC); /* le bras */
+  [[V(x,y+0.002,z),V(x,y-0.012,z)],[V(x,y-0.012,z),V(XM-LN,0.506,WN*SIDE)],[V(XM-LN,0.506,WN*SIDE),V(XM+LN,0.506,WN*SIDE)]].forEach(([a,b])=>tube(a,b,0.0018,mCor,bobC));}
+/* Les bobines, de 12 mm, avec une joue qui retient l'anneau */
+function faireBobines(){bobQ.splice(0).forEach(m=>{cmdG.remove(m,m.userData.q);});const p=(cat?0.9395:0.5015);
+  [0,1].slice(0,cat?1:2).forEach(i=>{const g=new THREE.Group(),c=(r,h,y,mat)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),mat);m.position.y=y;g.add(m);};c(0.006,0.0095,0.0055,i?mCor2:mCor);c(0.0085,0.0016,0.0112,i?mCor2:mCor);
+    g.position.set(XM,p,MZ);g.userData={y:p+0.0022,q:trait(0.0018,i?mCor2:mCor,cmdG)};cmdG.add(g);bobQ.push(g);});}
+{[1,-1].forEach(d=>{const o=new THREE.Mesh(new THREE.TorusGeometry(0.01,0.0025,8,20),mPOM);o.position.set(XM+d*LN,0.508,WN*SIDE);cmdG.add(o);});
+  /* le taquet passe d'un bout à l'autre avec le guidon : levG est retourné avec le sens de marche */
   levG.position.x=XS;cmdG.add(levG);const Q=(x,y,z)=>V(x-XS,y,z);
-  corde([Q(XM+0.285,0.51,0.32*SIDE),Q(0.89,0.74,0.3*SIDE),Q(0.9,0.95,0.24*SIDE),Q(0.905,1.0,0.2*SIDE)],0.0018,levG,false,mCame);
-  const c=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,0.02,20),mMot);c.rotation.x=Math.PI/2;c.position.set(0.92-XS,1.02,0.2*SIDE);levG.add(c);tube(Q(0.905,1.03,0.2*SIDE),Q(0.86,1.058,0.2*SIDE),0.004,mCame,levG);}
+  corde([Q(XM+LN,0.51,WN*SIDE),Q(0.91,0.74,0.3*SIDE),Q(0.9,0.95,0.24*SIDE),Q(0.905,1.0,0.2*SIDE)],0.0018,levG,false,mCor);
+  const c=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,0.02,20),mMot);c.rotation.x=Math.PI/2;c.position.set(0.92-XS,1.02,0.2*SIDE);levG.add(c);tube(Q(0.905,1.03,0.2*SIDE),Q(0.86,1.058,0.2*SIDE),0.004,mCor,levG);}
+faireBobines();placeQueue(+wingEl.value);
 /* Trois modules. Le module ama est le caisson sans roue ni mât : deux plaques de CP de 3 mm enduit d'époxy, à 30 et 50 cm du sol, reliées
    par des parois de 3 mm, en peuplier léger ; l'anneau autour du vélo et la poutre de l'ama, avec le coffre, jusqu'à 0,58 m du vélo. Il est pareil devant
    et derrière : le vélo s'y pose dans un sens ou dans l'autre, dans un puits central (roues, direction, pédalage), et l'ama passe ainsi de sa gauche à sa
@@ -668,9 +691,9 @@ function etambrai(par,c){
   const X0=c.x0,plis=[[X0+0.005,c.w0+0.005],[c.x1-0.005,c.w0+0.005],[c.x1-0.005,c.w1-0.005],[X0+0.005,c.w1-0.005]];
   slab(plis,0.5-PT/2-0.006,0.006,mPlan,par,trou(c));                                       /* deux plis sous la plaque haute */
   slab(plis,0.3015,c.pf,mPlein,par);slab(plis,0.3015+c.pf,c.pl-c.pf,mPlan,par,encoche(c));      /* emplanture */
-  /* un bout retient le mât, de son collier à un piton de la plaque */
-  const yd=0.5+PT/2,a=V(XM-c.R-0.012,c.wb-0.024,c.wm*SIDE),b=V(XM-c.R-0.055,yd+0.006,c.wm*SIDE);
-  const g=new THREE.Group();retG.add(g);tube(a,b,0.002,mDr,g);boite(0.03,0.01,0.02,b.x-0.004,yd+0.004,b.z,mTaq,par);return g;}
+  /* un bout, noué au mât au ras de la plaque, le retient à un piton, au-delà de la goupille du levier : il reste sous l'anneau de sandow */
+  const yd=0.5+PT/2,a=V(XM+0.012,0.5035,(c.wm-0.023)*SIDE),b=V(XM+0.11,0.5045,0.625*SIDE);
+  const g=new THREE.Group();retG.add(g);tube(a,b,0.002,mDr,g);boite(0.03,0.01,0.02,b.x+0.002,yd+0.004,b.z-0.004*SIDE,mTaq,par);return g;}
 /* Le pied de mât de CATAMIKE : le fourreau, posé sur un pli plein et pris dans deux plis percés, au fond ; un jonc en travers, qui entre dans la fente du talon du
    mât ; quatre équerres de 6 mm entre deux tissus de verre ; un collier de trois plis autour du haut du fourreau (tools/make_construction.py) */
 const mFour=M(0xCFD9BE,{transparent:true,opacity:0.62,roughness:0.35,side:THREE.DoubleSide,depthWrite:false}),mEq=M(0xD3AE72,{roughness:0.7});
@@ -679,7 +702,7 @@ function fourreau(par,c){const rd=(R,n)=>arc(XM,c.wm,R,0,2*Math.PI,n||48).slice(
   const t=new THREE.Mesh(new THREE.CylinderGeometry(c.f,c.f,h,48,1,true),mFour);t.position.set(XM,0.3045+h/2,z);t.renderOrder=2;par.add(t);
   [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const P=(d,y)=>V(XM+a*d,y,z+b*d);planche([P(c.f,0.495),P(c.f+c.b,0.495),P(c.f+c.h,y1),P(c.f,y1)],0.0065,mEq,par);});
   slab(rd(c.f+0.025),y1,0.009,mMod,par,rd(c.f+0.0002));
-  const g=new THREE.Group();retG.add(g);tube(V(XM-c.R-0.012,c.wb-0.024,z),V(XM-c.f-0.027,y1+0.002,z),0.002,mDr,g);tube(V(XM-c.f-0.027,y1+0.002,z),V(XM-c.f-0.013,y1-0.045,z),0.002,mDr,g);return g;}
+  const g=new THREE.Group();retG.add(g);tube(V(XM+c.R,y1+0.0105,z),V(XM+c.f+0.027,y1+0.0105,z),0.002,mDr,g);tube(V(XM+c.f+0.027,y1+0.0105,z),V(XM+c.f+0.013,y1-0.045,z),0.002,mDr,g);return g;}
 const retA=etambrai(wmodG,TA),retC=fourreau(mmodG,TC);
 /* Attache du vélo, sans métal (tools/attache.py). Deux arceaux identiques en contreplaqué cintré coiffent le vélo : un bloc de bois se ligature sur la
    tige de selle, l'autre sur la douille de direction. Leurs jambes descendent dans le puits entre deux glissières ; leur crémaillère s'accroche à deux
@@ -753,7 +776,7 @@ const arVel=new THREE.ArrowHelper(V(1,0,0),V(0.02,0.35,0.3*SIDE),0.45,CO,0.1,0.0
 const dTmp=new THREE.Vector3();
 const labels=[];
 /* pres : la vue de près à laquelle l'étiquette appartient ; elle y passe avant les autres */
-const SUSP=1,TIRANT=2,PIED=3,ATTACHE=4,DIRECTION=5,TOURNER=6,HABIT=7,PETITE=8;
+const SUSP=1,TIRANT=2,PIED=3,ATTACHE=4,DIRECTION=5,TOURNER=6,HABIT=7,PETITE=8,LEVIER=9;
 function L(text,pos,force,mode,pres){const d=document.createElement('div');d.className='lbl';d.textContent=text;wrap.appendChild(d);labels.push({d:d,pos:pos,force:!!force,mode:mode,pres:pres||0});}
 const pp=new THREE.Vector3(),lp=new THREE.Vector3(),upright=()=>mastTilt===0&&asmS<0&&tourS<0;
 const vp=(x,y,z)=>velG.localToWorld(pp.set(x,y,z)),ap=(x,y,z)=>amaG.localToWorld(pp.set(x,y,z)); /* point pris sur le vélo, qui se retourne ; dans le couloir de la roue */
@@ -786,8 +809,15 @@ L('stop',()=>ap(AX.x-0.03,0.505,0),false,()=>!cat&&vue===SUSP,SUSP);
 L('plywood fork',()=>ap(0.24,0.235+0.5*suspZ,0.07*SIDE),false,()=>!cat&&vue!==PETITE,SUSP);
 L('lashing between modules',()=>pp.set(XS+0.45,0.53,JW*SIDE),false,null);
 L('box hatch',()=>pp.set(XS,0.525,0.433*SIDE),false,null);
-L('tail cam, three levels',()=>wingG.localToWorld(lp.set(0.05,camY+0.03,0)),false,upright);
-L('cam lever',()=>pp.set(XS+sens*0.28,1.08,0.2*SIDE),false,()=>attS<0&&tourS<0&&vue!==DIRECTION);
+L('tail lever',()=>wingG.localToWorld(lp.set(-LQ.pivot,0,0.04*SIDE)),false,()=>upright()&&vue!==LEVIER);
+L('mast',()=>pp.set(XM,WB,MZ),false,()=>upright()&&vue===LEVIER,LEVIER);
+L('bobbin, cord pulled',()=>pp.copy(bobQ[sens>0||cat?0:1].position).add(V(-0.038*sens,0.012,0)),false,()=>upright()&&vue===LEVIER&&!neutre,LEVIER);
+L('bobbin, cord released',()=>pp.copy(bobQ[sens>0||cat?0:1].position).add(V(-0.045*sens,0.012,0)),false,()=>upright()&&vue===LEVIER&&neutre,LEVIER);
+L('bobbin for the other direction',()=>pp.copy(bobQ[sens>0?1:0].position).add(V(0.085*sens,0.012,0)),false,()=>upright()&&vue===LEVIER&&!cat,LEVIER);
+L('bungee ring',()=>wingG.localToWorld(lp.set(-0.085,-0.03,-0.1*Math.sign(angleQueue(+wingEl.value)||1))),false,()=>upright()&&vue===LEVIER,LEVIER);
+L('lever',()=>levQ.localToWorld(lp.set(-0.005,0.004,0)),false,()=>upright()&&vue===LEVIER,LEVIER);
+L('stop',()=>wingG.localToWorld(lp.copy(butQ[0].position).add(V(-0.012,0,0.012*Math.sign(butQ[0].position.z)))),false,()=>upright()&&vue===LEVIER,LEVIER);
+L('neutral cleat',()=>pp.set(XS+sens*0.28,1.08,0.2*SIDE),false,()=>attS<0&&tourS<0&&vue!==DIRECTION);
 const hy=(i,d)=>rang(Math.min(tPan.length,i+Math.round(tPan.length-hC)),tPan.length,hC)+(d||0);
 L('zip, at the trailing edge',()=>wingG.localToWorld(lp.set(XTE,hy(3,0.1),0)),false,()=>toile&&(vue===HABIT||habS<0),HABIT);
 L('slider',()=>wingG.localToWorld(lp.set(XTE,curs.position.y-0.05,0)),false,()=>toile&&vue===HABIT&&curs.visible,HABIT);
@@ -809,7 +839,7 @@ L('step: three pierced plies on two full ones',()=>pp.set(XM-0.1,0.32,MZ+0.05*SI
 L('the mast plugs in 63 cm deep',()=>pp.set(XM-0.03,0.33,MZ+0.04*SIDE),false,()=>vue===PIED&&cat,PIED);
 L('partition between the wheel and the mast',()=>pp.set(XM+0.24,0.44,WP*SIDE),false,()=>vue===PIED&&!cat,PIED);
 L('heel pin',()=>pp.set(XM+0.034,hingeG.position.y+0.012,MZ),false,()=>vue===PIED&&!cat,PIED);
-L('mast retaining line',()=>pp.set(XM-0.075,(cat?TC.eta:TA.eta)+0.03,MZ),false,()=>vue===PIED,PIED);
+L('mast retaining line',()=>cat?pp.set(XM+0.075,TC.eta+0.03,MZ):pp.set(XM+0.11,TA.eta+0.02,0.62*SIDE),false,()=>vue===PIED,PIED);
 L('POM bushings',()=>wingG.localToWorld(lp.set(0.06,MS,0)),false,()=>upright()&&!toile);
 L('ribs',()=>wingG.localToWorld(lp.set(0.13,rang(4,tPan.length,hC)+0.02,0)),false,()=>toile);
 L('cloth sleeve',()=>wingG.localToWorld(lp.set(-0.2,rang(tPan.length-3,tPan.length,hC),0)),false,()=>toile&&hC>2);
@@ -821,11 +851,11 @@ L('bungee downhaul',()=>wingG.localToWorld(lp.set(TGX[1]-0.05,0.03,0.06)),false,
 L('box',()=>pp.set(XS+0.2,0.38,0.43*SIDE));
 L('thrust',()=>mastG.localToWorld(pp.set(XM+sens*0.72,2.0+fGW.position.y,MZ+0.14*SIDE)),true);
 L('side force',()=>mastG.localToWorld(pp.set(XM-0.03,2.0+fGW.position.y,MZ+(sLat>0?0.72:-0.5)*SIDE)),true);
-let showF=true,showL=false,vue=0; /* vue : SUSP, TIRANT, PIED, ATTACHE ou DIRECTION quand un bouton s'approche d'un détail ; 0 sinon */
+let showF=true,showL=false,vue=0,levS=-1; /* vue : SUSP, TIRANT, PIED, ATTACHE ou DIRECTION quand un bouton s'approche d'un détail ; 0 sinon */
 /* Pour voir dans le caisson, les panneaux pâlissent dans les vues du pied de mât et de l'attache */
-function voir(v){vue=v;const f=v===PIED||v===ATTACHE||v===PETITE;mJam.opacity=v===PETITE?0.30:1;mFla.opacity=v===PETITE?0.16:1;mJam.depthWrite=mFla.depthWrite=v!==PETITE;if(v!==PETITE&&prS>=0){prS=-1;setPR(0);}mPly.opacity=f?0.2:0.5;mCpl.opacity=f?0.13:0.6;mFour.opacity=v===PIED?0.4:0.62;mTas.opacity=v===PIED&&cat?0.25:1;mVit.opacity=v===PIED||v===SUSP?0.07:0.13;mToile.opacity=v===HABIT?0.3:0.8;mToile.depthWrite=v!==HABIT;if(v!==HABIT&&habOut.textContent)habOut.textContent='';velG.visible=bike2.visible=fixB.visible=v!==HABIT;if(toile&&tPas.length)placeToile();applyWing();mRider.opacity=v===ATTACHE||v===DIRECTION?0.12:v===HABIT?0.06:0.32;if(v!==DIRECTION&&dirS>=0){dirS=-1;braquer(0);applyWing();}}
+function voir(v){vue=v;if(v!==LEVIER&&levS>=0)levS=-1;mPlat.opacity=v===LEVIER?0.28:1;mPlat.depthWrite=v!==LEVIER;renderer.clippingPlanes=v===LEVIER?[new THREE.Plane(V(0,-1,0),WB+0.0005)]:[];const f=v===PIED||v===ATTACHE||v===PETITE;mJam.opacity=v===PETITE?0.30:1;mFla.opacity=v===PETITE?0.16:1;mJam.depthWrite=mFla.depthWrite=v!==PETITE;if(v!==PETITE&&prS>=0){prS=-1;setPR(0);}mPly.opacity=f?0.2:v===LEVIER?0.94:0.5;mCpl.opacity=f?0.13:0.6;mFour.opacity=v===PIED?0.4:0.62;mTas.opacity=v===PIED&&cat?0.25:1;mVit.opacity=v===PIED||v===SUSP?0.07:0.13;mToile.opacity=v===HABIT?0.3:0.8;mToile.depthWrite=v!==HABIT;if(v!==HABIT&&habOut.textContent)habOut.textContent='';velG.visible=bike2.visible=fixB.visible=v!==HABIT;if(toile&&tPas.length)placeToile();applyWing();mRider.opacity=v===ATTACHE||v===DIRECTION?0.12:v===HABIT?0.06:0.32;if(v!==DIRECTION&&dirS>=0){dirS=-1;braquer(0);applyWing();}}
 /* Étiquettes, masquées tant que la case n'est pas cochée : celles de la vue de près, puis la plus proche d'abord ; celle qui en recouvrirait une autre attend qu'on s'approche */
-function placeLabels(){const w=W(),h=H(),vus=[],pris=[];labels.forEach(o=>{if(!showL||(o.force&&(!showF||!upright()||neutre))||(o.mode&&!o.mode())){o.d.style.display='none';return;}
+function placeLabels(){const w=W(),h=H(),vus=[],pris=[];labels.forEach(o=>{if(!(showL||vue===LEVIER&&o.pres===LEVIER)||(o.force&&(!showF||!upright()||neutre))||(o.mode&&!o.mode())){o.d.style.display='none';return;}
   const p=o.pos().clone().project(camera);if(p.z>1){o.d.style.display='none';return;}vus.push([o,(p.x+1)/2*w,(1-p.y)/2*h,p.z]);});
   vus.sort((a,b)=>(vue?(b[0].pres===vue)-(a[0].pres===vue):0)||a[3]-b[3]).forEach(([o,x,y])=>{o.d.style.display='block';if(!o.w){o.w=o.d.offsetWidth;o.h=o.d.offsetHeight;}
     const r=[x-o.w/2-2,y-o.h-2,x+o.w/2+2,y+2];if(pris.some(q=>r[0]<q[2]&&q[0]<r[2]&&r[1]<q[3]&&q[1]<r[3])){o.d.style.display='none';return;}
@@ -860,16 +890,16 @@ const reduceMo=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:
 const ease=u=>u*u*(3-2*u),eo=u=>1-Math.pow(1-u,3);
 const TD=2.4,ASD=0.7,LEVEE=()=>(cat?TC.eta:TA.eta)+0.03-PIV,asmDur=it=>it==='down'||it==='up'?TD:ASD;
 if(reduceMo)asmBtn.hidden=true;
-function applyWing(){const a=+wingEl.value;habBtn.disabled=!toile||asmS>=0||tourS>=0||habS>=0;wingG.rotation.y=asmS>=0?0:SIDE*a*Math.PI/180;wingOut.textContent=Math.round(wrapDeg(a))+'°';placeCame(asmS>=0?20*sens:a);sensEfforts(a);
+function applyWing(){const a=+wingEl.value;habBtn.disabled=!toile||asmS>=0||tourS>=0||habS>=0;wingG.rotation.y=asmS>=0?0:SIDE*a*Math.PI/180;wingOut.textContent=Math.round(wrapDeg(a))+'°';placeQueue(asmS>=0?20*sens:a);sensEfforts(a);
   /* le mât monte d'abord tout droit, hors de l'étambrai, puis se couche en arrière */
   const h=piedS>=0?ease(Math.max(0,Math.min(1,1.5*(1-Math.abs(piedS/1.9-1))))):ease(Math.min(1,mastTilt/0.4)),b=ease(Math.max(0,(mastTilt-0.4)/0.6)),y=PIV+h*LEVEE();
-  hingeG.position.set(XM-b*(cat?0.09:0.29),y+b*((cat?TC.eta:TA.eta)+0.012-y),MZ);hingeG.rotation.z=b*(cat?83:72)*Math.PI/180;drG.visible=toile&&h<0.02;cmdG.visible=h<0.02&&dirS<0;levG.visible=attS<0&&tourS<0&&vue!==HABIT;cmdG.children.forEach(g=>{if(g.name)g.visible=(g.name==='C')===cat;});retG.visible=h<0.02;retA.visible=!cat;retC.visible=cat;
+  hingeG.position.set(XM-b*(cat?0.09:0.29),y+b*((cat?TC.eta:TA.eta)+0.012-y),MZ);hingeG.rotation.z=b*(cat?83:72)*Math.PI/180;drG.visible=toile&&h<0.02;cmdG.visible=h<0.02&&dirS<0;if(quG){anQ.visible=h<0.02;quG.visible=asmS<0;}levG.visible=attS<0&&tourS<0&&vue!==HABIT;cmdG.children.forEach(g=>{if(g.name)g.visible=(g.name==='C')===cat;});retG.visible=h<0.02;retA.visible=!cat;retC.visible=cat;
   const up=mastTilt===0&&asmS<0;ringL.visible=up;fG.visible=showF&&up;fGW.visible=showF&&up&&!(toile&&hT===0)&&!neutre&&tourS<0&&vue!==HABIT;arVel.visible=attS<0&&tourS<0;}
 const nf=(x,d)=>x.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
-wingEl.addEventListener('input',applyWing);
-/* Le levier au cintre : cordon lâché, la came s'efface, la queue revient dans l'axe et l'aile se met au neutre, sans incidence */
-const camV=()=>neutre||tourS>=0?0:sens; /* étage de la came où l'on doit être */
-neuEl.addEventListener('change',()=>{neutre=neuEl.checked;if(reduceMo)camP=camV();applyWing();});
+wingEl.addEventListener('input',()=>{levS=-1;applyWing();direLevier();});
+/* Le taquet au cintre : cordon lâché, le sandow remet le levier et la queue dans l'axe, et l'aile se met au neutre, sans incidence */
+const corV=()=>neutre||tourS>=0?0:sens; /* le cordon qui doit être tiré */
+neuEl.addEventListener('change',()=>{neutre=neuEl.checked;if(reduceMo)corP=corV();applyWing();direLevier();});
 /* Nombre de modules : surface, hauteur, et effort latéral admis avant basculement, ramené à une rafale de travers qui prend l'aile
    à contre (CD 1,2). AMIKE : 120,9 N·m de moment de redressement module au vent, roue à 0,68 m, mât à 0,84 m, 2 kg de lest au fond du coffre compris, sans moteur ni batterie, petite roue ôtée,
    divisés par la hauteur du centre de poussée (65 N pour 4 modules). La rafale prend aussi en travers les entretoises et la queue ;
@@ -938,6 +968,11 @@ Object.keys(views).forEach(id=>document.getElementById(id).addEventListener('cli
    qui sort avec ses arceaux et revient */
 document.getElementById('vpied').addEventListener('click',()=>{if(tourS>=0||habS>=0)return;az=cat?-0.55:SIDE*(Math.PI/2+0.5);el=cat?0.26:0.62;rad=(cat?1.75:0.85)*Math.max(1,1.15/camera.aspect);target.set(XM-(cat?0:0.03),cat?0.64:0.4,MZ+0.01*SIDE);setCam();voir(PIED);if(!reduceMo&&asmS<0)piedS=0;});
 document.getElementById('vatt').addEventListener('click',()=>{if(tourS>=0||habS>=0)return;az=-SIDE*(Math.PI/2-0.4);el=0.42;rad=2.5*Math.max(1,1.15/camera.aspect);target.set(0.45,0.6,0);setCam();voir(ATTACHE);if(!reduceMo&&asmS<0){attS=0;applyWing();}});
+/* Le levier de la queue, vu de dessus, l'aile coupée au ras du plateau : elle passe d'un côté du vélo à l'autre, et le sandow fait basculer le levier */
+const DLEV=9,LEVP=[[0,35],[0.08,35],[0.4,-35],[0.55,-35],[0.87,35],[1,35]];
+function direLevier(){if(vue!==LEVIER)return;const d=angleQueue(+wingEl.value),t=!corV()?'Cord released: the bungee holds the lever in line, and the wing does not push.':d<Q1-0.3&&d>Q2+0.3?'The wing crosses the axis of the bike: the lever flips.':'The bungee pulls the lever against its stop: the tail is set to '+nf(Math.abs(d),0)+'°.';if(habOut.textContent!==t)habOut.textContent=t;}
+document.getElementById('vlev').addEventListener('click',()=>{if(tourS>=0||habS>=0||asmS>=0)return;if(attS>=0){attS=-1;setAtt(0,true);}piedS=dirS=-1;
+  az=Math.PI;el=1.42;rad=0.86*Math.max(1,1.15/camera.aspect);target.set(XM-0.135*(cat?1:sens),WB-0.03,MZ);setCam();voir(LEVIER);if(!reduceMo)levS=0;applyWing();direLevier();});
 /* La petite roue, vue du bord libre, un peu de l'arrière : elle passe deux bosses. Effort du sandow : tools/petite_roue.py */
 function direPR(u){const n=Math.round(1000*u);habOut.textContent=n>0?'The wheel rises by '+n+' mm: the bungee pulls '+(Math.round((1004+6.6*n)/10)*10).toLocaleString('en-GB')+' N.':'Bungee tensioned to 1,000 N: the leg only moves on bumps.';}
 document.getElementById('vpr').addEventListener('click',()=>{if(tourS>=0||habS>=0)return;if(cat){catEl.checked=false;setCat(false);}if(attS>=0){attS=-1;setAtt(0,true);applyWing();}piedS=-1;
@@ -954,7 +989,7 @@ function placerTour(t){const w=ease(Math.min(1,t/1.2));wingEl.value=Math.round(a
 /* Pose le vélo dans un sens : +1, l'ama à sa gauche ; -1, à sa droite */
 function poser(e){sens=e;prG.rotation.y=e>0?0:Math.PI;tourG.rotation.y=e>0?0:Math.PI;levG.scale.x=e;arPou.setDirection(V(e,0,0));arVel.setDirection(V(e,0,0));arVel.position.x=XS+e*(0.02-XS);
   tourBtn.textContent=e>0?'Turn the bike round':'Put it back the other way';tourOut.textContent=e>0?'ama to the left of the bike':'ama to the right of the bike';}
-function finTour(){tourS=-1;voir(0);poser(-sens);setAtt(0,true);asmLock(false);if(reduceMo)camP=camV();applyWing();}
+function finTour(){tourS=-1;voir(0);poser(-sens);setAtt(0,true);asmLock(false);if(reduceMo)corP=corV();applyWing();}
 const tourOut=document.getElementById('tourOut');
 tourBtn.addEventListener('click',()=>{if(tourS>=0||asmS>=0||habS>=0||cat)return;attS=piedS=dirS=-1;voir(TOURNER);az=-2.05*SIDE;el=0.34;rad=6.6*Math.max(1,1.3/camera.aspect);target.set(0.55,1.05,-0.35*SIDE);setCam();
   if(reduceMo){finTour();return;}asmLock(true);aile0=+wingEl.value;aile1=(aile0<0?-1:1)*Math.max(60,Math.min(110,Math.abs(aile0)));tourS=0;tourOut.textContent='the bike comes out, the wing stays in neutral…';placerTour(0);applyWing();});
@@ -968,8 +1003,8 @@ suspEl.addEventListener('input',()=>{suspS=-1;showSusp(+suspEl.value/1000);});
 vsusp.addEventListener('click',()=>{if(tourS>=0||habS>=0)return;az=SIDE*(Math.PI/2-0.42);el=0.16;rad=1.75*Math.max(1,1.15/camera.aspect);target.set(XS+0.02,0.36,WRO*SIDE);setCam();voir(SUSP);if(!reduceMo)suspS=0;});
 /* CATAMIKE : le second module ama et le module mât à la place du module roue-mât ; la vue se recentre sur l'aile */
 const catEl=document.getElementById('cat');
-function setCat(on){cat=on;attS=tourS=-1;if(sens<0)poser(1);camP=camV();setAtt(0,true);tourBtn.disabled=on;MZ=(on?TC:TA).wm*SIDE;fGW.position.z=MZ-MA;catG.visible=palA.visible=on;wmodG.visible=prG.visible=!on;drA.visible=!on;drC.visible=on;arAma.visible=!on;suspS=-1;voir(0);showSusp(0);suspEl.disabled=vsusp.disabled=on;
-  PIV=on?TC.pied:TA.pied;WB=on?TC.wb:TA.wb;piedS=-1;wingG.position.y=mastP.position.y=WB-PIV;
+function setCat(on){cat=on;attS=tourS=-1;if(sens<0)poser(1);corP=corV();setAtt(0,true);tourBtn.disabled=on;MZ=(on?TC:TA).wm*SIDE;fGW.position.z=MZ-MA;catG.visible=palA.visible=on;wmodG.visible=prG.visible=!on;drA.visible=!on;drC.visible=on;arAma.visible=!on;suspS=-1;voir(0);showSusp(0);suspEl.disabled=vsusp.disabled=on;
+  PIV=on?TC.pied:TA.pied;WB=on?TC.wb:TA.wb;piedS=-1;wingG.position.y=mastP.position.y=WB-PIV;faireBobines();
   if(toile)setToile(true);else setMods(on?6:4);
   target0.set(0.5,on?2.3:1.5,(on?WJ:0.4)*SIDE);grid.position.z=(on?WJ:0.5)*SIDE;rad=on?9.8:7;target.copy(target0);setCam();}
 catEl.addEventListener('change',e=>setCat(e.target.checked));
@@ -988,7 +1023,8 @@ function frame(t){const dt=tPrev===null?0:Math.min(0.1,(t-tPrev)/1000);tPrev=t;
     /* garrots et tirants défaits, le vélo sort de 60 cm, puis revient */
     else setAtt(0.6*(u<0.8?0:u<3?ease((u-0.8)/2.2):u<4?1:u<6.2?1-ease((u-4)/2.2):0),u<0.4||u>6.6);}
   if(dirS>=0){dirS+=dt;if(dirS>=7){dirS=-1;braquer(0);applyWing();}else braquer(dirS<0.5||dirS>6.5?0:0.38*Math.sin(2*Math.PI*(dirS-0.5)/6));}
-  if(camP!==camV()){const c=camV(),p=dt/0.5;camP=Math.abs(c-camP)<=p?c:camP+Math.sign(c-camP)*p;placeCame(+wingEl.value);}
+  if(corP!==corV()){const c=corV(),p=dt/0.5;corP=Math.abs(c-corP)<=p?c:corP+Math.sign(c-corP)*p;placeQueue(+wingEl.value);}
+  if(levS>=0){levS+=dt;const u=Math.min(1,levS/DLEV),q=LEVP.findIndex(k=>u<=k[0]),b=LEVP[Math.max(1,q)],a=LEVP[Math.max(1,q)-1];x=a[1]+(b[1]-a[1])*ease((u-a[0])/(b[0]-a[0]));wingEl.value=Math.round(wrapDeg(sens>0||cat?x:180-x));applyWing();direLevier();if(u>=1)levS=-1;}
   if(tourS>=0){tourS+=dt;if(tourS>=DTOUR)finTour();else placerTour(tourS);}
   if(prS>=0){prS+=dt;const u=prS<0.6||prS>4.4?0:0.0175*(1-Math.cos(2*Math.PI*(prS-0.6)/1.9));setPR(u);direPR(u);if(prS>4.6)prS=-1;}
   if(suspS>=0){suspS+=dt;if(suspS>=4.4){suspS=-1;showSusp(0);}else showSusp(0.0225*(1-Math.cos(2*Math.PI*suspS/2.2)));}

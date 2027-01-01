@@ -481,6 +481,10 @@ def build(rel):
             seg.apply(mem[seg.key])
         elif LETTERS.search(seg.key):
             missing.append(seg.key)
+    # table cells that hold nothing but a number have no words to translate: decimal point
+    for cell in soup.find_all(["td", "th"]):
+        if cell.string and re.fullmatch(r"\s*[-−+]?\d[\d\s]*,\d+\s*%?\s*", cell.string):
+            cell.string.replace_with(cell.string.replace(",", "."))
     # a picture drawn in both languages: NAME.png in the French page, NAME-en.png, beside it, in the English one
     for img in soup.find_all("img", src=re.compile(r"^/[^:]*\.(png|jpe?g|svg|webp)$")):
         en = re.sub(r"(\.\w+)$", r"-en\1", img["src"])
