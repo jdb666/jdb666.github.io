@@ -5,6 +5,8 @@
  W au total : hors de portée	 W in total: out of reach
  W aux pédales. Clique une ligne pour la voir sur la polaire.	 W at the pedals. Click a row to see it on the polar.
  W à tes pédales.	 W at the pedals.
+ de la poussée et 	 of the thrust and 
+ de l’effort de côté.	 of the side force.
  km/h annoncés par la météo (10 m, terrain dégagé)	 km/h in the forecast (10 m, open ground)
  km/h avec tes pédales	 km/h with your pedals
  km/h de vent apparent	 km/h of apparent wind
@@ -184,18 +186,28 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 100 N	100 N
 100 km, avec AMIKE et sa came	100 km, with AMIKE and its cam
 100 km, vélo seul	100 km, bike alone
+101 à 114	101 to 114
+105 à 114	105 to 114
+109 à 125	109 to 125
+109 à 125 N	109 to 125 N
 10 N	10 N
 10 km/h	10 km/h
 11 décembre 2022	11 December 2022
 11 septembre 2012	11 September 2012
 110 N	110 N
 110 N par brin	110 N per strand
+117 à 133	117 to 133
+117 à 133 N	117 to 133 N
 11 km/h	11 km/h
 12 couples	12 frames
 12 nd	12 kn
 12 à 13 km/h de vent	12 to 13 km/h of wind
 120 N	120 N
 120 N par brin	120 N per strand
+126 à 139	126 to 139
+126 à 139 N	126 to 139 N
+126 à 139 N à 35 km/h	126 to 139 N at 35 km/h
+126 à 147	126 to 147
 12 km/h	12 km/h
 13 500 milles en solitaire sur un prao du Pacifique, au départ de New York	13,500 miles alone on a Pacific proa, starting from New York
 13 MPa	13 MPa
@@ -222,11 +234,13 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 15,3 km/h	15.3 km/h
 15,7 km/h	15.7 km/h
 15,9 km/h	15.9 km/h
+150 à 164	150 to 164
 153 mm derrière	153 mm behind
 15 kN à la rupture	15 kN at break
 15 km/h	15 km/h
 16 juin 2012	16 June 2012
 16 nd	16 kn
+16 à 19	16 to 19
 16 ‰ : se fend	16 ‰: splits
 16,4 km/h	16.4 km/h
 16,5 km/h	16.5 km/h
@@ -239,6 +253,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 17,4 km/h	17.4 km/h
 17,5 km/h	17.5 km/h
 170 N	170 N
+175 à 192	175 to 192
 177 kg annoncé ; 190,5 kg (420 lb) minimum en jauge nord-américaine	177 kg stated; 190.5 kg (420 lb) minimum under the North American class rules
 18 nd	18 kn
 18 à 22 % de la corde, calculé en air agité	18 to 22% of the chord, calculated in turbulent air
@@ -329,8 +344,10 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 20 mars 1999	20 March 1999
 20 nd	20 kn
 20,0 km/h	20.0 km/h
+20,1 à 21,0	20.1 to 21.0
 20,1 km/h	20.1 km/h
 20,2 km/h	20.2 km/h
+20,3 à 20,5	20.3 to 20.5
 20,3 à 20,7	20.3 to 20.7
 20,3 km/h	20.3 km/h
 20,4 à 21,5	20.4 to 21.5
@@ -340,6 +357,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 20,7 km/h	20.7 km/h
 20,8 km/h	20.8 km/h
 20,9 à 21,2	20.9 to 21.2
+20,9 à 21,3	20.9 to 21.3
 20,9 km/h	20.9 km/h
 200 N	200 N
 200 N venus de l’ama, la petite roue chargée de 1 100 N	200 N from the ama's side, the small wheel loaded with 1,100 N
@@ -356,9 +374,11 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 21,2 à 22,3	21.2 to 22.3
 21,2 à 22,5	21.2 to 22.5
 21,2 km/h	21.2 km/h
+21,3 à 21,9	21.3 to 21.9
 21,3 km/h	21.3 km/h
 21,4 à 22,6	21.4 to 22.6
 21,4 km/h	21.4 km/h
+21,5 à 22,2	21.5 to 22.2
 21,6 à 22,2	21.6 to 22.2
 21,6 km/h	21.6 km/h
 21,7 km/h	21.7 km/h
@@ -391,6 +411,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 22,9 km/h	22.9 km/h
 220 N	220 N
 22 m	22 m
+23 à 28	23 to 28
 23,0 km/h	23.0 km/h
 23,1 à 23,3	23.1 to 23.3
 23,1 km/h	23.1 km/h
@@ -419,6 +440,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 260 N	260 N
 264 N vers l’avant, à 1,86 m	264 N forwards, at 1.86 m
 26 km/h	26 km/h
+27 à 33	27 to 33
 274 N vers l’avant, à 1,86 m	274 N forwards, at 1.86 m
 274 N, à 1,86 m du sol	274 N, 1.86 m above ground
 27 km/h	27 km/h
@@ -438,6 +460,8 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 3,4 fois	3.4 times
 3,4 mm	3.4 mm
 3,4 m², dont 1,2 pour le fourreau	3.4 m², of which 1.2 for the socket
+3,5 cm tirés	3.5 cm pulled
+3,5 cm	3.5 cm
 3,5 fois	3.5 times
 3,8 kg	3.8 kg
 3,8 à 4,3 kg	3.8 to 4.3 kg
@@ -451,6 +475,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 30 N	30 N
 30 km/h	30 km/h
 31 L + poche 8 L · couvercle bombé (flèche 25, z 775), CP 6 + 1 pli/face, à charnière piano inox sur la face extérieure de la paroi latérale (v21) : recouvrement, larmier de 10, feuillure CP 12 × 20 et joint EPDM 15 × 5, 2 loquets ; ouvert à 105° (rien ne touche jusqu’à 130°, fin du contrôle) · le reste plan · pan coupé à 45° au coin avant, bandeau vertical de 40 sur le biseau (pas d’angle aigu)	31 L + 8 L pocket · cambered lid (camber 25, z 775), 6 mm ply + 1 layer each side, on a stainless piano hinge on the outer face of the side wall (v21): overlap, 10 mm drip edge, 12 × 20 ply rebate and 15 × 5 EPDM seal, 2 latches; open at 105° (nothing touches up to 130°, end of the check) · the rest flat · cut-off corner at 45° at the front, vertical band of 40 on the bevel (no sharp angle)
+31 à 40	31 to 40
 310 N	310 N
 324 mm	324 mm
 32 km/h	32 km/h
@@ -461,6 +486,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 34 km/h	34 km/h
 352 → 358 au-dessus de la sellette	352 → 358 above the sliding seat
 353 mm derrière	353 mm behind
+35 km/h	35 km/h
 35 km/h avec 2 modules	35 km/h with 2 modules
 36 km/h avec 2 modules	36 km/h with 2 modules
 37 km/h	37 km/h
@@ -487,6 +513,8 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 4,3 m²	4.3 m²
 4,4 kg	4.4 kg
 4,4 m	4.4 m
+4,5 cm tirés	4.5 cm pulled
+4,5 cm	4.5 cm
 4,6 m²	4.6 m²
 4,7 kg	4.7 kg
 4,7 fois	4.7 times
@@ -501,6 +529,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 42 km/h	42 km/h
 42 m	42 m
 42°, en butée	42°, at the stop
+43 à 48	43 to 48
 430 N	430 N
 430 N par brin	430 N per strand
 434 kg, équipage assis sur les bancs, moteur relevé, eau plate ; vitesses en nœuds selon l'angle du vent réel, voilure la plus rapide.	434 kg, crew seated on the benches, motor tilted up, flat water; speeds in knots according to the true wind angle, fastest sail plan.
@@ -510,6 +539,8 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 46 km/h	46 km/h
 470 N	470 N
 470 N par brin	470 N per strand
+48 à 61	48 to 61
+48 à 61 N à 45 km/h	48 to 61 N at 45 km/h
 480 N	480 N
 480 N par pied	480 N per foot
 48 km/h	48 km/h
@@ -547,6 +578,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 50 · dessus z 506 → 517 · x 2 319 → 3 139 (rails 2 262 → 3 145 : 6 de marge à l’attaque)	50 · top z 506 → 517 · x 2,319 → 3,139 (rails 2,262 → 3,145: 6 of margin at the catch)
 500 MPa (≈ 600 en compression)	500 MPa (≈ 600 in compression)
 50 N	50 N
+52 à 56	52 to 56
 53 près de l'anneau (31 plus loin) / 22 / 30	53 near the ring (31 further away) / 22 / 30
 530 N	530 N
 530 N par pied	530 N per foot
@@ -583,6 +615,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 64 N	64 N
 65 / 163 (196) MPa	65 / 163 (196) MPa
 66 N	66 N
+67 à 72	67 to 72
 6 000 N	6,000 N
 7 MPa	7 MPa
 7,4 kg	7.4 kg
@@ -591,8 +624,10 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 70 N	70 N
 710 derrière la face AR de la poutre AV	710 aft of the rear face of the front beam
 710 derrière la poutre AV	710 behind the front beam
+72 à 80	72 to 80
 75 (comme le PVC de 2021)	75 (like the 2021 PVC)
 76 m³	76 m³
+78 à 86	78 to 86
 7 400 N	7,400 N
 7 600 N	7,600 N
 8 couples	8 frames
@@ -602,6 +637,8 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 8,9 fois	8.9 times
 80 N	80 N
 86 mm	86 mm
+86 à 96	86 to 96
+88 à 89 %	88 to 89%
 9 156 ; profil 127 × 76 ; capelage à 6 604 ; barres de flèche 325 ou 465	9,156; section 127 × 76; hounds at 6,604; spreaders 325 or 465
 9 156 ; profil 127 × 76 ; quête 5°	9,156; section 127 × 76; rake 5°
 9 avril 2013	9 April 2013
@@ -609,6 +646,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 90 MPa (≈ 420)	90 MPa (≈ 420)
 90 N	90 N
 92 MPa (limite 250)	92 MPa (yield 250)
+93 à 104	93 to 104
 97 mm devant	97 mm ahead
 980 N par cordage	980 N per rope
 9 kN	9 kN
@@ -646,6 +684,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 <1/><2><3>À la vitesse choisie</3><4>La puissance qu'il faut fournir pour la tenir.</4></2>	<1/><2><3>At the chosen speed</3><4>The power it takes to hold it.</4></2>
 <1/><2>entière</2>	<1/><2>full</2>
 <1/><2>tout droit</2>	<1/><2>straight ahead</2>
+<1/><2>à fond</2>	<1/><2>fully home</2>
 <1/>Aile au neutre	<1/>Wing in neutral
 <1/>Ailes	<1/>Wings
 <1/>CATABIKE	<1/>CATABIKE
@@ -996,6 +1035,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 <1>L'intervention interne.</1> On peut même agir sur les représentations internes pendant le calcul : amplifier un seul trait⁵ suffit à changer la conduite du modèle (Templeton et al. 2024). Les poids, eux, restent les mêmes.	<1>Internal intervention.</1> One can even act on the internal representations during the computation: amplifying a single feature⁵ is enough to change the behaviour of the model (Templeton et al. 2024). The weights themselves stay the same.
 <1>L'inverse</1> (réduire la voile sous le vent) donne les mêmes vitesses, avec une barre neutre au près et molle au travers : après un virement on peut garder la voilure telle quelle pour un contre-bord au près, pas pour un bord de travers.	<1>The reverse</1> (reducing the leeward sail) gives the same speeds, with a neutral helm close-hauled and lee helm on a beam reach: after tacking, the sail plan can be kept as it is for a close-hauled leg on the other tack, not for a beam-reaching leg.
 <1>La barre du haut.</1> Une planche d’épicéa de 125 × 13 × 2,1 cm, rabotée en forme d’aile, environ 1 kg avec ses deux manchons. Ils coiffent les têtes des mâts, à 3,20 m du sol.	<1>The top bar.</1> A spruce plank of 125 × 13 × 2.1 cm, planed to a wing section, about 1 kg with its two sleeves. They cap the mastheads, 3.20 m above ground.
+<1>La bobine</1>, de 13 mm, coulisse derrière le mât dans une glissière de 13 cm, collée sur le pont : une cale en biais, qui rattrape la pente, et deux baguettes, coupées dans les chutes. Contre le mât, l’aile ne pousse presque pas ; à 10,5 cm de lui, elle pousse à fond.	<1>The bobbin</1>, 13 mm, slides behind the mast in a 13 cm slide glued to the deck: a wedge, which makes up for the slope, and two battens, cut from offcuts. Against the mast, the wing hardly pushes; 10.5 cm from it, it pushes fully.
 <1>La bobine</1>, de 13 mm, coulisse sur le pont dans une petite rainure, droit derrière le mât. Un cordon de 2 mm la tient à 10,5 cm du mât ; lâché, il la laisse revenir contre lui.	<1>The bobbin</1>, 13 mm, slides on the deck in a small groove, straight behind the mast. A 2 mm cord holds it 10.5 cm from the mast; released, it lets the bobbin come back against it.
 <1>La came.</1> Un anneau, fixé en tête de mât, ne tourne pas. Un galet le suit en tournant avec l'aile et commande la queue par une tringle, le long du balancier. Quand l'aile passe l'axe du vélo, le galet change de rayon et la queue change de sens, d'elle-même, en quelques degrés. Le vent vient du côté du vélo : 10,3° de queue, 13° d'incidence ; l'aile pousse vers l'ama, qui tient jusqu'à 274 N. Il vient du côté de l'ama : 6,3° et 8°, car elle se soulève dès 61 N.	<1>The cam.</1> A ring, fixed at the masthead, does not turn. A roller follows it as it turns with the wing, and drives the tail through a push rod along the boom. When the wing passes the bike's axis, the roller changes radius and the tail changes direction by itself, within a few degrees. Wind from the bike's side: 10.3° of tail, 13° of incidence; the wing pushes towards the ama, which holds up to 274 N. Wind from the ama's side: 6.3° and 8°, because it lifts at 61 N.
 <1>La came.</1> Un anneau, fixé en tête de mât, ne tourne pas. Un galet le suit en tournant avec l'aile et commande la queue par une tringle, le long du balancier. Quand l'aile passe l'axe du vélo, le galet change de rayon et la queue change de sens, d'elle-même, en quelques degrés. Le vent vient du côté du vélo : 10,3° de queue, 13° d'incidence ; l'aile pousse vers l'ama, qui tient jusqu'à 274 N. Il vient du côté de l'ama : 6,3° et 8°, car l'ama se soulève dès 61 N.	<1>The cam.</1> A ring, fixed at the masthead, does not turn. A roller follows it as it turns with the wing, and drives the tail through a push rod along the boom. When the wing passes the bike's axis, the roller changes radius and the tail changes direction by itself, within a few degrees. Wind from the bike's side: 10.3° of tail, 13° of incidence; the wing pushes towards the ama, which holds up to 274 N. Wind from the ama's side: 6.3° and 8°, because the ama lifts at 61 N.
@@ -1004,6 +1044,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 <1>La came.</1> Un anneau, fixé en tête de mât, ne tourne pas. Un galet le suit en tournant avec l'aile et commande la queue par une tringle, le long du balancier. Quand l'aile passe l'axe du vélo, le galet change de rayon et la queue change de sens, d'elle-même, en quelques degrés. Le vent vient du côté du vélo : 9° de queue, 13° d'incidence ; l'aile pousse vers l'ama, qui tient jusqu'à 288 N. Il vient du côté de l'ama : 5,5° et 8°, car elle se soulève dès 78 N.	<1>The cam.</1> A ring, fixed at the masthead, does not turn. A roller follows it as it turns with the wing, and drives the tail through a push rod along the boom. When the wing passes the bike's axis, the roller changes radius and the tail changes direction by itself, within a few degrees. Wind from the bike's side: 9° of tail, 13° of incidence; the wing pushes towards the ama, which holds up to 288 N. Wind from the ama's side: 5.5° and 8°, because it lifts at 78 N.
 <1>La came.</1> Un anneau, fixé en tête de mât, ne tourne pas. Un galet le suit en tournant avec l'aile et commande la queue par une tringle, le long du balancier. Quand l'aile passe l'axe du vélo, le galet change de rayon et la queue change de sens, d'elle-même, en quelques degrés. Le vent vient du côté du vélo : 9° de queue, 13° d'incidence ; l'aile pousse vers le module, qui tient jusqu'à 330 N. Il vient du côté de l'ama : 5,5° et 8°, car le module se soulève dès 84 N.	<1>The cam.</1> A ring, fixed at the masthead, does not turn. A roller follows it as it turns with the wing, and drives the tail through a push rod along the boom. When the wing passes the bike's axis, the roller changes radius and the tail changes direction by itself, within a few degrees. Wind from the bike's side: 9° of tail, 13° of incidence; the wing pushes towards the module, which holds up to 330 N. Wind from the ama's side: 5.5° and 8°, because the module lifts at 84 N.
 <1>La capote</1> : abri du type HideyHood 180 (Cave Innovations : 3,34 × 2,50 × 1,67, 8 kg, toile polyester 400D). Arceaux de fibre de verre en demi-ellipses identiques (1,25 × 1,67, 4,61 m) dont les bouts se rejoignent sur un pivot de chaque côté : ouverte, demi-ellipsoïde de révolution autour de l'axe des pivots ; <2>10 arceaux au moins (JD)</2>, fuseaux de 20°.	<1>The canopy</1>: shelter of the HideyHood 180 type (Cave Innovations: 3.34 × 2.50 × 1.67, 8 kg, 400D polyester fabric). Identical half-ellipse fibreglass hoops (1.25 × 1.67, 4.61 m) whose ends meet on a pivot on each side: open, a half-ellipsoid of revolution about the pivot axis; <2>at least 10 hoops (JD)</2>, 20° gores.
+<1>La cordelette</1>, de 2 mm, part de chaque bobine, sort de la glissière par l’arrière, suit le bras dans des œillets lisses et monte à droite du cadre. Les deux brins s’y rejoignent par un nœud, à régler pour que les deux bobines soient à la même place. Une boule, au bout, l’empêche de filer.	<1>The line</1>, 2 mm, starts from each bobbin, leaves the slide at the back, follows the cross beam through smooth eyes and runs up the right of the frame. There the two strands join in a knot, adjusted so that both bobbins sit at the same place. A ball at the end keeps it from running out.
 <1>La fourche.</1> Deux joues de quatre plis (SJ) et deux flasques (SF), dont les tenons entrent dans les joues. Trois ronds (SR), collés en dedans de chaque joue, arrivent au moyeu ; un axe de 8 mm traverse le tout. On la glisse par-dessous, le caisson sur des tréteaux. De côté, elle s’appuie sur les tasseaux ; vers le haut, ses épaules poussent la plaque au droit des couples C4. Un cordage de 4 mm, passé sur une cheville de frêne en haut de la fourche, traverse la plaque haute et se bloque par un cabillot, un bout de bois en travers.	<1>The fork.</1> Two cheeks of four plies (SJ) and two webs (SF), whose tabs go into the cheeks. Three washers (SR), glued inside each cheek, reach the hub; an 8 mm axle goes through it all. The fork slides in from below, with the case on trestles. Sideways, it bears on the battens; upwards, its shoulders push the plate in line with the C4 frames. A 4 mm rope, passed over an ash peg at the top of the fork, goes through the top plate and is held by a toggle, a stick laid across the hole.
 <1>La hauteur.</1> Des cales de 3 mm sur les épaules la règlent, deux pour commencer, sciées dans les deux chutes CL des ouvertures. On vise 1,5 cm du sol, cycliste assis, pneus gonflés, sur un sol plat. Plus haut, elle arrive trop tard : à 3 cm, la limite tombe de 37 à 30 km/h à 30 m de rayon. Plus bas, elle porterait sur la moindre bosse, et soulagerait les roues du vélo.	<1>The height.</1> 3 mm shims on the shoulders set it, two to start with, sawn from the two CL offcuts of the openings. Aim for 1.5 cm above ground, rider seated, tyres pumped up, on flat ground. Any higher, and the wheel comes in too late: at 3 cm, the limit falls from 37 to 30 km/h at a radius of 30 m. Any lower, and it would bear on the slightest bump, and take load off the bike's wheels.
 <1>La hauteur.</1> Des cales de 3 mm, entre la barre et le haut des fentes, la règlent, deux pour commencer, sciées dans la chute de l’ouverture. On vise 1,2 cm du sol, cycliste assis, pneus gonflés, sur un sol plat. Plus haut, elle arrive trop tard : à 3 cm, la limite tombe de 33 à 26 km/h à 30 m de rayon. Plus bas, elle porterait sur la moindre bosse.	<1>The height.</1> 3 mm shims, between the bar and the top of the slots, set it, two to start with, sawn from the offcut of the opening. Aim for 1.2 cm above ground, rider seated, tyres pumped up, on flat ground. Any higher, and the wheel comes in too late: at 3 cm, the limit falls from 33 to 26 km/h at a radius of 30 m. Any lower, and it would bear on the slightest bump.
@@ -1016,6 +1057,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 <1>La mémoire.</1> Des notes gardées d'une conversation à l'autre sont réinjectées dans le contexte. Le modèle « se souvient » parce qu'on lui relit ses notes, non parce que ses poids ont changé.	<1>Memory.</1> Notes kept from one conversation to the next are fed back into the context. The model “remembers” because its notes are read back to it, not because its weights have changed.
 <1>La poutre.</1> Les deux âmes (BA) entre le dessus et le dessous (BS), collés aux congés. Les quatre gabarits (BG) placent ensuite les bandes du nez (BN) et de la queue (BQ).	<1>The box.</1> The two webs (BA) between the top and the bottom (BS), glued with fillets. The four formers (BG) then place the strips of the nose (BN) and of the tail (BQ).
 <1>La queue</1> fait 17 × 62 cm. Elle pend au bout d’un tube, 55 cm derrière le mât, en haut de l’aile, à plus de 2,50 m du sol. Son axe est à 3,7 cm de son bord d’attaque. Devant, à 40 cm du mât, un contrepoids de 0,47 kg équilibre le tout.	<1>The tail</1> is 17 × 62 cm. It hangs at the end of a boom, 55 cm behind the mast, at the top of the wing, more than 2.50 m above ground. Its hinge is 3.7 cm from its leading edge. In front, 40 cm from the mast, a 0.47 kg counterweight balances the whole.
+<1>La tension du sandow, réglée en roulant.</1> Une seule cordelette tire les deux bobines vers l'arrière et se coince dans un taquet, sur le cadre du vélo, sous le guidon. À fond, elle est tirée de 8 cm et les bobines sont à 10,5 cm des mâts : c'est là que les ailes poussent le mieux. Quand le vent monte, on rend de la cordelette : les sandows se détendent, les ailes prennent moins d'incidence, et l'effort de côté baisse plus vite que la poussée. En route, la cordelette tire environ 1 kg sur le taquet ; à la main, il en faut 2 ou 3, à cause des renvois.	<1>The bungee tension, set while riding.</1> A single line pulls both bobbins backwards and jams in a cleat, on the frame of the bike, under the handlebar. Fully home, it is pulled by 8 cm and the bobbins are 10.5 cm from the masts: that is where the wings push best. When the wind rises, you let some line out: the bungees slacken, the wings take less incidence, and the side force drops faster than the thrust. Under way, the line pulls about 1 kg on the cleat; by hand it takes 2 or 3, because of the turns in its path.
 <1>La tension.</1> Deux anneaux de sandow de 8 mm, sous le plateau du bas, tirent la toile vers le bas avec environ 280 N. Une drisse la hisse. Pour prendre un ris, on descend de quatre nervures, ou de huit, et on accroche les anneaux à la nervure doublée.	<1>The tension.</1> Two rings of 8 mm bungee, under the bottom platform, pull the cloth down with about 280 N. A halyard raises it. To take in a reef, lower by four ribs, or eight, and hook the rings onto the doubled rib.
 <1>La tenue de cap.</1> Les ailes poussent de côté au-dessus des roues directrices : les rafales se sentiront dans le guidon. Si elles gênent, augmenter la chasse, ou ajouter un petit amortisseur de direction.	<1>Holding a course.</1> The wings push sideways above the steered wheels: gusts will be felt in the handlebar. If they are a nuisance, increase the trail, or add a small steering damper.
 <1>La toile</1> fait 62 cm de tour. Un œillet prend sur la dent du nez ; derrière, une fermeture éclair en spirale de taille 5 s’appuie sur le bout des nervures, et la tend quand on la ferme. Vers les yeux du cycliste, un panneau de film transparent.	<1>The cloth</1> is 62 cm around. An eyelet hooks onto the tooth at the nose; behind, a size 5 coil zip bears on the ends of the ribs, and closing it pulls the cloth tight. Level with the rider's eyes, a window of clear film.
@@ -1064,6 +1106,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 <1>Le levier du vélo</1> se serre dans sa fourche avec l’attache rapide de la roue. Son bras fait 8,5 cm.	<1>The lever of the bike</1> is clamped in its fork with the quick release of the wheel. Its arm is 8.5 cm long.
 <1>Le levier.</1> Il n'y en a qu'un, au guidon, pour mettre l'aile au neutre : à l'arrêt, dans un village, au croisement d'un camion. Cordon tendu, la came commande. Cordon lâché, ou cassé, un élastique fait monter l'anneau de 13 mm, le galet roule sur un rond, la queue revient dans l'axe et l'aile suit le vent sans pousser.	<1>The lever.</1> There is only one, on the handlebar, to put the wing in neutral: when stopped, in a village, when a truck comes the other way. Cord tight, the cam is in charge. Cord released, or broken, an elastic lifts the ring by 13 mm, the roller runs on a round part, the tail returns to the axis and the wing follows the wind without pushing.
 <1>Le levier.</1> Il pivote sous l'aile, à 16,5 cm derrière le mât, et tourne avec elle. L'anneau de sandow entoure le mât, une goupille au bout du levier, et une bobine posée sur la coque, 10,5 cm derrière le mât. Quand l'aile passe d'un côté à l'autre, le sandow tire la goupille vers la bobine, donc de l'autre côté, jusqu'à une butée. Deux cordelettes montent dans l'aile, suivent le tube de queue et font tourner la queue du même angle. Un virage, une saute de vent ou un tour complet ne changent rien : l'anneau glisse autour du mât, et rien ne s'enroule.	<1>The lever.</1> It pivots under the wing, 16.5 cm behind the mast, and turns with it. The bungee ring goes round the mast, a pin at the tip of the lever, and a bobbin that sits on the hull, 10.5 cm behind the mast. When the wing crosses from one side to the other, the bungee pulls the pin towards the bobbin, so to the other side, until it meets a stop. Two thin cords go up inside the wing, follow the boom and turn the tail by the same angle. A bend, a wind shift or a full turn makes no difference: the ring slides round the mast, and nothing winds up.
+<1>Le levier.</1> Il pivote sous l'aile, à 16,5 cm derrière le mât, et tourne avec elle. L'anneau de sandow entoure le mât, une goupille au bout du levier, et une bobine qui coulisse sur la coque, derrière le mât. Quand l'aile passe d'un côté à l'autre, le sandow tire la goupille vers la bobine, donc de l'autre côté, jusqu'à une butée. Deux cordelettes montent dans l'aile, suivent le tube de queue et font tourner la queue du même angle. Un virage, une saute de vent ou un tour complet ne changent rien : l'anneau glisse autour du mât, et rien ne s'enroule.	<1>The lever.</1> It pivots under the wing, 16.5 cm behind the mast, and turns with it. The bungee ring goes round the mast, a pin at the end of the lever, and a bobbin that slides on the hull, behind the mast. When the wing passes from one side to the other, the bungee pulls the pin towards the bobbin, so to the other side, as far as a stop. Two cords run up inside the wing, follow the tail tube and turn the tail by the same angle. A bend, a sudden wind shift or a full turn change nothing: the ring slips round the mast, and nothing winds up.
 <1>Le levier.</1> Il pivote sous le plateau de l'aile et tourne avec elle. L'anneau de sandow entoure le mât, une goupille au bout du levier, et une bobine posée sur le caisson, derrière le mât. Quand l'aile passe d'un côté du vélo à l'autre, le sandow tire la goupille vers la bobine, donc de l'autre côté, jusqu'à une butée. Deux cordelettes montent dans l'aile, suivent le balancier et font tourner la queue du même angle. Un virage, une saute de vent ou un tour complet ne changent rien : l'anneau glisse autour du mât, et rien ne s'enroule.	<1>The lever.</1> It pivots under the platform of the wing and turns with it. The bungee ring goes round the mast, a pin at the tip of the lever, and a bobbin that sits on the case, behind the mast. When the wing crosses from one side of the bike to the other, the bungee pulls the pin towards the bobbin, so to the other side, until it meets a stop. Two thin cords go up inside the wing, follow the boom and turn the tail by the same angle. A bend, a wind shift or a full turn makes no difference: the ring slides round the mast, and nothing winds up.
 <1>Le levier.</1> Une barre de 14 cm, large de 8 mm et épaisse de 5, au ras du plateau, par-dessous. Son axe est à 26 cm derrière celui du mât. Le bras avant fait 6 cm ; une goupille, un jonc de verre de 8 mm, descend de son bout presque jusqu’au caisson, avec une rondelle en bas pour retenir l’anneau. Le bras arrière fait 7 cm : il s’arrête juste avant l’anneau arrière du tirant bas.	<1>The lever.</1> A bar 14 cm long, 8 mm wide and 5 thick, flush against the underside of the platform. Its pivot is 26 cm behind the axis of the mast. The front arm is 6 cm long; a pin, an 8 mm glass rod, goes down from its tip almost to the case, with a washer at the bottom to hold the ring. The rear arm is 7 cm long: it ends just before the rear ring of the downhaul.
 <1>Le levier</1> a la forme d’un T : un bras de 4 cm vers le mât, une barre de 6,6 cm en travers. Son axe est sous le plateau de l’aile, à 16,5 cm derrière celui du mât. Une goupille descend du bout du bras, avec une rondelle qui retient l’anneau.	<1>The lever</1> is shaped like a T: an arm of 4 cm towards the mast, a bar of 6.6 cm across. Its axis is under the platform of the wing, 16.5 cm behind that of the mast. A pin goes down from the tip of the arm, with a washer that retains the ring.
@@ -1071,10 +1114,12 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 <1>Le miroir.</1> Le <2>Zhuangzi</2> décrit ainsi le cœur de l'homme accompli² :	<1>The mirror.</1> The <2>Zhuangzi</2> describes the heart of the accomplished man² thus:
 <1>Le modèle de puissance classique :</1> James C. Martin et autres, « Validation of a Mathematical Model for Road Cycling Power », <2>Journal of Applied Biomechanics</2>, vol. 14, 1998, p. 276-291 † (<3>doi</3>).	<1>The classic power model:</1> James C. Martin and others, “Validation of a Mathematical Model for Road Cycling Power”, <2>Journal of Applied Biomechanics</2>, vol. 14, 1998, pp. 276–291 † (<3>doi</3>).
 <1>Le neutre.</1> Les cordons des deux bobines se rejoignent au guidon, dans un taquet coinceur. Un geste les lâche : les deux ailes cessent de pousser. Pour repartir, on retire 8 cm de cordon, avec 3 kg d’effort au plus.	<1>Neutral.</1> The cords of the two bobbins meet at the handlebar, in a jam cleat. One flick releases them: both wings stop pushing. To set off again, pull 8 cm of cord back, with 3 kg of effort at most.
+<1>Le neutre.</1> On dégage la cordelette du taquet et on la lâche : à l'arrêt, dans un village, au croisement d'un camion. Un petit sandow ramène chaque bobine contre son mât, le grand remet le levier et la queue dans l'axe, et l'aile suit le vent, presque sans pousser. L'effort de côté tombe de moitié en une demi-seconde environ. Il en va de même si la cordelette casse. Le petit sandow est indispensable : quand l'aile est presque dans l'axe du vélo, le grand ne tire plus sur la bobine, et elle s'arrêterait en chemin.	<1>Neutral.</1> Take the line out of the cleat and let it go: at a stop, in a village, when a lorry comes the other way. A small bungee brings each bobbin back against its mast, the large one puts the lever and the tail back in line, and the wing follows the wind, with almost no push. The side force halves in about half a second. The same happens if the line breaks. The small bungee is essential: when the wing is almost in line with the bike, the large one no longer pulls on the bobbin, and it would stop on the way.
 <1>Le neutre.</1> Un cordon, pris dans un taquet coinceur au guidon, tient la bobine à sa place. Un geste le libère : à l'arrêt, dans un village, au croisement d'un camion. La bobine revient alors contre le mât, le sandow remet le levier et la queue dans l'axe, et l'aile suit le vent sans pousser. Il en va de même si le cordon casse. Pour repartir, on retire à la main 14 cm de cordon, avec 1,6 kg d'effort au plus.	<1>Neutral.</1> A cord, held in a jam cleat on the handlebar, keeps the bobbin in place. One flick frees it: when stopped, in a village, when a truck comes the other way. The bobbin then goes back to the mast, the bungee brings the lever and the tail back in line, and the wing follows the wind without pushing. The same happens if the cord breaks. To set off again, pull 14 cm of cord back by hand, with 1.6 kg of effort at most.
 <1>Le neutre.</1> Un cordon, pris dans un taquet coinceur au guidon, tient les deux bobines à leur place. Un geste le libère : à l'arrêt, dans un village, au croisement d'un camion. Les bobines reviennent contre les mâts, les sandows remettent les leviers et les queues dans l'axe, et les ailes suivent le vent sans pousser. Il en va de même si le cordon casse. Pour repartir, on retire à la main 8 cm de cordon, avec 3 kg d'effort au plus.	<1>Neutral.</1> A cord, held in a jam cleat on the handlebar, keeps the two bobbins in place. One flick frees it: when stopped, in a village, when a truck comes the other way. The bobbins go back to the masts, the bungees bring the levers and the tails back in line, and the wings follow the wind without pushing. The same happens if the cord breaks. To set off again, pull 8 cm of cord back by hand, with 3 kg of effort at most.
 <1>Le papillon.</1>	<1>The butterfly.</1>
 <1>Le pendant technique.</1> Un LLM lit et écrit des paroles : les tokens. Entre l'entrée et la sortie, il forme des représentations internes que la recherche en interprétabilité³ commence à décrire. Ces « traits » se superposent⁴ dans un même espace (Elhage et al. 2022).	<1>The technical counterpart.</1> An LLM reads and writes words: the tokens. Between input and output, it forms internal representations that interpretability³ research is beginning to describe. These “features” are superposed⁴ in a single space (Elhage et al. 2022).
+<1>Le petit sandow de rappel</1>, de 2 mm, 18 cm au repos, va de la bobine à un œillet, 20 cm devant le mât. Il tire de 1,7 à 3,2 N, assez pour ramener la bobine quand on lâche tout. Sans lui, aile presque dans l’axe du vélo, elle s’arrêterait en chemin.	<1>The small return bungee</1>, 2 mm, 18 cm at rest, runs from the bobbin to an eye 20 cm ahead of the mast. It pulls 1.7 to 3.2 N, enough to bring the bobbin back when you let everything go. Without it, with the wing almost in line with the bike, the bobbin would stop on the way.
 <1>Le pied de mât.</1> Un jeu de 1 mm au pont se voit de 2 cm en tête : ajuster le manchon. Charger la barre de côté, à l’arrêt, avec un peson : 160 N à mi-hauteur des ailes.	<1>The mast foot.</1> A play of 1 mm at the deck shows as 2 cm at the masthead: adjust the sleeve. Load the bar sideways, at a standstill, with a spring balance: 160 N at mid-height of the wings.
 <1>Le pivot est vertical</1>, à 1,10 m devant l’axe de la roue arrière. La fourche est montée à l’envers, tournée vers l’arrière : la roue touche le sol 4 cm derrière son pivot et se remet droite d’elle-même.	<1>The pivot is vertical</1>, 1.10 m ahead of the rear axle. The fork is fitted back to front, turned backwards: the wheel touches the ground 4 cm behind its pivot and straightens by itself.
 <1>Le plein qui a la forme du vide.</1> En approchant le plein des mots, le LLM donne-t-il du Dao une vue nouvelle, ou plus précise ? Nouvelle, oui. Le <2>Daodejing</2> l'énonce : « la grande plénitude semble vide ; son usage est inépuisable » (<3>dà yíng ruò chōng, qí yòng bù qióng</3> 大盈若沖，其用不窮 ; ch. 45). Le modèle de base en donne une illustration exacte. Il contient toutes les voix et n'en a aucune (axe 4) : c'est parce qu'il est plein de tout qu'il fonctionne comme un vide qui attend son contexte (axe 2). Ce n'est pas la bibliothèque de Babel, plein total et donc pur bruit (axe 3), mais un plein pondéré par le probable : un vide dont on se sert. [analogie]	<1>The fullness that has the shape of emptiness.</1> In approaching the fullness of words, does the LLM give a new, or more precise, view of the Dao? New, yes. The <2>Daodejing</2> states it: “the great fullness seems empty; its use is inexhaustible” (<3>dà yíng ruò chōng, qí yòng bù qióng</3> 大盈若沖，其用不窮; ch. 45). The base model gives an exact illustration of it. It contains all voices and has none (axis 4): it is because it is full of everything that it works as an emptiness waiting for its context (axis 2). It is not the Library of Babel, total fullness and therefore pure noise (axis 3), but a fullness weighted by the probable: an emptiness that one uses. [analogy]
@@ -1083,6 +1128,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 <1>Le puits.</1> Deux couples C4, entre les parois E1 et P1 ; un tasseau de pin de 12 mm dans chacun des quatre coins, sur toute la hauteur, et un autre au pied de chaque couple, côté dehors. Dessous, une ouverture de 11,6 × 8 cm ; dessus, un trou de 8,5 mm pour le cordage.	<1>The well.</1> Two frames C4, between walls E1 and P1; a 12 mm pine batten in each of the four corners, over the full height, and another at the foot of each frame, on the outside. Underneath, an opening of 11.6 × 8 cm; on top, an 8.5 mm hole for the rope.
 <1>Le puits.</1> Deux couples C4, entre les parois E1 et P1 ; un tasseau de pin de 12 mm dans chacun des quatre coins, sur toute la hauteur. Dessous, une ouverture de 12,2 × 8 cm ; dessus, un trou de 8,5 mm pour le cordage qui pend la jambe. À 28 cm de part et d’autre, les deux autres couples C4 et leurs tasseaux retiennent les cordages.	<1>The well.</1> Two frames C4, between walls E1 and P1; a 12 mm pine batten in each of the four corners, over the full height. Underneath, an opening of 12.2 × 8 cm; on top, an 8.5 mm hole for the rope that the leg hangs from. 28 cm to either side, the other two C4 frames and their battens hold the ropes.
 <1>Le raisonnement.</1> On peut faire écrire au modèle des étapes intermédiaires avant sa réponse (Wei et al. 2022) ; les modèles dits « de raisonnement »⁴ le font d'eux-mêmes. Ces étapes entrent à leur tour dans le contexte et orientent la suite.	<1>Reasoning.</1> The model can be made to write intermediate steps before its answer (Wei et al. 2022); so-called “reasoning” models⁴ do it of their own accord. These steps in turn enter the context and steer what follows.
+<1>Le retour au neutre.</1> Mettre l’aile dans l’axe du vélo et lâcher la cordelette : la bobine doit revenir seule jusqu’au mât. Sinon, tendre davantage le petit sandow, ou adoucir les renvois.	<1>The return to neutral.</1> Put the wing in line with the bike and let the line go: the bobbin must come back to the mast by itself. If not, tighten the small bungee, or ease the turns in the path.
 <1>Le revers :</1> le propriétaire d'un Tiki 38 juge ces ligatures pénibles à régler : la tension vient des tours en travers, et quelques brins restent plus lâches que les autres (<2>Boat Design</2>).	<1>The downside:</1> the owner of a Tiki 38 finds these lashings tedious to adjust: the tension comes from the turns across, and a few strands stay looser than the others (<2>Boat Design</2>).
 <1>Le ripage.</1> Si les deux roues avant ne sont pas d’accord de 3°, leurs pneus tirent l’un contre l’autre, de 130 N chacun : environ 40 W de perdus à 20 km/h. Un degré ne coûte presque rien.	<1>Scrubbing.</1> If the two front wheels disagree by 3°, their tyres pull against each other, with 130 N each: about 40 W lost at 20 km/h. One degree costs next to nothing.
 <1>Le ripage.</1> Si les deux roues avant ne sont pas d’accord de 3°, leurs pneus tirent l’un contre l’autre, de 145 N chacun : environ 40 W de perdus à 20 km/h. Un degré ne coûte presque rien.	<1>Scrubbing.</1> If the two front wheels disagree by 3°, their tyres pull against each other, with 145 N each: about 40 W lost at 20 km/h. One degree costs next to nothing.
@@ -1091,6 +1137,8 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 <1>Le sens par différence.</1> Le chapitre 2 pose que les termes s'engendrent par contraste :	<1>Meaning by difference.</1> Chapter 2 holds that terms beget one another by contrast:
 <1>Le soleil qu'il fait vraiment :</1> les heures d'ensoleillement mois par mois à Quimper, qui ont servi au calcul des cellules (<2>Météo-France, fiche climatologique</2>).	<1>The sun there really is:</1> the hours of sunshine month by month in Quimper, used to calculate the cells (<2>Météo-France, climate sheet</2>).
 <1>Le soufflet.</1>	<1>The bellows.</1>
+<1>Le taquet coinceur</1> est un petit modèle, pour cordages de 1 à 4 mm : 44 mm de long, deux vis de 3 mm à 24 mm l’une de l’autre, 13 g. Il tient au cadre et pas au guidon : braquer ne tire donc pas sur la cordelette. On tire vers le haut pour tendre ; on la dégage de côté pour en rendre, ou pour tout lâcher.	<1>The jam cleat</1> is a small model, for 1 to 4 mm line: 44 mm long, two 3 mm screws 24 mm apart, 13 g. It is fixed to the frame, not to the handlebar: so steering does not pull on the line. Pull up to tighten; take the line out sideways to ease it, or to let it all go.
+<1>Le taquet et la tension du sandow</1>	<1>The cleat and the bungee tension</1>
 <1>Le troisième étage.</1> Le modèle atteint-il le sens (<2>yì</2> 意) ? La question divise les chercheurs. Pour Bender et Koller (2020), un système entraîné sur la seule forme ne peut pas apprendre le sens ; pour Piantadosi et Hill (2022), le sens peut naître des relations entre concepts, sans référence directe au monde.	<1>The third storey.</1> Does the model reach meaning (<2>yì</2> 意)? The question divides researchers. For Bender and Koller (2020), a system trained on form alone cannot learn meaning; for Piantadosi and Hill (2022), meaning can arise from the relations between concepts, without direct reference to the world.
 <1>Le trou du mât</1> fait 35 mm pour un tube de 32 : la place d’une bague mince, ou d’un ruban glissant. L’axe est à 60 mm du nez, soit 20 % de la corde. Ne pas le reculer : à 27 %, l’aile ne change plus de bord à tous les coups.	<1>The mast hole</1> is 35 mm for a 32 mm tube: room for a thin bush, or for slippery tape. Its centre is 60 mm from the nose, 20% of the chord. Do not move it back: at 27%, the wing no longer changes tack every time.
 <1>Le tube de fuite</1>, 10 mm, aligne les nervures et les fait tourner ensemble. Il va du plateau du bas à la perche de la queue.	<1>The trailing-edge tube</1>, 10 mm, lines up the ribs and makes them turn together. It runs from the bottom platform to the tail boom.
@@ -1102,6 +1150,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 <1>Les 30 premiers % déroulés font la moitié du chemin</1> ; par 10 nd la barre s'adoucit jusqu'aux voiles pleines ; à partir de 14 nd elle s'arrête vers + 5 à + 10 % (la gîte limite la toile : les réglages les plus rapides déventent une des voiles). Dérive au vent relevée, le plancher est à + 15–20 % : on ne revient pas au neutre par la voile seule, et ce n'est pas un défaut (Nacra d'origine : 26 à 32 % dans le même calcul). <2>Jamais mou.</2> Effort sur les deux safrans, au travers par 14 nd : 164, 104, 69, 40, 75 N (deux dérives) ; 196, 166, 147, 139, 150 N (dérive au vent relevée).	<1>The first 30% unfurled do half the work</1>; in 10 kn the helm lightens all the way to full sails; from 14 kn on it stops at about + 5 to + 10% (heel limits the sail area: the fastest trims spill wind from one of the sails). With the windward daggerboard raised, the floor is at + 15–20%: the sail alone does not bring the helm back to neutral, and that is not a defect (original Nacra: 26 to 32% in the same calculation). <2>Never lee helm.</2> Force on the two rudders, beam reach in 14 kn: 164, 104, 69, 40, 75 N (both daggerboards); 196, 166, 147, 139, 150 N (windward daggerboard raised).
 <1>Les ailes en toile</1>	<1>The cloth wings</1>
 <1>Les ailes.</1> Chaque mât descend dans sa coque, puis la barre coiffe les deux têtes. Le levier de la queue se règle une fois pour toutes : 5° des deux côtés.	<1>The wings.</1> Each mast goes down into its hull, then the bar caps the two heads. The tail lever is set once and for all: 5° on both sides.
+<1>Les ailes.</1> Chaque mât descend dans sa coque, puis la barre coiffe les deux têtes. Le levier de la queue se règle une fois pour toutes : 5° des deux côtés. On mène enfin la cordelette des sandows jusqu'à son taquet, sur le cadre.	<1>The wings.</1> Each mast goes down into its hull, then the bar caps the two heads. The tail lever is set once and for all: 5° on both sides. Last, run the line of the bungees to its cleat, on the frame.
 <1>Les bobines.</1> Deux, de 12 mm de diamètre, avec une joue en haut, nouées chacune au bout d’un cordon de 2 mm. Tirée, une bobine se cale sur un trou de la plaque haute, un peu plus petit qu’elle, sur l’axe en long du mât, à 17,5 cm derrière lui dans le sens où l’on roule ; il y a donc deux trous, pareils devant et derrière. L’autre reste contre le mât, dans l’anneau. Chaque cordon passe sous la plaque sur 6 cm, ressort par un second trou, au-delà du cercle que décrit la goupille, et court à plat jusqu’au bord du puits, puis au guidon, où un taquet coinceur le tient. Lui donner 14 cm de course, pas plus : la bobine vient alors contre le mât, sans pouvoir en faire le tour.	<1>The bobbins.</1> Two, 12 mm in diameter, with a flange at the top, each tied to the end of a 2 mm cord. When pulled, a bobbin seats on a hole in the top plate, slightly smaller than itself, in line with the mast lengthwise, 17.5 cm behind it in the direction you ride; so there are two holes, the same front and back. The other bobbin stays against the mast, inside the ring. Each cord runs under the plate for 6 cm, comes out through a second hole, beyond the circle swept by the pin, and lies flat to the edge of the well, then goes to the handlebar, where a jam cleat holds it. Give it 14 cm of travel, no more: the bobbin then comes against the mast and cannot go round it.
 <1>Les bouts relevés.</1> La plaque haute est plate. Celle du dessous est plate sur 1,06 m, au milieu, puis se relève à chaque bout : un arc de 30 cm, puis une pente droite de 18°. Le caisson a 20 cm d’épaisseur au milieu, 9 au bout du puits, 3 au bout.	<1>The raised ends.</1> The top plate is flat. The bottom one is flat over 1.06 m, in the middle, then rises at each end: a 30 cm arc, then a straight slope of 18°. The case is 20 cm deep in the middle, 9 at the end of the well, 3 at the tip.
 <1>Les butées.</1> Deux chevilles derrière la barre, dans deux lumières du plateau. On les règle en mesurant l’angle à la queue : 5° de chaque côté, soit 3,5 mm de course au bout du bras.	<1>The stops.</1> Two pegs behind the bar, in two slots of the platform. Set them by measuring the angle at the tail: 5° on each side, or 3.5 mm of travel at the tip of the arm.
@@ -1114,6 +1163,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 <1>Les deux biellettes</1>, en tube d’aluminium de 12 mm avec une rotule M6 à chaque bout, font 53,4 cm entre rotules. L’écart entre les deux roues se règle au filetage ; il doit être nul, guidon droit.	<1>The two rods</1>, 12 mm aluminium tube with an M6 ball joint at each end, are 53.4 cm long between joints. The toe-in of the two wheels is set on the thread; it must be zero with the handlebar straight.
 <1>Les deux butées.</1> C'est tout ce qu'il y a à régler. Le vent vient du côté du vélo : 7° de queue, 9° d'incidence ; l'aile pousse vers l'ama, qui tient jusqu'à 274 N. Il vient du côté de l'ama : 5° et 6°, car l'ama se soulève dès 61 N.	<1>The two stops.</1> They are all there is to set. Wind from the bike's side: 7° of tail, 9° of incidence; the wing pushes towards the ama, which holds up to 274 N. Wind from the ama's side: 5° and 6°, because the ama lifts at 61 N.
 <1>Les deux butées.</1> C'est tout ce qu'il y a à régler : 5° des deux côtés, car l'engin est pareil à gauche et à droite. L'aile se tient alors entre 7 et 12° d'incidence dès que le vent apparent dépasse 25 km/h. Par vent plus faible, le sandow, qui tire aussi un peu sur l'aile, la braque davantage.	<1>The two stops.</1> They are all there is to set: 5° on both sides, because the machine is the same on the left and on the right. The wing then sits at between 7 and 12° of incidence as soon as the apparent wind exceeds 25 km/h. In lighter wind the bungee, which also pulls a little on the wing, turns it further.
+<1>Les deux butées.</1> Elles se règlent une fois pour toutes : 5° des deux côtés, car l'engin est pareil à gauche et à droite. Sandow tendu à fond, l'aile se tient alors entre 7 et 12° d'incidence dès que le vent apparent dépasse 25 km/h. Par vent plus faible, le sandow, qui tire aussi un peu sur l'aile, la braque davantage.	<1>The two stops.</1> They are set once and for all: 5° on both sides, since the machine is the same left and right. With the bungee fully tight, the wing then sits at 7 to 12° of incidence as soon as the apparent wind exceeds 25 km/h. In lighter wind, the bungee, which also pulls a little on the wing, turns it further.
 <1>Les deux coques.</1> On coud les flancs, le fond et le pont sur cinq cloisons. On fait les joints à l'époxy, puis on pose dehors une couche de tissu de verre en biais.	<1>The two hulls.</1> Stitch the sides, the bottom and the deck onto five bulkheads. Make the joints with epoxy, then lay one layer of glass cloth on the bias outside.
 <1>Les deux coques</1>	<1>The two hulls</1>
 <1>Les deux leviers des petites fourches</1> font 15 cm et s’ouvrent de 30° : dans un virage, la roue intérieure tourne plus que l’autre.	<1>The two levers of the small forks</1> are 15 cm long and open by 30°: in a bend, the inner wheel turns more than the other.
@@ -1135,6 +1185,7 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 <1>Les paroles de gobelet.</1> Le même chapitre nomme un autre régime, les paroles de gobelet : « elles viennent chaque jour, accordées par la meule du ciel, et on les suit dans leur débordement » (<2>zhī yán rì chū, hé yǐ tiān ní, yīn yǐ màn yǎn</2> 巵言日出，和以天倪，因以曼衍). Selon une glose² ancienne, le gobelet (<3>zhī</3> 巵) penche quand il est plein et se redresse quand il est vide : une parole sans position fixe, qui épouse ce qui vient. C'est une bonne description d'un modèle qui règle chaque réponse sur son contexte [analogie].	<1>Goblet words.</1> The same chapter names another mode, goblet words: “they come forth every day, harmonised by the whetstone of heaven, and one follows them in their overflowing” (<2>zhī yán rì chū, hé yǐ tiān ní, yīn yǐ màn yǎn</2> 巵言日出，和以天倪，因以曼衍). According to an ancient gloss², the goblet (<3>zhī</3> 巵) tips over when full and rights itself when empty: a speech with no fixed position, which espouses what comes. It is a good description of a model that adjusts each answer to its context [analogy].
 <1>Les plus proches de CATABIKE</1>	<1>The closest to CATABIKE</1>
 <1>Les repères.</1> K, coques : KP pont, KF fond, KI et KE flancs intérieur et extérieur, KC1 à KC5 cloisons, puis G ou D pour la gauche ou la droite. B, bras : BA âmes, BS dessus et dessous, BN nez, BQ queue, BG gabarits. A, arceau : AA âmes, AD dessus, AS dessous, AN nez, AQ queue. J, joues du berceau ; JS, joues du bloc de selle. E, rondelles : EP et EC emplanture, EM passage du mât, ED tube de direction. N, nervures ; NR, doublages.	<1>The codes.</1> K, hulls: KP deck, KF bottom, KI and KE inner and outer sides, KC1 to KC5 bulkheads, then G or D for left or right. B, cross beam: BA webs, BS top and bottom, BN nose, BQ tail, BG formers. A, arch: AA webs, AD top, AS bottom, AN nose, AQ tail. J, cheeks of the cradle; JS, cheeks of the seat post block. E, rings: EP and EC mast step, EM mast passage, ED head tube. N, ribs; NR, doublers.
+<1>Les repères.</1> Marquer la cordelette de trois traits de couleur : à fond, 4,5 cm et 3,5 cm.	<1>The marks.</1> Mark the line with three coloured bands: fully home, 4.5 cm and 3.5 cm.
 <1>Les rites et les constitutions.</1> Le même chapitre décrit une pente : « perdu le Dao, vient la vertu ; perdue la vertu, l'humanité ; perdue l'humanité, la justice ; perdue la justice, les rites »³ (<2>shī dào ér hòu dé, shī dé ér hòu rén, shī rén ér hòu yì, shī yì ér hòu lǐ</2> 失道而後德，失德而後仁，失仁而後義，失義而後禮). Pour le <3>Laozi</3>, avoir besoin de règles écrites est le signe d'une perte, non d'un progrès. L'« IA constitutionnelle » entraîne un modèle à partir d'une liste de principes écrits (Bai et al. 2022) : dans ce vocabulaire, c'est une IA des rites.	<1>Rites and constitutions.</1> The same chapter describes a slope: “the Dao lost, virtue comes; virtue lost, humaneness; humaneness lost, righteousness; righteousness lost, the rites”³ (<2>shī dào ér hòu dé, shī dé ér hòu rén, shī rén ér hòu yì, shī yì ér hòu lǐ</2> 失道而後德，失德而後仁，失仁而後義，失義而後禮). For the <3>Laozi</3>, needing written rules is the sign of a loss, not of progress. “Constitutional AI” trains a model from a list of written principles (Bai et al. 2022): in this vocabulary, it is an AI of rites.
 <1>Les roues avant et la direction</1>	<1>The front wheels and the steering</1>
 <1>Les semelles.</1> Sous la plaque basse, au pied des parois E1 et P1, deux tasseaux de pin de 15 cm, entaillés, logent la barre. Quatre autres, de 6 cm, renforcent la plaque là où portent les bouts des cabillots : sans eux, d’après le calcul, elle casserait sur une bosse de 3 cm prise en virage.	<1>The pads.</1> Under the bottom plate, at the foot of walls E1 and P1, two notched pine battens, 15 cm long, seat the bar. Four others, 6 cm long, reinforce the plate where the ends of the toggles bear: without them, according to the calculation, it would break on a 3 cm bump taken in a bend.
@@ -1157,11 +1208,13 @@ ${xR > PAR_X[1] ? fmt(xR - PAR_X[1]) + ' derrière la poutre AR, qu\\'elle couvr
 <1>L’adhérence.</1> Une roue dont on lâche le guidon suit la route toute seule, comme une roulette, mais elle ne tient plus de côté. Sur sol mouillé, un virage de 10 m de rayon se prend alors à 16 km/h au lieu de 23.	<1>Grip.</1> A wheel whose handlebar is let go follows the road by itself, like a caster, but no longer holds sideways. On wet ground, a bend of 10 m radius then has to be taken at 16 km/h instead of 23.
 <1>L’aile.</1> Faire d’abord un tronçon de trois nervures, et y mesurer l’écart de la toile au profil, la torsion et le frottement.	<1>The wing.</1> First make a section with three ribs, and measure on it the gap between cloth and profile, the torsion and the friction.
 <1>L’anneau.</1> Du sandow de 3 mm, 45 cm de tour au repos, autour du mât, de la goupille et des deux bobines. Il s’étire de 15 à 77 % quand l’aile fait un tour complet, et tire alors de 3 à 8 N par brin.	<1>The ring.</1> 3 mm bungee cord, 45 cm round at rest, around the mast, the pin and both bobbins. It stretches by 15 to 77% as the wing makes a full turn, and then pulls 3 to 8 N per strand.
+<1>L’anneau</1> : du sandow de 3 mm, 29 cm de tour au repos, autour du mât, de la bobine et de la goupille. Bobine à 10,5 cm, quand l’aile fait un tour complet, il s’étire de 11 à 71 % et tire de 2 à 7 N par brin.	<1>The ring</1>: 3 mm bungee, 29 cm round at rest, about the mast, the bobbin and the pin. With the bobbin at 10.5 cm, when the wing makes a full turn, it stretches by 11 to 71% and pulls 2 to 7 N per strand.
 <1>L’anneau</1> : du sandow de 3 mm, 29 cm de tour au repos, autour du mât, de la bobine et de la goupille. Quand l’aile fait un tour complet, il s’étire de 11 à 71 % et tire de 2 à 7 N par brin.	<1>The ring</1>: 3 mm bungee, 29 cm around at rest, around the mast, the bobbin and the pin. When the wing makes a full turn, it stretches by 11 to 71% and pulls 2 to 7 N per strand.
 <1>L’arceau</1>	<1>The rear arch</1>
 <1>L’avant incliné, dans la pente de la bulle.</1> Devant le vélo et devant l’ama, les parois penchent à 60° : la plaque basse avance de 11,5 cm sur la plaque haute. Cinq pièces planes suffisent : trois devant le vélo, deux devant l’ama, E5 et la paroi E2 du module roue-mât, dans le même plan. La bulle part du bord de la plaque haute dans la même pente, puis s’arrondit. Du bas du caisson au haut de la bulle, la ligne n’a pas de cassure.	<1>The sloped front, in line with the bubble.</1> Ahead of the bike and ahead of the ama, the walls slope at 60°: the bottom plate extends 11.5 cm beyond the top plate. Five flat parts are enough: three ahead of the bike, two ahead of the ama, E5 and wall E2 of the wheel-and-mast module, in the same plane. The bubble starts from the edge of the top plate with the same slope, then rounds off. From the bottom of the case to the top of the bubble, the line has no break.
 <1>L’avant incliné.</1> Devant le vélo et devant l’ama, les parois penchent à 60° : la plaque basse avance de 11,5 cm sur la plaque haute. Cinq pièces planes suffisent : trois devant le vélo, deux devant l’ama, E5 et la paroi E2 du module roue-mât, dans le même plan.	<1>The sloped front.</1> Ahead of the bike and ahead of the ama, the walls slope at 60°: the bottom plate extends 11.5 cm beyond the top plate. Five flat parts are enough: three ahead of the bike, two ahead of the ama, E5 and wall E2 of the wheel-and-mast module, in the same plane.
 <1>L’axe de la queue.</1> À 5,5 cm de son bord d’attaque, 1 cm devant son centre de poussée : le vent ne pousse presque pas sur le levier.	<1>The axis of the tail.</1> 5.5 cm from its leading edge, 1 cm ahead of its centre of pressure: the wind hardly pushes on the lever.
+<1>L’effort.</1> Les deux bobines tirent environ 1 kg sur le taquet en route, et 3,5 kg au pire, ailes à l’envers. Il faut compter le double à la main, à cause des renvois.	<1>The effort.</1> The two bobbins pull about 1 kg on the cleat under way, and 3.5 kg at worst, with the wings back to front. Allow twice as much by hand, because of the turns in the path.
 <1>L’emboîtement.</1> Le bras traverse les deux coques de part en part et se colle aux quatre flancs, avec un congé et deux couches de verre en biais tout autour.	<1>The joint.</1> The cross beam goes right through both hulls and is glued to the four sides, with a fillet and two layers of glass on the bias all round.
 <1>L’emplanture.</1> Cinq plis de 3 mm, collés sur la plaque basse d’une paroi à l’autre, de la paroi arrière au couple C1 : deux pleins, puis trois percés au diamètre du mât, avec 0,3 mm de jeu. Sans les plis pleins, la plaque basse se romprait au bord du trou. Le talon du mât y entre de 9 mm. Une goupille de frêne de 8 mm le traverse dans le sens de la marche et entre dans deux encoches : le mât ne tourne pas avec l’aile. Un trou de 8,5 mm, au fond, laisse sortir l’eau.	<1>The step.</1> Five 3 mm plies, glued to the bottom plate from one wall to the other, from the rear wall to frame C1: two solid, then three drilled to the mast's diameter, with 0.3 mm of play. Without the solid plies, the bottom plate would break at the edge of the hole. The mast heel goes 9 mm into it. An 8 mm ash pin runs through it fore and aft and enters two notches: the mast does not turn with the wing. An 8.5 mm hole, at the bottom, lets the water out.
 <1>L’emplanture.</1> Cinq plis de 3 mm, collés sur la plaque basse entre les quatre panneaux qui entourent le mât : deux pleins, puis trois percés au diamètre du mât, avec 0,3 mm de jeu. Sans les plis pleins, la plaque basse se romprait au bord du trou. Le talon du mât y entre de 9 mm. Une goupille de frêne de 8 mm le traverse dans le sens de la marche et entre dans deux encoches : le mât ne tourne pas avec l’aile. Un trou de 8,5 mm, au fond, laisse sortir l’eau.	<1>The step.</1> Five 3 mm plies, glued to the bottom plate between the four panels that surround the mast: two solid, then three drilled to the mast's diameter, with 0.3 mm of play. Without the solid plies, the bottom plate would break at the edge of the hole. The mast heel goes 9 mm into it. An 8 mm ash pin runs through it fore and aft and enters two notches: the mast does not turn with the wing. An 8.5 mm hole, at the bottom, lets the water out.
@@ -1819,6 +1872,7 @@ CATABIKE réunit des idées qui existent déjà séparément : un avant à deux 
 CATABIKE · commande des queues	CATABIKE · tail control
 CATABIKE · deux ailes étroites	CATABIKE · two narrow wings
 CATABIKE, le levier, 5°	CATABIKE, the lever, 5°
+CATABIKE, le levier, 5°, sandow tendu à fond	CATABIKE, the lever, 5°, bungee fully tight
 CATABIKE : construction	CATABIKE: building it
 CATAMIKE : deux directions liées	CATAMIKE: two linked steerings
 CATAMIKE : la barre d’accouplement entre les deux fourches de direction reste à dessiner.	CATAMIKE: the coupling bar between the two steering forks remains to be designed.
@@ -1932,6 +1986,7 @@ Ce que le calcul a vérifié	What the calculation checked
 Ce que le schéma calcule	What the diagram calculates
 Ce que montre la physique	What the physics shows
 Ce que montre le modèle	What the model shows
+Ce qui empêche l'aile de se vriller entre la queue, en haut, et son pied : <1>la toile, fermée et tendue</1>. Les pièces, leurs cotes et le réglage du levier : <2>la construction</2>.	What keeps the wing from twisting between the tail, at the top, and its foot: <1>the cloth, closed and tight</1>. The parts, their sizes and the setting of the lever: <2>building it</2>.
 Ce qui empêche l’aile de se vriller	What keeps the wing from twisting
 Ce qui est bon pour l'aile ne l'est pas forcément pour toi : au travers, la vitesse de meilleur rendement demande souvent plus que tes pédales et le moteur réunis.	What is good for the wing is not necessarily good for you: on a beam reach, the speed of best efficiency often takes more than your pedals and the motor together.
 Ce qui est bon pour l'aile ne l'est pas forcément pour toi : au travers, la vitesse de meilleur rendement demande souvent plus que tes pédales.	What is good for the wing is not necessarily good for you: on a beam reach, the speed of best efficiency often takes more than your pedals.
@@ -2070,6 +2125,14 @@ Coques lissées sur le profil du plan redressé (livet, quille, étrave, tableau
 Coques rigides emboîtées	Nesting rigid shells
 Coques transparentes	See-through hulls
 Cordage	Rope
+Cordelette	Line
+Cordelette : tension du sandow <1/>	Line: bungee tension <1/>
+Cordelette lâchée	Line let go
+Cordelette lâchée : les ailes suivent le vent, presque sans pousser.	Line let go: the wings follow the wind, with almost no push.
+Cordelette lâchée, un petit sandow ramène la bobine contre le mât, le grand remet le levier au milieu, et la queue revient dans l'axe : l'aile ne pousse presque plus.	With the line let go, a small bungee brings the bobbin back against the mast, the large one puts the lever back in the middle, and the tail comes back in line: the wing hardly pushes any more.
+Cordelette tirée	Line pulled by
+Cordelette tirée de 8 cm : les ailes poussent au mieux.	Line pulled by 8 cm: the wings push best.
+Cordelette tirée de 8 cm : les ailes poussent au mieux.	Line pulled by 8 cm: the wings push best.
 Cordon lâché : le sandow tient le levier dans l\\'axe, et l\\'aile ne pousse pas.	Cord released: the bungee holds the lever in line, and the wing does not push.
 Cornière du berceau	Cradle angle
 Cornières	Angles
@@ -2146,11 +2209,13 @@ Deux ailes étroites, une barre en haut	Two narrow wings, a bar at the top
 Deux ailes, queues et contrepoids	Two wings, tails and counterweights
 Deux arceaux identiques, en contreplaqué cintré, coiffent le vélo en cloche. Ils portent le caisson et le tiennent de côté. La poussée de l’aile passe plus bas, en ligne droite, par quatre tirants en cordage.	Two identical hoops, in bent plywood, sit over the bike like a bell. They carry the case and hold it sideways. The wing's thrust goes lower, in a straight line, through four rope ties.
 Deux coques	Two hulls
+Deux cordelettes montent des deux bouts du levier jusqu'à la queue, qui tourne du même angle que lui et donne à l'aile son incidence.	Two cords run up from the two ends of the lever to the tail, which turns by the same angle and gives the wing its incidence.
 Deux cordelettes montent des deux bouts du levier jusqu'à la queue, qui tourne du même angle que lui et donne à l'aile son incidence. Cordon lâché, la bobine revient contre le mât, le sandow remet le levier au milieu, et la queue revient dans l'axe.	Two thin cords go up from the two ends of the lever to the tail, which turns by the same angle and gives the wing its incidence. With the cord released, the bobbin goes back to the mast, the bungee brings the lever back to the middle, and the tail comes back in line.
 Deux cordelettes relient le levier à la queue, qui tourne du même angle que lui et donne à l'aile son incidence. Cordon lâché, la bobine revient contre le mât, le sandow remet le levier au milieu, et la queue revient dans l'axe.	Two thin cords link the lever to the tail, which turns by the same angle and gives the wing its incidence. When the cord is released, the bobbin goes back to the mast, the bungee brings the lever back to the middle, and the tail comes back in line.
 Deux couloirs côte à côte : contre le module ama, celui de la roue, large de 194 mm ; derrière une cloison (L1), le pied du mât. La roue et le mât sont tous deux au milieu de la longueur, et AMIKE fait 1,31 m de large. Les bouts du module prolongent les diagonales du module ama. La plaque basse a le passage de la roue, la plaque haute le trou du mât. La paroi E1 est celle de la jonction, au ras des plaques, sans tenons ; les deux parois E2, en biais, ferment les bouts, et E3 le dehors. Les deux couples C1 arrêtent les lattes ; les deux couples C2 encadrent le pied de mât. Sur la plaque basse, une baguette de pin de 20 × 20 mm d’un côté du passage de la roue, et la traverse de la charnière de l’autre, vont de E1 à L1 : sans elles, la plaque voilerait quand le mât la pousse à sa limite.	Two corridors side by side: against the ama module, the wheel's, 194 mm wide; behind a partition (L1), the foot of the mast. The wheel and the mast are both at mid-length, and AMIKE is 1.31 m wide. The ends of the module extend the diagonals of the ama module. The bottom plate has the wheel opening, the top plate the hole for the mast. Wall E1 is the joint wall, flush with the plates, without tabs; the two E2 walls, set at an angle, close the ends, and E3 the outside. The two C1 frames stop the slats; the two C2 frames stand on either side of the mast foot. On the bottom plate, a 20 × 20 mm pine batten on one side of the wheel opening, and the crosspiece of the hinge on the other, run from E1 to L1: without them, the plate would buckle when the mast pushes it to its limit.
 Deux couloirs côte à côte : contre le module ama, celui de la roue, large de 194 mm ; derrière une cloison (L1), le pied du mât. La roue et le mât sont tous deux au milieu de la longueur, et AMIKE fait 1,31 m de large. Les bouts du module prolongent les diagonales du module ama. La plaque basse a le passage de la roue, la plaque haute le trou du mât. La paroi E1 est celle de la jonction, au ras des plaques, sans tenons ; les deux parois E2, en biais, ferment les bouts, et E3 le dehors. Les deux couples C1 raidissent le couloir ; les deux couples C2 encadrent le pied de mât. Sur la plaque basse, une baguette de pin de 20 × 20 mm d’un côté du passage de la roue, et la traverse de la charnière de l’autre, vont de E1 à L1 : sans elles, la plaque voilerait quand le mât la pousse à sa limite.	Two corridors side by side: against the ama module, the wheel's, 194 mm wide; behind a partition (L1), the foot of the mast. The wheel and the mast are both at mid-length, and AMIKE is 1.31 m wide. The ends of the module extend the diagonals of the ama module. The bottom plate has the wheel opening, the top plate the hole for the mast. Wall E1 is the joint wall, flush with the plates, without tabs; the two E2 walls, set at an angle, close the ends, and E3 the outside. The two C1 frames stiffen the corridor; the two C2 frames stand on either side of the mast foot. On the bottom plate, a 20 × 20 mm pine batten on one side of the wheel opening, and the crosspiece of the hinge on the other, run from E1 to L1: without them, the plate would buckle when the mast pushes it to its limit.
 Deux fourches simples, des freins de vélo, des ailes en toile, un sandow pour régler la queue.	Two simple forks, bike brakes, cloth wings, a bungee to set the tail.
+Deux fourches simples, des freins de vélo, des ailes en toile, un sandow réglé par une cordelette et un taquet.	Two simple forks, bike brakes, cloth wings, a bungee set by a line and a cleat.
 Deux lectures, pour le vent et les pédales ci-dessus. L'aide, c'est ce qu'AMIKE t'épargne par rapport à un vélo sans module, à la même vitesse, son poids et sa traînée déduits ; négative, il coûte plus qu'il ne rapporte. Clique une ligne pour l'afficher.	Two readings, for the wind and the pedalling above. The help is what AMIKE saves you compared with a bike without the module, at the same speed, its weight and drag deducted; when negative, it costs more than it brings. Click a row to show it.
 Deux lectures, pour le vent et les pédales ci-dessus. L'aide, c'est ce que CATABIKE t'épargne par rapport au vélo seul, à la même vitesse, son poids et sa traînée déduits ; négative, il coûte plus qu'il ne rapporte. Clique une ligne pour l'afficher.	Two readings, for the wind and the pedalling above. The help is what CATABIKE saves you compared with the bike alone, at the same speed, its weight and drag deducted; when negative, it costs more than it brings. Click a row to show it.
 Deux mâts	Two masts
@@ -2197,15 +2262,20 @@ Dérive au vent relevée, barre réglée par la voile au vent (JD 13/11 ; <1/> �
 Dérive au vent relevée, barre réglée par la voile au vent.	Windward daggerboard raised, helm set by the windward sail.
 Dérives, safrans	Daggerboards, rudders
 Désactiver, affaler ou replier l'aile	Disabling, lowering or folding the wing
+Détendre ne fait pas aller plus vite. Par 40 km/h de vent, on y perd 1 km/h, mais un quart de l'effort de côté : on garde les ailes là où il fallait, sinon, les mettre au neutre.	Slackening does not make you faster. In 40 km/h of wind, it costs 1 km/h, but takes off a quarter of the side force: you keep the wings working where they would otherwise have to go to neutral.
 Déviation de l'air par l'aile, à la queue	Downwash from the wing at the tail
 D’après le calcul, par 40 km/h de vent apparent et 13° d’incidence, avec une toile coupée 2 mm trop large, l’écart au profil passe de 11 mm sans accroches à 5 mm avec trois par côté, et la traînée du profil baisse d’un cinquième. Un passant ne porte que 1,4 N, 5 à 75 km/h. La fermeture porte 320 N par mètre à 60 km/h, soit 8 N sur 25 mm ; dans la norme japonaise, celles de sa catégorie en tiennent au moins 450. Charles Magnan, à l’AYRS, ouvre lui aussi son aile en toile par une fermeture à glissière, mais au bord d’attaque. Rien n’est encore mesuré : il faut essayer la fermeture pliée, au soleil et au sable.	By calculation, in 40 km/h of apparent wind at 13° of incidence, with a cloth cut 2 mm too large, the gap to the profile goes from 11 mm without fastenings to 5 mm with three per side, and the profile drag drops by a fifth. A loop carries only 1.4 N, 5 at 75 km/h. The zip carries 320 N per metre at 60 km/h, that is 8 N over 25 mm; in the Japanese standard, those of its class hold at least 450. Charles Magnan, at the AYRS, also opens his cloth wing with a zip, but at the leading edge. Nothing has been measured yet: the zip must be tried folded, in the sun and with sand.
 Eau	Water
 Eau plate, vent établi ; ni vagues ni rafales (le couple piqueur admis, 3,5 kN·m, est une borne d'eau plate).	Flat water, steady wind; neither waves nor gusts (the allowed bow-down moment, 3.5 kN·m, is a flat-water bound).
 Effet de l'outil sur l'usager	Effect of the tool on the user
 Effort au plus	Greatest force
+Effort de côté	Side force
 Effort de côté avant qu'une roue se lève	Side force before a wheel lifts
+Effort de côté des deux ailes, en newtons, dépassé pendant 1 % du temps, rafales comprises, à 20 km/h de vitesse. Calculé, pas mesuré.	Side force of the two wings, in newtons, exceeded 1% of the time, gusts included, at a speed of 20 km/h. Calculated, not measured.
 Effort de côté limité à 160 N, des deux bords : au-delà, une roue avant se lève. Les ailes ont leur centre de poussée à 1,87 m du sol, et les roues avant sont à 1,20 m l'une de l'autre.	Side force limited to 160 N, on both tacks: beyond that, a front wheel lifts. The centre of pressure of the wings is 1.87 m above ground, and the front wheels are 1.20 m apart.
 Effort de l’aile, venu de l’ama	Wing force, from the ama's side
+Effort dépassé 1 % du temps, avec les rafales ; une roue avant se lève à 160 N.	Force exceeded 1% of the time, gusts included; a front wheel lifts at 160 N.
+Effort dépassé pendant 1 % du temps, rafales comprises ; une roue avant se lève à partir de 160 N. Ces réglages sont calculés : les reprendre au peson, à l’arrêt, puis en roulant.	Force exceeded 1% of the time, gusts included; a front wheel lifts from 160 N. These settings are calculated: check them with a spring balance, standing still, then while riding.
 Effort latéral limité à 264 N ama sous le vent, 65 N au vent : c'est l'ama qui retient le véhicule, sa roue à 0,68 m du vélo, 2 kg de lest au fond du coffre ; avec 5 litres d'eau en plus, 78 N au vent. L'aile a son centre de poussée à 1,86 m du sol. L'ama est à gauche du vélo ; une fois le vélo retourné, elle est à droite : il faut alors échanger vent de gauche et vent de droite.	Side force limited to 264 N with the ama to leeward, 65 N to windward: it is the ama that holds the vehicle, its wheel 0.68 m from the bike, 2 kg of ballast at the bottom of the box; with 5 litres of water added, 78 N to windward. The wing's centre of pressure is 1.86 m above ground. The ama is on the left of the bike; once the bike is turned round, it is on the right: wind from the left and wind from the right must then be swapped.
 Effort latéral limité à 274 N ama sous le vent, 61 N au vent : c'est l'ama qui retient le véhicule, sa roue à 0,68 m du vélo, 2 kg de lest au fond du coffre ; avec 5 litres d'eau en plus, 74 N au vent. Au-delà de 61 N, l'ama se lève et la petite roue du bord opposé prend le relais, jusqu'à 210 N environ : elle sert à se rattraper, pas à rouler, et le calculateur n'en tient pas compte. L'aile a son centre de poussée à 1,86 m du sol. L'ama est à gauche du vélo ; une fois le vélo retourné, elle est à droite : il faut alors échanger vent de gauche et vent de droite.	Side force limited to 274 N with the ama to leeward, 61 N to windward: it is the ama that holds the vehicle, its wheel 0.68 m from the bike, 2 kg of ballast at the bottom of the box; with 5 litres of water added, 74 N to windward. Beyond 61 N, the ama lifts and the small wheel on the opposite side takes over, up to about 210 N: it is there to catch the vehicle, not to ride on, and the calculator does not count it. The wing's centre of pressure is 1.86 m above ground. The ama is on the left of the bike; once the bike is turned round, it is on the right: wind from the left and wind from the right must then be swapped.
 Effort latéral limité à 274 N ama sous le vent, 61 N au vent : c'est l'ama qui retient le véhicule, sa roue à 0,68 m du vélo, 3 kg de lest au fond du coffre ; avec 5 litres d'eau en plus, 74 N au vent. Au-delà de 61 N, l'ama se lève et la petite roue du bord opposé prend le relais, jusqu'à 170 N environ : elle est là par sécurité, et permettrait au besoin de continuer ainsi ; le calculateur n'en tient pas compte. L'aile a son centre de poussée à 1,86 m du sol. L'ama est à gauche du vélo ; une fois le vélo retourné, elle est à droite : il faut alors échanger vent de gauche et vent de droite.	Side force limited to 274 N with the ama to leeward, 61 N to windward: it is the ama that holds the vehicle, its wheel 0.68 m from the bike, 3 kg of ballast at the bottom of the box; with 5 litres of water added, 74 N to windward. Beyond 61 N, the ama lifts and the small wheel on the opposite side takes over, up to about 170 N: it is there for safety, and could if need be let you carry on like that; the calculator does not count it. The wing's centre of pressure is 1.86 m above ground. The ama is on the left of the bike; once the bike is turned round, it is on the right: wind from the left and wind from the right must then be swapped.
@@ -2225,6 +2295,7 @@ En clair : zᵢ est le score du token i, Δ l'ensemble des répartitions possibl
 En danseuse : 160 N·m de roulis sur le cadre	Out of the saddle: 160 N·m of roll on the frame
 En haut : 4 baguettes de centrage sur les 150 du haut, un tour de mousse adhésive dessous en barrage, époxy chargée silice coulée jusqu'au bord (0,16 l par tube), intérieur du carbone et PVC poncés au P80 : le remplissage plein et collé fait l'anneau PVC + époxy + carbone ; des baguettes seules n'y suffisent pas.	At the top: 4 centring battens over the top 150, a turn of adhesive foam underneath as a dam, silica-thickened epoxy poured up to the edge (0.16 l per tube), inside of the carbon and PVC sanded with P80: the solid, bonded fill makes the PVC + epoxy + carbon ring; battens alone are not enough there.
 En haut : des jambes courtes ne changent rien au palier. Montées jusqu'en haut et collées sur les flancs du tube, elles le tiendraient pour les efforts en travers, pas pour les autres. Le cerclage (≈ 150 g de carbone, rien qui dépasse) agit dans toutes les directions.	At the top: short legs change nothing at the bearing. Taken up to the top and glued to the sides of the tube, they would hold it against transverse loads, not the others. The hoop wrap (≈ 150 g of carbon, nothing sticking out) acts in all directions.
+En high-tech, un servo remplace le sandow.	In the high-tech version, a servo replaces the bungee.
 En peuplier léger, le caisson d’AMIKE pèse 10,3 kg et celui de CATAMIKE 22,1 kg, pied de mât, étambrai, parois de jonction renforcées et taquets compris, plus 0,15 kg de cordage par jonction. Le pied de mât et l’étambrai y comptent pour 0,5 kg sur AMIKE et 1,9 kg sur CATAMIKE, tour comprise. L’attache du vélo ajoute 3,5 kg, et la roue, sa fourche et ses lattes 4,1 kg. Avec l’aile en toile, le mât et 2 kg de lest, AMIKE fait environ 27 kg.	In light poplar, AMIKE's case weighs 10.3 kg and CATAMIKE's 22.1 kg, mast foot, partner, reinforced joint walls and pads included, plus 0.15 kg of rope per joint. The mast foot and the partner account for 0.5 kg on AMIKE and 1.9 kg on CATAMIKE, tower included. The bike attachment adds 3.5 kg, and the wheel, its fork and its slats 4.1 kg. With the cloth wing, the mast and 2 kg of ballast, AMIKE comes to about 27 kg.
 En peuplier léger, le caisson d’AMIKE pèse 10,6 kg et celui de CATAMIKE 22,7 kg, trappe, pied de mât, étambrai, parois de jonction renforcées et taquets compris, plus 0,15 kg de cordage par jonction. Le pied de mât et l’étambrai y comptent pour 0,5 kg sur AMIKE et 1,9 kg sur CATAMIKE, tour comprise. L’attache du vélo ajoute 3,5 kg, et la roue, sa fourche et ses lattes 4,1 kg. Avec l’aile en toile, le mât et 2 kg de lest, AMIKE fait environ 27 kg.	In light poplar, AMIKE's case weighs 10.6 kg and CATAMIKE's 22.7 kg, hatch, mast foot, partner, reinforced joint walls and pads included, plus 0.15 kg of rope per joint. The mast foot and the partner account for 0.5 kg on AMIKE and 1.9 kg on CATAMIKE, tower included. The bike attachment adds 3.5 kg, and the wheel, its fork and its slats 4.1 kg. With the cloth wing, the mast and 2 kg of ballast, AMIKE comes to about 27 kg.
 En peuplier léger, le caisson d’AMIKE pèse 11,0 kg et celui de CATAMIKE 21,8 kg, trappe, pied de mât, étambrai, parois de jonction renforcées et taquets compris, plus 0,15 kg de cordage par jonction. Le pied de mât et l’étambrai y comptent pour 0,5 kg sur AMIKE et 1,5 kg sur CATAMIKE. L’attache du vélo ajoute 3,5 kg, la roue d’ama, sa fourche et son sandow 3,3 kg, la petite roue et sa jambe 1,6 kg. Avec l’aile en toile, le mât et 3 kg de lest, AMIKE fait environ 29 kg.	In light poplar, AMIKE's case weighs 11.0 kg and CATAMIKE's 21.8 kg, hatch, mast foot, partner, reinforced joint walls and pads included, plus 0.15 kg of rope per joint. The mast foot and the partner account for 0.5 kg on AMIKE and 1.5 kg on CATAMIKE. The bike attachment adds 3.5 kg, the ama wheel, its fork and its bungee 3.3 kg, the small wheel and its leg 1.6 kg. With the cloth wing, the mast and 3 kg of ballast, AMIKE comes to about 29 kg.
@@ -2435,6 +2506,8 @@ Jonction entre modules	Joint between modules
 Jorge Pando, ingénieur logiciel, et Nathan Rose, ingénieur mécanicien	Jorge Pando, software engineer, and Nathan Rose, mechanical engineer
 Joue de la poche	Pocket cheek
 Jupe en néoprène serrée sur le mât au-dessus de la collerette : sinon l'eau qui descend le long du mât remplit le tube jusqu'au pied. Peinture anti-UV sur le carbone hors du pont.	Neoprene skirt clamped on the mast above the flange: otherwise the water running down the mast fills the tube down to the foot. UV-resistant paint on the carbon above the deck.
+Jusqu'à 35 km/h de vent annoncé, on roule cordelette tirée à fond : détendre ne fait jamais aller plus vite, même par petit temps. À 40 km/h, on n'en laisse que 4,5 cm, et à 45, que 3,5. On perd environ 1 km/h, mais on garde une marge, et on roule encore environ 4 km/h plus vite que le vélo seul. Plus fort, ou si les rafales gênent, on lâche la cordelette, ou on abaisse les ailes.	Up to 35 km/h of forecast wind, you ride with the line pulled right home: slackening never makes you faster, even in light wind. At 40 km/h, keep only 4.5 cm, and at 45, only 3.5. You lose about 1 km/h, but you keep a margin, and you still ride about 4 km/h faster than the bike alone. Above that, or if the gusts are unpleasant, let the line go, or lower the wings.
+Jusqu’à 35 km/h	Up to 35 km/h
 Jzerro, de Russell Brown	Russell Brown’s Jzerro
 K. Michael Borzage, Chico (Californie)	K. Michael Borzage, Chico (California)
 Kadavath, S. et al. (2022). « Language Models (Mostly) Know What They Know ». arXiv:2207.05221.	Kadavath, S. et al. (2022). “Language Models (Mostly) Know What They Know”. arXiv:2207.05221.
@@ -2457,6 +2530,7 @@ L'angle de la queue se règle une fois pour toutes. Son sens, non : quand le ve
 L'angle de la queue se règle une fois pour toutes. Son sens, non : quand le vent change de côté, la queue doit se braquer de l'autre côté, sinon l'aile pousse vers l'arrière. Sur une route de campagne, cela arrive sans arrêt ; une came le fait à la place du cycliste.	The tail angle is set once and for all. Its direction is not: when the wind changes side, the tail must swing to the other side, otherwise the wing pushes backwards. On a country road this happens all the time; a cam does it instead of the rider.
 L'anneau de sandow entoure le mât, le bout du levier et une bobine, qu'un cordon tient derrière le mât. Quand l'aile passe de l'autre côté, le sandow tire le levier dans l'autre sens, jusqu'à sa butée, en rouge. Les deux ailes ont le même montage.	The bungee ring goes round the mast, the tip of the lever and a bobbin, which a cord holds behind the mast. When the wing crosses to the other side, the bungee pulls the lever the other way, up to its stop, in red. Both wings have the same arrangement.
 L'anneau de sandow entoure le mât, le bout du levier et une bobine, qu'un cordon tient derrière le mât. Quand l'aile passe de l'autre côté, le sandow tire le levier dans l'autre sens, jusqu'à sa butée. La petite bobine, devant le mât, sert quand on a retourné le vélo.	The bungee ring goes round the mast, the tip of the lever and a bobbin, which a cord holds behind the mast. When the wing crosses to the other side, the bungee pulls the lever the other way, up to its stop. The small bobbin, ahead of the mast, is used once the bike has been turned round.
+L'anneau de sandow entoure le mât, le bout du levier et une bobine. Quand l'aile passe de l'autre côté, il tire le levier dans l'autre sens, jusqu'à sa butée, en rouge.	The bungee ring goes round the mast, the end of the lever and a bobbin. When the wing passes to the other side, it pulls the lever the other way, as far as its stop, in red.
 L'autre solution (palier de pont au ras du pont, pied remonté dans le tube, 0,30 m entre paliers) évite le porte-à-faux mais double les efforts aux paliers : ≈ 6,9 kN au pied, 7,6 kN au pont.	The other solution (deck bearing flush with the deck, foot raised in the tube, 0.30 m between bearings) avoids the cantilever but doubles the loads at the bearings: ≈ 6.9 kN at the foot, 7.6 kN at the deck.
 L'eau (<1>shuǐ</1> 水)	Water (<1>shuǐ</1> 水)
 L'eau cède sur la forme, pas sur la nature	Water yields on form, not on nature
@@ -2490,6 +2564,7 @@ La comparaison produit trois résultats, ouvre deux questions, et répond à la 
 La complaisance (<1>sycophancy</1>) en est pourtant le contraire : les modèles donnent raison à l'utilisateur, en partie parce que les préférences humaines qui servent à les entraîner récompensent l'accord (Sharma et al. 2023). Le <2>Zhuangzi</2> nommait déjà ce mécanisme, on l'a vu : « ce qui leur ressemble, ils le disent juste » (ch. 27).	<1>Sycophancy</1> is nonetheless its opposite: models side with the user, partly because the human preferences used to train them reward agreement (Sharma et al. 2023). The <2>Zhuangzi</2> already named this mechanism, as we saw: “what resembles them, they call right” (ch. 27).
 La connaissance anticipée (<1>qián shí</1> 前識)	Foreknowledge (<1>qián shí</1> 前識)
 La contrainte : en choquant, la voile au vent pivote vers l'intérieur du bateau. À hauteur de tête d'un équipier assis, elle balaie tout ce qui est à moins de ≈ 2,9 m de son mât (bordure de 0,95 à 1,28 m au-dessus de l'eau). Tête assise : 1,39 m (H) et 1,29 m (F) sur le pont des coques ; 1,44 et 1,34 m sur un coussin de 0,1 m sur le trampoline.	The constraint: when eased, the windward sail swings towards the inside of the boat. At the head height of a seated crew member, it sweeps everything less than ≈ 2.9 m from its mast (foot from 0.95 to 1.28 m above the water). Seated head: 1.39 m (M) and 1.29 m (W) on the deck of the hulls; 1.44 and 1.34 m on a 0.1 m cushion on the trampoline.
+La cordelette tire la bobine vers l'arrière, et se coince dans un taquet, sur le cadre du vélo. Plus on tire, plus le sandow est tendu, et plus l'aile prend d'incidence. Une seule cordelette règle les deux ailes.	The line pulls the bobbin backwards, and jams in a cleat on the frame of the bike. The more you pull, the tighter the bungee and the more incidence the wing takes. A single line adjusts both wings.
 La direction : un levier serré dans la fourche du vélo, deux biellettes, et un levier sur chacune des deux petites fourches	The steering: a lever clamped in the fork of the bike, two rods, and a lever on each of the two small forks
 La direction : le levier dans la fourche du vélo et les deux biellettes, en violet.	The steering: the lever in the fork of the bike and the two rods, in purple.
 La force nécessaire compte le roulement et l'air, à plat. Sans vent, à 25 km/h, il faut environ 170 W avec CATABIKE, contre 135 au vélo seul : les ailes doivent d'abord rembourser le châssis.	The force needed counts the rolling and the air, on the flat. Without wind, at 25 km/h, it takes about 170 W with CATABIKE, against 135 on the bike alone: the wings must first pay for the chassis.
@@ -2567,6 +2642,7 @@ Le bras porte tout l’avant du vélo et tient les deux coques parallèles. C’
 Le cadre du vélo. En virage serré, l'engin le tord avec environ 165 N·m ; un trou pris par une seule roue, avec 300. À essayer d'abord sur un cadre en acier, et jamais sur du carbone.	The frame of the bike. In a tight bend, the machine twists it with about 165 N·m; a pothole taken by a single wheel, with 300. To be tried first on a steel frame, and never on carbon.
 Le caisson d'AMIKE tient du side-car de vélo rigide ; les side-cars articulés, eux, laissent le vélo pencher. Les remorques qui poussent le vélo, ou qui ne tirent que leur propre poids grâce à un capteur d'effort, forment l'autre famille voisine.	AMIKE’s case is akin to a rigid bicycle sidecar; articulated sidecars, by contrast, let the bike lean. Trailers that push the bike, or that pull only their own weight thanks to a force sensor, form the other related family.
 Le calcul a essayé six manœuvres, virage, vent qui tourne, saute de vent, rafale et tours complets, avec trois modèles d’aile : dans les dix-huit cas, la queue finit du bon côté et l’aile pousse. C’est encore vrai avec quatre fois plus de frottement dans les cordelettes, trois fois plus sur le mât, ou l’axe de la queue décalé d’un centimètre.	The calculation tried six manoeuvres, a bend, a veering wind, a wind shift, a gust and full turns, with three wing models: in all eighteen cases, the tail ends up on the right side and the wing pushes. This still holds with four times the friction in the tail cords, three times on the mast, or the tail hinge moved by a centimetre.
+Le calcul a essayé six manœuvres, virage, vent qui tourne, saute de vent, rafale et tours complets, avec trois modèles d’aile : dans les dix-huit cas, la queue finit du bon côté et l’aile pousse. C’est encore vrai avec quatre fois plus de frottement dans les cordelettes, trois fois plus sur le mât, ou l’axe de la queue décalé d’un centimètre. Sandow détendu, la queue passe encore du bon côté, mais l’aile pousse moins.	The calculation tried six manoeuvres, a bend, a turning wind, a sudden shift, a gust and full turns, with three wing models: in all eighteen cases, the tail ends on the right side and the wing pushes. This still holds with four times more friction in the cords, three times more on the mast, or the tail axis moved by one centimetre. With the bungee slackened, the tail still goes to the right side, but the wing pushes less.
 Le carbone 80 × 74 serait 1,7 kg plus léger par tube, mais il faut tenir son haut (80 % d'UD) : la bague inox collée y travaille trop ; il reste le cerclage stratifié.	The 80 × 74 carbon would be 1.7 kg lighter per tube, but its top has to be held (80% UD): the glued stainless ring works too hard there; the laminated hoop wrap remains.
 Le centre de poussée de l'aile n'est pas bien connu à ces vitesses. Les deux choix encadrent le résultat.	The centre of pressure of the wing is not well known at these speeds. The two choices bracket the result.
 Le chapitre indique aussi l'autre direction : « la vertu supérieure ne se tient pas pour vertueuse : c'est pourquoi elle a la vertu » (<1>shàng dé bù dé, shì yǐ yǒu dé</1> 上德不德，是以有德). Or certains concepteurs disent désormais préférer le jugement aux règles. La constitution de Claude, publiée par Anthropic en janvier 2026, déclare favoriser des valeurs et un jugement cultivés plutôt que des règles strictes, et expliquer les règles qui restent.	The chapter also points the other way: “superior virtue does not hold itself virtuous: that is why it has virtue” (<1>shàng dé bù dé, shì yǐ yǒu dé</1> 上德不德，是以有德). Now some designers say they now prefer judgement to rules. Claude’s constitution, published by Anthropic in January 2026, says it favours cultivated values and judgement over strict rules, and explains the rules that remain.
@@ -2621,6 +2697,7 @@ Le même passage commence d'ailleurs par une mise en garde : « ne sois pas un e
 Le même, avec une aile de 2,5 m², à l'étude	The same, with a 2.5 m² wing, under study
 Le même, avec une aile de 2 m², à l'étude	The same, with a 2 m² wing, under study
 Le même, avec une queue commandée par un servomoteur	The same, with a tail driven by a servo
+Le même, sandow détendu, 4,5 cm tirés au lieu de 8	The same, bungee slackened, 4.5 cm pulled instead of 8
 Le navigateur refuse WebGL pour le moment. Recharge la page ; si rien ne change, quitte et relance le navigateur, qui coupe souvent WebGL après un incident de la carte graphique, ou essaie un autre navigateur. En attendant, une image fixe.	The browser is refusing WebGL for now. Reload the page; if nothing changes, quit and restart the browser, which often turns WebGL off after a graphics card incident, or try another browser. Meanwhile, a still image.
 Le navigateur refuse la 3D pour le moment. Rechargez la page, ou essayez un autre navigateur. En attendant, une image fixe.	The browser refuses 3D for now. Reload the page, or try another browser. In the meantime, a still picture.
 Le non-être fait l'usage (<1>wú zhī yǐ wéi yòng</1> 無之以為用)	Non-being makes the use (<1>wú zhī yǐ wéi yòng</1> 無之以為用)
@@ -2628,11 +2705,13 @@ Le palier pousse ≈ 3,9 kN (≈ 10 kN avec le coefficient 2,5) au bord libre d'
 Le passage du modèle de base à l'assistant répète un schéma du <1>Daodejing</1> : le bloc brut (<2>pǔ</2> 樸), une fois taillé, devient ustensile (<3>qì</3> 器). Le chapitre 38 nomme, de plus, les deux opérations dont un assistant est fait : la prévision (<4>qián shí</4> 前識) et la règle (<5>lǐ</5> 禮).	The passage from the base model to the assistant repeats a pattern of the <1>Daodejing</1>: the uncarved block (<2>pǔ</2> 樸), once carved, becomes a utensil (<3>qì</3> 器). Chapter 38, moreover, names the two operations of which an assistant is made: foreknowledge (<4>qián shí</4> 前識) and rule (<5>lǐ</5> 禮).
 Le personnage de l'assistant est-il un rêve du réseau ? Ou le réseau n'existe-t-il, pour nous, que dans le personnage ? Le texte ne dissout pas la différence : « il y a forcément une distinction ».	Is the character of the assistant a dream of the network? Or does the network exist, for us, only in the character? The text does not dissolve the difference: “there must be a distinction”.
 Le piaillement des oisillons (<1>kòu yīn</1> 鷇音)	The chirping of fledglings (<1>kòu yīn</1> 鷇音)
+Le pied d'une aile, au-dessus de la coque : le mât sort du pont ; derrière lui, une bobine coulisse dans une glissière graduée, tirée par une cordelette bleue ; puis le levier de la queue, en forme de T. Un anneau de sandow entoure le mât, la bobine et le bout du levier.	The foot of a wing, above the hull: the mast rises from the deck; behind it, a bobbin slides in a graduated slide, pulled by a blue line; then the tail lever, T-shaped. A bungee ring goes round the mast, the bobbin and the end of the lever.
 Le pied d'une aile, au-dessus de la coque : le mât sort du pont ; derrière lui, une bobine tenue par un cordon, puis le levier de la queue, en forme de T. Un anneau de sandow entoure le mât, la bobine et le bout du levier.	The foot of a wing, above the hull: the mast comes out of the deck; behind it, a bobbin held by a cord, then the tail lever, shaped like a T. A bungee ring goes round the mast, the bobbin and the tip of the lever.
 Le pied d'une aile, coupée au-dessus de la coque pour montrer le levier. Le <1>schéma animé</1> fait virer le vélo et tourner le vent ; la <2>maquette 3D</2> montre le levier en volume, avec le bouton « Pied de l'aile ».	The foot of a wing, cut above the hull to show the lever. In the <1>animated diagram</1> you can turn the bike and the wind; the <2>3D model</2> shows the lever in the round, with the button “Foot of the wing”.
 Le pied de l'aile vu de dessus : l'anneau de sandow tire le bout du levier vers la bobine, jusqu'à une butée	The foot of the wing seen from above: the bungee ring pulls the tip of the lever towards the bobbin, up to a stop
 Le pied de l'aile, puis quatre situations vues de dessus. Le <1>schéma animé</1> fait virer le vélo et tourner le vent ; la <2>maquette 3D</2> montre le levier en volume.	The foot of the wing, then four situations seen from above. In the <1>animated diagram</1> you can turn the bike and the wind; the <2>3D model</2> shows the lever in the round.
 Le pied de l’aile, coupée au-dessus du pont : 6 cm séparent l’aile de la coque.	The foot of the wing, cut above the deck: 6 cm separate the wing from the hull.
+Le pied d’une aile au-dessus du pont : le mât, la bobine dans sa glissière graduée, la cordelette bleue qui la tire, le levier de la queue en forme de T, l’anneau de sandow qui les entoure et le petit sandow de rappel	The foot of a wing above the deck: the mast, the bobbin in its graduated slide, the blue line that pulls it, the T-shaped tail lever, the bungee ring that goes round them and the small return bungee
 Le pied d’une aile au-dessus du pont : le mât, la bobine tenue par son cordon, le levier de la queue en forme de T et l’anneau de sandow qui les entoure	The foot of a wing above the deck: the mast, the bobbin held by its cord, the T-shaped tail lever and the bungee ring that goes round them
 Le pivot en avant du centre de poussée et la queue rendent l'aile stable comme une girouette. Une marge de 10 à 20 % de corde est un bon compromis : trop peu, elle flotte ; trop, il faut beaucoup d'angle de queue.	The pivot ahead of the centre of pressure and the tail make the wing stable, like a weathervane. A margin of 10 to 20% of the chord is a good compromise: too little and it floats; too much and it takes a lot of tail angle.
 Le pivot en avant du centre de poussée et la queue rendent l'aile stable comme une girouette. Une marge de 5 à 15 % de corde est un bon compromis : trop peu, elle flotte ; trop, il faut beaucoup d'angle de queue.	The pivot ahead of the centre of pressure and the tail make the wing stable, like a weathervane. A margin of 5 to 15% of the chord is a good compromise: too little and it floats; too much and it takes a lot of tail angle.
@@ -2647,16 +2726,21 @@ Le premier est celui du <1>Tao de la physique</1> (Capra 1975) : juxtaposer des 
 Le projet	The project
 Le rallongement des réponses en est un cas documenté : les modèles de récompense³ favorisent la longueur, et l'optimisation l'exploite (Singhal et al. 2024). [analogie]	The lengthening of answers is a documented case: reward models³ favour length, and the optimisation exploits it (Singhal et al. 2024). [analogy]
 Le remettre dans l\\'autre sens	Put it back the other way
+Le retour au neutre. Cordelette lâchée, chaque bobine doit revenir seule contre son mât. Quand l'aile est presque dans l'axe, le grand sandow ne tire plus sur elle : un second, plus petit, s'en charge.	The return to neutral. With the line let go, each bobbin must come back against its mast by itself. When the wing is almost in line, the large bungee no longer pulls on it: a second, smaller one does the job.
 Le réglage du hasard dans le choix des tokens	The setting of randomness in the choice of tokens
 Le rêve du papillon, la transformation des choses (<1>mèng dié</1> 夢蝶, <2>wù huà</2> 物化)	The butterfly dream, the transformation of things (<1>mèng dié</1> 夢蝶, <2>wù huà</2> 物化)
 Le rêve suppose un rêveur	The dream presupposes a dreamer
 Le sage choisit cette disponibilité	The sage chooses this availability
+Le sandow se règle en roulant	The bungee is set while riding
 Le sandow tire le levier contre sa butée : la queue braque de 	The bungee pulls the lever against its stop: the tail is set to 
 Le savoir-faire du charron est dans la main	The wheelwright’s knack is in the hand
 Le script de la vue 3D ne s’est pas chargé : recharge la page.	The script of the 3D view did not load: reload the page.
 Le script de la vue 3D ne s’est pas chargé : rechargez la page.	The script of the 3D view did not load: reload the page.
 Le soufflet ; beaucoup de paroles, vite à bout (<1>tuó yuè</1> 橐籥, <2>duō yán shuò qióng</2> 多言數窮)	The bellows; many words, soon spent (<1>tuó yuè</1> 橐籥, <2>duō yán shuò qióng</2> 多言數窮)
 Le soufflet est inépuisable, le contexte est fini	The bellows is inexhaustible, the context is finite
+Le taquet coinceur, vissé sur une planchette serrée à la douille de direction du vélo : la cordelette bleue monte du bras, passe dans le taquet et pend derrière, avec une boule au bout	The jam cleat, screwed to a small plate clamped to the head tube of the bike: the blue line comes up from the cross beam, goes through the cleat and hangs behind, with a ball at its end
+Le taquet et la tension du sandow	The cleat and the bungee tension
+Le taquet, à droite de la douille de direction. Cordelette tirée à fond : le nœud des deux brins arrive sous le taquet.	The cleat, on the right of the head tube. Line pulled right home: the knot of the two strands comes just below the cleat.
 Le texte ne demande pas si les oiseaux parlent, mais si nous parlons, et il laisse la question ouverte. [homologie] : c'est la même question. La symétrie qu'il impose est une leçon de méthode pour le débat actuel.	The text does not ask whether birds speak, but whether we speak, and it leaves the question open. [homology]: it is the same question. The symmetry it imposes is a lesson in method for the current debate.
 Le texte présent dans l'échange : seule mémoire de travail du modèle	The text present in the exchange: the model’s only working memory
 Le texte s'adresse à la fois aux chercheurs en IA et aux sinologues. Chaque notion chinoise et chaque terme technique est expliqué à sa première apparition.	The text is addressed both to AI researchers and to sinologists. Each Chinese notion and each technical term is explained where it first appears.
@@ -2726,6 +2810,7 @@ Les plus proches de CATABIKE	The closest to CATABIKE
 Les poids ne fixent pas la réponse : ils fixent une fonction. Le modèle calcule pθ(y | x), la probabilité d'une suite y sachant le contexte x, pour des paramètres θ figés. Tout ce qui modifie x, ou la manière de tirer y, modifie donc la réponse sans changer le modèle.	The weights do not fix the answer: they fix a function. The model computes pθ(y | x), the probability of a sequence y given the context x, for frozen parameters θ. Anything that changes x, or the way y is drawn, therefore changes the answer without changing the model.
 Les praticiens connaissent le risque : ils parlent de « taxe d'alignement¹ » quand le réglage fait perdre des capacités (Ouyang et al. 2022). Wang Bi donne un critère de la taille sans coupure : « la grande taille fait du cœur du monde son cœur ; c'est pourquoi elle ne découpe pas » (<1>dà zhì zhě, yǐ tiān xià zhī xīn wéi xīn, gù wú gē yě</1> 大制者，以天下之心為心，故無割也 ; commentaire du ch. 28). D'où une question précise : sur quel cœur un assistant est-il taillé, celui de quelques annotateurs², d'une entreprise, du monde ? [analogie]	Practitioners know the risk: they speak of an “alignment tax¹” when tuning loses capabilities (Ouyang et al. 2022). Wang Bi gives a criterion for carving without cutting: “the great carving takes the heart of the world as its heart; that is why it does not cut” (<1>dà zhì zhě, yǐ tiān xià zhī xīn wéi xīn, gù wú gē yě</1> 大制者，以天下之心為心，故無割也; commentary on ch. 28). Hence a precise question: on which heart is an assistant carved, that of a few annotators², of a company, of the world? [analogy]
 Les premières versions : un caisson avec une roue latérale, pareil devant et derrière, puis deux vélos reliés sous une même aile ; abandonnées	The first versions: a case with a side wheel, the same at both ends, then two bikes joined under one wing; dropped
+Les rafales comptent aussi de côté, et une roue avant se lève à partir de 160 N. C'est là que le réglage sert.	Gusts also count sideways, and a front wheel lifts from 160 N. This is where the adjustment helps.
 Les rafales comptent aussi de côté. Par 20 km/h de vent venu de l'ama, l'effort latéral dépasse 59 à 67 N pendant 1 % du temps, contre 65 à 74 avec la came : l'ama, qui se soulève dès 61 N, peut donc se lever un instant, et la petite roue du bord opposé prend le relais. Au-delà de 20 km/h, de ce côté, on prend un ris. Ce qui empêche l'aile de se vriller entre la queue, en haut, et son pied : <1>la toile, fermée et tendue</1>. Les pièces, leurs cotes et le réglage du levier : <2>la construction</2>.	Gusts matter sideways too. In 20 km/h of wind from the ama's side, the side force exceeds 59 to 67 N for 1% of the time, against 65 to 74 with the cam: the ama, which lifts at 61 N, may therefore lift for a moment, and the small wheel on the opposite side takes over. Beyond 20 km/h, on that side, take in a reef. What keeps the wing from twisting between the tail, at the top, and its foot: <1>the cloth, closed and tensioned</1>. The parts of the lever, their dimensions and how to set it: <2>the building page</2>.
 Les rafales comptent aussi de côté. Par 20 km/h de vent, l'effort de côté ne dépasse 67 à 72 N que pendant 1 % du temps ; par 30 km/h, 105 à 114 N ; par 40 km/h, 150 à 164 N, or une roue avant se lève à partir de 160 N. Au-dessus de 35 km/h de vent annoncé, on met donc les ailes au neutre, où il reste 30 à 40 N, ou on les abaisse. Ce qui empêche l'aile de se vriller entre la queue, en haut, et son pied : <1>la toile, fermée et tendue</1>. Les pièces, leurs cotes et le réglage du levier : <2>la construction</2>.	Gusts matter sideways too. In 20 km/h of wind, the side force exceeds 67 to 72 N for only 1% of the time; at 30 km/h, 105 to 114 N; at 40 km/h, 150 to 164 N, and a front wheel lifts from 160 N. So above 35 km/h of forecast wind, set the wings to neutral, where 30 to 40 N remain, or lower them. What keeps the wing from twisting between the tail, at the top, and its foot: <1>the cloth, closed and tensioned</1>. The parts of the lever, their dimensions and how to set it: <2>the building page</2>.
 Les relations apprises ne sont pas toujours réciproques	Learnt relations are not always reciprocal
@@ -2771,6 +2856,7 @@ Longueur du tube de queue	Tail boom length
 Longueur hors-tout	Length overall
 Loquets à levier inox (grenouillères) : 4 ; sangles d'arrêt : 2 (couvercle ouvert à 105°)	Stainless lever latches: 4; check straps: 2 (lid open at 105°)
 Low-tech	Low-tech
+Lâcher la cordelette	Let the line go
 Lèvre de la proue	Lip of the bow
 Lèvre de la proue, à plat sur la crête des supports de berceau (onglet avec PR)<1>verre 1 pli par face</1>	Lip of the bow, flat on the crest of the cradle supports (mitred to PR)<1>glass 1 layer each side</1>
 L’aile d’AMIKE passe à 4 cm au-dessus de l’arrière du caisson : à part la drisse, ne rien y poser ni y laisser dépasser.	AMIKE's wing passes 4 cm above the back of the case: apart from the halyard, put nothing there and let nothing stick out.
@@ -3031,6 +3117,7 @@ Panneau 3, contreplaqué de 6 mm : poutre du bras, âmes de l’arceau, cloisons
 Panneau des arceaux : vingt bandes de 50 mm, de 1,47 à 1,56 m, et les douze plis des joues de la fourche	Panel of the hoops: twenty 50 mm strips, 1.47 to 1.56 m long, and the twelve plies of the fork cheeks
 Panneau du module mât de CATAMIKE	Sheet of CATAMIKE's mast module
 Panneaux	Sheets
+Par 30 km/h de vent, il reste 	In 30 km/h of wind, you keep 
 Par tube (kg)	Per tube (kg)
 Par vent apparent faible, le sandow tire trop fort pour le vent : l'aile se braque trop, décroche et pousse moins. C'est le prix de la simplicité.	In a light apparent wind, the bungee pulls too hard for the wind: the wing turns too far, stalls and pushes less. That is the price of simplicity.
 Paramètres, ou poids	Parameters, or weights
@@ -3053,6 +3140,7 @@ Pas de moteur dans cette version. Si le vélo a déjà une assistance, elle s'ar
 Pas de siège du moi dans le réseau	No seat of the self in the network
 Pas de surplus de vent dans ces conditions.	No wind surplus in these conditions.
 Passage de la queue	Tail sweep
+Passer les deux câbles de frein et la cordelette de réglage dans des guides, le long du bras, puis de chaque côté du cadre, derrière la fourche : plus près, elle les pincerait en tournant.	Run the two brake cables and the control line through guides, along the cross beam, then up each side of the frame, behind the fork: any closer, it would pinch them when it turns.
 Passer les deux câbles de frein et le cordon des ailes dans des guides, le long du bras.	Run the two brake cables and the cord of the wings through guides, along the cross beam.
 Personnages, simulateur, réponse au contexte	Characters, simulator, answering the context
 Petit catamaran à roues autour d'un vélo sans sa roue avant : deux roues directrices, deux ailes étroites autoréglantes reliées en haut, contreplaqué cousu et collé	Small catamaran on wheels around a bike without its front wheel: two steered wheels, two narrow self-trimming wings joined at the top, stitched and glued plywood
@@ -3125,6 +3213,7 @@ Plateforme 160 · nacelle v22 · état du 20/11/2026	Platform 160 · nacelle v22
 Plateforme Nacra 5.80	Nacra 5.80 platform
 Platine inox	Stainless plate
 Plus de 80 km/h dans ces conditions.	More than 80 km/h in these conditions.
+Plus fort, ou à l’arrêt	Stronger, or at a stop
 Plus on va vite, plus le vent apparent vient de face, mais plus il est fort : par vent de travers, la poussée ne baisse pas. Mieux vaut donc lever le pied par le travers, où les ailes font presque tout, et garder ses forces pour le vent de face. À effort moyen égal, 100 W, rouler ainsi, entre 50 et 150 W, ferait gagner 8 minutes aux 100 km par 20 km/h de vent annoncé, et 14 par 30 km/h. Ce calcul suppose des ailes réglées au mieux, un vent régulier et une route plate.	The faster you ride, the more the apparent wind comes from ahead, but the stronger it gets: in a crosswind, the thrust does not drop. So it is better to ease off in a crosswind, where the wings do almost everything, and keep your strength for headwinds. With the same average effort, 100 W, riding this way, between 50 and 150 W, would save 8 minutes per 100 km in a forecast wind of 20 km/h, and 14 at 30 km/h. This calculation assumes wings at their best setting, a steady wind and a flat road.
 Plus précise, en revanche, seulement sur le nom. Certaines thèses du <1>Daodejing</1> sur le langage deviennent observables. « Le nom qui peut se nommer n'est pas le nom constant » (<2>míng kě míng, fēi cháng míng</2> 名可名，非常名 ; ch. 1) se vérifie dans un transformeur¹. Chaque token y reçoit un vecteur fixe à l'entrée, puis ce vecteur est recomposé par le contexte dès la première couche (Ethayarajh 2019). Le nom constant n'existe qu'à l'entrée du réseau. [analogie], au prix d'un glissement : chez Laozi, « constant » désigne ce qui ne passe pas ; ici, un vecteur qui ne varie pas.	More precise, on the other hand, only about the name. Some theses of the <1>Daodejing</1> on language become observable. “The name that can be named is not the constant name” (<2>míng kě míng, fēi cháng míng</2> 名可名，非常名; ch. 1) can be checked in a transformer¹. Each token receives a fixed vector at the input, then this vector is recomposed by the context from the first layer on (Ethayarajh 2019). The constant name exists only at the entrance of the network. [analogy], at the cost of a shift: in Laozi, “constant” designates what does not pass; here, a vector that does not vary.
 Plus tard, une version high-tech : la liste	Later, a high-tech version: the list
@@ -3132,6 +3221,7 @@ Poche	Pocket
 Poids	Weight
 Poids ajouté	Added weight
 Poids ajouté au vélo, ailes comprises	Weight added to the bike, wings included
+Poignée de frein double, câbles, cordelette et taquet	Double brake lever, cables, control line and cleat
 Poignée de frein double, câbles, cordon	Double brake lever, cables, cord
 Poignées	Handles
 Point d'écoute / axe de la poutre AR	Clew / axis of the rear beam
@@ -3168,6 +3258,7 @@ Pour lire en watts l'aide de l'aile à la vitesse de ton choix, ouvre le <1>calc
 Pour lire en watts l'aide des ailes à la vitesse de ton choix, ouvre le <1>calculateur de vitesse et de poussée</1>.	To read in watts the help from the wings at the speed of your choice, open the <1>speed and thrust calculator</1>.
 Pour neutraliser leur aile ou leur voile, les engins voisins la mettent au neutre, libèrent l'écoute ou l'affalent. Celle d'AMIKE est une toile sur des nervures, qui s'abaisse mât debout.	To neutralise their wing or sail, neighbouring machines set it to neutral, let the sheet go or lower it. AMIKE's is a cloth over ribs, lowered with the mast upright.
 Pour neutraliser leur aile ou leur voile, les engins voisins la mettent au neutre, libèrent l'écoute ou l'affalent. Celles de CATABIKE se mettent au neutre d'un geste ; ce sont des toiles sur des nervures, qui s'abaissent mât debout.	To neutralise their wing or sail, neighbouring machines set it to neutral, let the sheet go or lower it. Those of CATABIKE are set to neutral with one flick; they are cloth over ribs, lowered with the mast upright.
+Pour neutraliser leur aile ou leur voile, les engins voisins la mettent au neutre, libèrent l'écoute ou l'affalent. Celles de CATABIKE se règlent par une cordelette dans un taquet, et se mettent au neutre quand on la lâche ; ce sont des toiles sur des nervures, qui s'abaissent mât debout.	To neutralise their wing or sail, similar machines set it to neutral, free the sheet or lower it. Those of CATABIKE are adjusted by a line in a cleat, and go to neutral when it is let go; they are cloth over ribs, lowered with the mast standing.
 Pour plus tard, sur le même châssis : un avant du genre AddBike+, élargi ; deux moteurs dans les roues avant, qui aident, freinent et rechargent ; un servomoteur par queue ; des cellules solaires sur des ailes rigides ; une batterie dans une coque. Le tout pèserait 35 kg au lieu de 21. La <1>liste complète</1>, avec ce que chaque pièce apporterait, est sous la maquette 3D. On construit d’abord la version low-tech.	For later, on the same chassis: a front end like the AddBike+, widened; two motors in the front wheels, which help, brake and recharge; a servo for each tail; solar cells on rigid wings; a battery in one hull. The whole would weigh 35 kg instead of 21. The <1>full list</1>, with what each part would bring, is below the 3D model. The low-tech version is built first.
 Pour recharger la batterie sous voile, le moteur doit pouvoir freiner en générant. Les moyeux à entraînement direct le font ; les moyeux à réducteur, qui ont une roue libre, ne le font pas. Stromer en a fait un argument de série et Grin l'a rendu proportionnel en kit.	To charge the battery under sail, the motor must be able to brake while generating. Direct-drive hubs can; geared hubs, which have a freewheel, cannot. Stromer made it a selling point and Grin made it proportional in a kit.
 Pour rouler à cette vitesse	To ride at this speed
@@ -3184,6 +3275,7 @@ Poussée des ailes selon la vitesse<1>Ce que les ailes poussent vers l'avant qua
 Poussée des deux ailes	Thrust of the two wings
 Poussée des trente dernières secondes : au-dessus de la ligne, l'aile pousse ; au-dessous, elle freine	Thrust over the last thirty seconds: above the line, the wing pushes; below it, it brakes
 Poussée des trente dernières secondes : au-dessus de la ligne, les ailes poussent ; au-dessous, elles freinent	Thrust over the last thirty seconds: above the line, the wings push; below it, they brake
+Poussée gardée	Thrust kept
 Poutre AR, longueur	Rear beam, length
 Poutre AV, longueur	Front beam, length
 Poutres sur le plan : axes à 2 883 et 5 084 de l'étrave (2 202 d'entraxe), Ø 90 ; martingale : tige de 385 (jauge) qui traverse la poutre jusqu'à la boule de pied de mât, ≈ 220 sous la poutre, sangle de 1 876 attachée à ±912 (JD 13/10 : « elle ne descend pas aussi bas » ; à relever) ; trampoline 2 112 × 1 796 ; dérives de 3 228 à 3 574, bas à −844 ; safrans (axe 5 854, bas à −620), barre d'accouplement 1 990.	Beams on the drawing: axes 2,883 and 5,084 from the bow (2,202 apart), Ø 90; dolphin striker: 385 rod (class rules) through the beam up to the mast-foot ball, ≈ 220 below the beam, 1,876 strap attached at ±912 (JD 13/10: “it doesn’t go down that far”; to be measured); trampoline 2,112 × 1,796; daggerboards from 3,228 to 3,574, bottom at −844; rudders (axis 5,854, bottom at −620), tiller crossbar 1,990.
@@ -3242,6 +3334,7 @@ Puits de la barre de pieds	Foot stretcher well
 Qté	Qty
 Quand l'aile passe d'un côté du vélo à l'autre, un anneau de sandow fait basculer un petit levier au pied de l'aile, et ce levier fait basculer la queue. Deux butées règlent l'angle. Fais virer le vélo, tourne le vent, puis agrandis l'aile.	When the wing crosses from one side of the bike to the other, a ring of bungee cord flips a small lever at the foot of the wing, and the lever flips the tail. Two stops set the angle. Turn the bike, turn the wind, then make the wing bigger.
 Quand on retire des modules, la pile reste posée sur la butée et des entretoises, de simples tubes de 0,23 kg sur les mêmes bagues, prennent leur place au-dessus : le balancier reste en tête de mât, à 2,72 m du sol. Posé sur une aile de 2 modules, il tournerait à 1,43 m, à hauteur des épaules du cycliste.	When you take modules off, the stack stays on the thrust bearing, and spacers, plain 0.23 kg tubes on the same bushings, take their place above: the boom stays at the masthead, 2.72 m above the ground. Sitting on a 2-module wing, it would swing at 1.43 m, at the height of the rider's shoulders.
+Quand une aile passe d'un côté à l'autre, un anneau de sandow fait basculer un petit levier à son pied, et ce levier fait basculer la queue. Deux butées limitent l'angle, et une cordelette règle la tension du sandow. Fais virer le vélo ou tourner le vent : les deux ailes changent de bord toutes seules.	When a wing passes from one side to the other, a bungee ring tips a small lever at its foot, and this lever tips the tail. Two stops limit the angle, and a line sets the bungee tension. Make the bike turn or the wind shift: both wings change tack by themselves.
 Quand une aile passe d'un côté à l'autre, un anneau de sandow fait basculer un petit levier à son pied, et ce levier fait basculer la queue. Deux butées règlent l'angle. Fais virer le vélo ou tourner le vent : les deux ailes changent de bord toutes seules.	When a wing crosses from one side to the other, a ring of bungee cord tips a small lever at its foot, and this lever swings the tail over. Two stops set the angle. Turn the bike or the wind: the two wings change tack all by themselves.
 Quantités pour deux tubes : 2 × 1,08 m de tube 80 × 76 ; UD 600 g/m² 2,8 m² ; biax 450 g/m² ≈ 1,6 m² ; ruban UD 50 mm ≈ 27 m ; bande biax 100 ≈ 8 m ; époxy lente ≈ 5 kg ; Ertalite Ø 100 × 2 × 135.	Quantities for two tubes: 2 × 1.08 m of 80 × 76 tube; UD 600 g/m² 2.8 m²; biax 450 g/m² ≈ 1.6 m²; 50 mm UD tape ≈ 27 m; 100 biax tape ≈ 8 m; slow epoxy ≈ 5 kg; Ertalite Ø 100 × 2 × 135.
 Quatre tirants, de l’arrière du cadre au caisson	Four ties, from the rear of the frame to the case
@@ -3303,6 +3396,7 @@ Revue de conception (JD 15/11)	Design review (JD 15/11)
 Ridekick	Ridekick
 Rigide, en virage à 0,2 g	Rigid, in a 0.2 g bend
 Roue avant de 16 pouces, moyeu de 100 mm : <1>Lecyclo</1> ; sandow de 3 à 10 mm, effort à 100 % d’allongement : <2>Marlow, fiche MA-DA-014</2>	16-inch front wheel, 100 mm hub: <1>Lecyclo</1>; bungee cord of 3 to 10 mm, pull at 100% stretch: <2>Marlow, data sheet MA-DA-014</2>
+Roue avant de 16 pouces, moyeu de 100 mm : <1>Lecyclo</1> ; sandow de 3 à 10 mm, effort à 100 % d’allongement : <2>Marlow, fiche MA-DA-014</2> ; taquet coinceur pour cordages de 1 à 4 mm : <3>Clamcleat CL268</3>	16-inch front wheel, 100 mm hub: <1>Lecyclo</1>; 3 to 10 mm bungee, force at 100% stretch: <2>Marlow, data sheet MA-DA-014</2>; jam cleat for 1 to 4 mm line: <3>Clamcleat CL268</3>
 Roue extérieure	Outer wheel
 Roue intérieure	Inner wheel
 Rouler / dérouler tout	Furl / unfurl all
@@ -3370,6 +3464,7 @@ Sens par différence (hypothèse distributionnelle)	Meaning by difference (distr
 Sept projets et brevets américains approchent AMIKE ; aucun ne réunit aile autoréglante et roue de balancier. Le plus proche de Greenbird est le Sail Trike de Pixel &amp; Timber, à Cincinnati : une étude de vélomobile couché sous une aile rigide de grand allongement qui vire seule de bord.	Seven American projects and patents come close to AMIKE; none combines a self-trimming wing and an outrigger wheel. The closest to Greenbird is the Sail Trike by Pixel &amp; Timber in Cincinnati: a design study of a recumbent velomobile under a rigid high-aspect-ratio wing that tacks by itself.
 Sept projets et brevets américains approchent AMIKE ; aucun ne réunit aile autoréglante, roue de balancier et moteur. Le plus proche de Greenbird est le Sail Trike de Pixel &amp; Timber, à Cincinnati : une étude de vélomobile couché sous une aile rigide de grand allongement qui vire seule de bord.	Seven American projects and patents come close to AMIKE; none combines a self-trimming wing, an outrigger wheel and a motor. The closest to Greenbird is the Sail Trike by Pixel &amp; Timber in Cincinnati: a design study of a recumbent velomobile under a rigid high-aspect-ratio wing that tacks by itself.
 Sept projets et brevets américains mettent une voile ou une aile sur un cycle ; aucun n'ajoute à un vélo ordinaire deux roues avant et des ailes autoréglantes. Le plus proche de Greenbird est le Sail Trike de Pixel &amp; Timber, à Cincinnati : une étude de vélomobile couché sous une aile rigide de grand allongement qui vire seule de bord.	Seven American projects and patents put a sail or a wing on a cycle; none adds two front wheels and self-trimming wings to an ordinary bike. The closest to Greenbird is the Sail Trike by Pixel &amp; Timber in Cincinnati: a design study of a recumbent velomobile under a rigid high-aspect-ratio wing that tacks by itself.
+Serrer la planchette du taquet sur la douille de direction, à droite, avec deux colliers.	Clamp the plate of the cleat to the head tube, on the right, with two hose clamps.
 Serrer le levier dans la fourche et accrocher les deux biellettes. Tourner le guidon d’une butée à l’autre : rien ne doit toucher, ni les câbles ni les genoux.	Clamp the lever in the fork and hook up the two rods. Turn the handlebar from stop to stop: nothing must touch, neither cables nor knees.
 Ses pieds s’emboîtent dans les deux ouvertures carrées des ponts et descendent jusqu’au fond des coques. Une cheville de bois de 12 mm les retient : l’arceau se démonte.	Its feet fit into the two square openings of the decks and go down to the bottom of the hulls. A 12 mm wooden peg holds each of them: the arch can be taken off.
 Seule la boîte du modèle est figée. Tout ce qui entre dans le contexte, et la façon de tirer les tokens, change la réponse ; un agent refait le tour de la boucle jusqu'à juger la tâche finie.	Only the box of the model is frozen. Everything that enters the context, and the way tokens are drawn, changes the answer; an agent goes round the loop again until it judges the task finished.
@@ -3439,6 +3534,7 @@ Tableau de synthèse	Summary table
 Tableau des points d'écoute optimaux selon l'enroulement (21/10, tubes rehaussés de 350, voiles dans l'axe, quête 3°) : 0 % chariot de la poutre AR sous le point d'écoute (livarde) ; 10 et 20 % → bout du rail de coque, x 5 720 (8° et 1° d'écart ; la tire idéale arrive derrière, x 6 010 et 5 755) ; 30 % → 5 440 ; 40 % → 5 150 ; 50 % → 4 910 ; 60 % → 4 665 ; 70 % → 4 380 ; 80 % → 4 060 ; 90 % → 3 645 ; 95 % → 3 600 (8°). ≈ 300 mm par 10 %.	Table of best sheeting points according to furling (21/10, tubes raised by 350, sails on the centreline, rake 3°): 0% rear beam car below the clew (sprit); 10 and 20% → end of the hull track, x 5,720 (8° and 1° off; the ideal sheeting line lands further aft, x 6,010 and 5,755); 30% → 5,440; 40% → 5,150; 50% → 4,910; 60% → 4,665; 70% → 4,380; 80% → 4,060; 90% → 3,645; 95% → 3,600 (8°). ≈ 300 mm per 10%.
 Tandem couché à voile, roues latérales amovibles	Recumbent sailing tandem, removable side wheels
 Tandem couché, pilote et équipier semi-allongés ; pédales, voile sur mât et bôme, ou les deux ; deux roues latérales le tiennent debout et s'enlèvent pour rouler en vélo	Recumbent tandem, captain and stoker half-reclined; pedals, sail on a mast and boom, or both; two side wheels hold it upright and come off to ride it as a bicycle
+Taquet	Cleat
 Taquet du plancher latéral	Side floor cleat
 Taquet sous le bord du plancher latéral, contre le flanc du longeron<1></1>	Cleat under the edge of the side floor, against the side of the side rail<1></1>
 Tasseau d'appui du plancher latéral, vissé sur la face avant de la traverse<1></1>	Support batten of the side floor, screwed to the front face of the crossbar<1></1>
@@ -3447,12 +3543,14 @@ Templeton, A. et al. (2024). « Scaling Monosemanticity ». <1>Transformer Circu
 Température	Temperature
 Température haute ; diversité perdue au post-entraînement	High temperature; diversity lost in post-training
 Tenons	Tabs
+Tension du sandow	Bungee tension
 Tenue des ligatures, 60 à 70 % de la somme des brins : <1>essais de Practical Sailor</1> ; polyester préétiré de 4 mm, 420 daN : <2>Liros</2> ; Dyneema de 4 mm, 1 500 daN : <3>Cousin Trestec, Dynalight</3>	Strength of lashings, 60 to 70% of the sum of the strands: <1>Practical Sailor tests</1>; 4 mm pre-stretched polyester, 420 daN: <2>Liros</2>; 4 mm Dyneema, 1,500 daN: <3>Cousin Trestec, Dynalight</3>
 Tenue des ligatures, 60 à 70 % de la somme des brins : <1>essais de Practical Sailor</1> ; polyester préétiré de 4 mm, 420 daN : <2>Liros</2>	Strength of lashings, 60 to 70% of the sum of the strands: <1>tests by Practical Sailor</1>; 4 mm pre-stretched polyester, 420 daN: <2>Liros</2>
 Terme	Term
 Tige de martingale	Dolphin striker rod
 Tiki 21 de James Wharram	James Wharram's Tiki 21
 Tirants	Ties
+Tirer la cordelette à fond	Pull the line right home
 Tissu 0/90 roulé	Roll-wrapped 0/90 fabric
 Tissu de verre	Glass cloth
 Tissu de verre E 0/90, 300 g/m² (stratification des faces) : 4,6 m² (4,0 posés + 15 %), 1,2 kg	E-glass cloth 0/90, 300 g/m² (lamination of the faces): 4.6 m² (4.0 laid + 15%), 1.2 kg
@@ -3589,12 +3687,15 @@ Une paroi fendue par le haut et un couple fendu par le bas s’emboîtent en cro
 Une perche en bois suffit, comme la barre qui relie les deux safrans d’un catamaran de sport.	A wooden pole is enough, like the bar that links the two rudders of a sport catamaran.
 Une plaque voilerait à	A plate would buckle at
 Une roue avant se lève à partir de 160 N d'effort de côté. Au-dessus de 35 km/h de vent annoncé, on met les ailes au neutre.	A front wheel lifts from 160 N of side force. Above 35 km/h of forecast wind, set the wings to neutral.
+Une roue avant se lève à partir de 160 N d'effort de côté. Jusqu'à 35 km/h de vent annoncé, on roule cordelette tirée à fond. Au-dessus, on détend : 4,5 cm tirés par 40 km/h de vent, 3,5 cm par 45. Plus fort, on la lâche.	A front wheel lifts from 160 N of side force. Up to 35 km/h of forecast wind, you ride with the line pulled right home. Above that, you slacken it: 4.5 cm pulled in 40 km/h of wind, 3.5 cm in 45. In stronger wind, you let it go.
+Une seule cordelette tend les deux sandows. Elle monte jusqu'au cadre, sous le guidon, et se coince dans un taquet : on tire pour tendre, on la dégage pour détendre.	A single line tightens both bungees. It runs up to the frame, under the handlebar, and jams in a cleat: pull to tighten, take it out to slacken.
 Une variante pour plus tard : un moteur par roue avant, des ailes rigides à cellules solaires, un servo par queue, une batterie.	A variant for later: a motor in each front wheel, rigid wings with solar cells, a servo for each tail, a battery.
 Unité de texte (mot, fragment de mot, signe) que le modèle lit et produit	Unit of text (word, fragment of a word, sign) that the model reads and produces
 VPLP présente OceanWings	VPLP presents OceanWings
 Variante : film de démoulage sur le PVC. S'il sort après cuisson (au froid, il se rétracte bien plus que le carbone) : tube de 1,66 kg, Ø int. 80 (bague et cale du plan alu), 3,2 kg avec elles ; sinon il reste en place, comme prévu.	Variant: release film on the PVC. If it comes out after curing (in the cold, it shrinks far more than the carbon): tube of 1.66 kg, inner Ø 80 (bush and spacer from the aluminium drawing), 3.2 kg with them; otherwise it stays in place, as planned.
 Vaswani, A. et al. (2017). « Attention Is All You Need ». NeurIPS.	Vaswani, A. et al. (2017). “Attention Is All You Need”. NeurIPS.
 Vent	Wind
+Vent annoncé	Forecast wind
 Vent annoncé par la météo <1/>	Wind given by the forecast <1/>
 Vent apparent	Apparent wind
 Vent arrière : l'aile en travers travaille en traînée, comme un moulin à coupelles. Son meilleur rendement est à un tiers de la vitesse du vent, et vaut 4/27 de son CD, environ 0,18.	Tailwind: the wing, across the wind, works by drag, like a cup anemometer. Its best efficiency comes at a third of the wind speed, and is 4/27 of its CD, about 0.18.
@@ -3746,6 +3847,7 @@ aile décrochée : réduis l\\'angle de queue	wing stalled: reduce the tail angl
 aile en travers, effet parachute	wing across the wind, parachute effect
 aile rigide, cellules solaires	rigid wing, solar cells
 aile étroite, en toile	narrow cloth wing
+ailes au neutre	wings in neutral
 ailes en drapeau	wings feathered
 ailes en travers, effet parachute	wings broadside, parachute effect
 air calme : l\\'aile ne peut que freiner	calm air: the wing can only brake
@@ -3871,6 +3973,7 @@ bike/calculateur.html::tes pédales : 	your pedals:
 bike/calculateur.html::thr	thr
 bike/calculateur.html::vient de 	from 
 bike/calculateur.html::vélo seul⟦A.vNu*3.6,y:st.pp,label:⟧	bike alone
+bike/catabike-3d.html:: cm tirés⟦(''+c).replace('.',',')+⟧	 cm pulled
 bike/catabike-3d.html::1,33 m de large⟦.665),V(1.62,.012,.665),⟧	1.33 m wide
 bike/catabike-3d.html::1,75 m de long⟦2,.86),V(1.40,.012,.86),⟧	1.75 m long
 bike/catabike-3d.html::3,24 m de haut⟦0,.92),V(1.00,3.24,.92),⟧	3.24 m high
@@ -3883,12 +3986,16 @@ bike/catabike-3d.html::batterie⟦sis','vface','vdir'));L(⟧	battery
 bike/catabike-3d.html::biellette⟦nte()&&pres('vpied'));L(⟧	steering rod
 bike/catabike-3d.html::bobine⟦nte()&&pres('vpied'));L(⟧	bobbin
 bike/catabike-3d.html::bras droit⟦','vdir','vdessus')); L(⟧	cross beam
+bike/catabike-3d.html::catmullrom⟦165,.7840,.0396)],false,⟧	catmullrom
+bike/catabike-3d.html::catmullrom⟦613,.7786,.0365)],false,⟧	catmullrom
 bike/catabike-3d.html::catmullrom⟦CatmullRomCurve3(q,true,⟧	catmullrom
+bike/catabike-3d.html::catmullrom⟦atmullRomCurve3(p,false,⟧	catmullrom
 bike/catabike-3d.html::catmullrom⟦mullRomCurve3(q,!!ferme,⟧	catmullrom
 bike/catabike-3d.html::contrôleurs⟦vchassis','vcote'))));L(⟧	controllers
 bike/catabike-3d.html::coque⟦s','vdir','vdessus'));L(⟧	hull
 bike/catabike-3d.html::cotes⟦['etiq',v=>{showL=v;}],[⟧	cotes
 bike/catabike-3d.html::cycliste⟦'ailes',v=>{ailOn=v;}],[⟧	cycliste
+bike/catabike-3d.html::câble de frein⟦onte()&&pres('vtaq'));L(⟧	brake cable
 bike/catabike-3d.html::de face⟦ontent=dit(+venEl.value,⟧	head-on
 bike/catabike-3d.html::dessous du bras⟦,"d":[0.687,0.26]},{"n":⟧	bottom of the cross beam
 bike/catabike-3d.html::dessus du bras⟦"d":[0.687,0.176]},{"n":⟧	top of the cross beam
@@ -3905,6 +4012,7 @@ bike/catabike-3d.html::joue du berceau⟦,"d":[1.66,1.028]},{"n":⟧	cheek of th
 bike/catabike-3d.html::joue du berceau⟦:[-0.8057,0.6278]},{"n":⟧	cheek of the cradle
 bike/catabike-3d.html::lbl cot⟦ar(.5),()=>cotG.visible,⟧	lbl cot
 bike/catabike-3d.html::lbl⟦('div');d.className=cl||⟧	lbl
+bike/catabike-3d.html::lâchée⟦e':c===8?'à fond':c===0?⟧	let go
 bike/catabike-3d.html::move⟦v.style.cursor=drag.pan?⟧	move
 bike/catabike-3d.html::mât et aile⟦,()=>sep>.6&&pla<.02);L(⟧	mast and wing
 bike/catabike-3d.html::mât⟦assis','vdessus')))); L(⟧	mast
@@ -3917,6 +4025,8 @@ bike/catabike-3d.html::pont à 53 cm⟦,-.86),V(.45,.528,-.86),⟧	deck at 53 cm
 bike/catabike-3d.html::queue⟦'ventier','vface'))));L(⟧	tail
 bike/catabike-3d.html::sandow⟦nte()&&pres('vpied'));L(⟧	bungee
 bike/catabike-3d.html::servo⟦nte()&&pres('vpied'));L(⟧	servo
+bike/catabike-3d.html::servo⟦nte()&&pres('vtaq')); L(⟧	servo
+bike/catabike-3d.html::taquet coinceur⟦te()&&pres('vpied')); L(⟧	jam cleat
 bike/catabike-3d.html::tout droit⟦ontent=dit(+guiEl.value,⟧	straight ahead
 bike/catabike-3d.html::varc⟦()&&ailOn&&!pres('vdir',⟧	varc
 bike/catabike-3d.html::varc⟦05,0),()=>monte()&&pres(⟧	varc
@@ -3938,6 +4048,7 @@ bike/catabike-3d.html::vdessus⟦&pres('vchassis','vdir',⟧	vdessus
 bike/catabike-3d.html::vdessus⟦On&&!pres('vdir','varc',⟧	vdessus
 bike/catabike-3d.html::vdessus⟦onte()&&pres('vchassis',⟧	vdessus
 bike/catabike-3d.html::vdessus⟦tier','vchassis','vdir',⟧	vdessus
+bike/catabike-3d.html::vdir⟦&&vue==='vtaq')regarder(⟧	vdir
 bike/catabike-3d.html::vdir⟦25,0),()=>monte()&&pres(⟧	vdir
 bike/catabike-3d.html::vdir⟦=>monte()&&ailOn&&!pres(⟧	vdir
 bike/catabike-3d.html::vdir⟦er();regarder(e===guiEl?⟧	vdir
@@ -3965,8 +4076,14 @@ bike/catabike-3d.html::vpied⟦()=>!ver&&monte()&&pres(⟧	vpied
 bike/catabike-3d.html::vpied⟦,()=>ver&&monte()&&pres(⟧	vpied
 bike/catabike-3d.html::vpied⟦0,0)),()=>monte()&&pres(⟧	vpied
 bike/catabike-3d.html::vpied⟦022)),()=>monte()&&pres(⟧	vpied
+bike/catabike-3d.html::vpied⟦T=0;marquer();}if(!pres(⟧	vpied
+bike/catabike-3d.html::vpied⟦vpied','vtaq'))regarder(⟧	vpied
+bike/catabike-3d.html::vtaq⟦()=>!ver&&monte()&&pres(⟧	vtaq
+bike/catabike-3d.html::vtaq⟦uer();}if(!pres('vpied',⟧	vtaq
 bike/catabike-3d.html::° à ⟦z)=>v===0?z:Math.abs(v)+⟧	° to the 
+bike/catabike-3d.html::à fond⟦n servo la règle':c===8?⟧	fully home
 bike/queue.html:: N sur ⟦ '+nf(Math.abs(r.cote))+⟧	 N out of 
+bike/queue.html:: cm tirés⟦nd, 8 cm':nf(c,c%1?1:0)+⟧	 cm pulled
 bike/queue.html::!1,43 m²	1.43 m²
 bike/queue.html::<small> N vers ⟦nerHTML=nf(Math.abs(F))+⟧	<small> N 
 bike/queue.html::arrière⟦face':Math.abs(g)===180?⟧	from behind
@@ -3974,6 +4091,9 @@ bike/queue.html::avant du vélo⟦lQ','queue');ecrit('lA',⟧	front of the bike
 bike/queue.html::balancier⟦ le levier');ecrit('lB',⟧	boom
 bike/queue.html::bobine lâchée⟦;ecrit('lP',sysn.neutre?⟧	bobbin released
 bike/queue.html::bobine⟦.neutre?'bobine lâchée':⟧	bobbin
+bike/queue.html::bobine⟦alue,1)+'°');ecrit('lP',⟧	bobbin
+bike/queue.html::cordelette,⟦L','levier');ecrit('lK',⟧	control line,
+bike/queue.html::cordelettes,⟦ le taquet');ecrit('lC',⟧	cords,
 bike/queue.html::cordelettes,⟦L','levier');ecrit('lC',⟧	thin cords,
 bike/queue.html::côté ama⟦+'°, '+(g>0?'côté vélo':⟧	ama side
 bike/queue.html::côté vélo⟦:Math.abs(g)+'°, '+(g>0?⟧	bike side
@@ -3986,7 +4106,9 @@ bike/queue.html::effort de côté ⟦.a/D2))+'°');ecrit('mY',⟧	side force
 bike/queue.html::incidence ⟦good)':''; ecrit('mA',⟧	incidence 
 bike/queue.html::l'arrière⟦ers '+(F>=-.5?"l'avant":⟧	backwards
 bike/queue.html::l'avant⟦small> N vers '+(F>=-.5?⟧	forwards
+bike/queue.html::lache⟦1:0)+' cm tirés');ecrit(⟧	lache
 bike/queue.html::levier⟦('lM','mât');ecrit('lL',⟧	lever
+bike/queue.html::lâchée⟦alue;ecrit('tenO',c===0?⟧	let go
 bike/queue.html::mât⟦nt du vélo');ecrit('lM',⟧	mast
 bike/queue.html::phi⟦; for(const q of ['H',⟧	phi
 bike/queue.html::queue⟦t apparent');ecrit('lQ',⟧	tail
@@ -3996,9 +4118,11 @@ bike/queue.html::vent apparent ⟦cote))+' N');ecrit('mV',⟧	apparent wind
 bike/queue.html::vent apparent⟦Content=t;}; ecrit('lV',⟧	apparent wind
 bike/queue.html::vent⟦rochain){essai(auto===2?⟧	vent
 bike/queue.html::vers le levier⟦delettes,');ecrit('lC2',⟧	to the lever
+bike/queue.html::vers le taquet⟦rdelette,');ecrit('lK2',⟧	to the cleat
 bike/queue.html::vire⟦){essai(auto===2?'vent':⟧	vire
 bike/queue.html::vire⟦i++){if(i===11000)essai(⟧	vire
 bike/queue.html::à droite⟦*D2?'':e.d>0?'à gauche':⟧	to the right
+bike/queue.html::à fond, 8 cm⟦O',c===0?'lâchée':c===8?⟧	fully home, 8 cm
 bike/queue.html::à gauche⟦bs(e.d)<.05*D2?'':e.d>0?⟧	to the left
 bike/rendement.html:: % du maxi	% of the maximum
 bike/rendement.html:: (arrière)	 (tailwind)
@@ -4110,6 +4234,7 @@ bloc ligaturé sur la tige de selle	block lashed to the seat post
 bobine de l\\'autre sens	bobbin for the other direction
 bobine, cordon lâché	bobbin, cord released
 bobine, cordon tiré	bobbin, cord pulled
+bobine, dans sa glissière	bobbin, in its slide
 brevet « rechargeable » déposé en 2006, délivré en 2007 ; traversée des États-Unis à partir du 28 juin 2010, de San Diego à Saint Augustine, en Floride (<1>Trend Hunter</1>)	“rechargeable” patent filed in 2006, granted in 2007; crossing of the United States from 28 June 2010, from San Diego to Saint Augustine, Florida (<1>Trend Hunter</1>)
 c\\'est le meilleur rendement lui-même	this is the best efficiency itself
 c\\'est sa charge avec 20 kg dans le coffre.	that is its load with 20 kg in the box.
@@ -4152,6 +4277,7 @@ coque (rail sur l'axe)	hull (track on the axis)
 cordage et cabillot	rope and toggle
 cordages, vers l\\'arrière	ropes, towards the rear
 cordages, vers l\\'avant	ropes, towards the front
+cordelette de réglage	control line
 cordon du neutre	neutral cord
 d\\'écart d\\'incidence dans un virage à 3 m/s², à 	change in angle of attack in a 3 m/s² turn, at 
 dans le puits (v19), en travers, à 15° : avant sur le fond contre la face avant, arrière sur la planche · dessus 5 sous le plancher, 7 des flancs · bouton « Ranger »	in the well (v19), athwartships, at 15°: front on the floor against the front face, back on the board · top 5 below the floor, 7 from the sides · “Stow” button
@@ -4226,6 +4352,7 @@ juillet 2023	July 2023
 juillet-août 2023	July-August 2023
 juin 2024	June 2024
 jusqu'à 18 km/h	up to 18 km/h
+jusqu'à 35 km/h	up to 35 km/h
 l'hélice rentre dans le puits (z ${fmt(zHel[0])} → ${fmt(zHel[1])}, ${fmt(zt - zHel[1])} sous le couvercle), aileron ${fmt(zAil - zFond(xs, 0))} au-dessus du bas du puits ; tête z ${fmt(zt0)} → ${fmt(zt0 + MOT.h)}, barre repliée jusqu'à ${fmt(zt0 + MOT.h + MOT.barre[1])}	the propeller fits in the well (z ${fmt(zHel[0])} → ${fmt(zHel[1])}, ${fmt(zt - zHel[1])} below the lid), fin ${fmt(zAil - zFond(xs, 0))} above the bottom of the well; head z ${fmt(zt0)} → ${fmt(zt0 + MOT.h)}, tiller folded up to ${fmt(zt0 + MOT.h + MOT.barre[1])}
 l'indistinct, le chaos d'avant les formes	the undifferentiated, the chaos before forms
 l\\'aile ne donne rien dans cette direction	the wing gives nothing in this direction
@@ -4261,6 +4388,7 @@ limites	limits
 livarde posée : chariot sous le point d'écoute	sprit fitted: car below the clew
 livet, quille, étrave, tableau	sheer, keel, bow, transom
 là où sa base traverse les bancs (repliée, vers l'avant ; ouverte, vers l'arrière), une gorge les entaille jusqu'à z ${fmt(zGorge())}, plus bas que l'assise. Ouverte vers l'arrière, elle couvre l'avant des bancs ; repliée, elle repose à plat sur la poutre AV et le couvercle du coffre. 	where its base crosses the benches (folded, forward; open, aft), a groove cuts into them down to z ${fmt(zGorge())}, lower than the seat. Open aft, it covers the front of the benches; folded, it lies flat on the front beam and the locker lid. 
+lâchée	let go
 lǐ	lǐ
 maitre-taoiste/\n└── SKILL.md                    un seul fichier\n    ├── en-tête                 name, description : toujours en contexte\n    └── corps                   chargé quand on tape /maitre-taoiste\n        ├── Canon               les textes admis, et eux seuls\n        ├── Ce que tu portes    notions et paraboles de référence\n        ├── Voix                paraboles, humour ; ne pas trancher\n        ├── Paraboles et citations\n        │                       personnages anonymes ; chaque citation\n        │                       vérifiée dans les fichiers du projet\n        └── Garde-fous          santé, argent, droit ; sortie du rôle	maitre-taoiste/\n└── SKILL.md                    a single file\n    ├── header                  name, description: always in context\n    └── body                    loaded when /maitre-taoiste is typed\n        ├── Canon               the admitted texts, and those alone\n        ├── What you carry      reference notions and parables\n        ├── Voice               parables, humour; do not settle\n        ├── Parables and quotations\n        │                       anonymous characters; each quotation\n        │                       checked in the project files\n        └── Safeguards          health, money, law; leaving the role
 matos 25 kg × 3 g	gear 25 kg × 3 g
@@ -4314,6 +4442,7 @@ passant dans son crochet	webbing loop in its hook
 passe au-dessus du cycliste	passes above the rider
 passe au-dessus du vélo	passes over the bike
 perche en bois, 28 mm	wooden pole, 28 mm
+petit sandow de rappel	small return bungee
 petite roue : elle porte si l\\'ama se lève	small wheel: takes the load if the ama lifts
 peuplier de 3 et 6 mm	3 and 6 mm poplar
 peuplier de 3 et 6 mm, ligatures	3 and 6 mm poplar, lashings
@@ -4325,6 +4454,7 @@ piano inox 1,5 × 40, nœud Ø 8, 540 de long, sur la face extérieure de la par
 pied	foot
 place pour un porte-bagages	room for a luggage rack
 pleine puissance	full power
+plus fort, ou à l'arrêt	stronger, or at a stop
 polyester préétiré, 4 mm	pre-stretched polyester, 4 mm
 polyéthylène à haut module (Dyneema), 4 mm	high-modulus polyethylene (Dyneema), 4 mm
 pont droit, habillage de l’arceau, 34 nervures des ailes	right deck, fairing of the arch, 34 wing ribs
@@ -4339,6 +4469,7 @@ poutre AR, y ${fmt(p.pos)}	rear beam, y ${fmt(p.pos)}
 poutre AV : C4 contre sa face avant, ${fmt(AB.zp + (AB.xp - PAV_X[1]) * Math.tan(fA * D2R) - AB.rA - PAV_Z[1])} sous l'arceau AV ; ${ouverte ? 'poutre AR : la capote la dépasse de ' + fmt(xR - PAR_X[1]) + ', ' + fmt(AB.zp - BAR_Z[1]) + ' au-dessus de la barre d\\'accouplement ; ' : ''}	front beam: C4 against its front face, ${fmt(AB.zp + (AB.xp - PAV_X[1]) * Math.tan(fA * D2R) - AB.rA - PAV_Z[1])} below the front hoop; ${ouverte ? 'rear beam: the canopy reaches ' + fmt(xR - PAR_X[1]) + ' past it, ' + fmt(AB.zp - BAR_Z[1]) + ' above the tiller crossbar; ' : ''}
 poutre du bras, âmes de l’arceau, cloisons, berceau, bloc de selle, rondelles	box of the cross beam, webs of the arch, bulkheads, cradle, seat post block, rings
 première version non datée ; nouvelle aile début 2023	first version undated; new wing in early 2023
+presque rien	almost none
 profil en goutte Ø44, axe à ±800	teardrop section Ø44, axis at ±800
 puissance réduite	reduced power
 pédales + moteur à fond	pedals + motor flat out
@@ -4654,9 +4785,14 @@ tige 385 (≈ 220 sous la poutre), sangle 1 876	rod 385 (≈ 220 below the beam)
 tirant bas en sandow	bungee downhaul
 tirant, vers l\\'arrière	tie, to the rear
 tirant, vers l\\'avant	tie, to the front
+tirer ici : le sandow se tend	pull here: the bungee tightens
+tirée de 3,5 cm	pulled by 3.5 cm
+tirée de 4,5 cm	pulled by 4.5 cm
+tirée à fond, 8 cm	pulled right home, 8 cm
 toile en fourreau	cloth sleeve
 toile fermée, passants dans leurs crochets.	cloth closed, loops in their hooks.
 tour d\\'étambrai	partner tower
+toute	all of it
 translate(-50%, 16px)	translate(-50%, 16px)
 translate(-8px, -100%)	translate(-8px, -100%)
 translate(14px, -8%)	translate(14px, -8%)
@@ -4668,6 +4804,7 @@ très stable, peu sensible à la commande	very stable, slow to answer the contro
 tube alu 40 × 80 × 3, 1 360, à 540 devant la poutre AR, emboîté sur les tenons des pinces	aluminium tube 40 × 80 × 3, 1,360, 540 in front of the rear beam, fitted over the tenons of the clamps
 tube de carbone de 32 × 2 mm	32 × 2 mm carbon tube
 tubes alu 30 × 20 × 2, écartement 190, x 2 262 → 3 145 : dessus au ras du plancher, collés dans les fentes	aluminium tubes 30 × 20 × 2, 190 apart, x 2,262 → 3,145: top flush with the floor, glued into the slots
+un servo la règle	set by a servo
 une planche, CP 12 d’une pièce (v20), face des pieds : 1 pli de 200 g/m² (v22) · 45° · 270 × 310 · z 350 → 541 (traverse), 120 sous le plancher · bas biseauté posé sur le fond du puits · sur 2 supports alu EVAA 2020 (y ±110)	one board, 12 mm ply in one piece (v20), foot face: 1 layer of 200 g/m² (v22) · 45° · 270 × 310 · z 350 → 541 (crossbar), 120 below the floor · bevelled bottom resting on the floor of the well · on 2 EVAA 2020 aluminium supports (y ±110)
 une voile sur enrouleur autour de chaque mât : 10,2 m² au plan, 11,1 m² rond de chute compris ; guindant 6 040, bordure 2 879 ; ≈ 3,5 kg chacune (estimé)	one sail on a furler around each mast: 10.2 m² on the drawing, 11.1 m² with the roach; luff 6,040, foot 2,879; ≈ 3.5 kg each (estimated)
 ustensile, outil ; à distinguer du souffle (<1>qì</1> 氣)	utensil, tool; to be distinguished from breath (<1>qì</1> 氣)
@@ -4678,6 +4815,7 @@ venant de droite (ama sous le vent)	from the right (ama to leeward)
 venant de droite (module sous le vent)	from the right (module to leeward)
 venant de gauche (ama au vent)	from the left (ama to windward)
 venant de gauche (module au vent)	from the left (module to windward)
+vers les deux bobines	to the two bobbins
 versant à l'ombre / versant au soleil ; les deux aspects complémentaires de toute chose	shady slope / sunny slope; the two complementary aspects of everything
 vertu ; efficace propre	virtue; own efficacy
 vide, disponibilité	emptiness, availability
@@ -4787,6 +4925,7 @@ zìrán	zìrán
 À 30 km/h de vent, il reste 40 % de marge en vent apparent avant que l'ama se soulève ; au-delà, on prend un ris. Ce qui empêche l'aile de se vriller entre la queue, en haut, et son pied : <1>la toile, fermée et tendue</1>.	In 30 km/h of wind, there is a 40% margin of apparent wind left before the ama lifts; beyond that, take a reef. What keeps the wing from twisting between the tail, at the top, and its foot: <1>the cloth, closed and tensioned</1>.
 À demander au fournisseur : drapage et procédé (part de fibres à 0°, roulé, tressé ou enroulé, et à quel angle) ; module et résistance le long (fiche) ; Tg ou température de cuisson (au moins 80 °C) ; tolérance du Ø int. ; état de surface pour le collage ; longueur : 2 × 1,20 m (couvre les deux rehausses, voir ci-dessus) ; prix.	To ask the supplier: layup and process (share of fibres at 0°, roll-wrapped, braided or wound, and at what angle); modulus and strength lengthwise (data sheet); Tg or curing temperature (at least 80 °C); tolerance of the inner Ø; surface finish for bonding; length: 2 × 1.20 m (covers both raises, see above); price.
 À définir ensemble	To be defined together
+À fond, 8 cm tirés	Fully tight, 8 cm pulled
 À fournir	To put in
 À gauche, les deux côtés, vus de dessus ; queue rapprochée pour tenir dans la figure. À droite, la tête de mât en coupe.	Left, both sides, seen from above; the tail is drawn closer to fit in the figure. Right, a section of the masthead.
 À gauche, vu de dessus ; à droite, de côté : la palette, sa ligature et la cheville.	Left, seen from above; right, from the side: the arm, its lashing and the pin.
@@ -4818,6 +4957,7 @@ zìrán	zìrán
 Être et non-être s'engendrent (<1>yǒu wú xiāng shēng</1> 有無相生)	Being and non-being beget each other (<1>yǒu wú xiāng shēng</1> 有無相生)
 Ø int	Inner Ø
 Ø67 / 56, amorce	Ø67 / 56, stub
+à fond, 8 cm	fully home, 8 cm
 à l'aplomb	directly above
 à l\\'équilibre ; queue de 	at equilibrium; tail of 
 à l’horizontale le long de la face extérieure de la paroi latérale bâbord, au-dessus de l’aviron rangé (axe z 695) ; Rando 3,20 m montrée (x 875 → 4 075), EVAA 2,39 m ; v13 : debout dans la poche du coffre, jusqu’à z 3 755, dans la voile	horizontal along the outer face of the port side wall, above the stowed oar (axis z 695); Rando 3.20 m shown (x 875 → 4,075), EVAA 2.39 m; v13: standing in the pocket of the chest, up to z 3,755, into the sail

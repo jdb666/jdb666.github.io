@@ -51,7 +51,7 @@ h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05}
 .row>.lab{min-width:8.2em;color:var(--ink)}
 .row input[type=range]{flex:1;min-width:150px;height:44px;accent-color:var(--accent)}
 .out{min-width:6.6em;color:var(--ink);font-variant-numeric:tabular-nums}
-.deuxc{display:grid;gap:0 32px}
+.deuxc{display:grid;gap:0 32px;align-items:center}h2.autre{margin-top:26px}#tenTxt{margin:0;color:var(--ink);font-size:15px;line-height:1.4;min-height:1.4em}
 button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 button.fort{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#1b0d06);font-weight:500}
@@ -94,9 +94,11 @@ h1 .logo{height:1.1em;width:auto;vertical-align:-0.2em;margin-right:.3em}.bas a{
 <div class="deuxc">
 <div class="row"><label class="lab" for="guidon">Turn the handlebar</label><input id="guidon" max="42" min="-42" step="1" type="range" value="0"/><span class="out" id="guidonOut">straight ahead</span></div>
 <div class="row"><label class="lab" for="vent">Apparent wind</label><input id="vent" max="90" min="-90" step="1" type="range" value="25"/><span class="out" id="ventOut">25° to the right</span></div>
+<div class="row"><label class="lab" for="tension">Bungee tension</label><input id="tension" max="8" min="0" step="0.5" type="range" value="8"/><span class="out" id="tensionOut">fully home</span></div>
+<p aria-live="polite" id="tenTxt">Line pulled by 8 cm: the wings push best.</p>
 </div>
 <div class="row"><button aria-pressed="false" class="fort" id="bplat" type="button">Lay the panels flat</button><button aria-pressed="false" id="bsep" type="button">Take the parts apart</button><label class="chk"><input checked="" id="pedaler" type="checkbox"/>Pedal</label><label class="chk"><input checked="" id="etiq" type="checkbox"/>Labels</label><label class="chk"><input id="cotes" type="checkbox"/>Dimensions</label><label class="chk"><input checked="" id="ailes" type="checkbox"/>Wings</label><label class="chk"><input checked="" id="cycliste" type="checkbox"/>Rider</label></div>
-<div class="row vues"><span class="lab">View</span><button data-vue="" id="ventier" type="button">Whole</button><button data-vue="" id="vchassis" type="button">Chassis</button><button data-vue="" id="vdir" type="button">Steering</button><button data-vue="" id="vface" type="button">Front</button><button data-vue="" id="vdessus" type="button">Top</button><button data-vue="" id="vcote" type="button">Side</button><button data-vue="" id="varc" type="button">Arch</button><button data-vue="" id="vpied" type="button">Foot of the wing</button></div>
+<div class="row vues"><span class="lab">View</span><button data-vue="" id="ventier" type="button">Whole</button><button data-vue="" id="vchassis" type="button">Chassis</button><button data-vue="" id="vdir" type="button">Steering</button><button data-vue="" id="vface" type="button">Front</button><button data-vue="" id="vdessus" type="button">Top</button><button data-vue="" id="vcote" type="button">Side</button><button data-vue="" id="varc" type="button">Arch</button><button data-vue="" id="vpied" type="button">Foot of the wing</button><button data-vue="" id="vtaq" type="button">Cleat</button></div>
 </section>
 <section class="bas">
 <div>
@@ -121,6 +123,19 @@ h1 .logo{height:1.1em;width:auto;vertical-align:-0.2em;margin-right:.3em}.bas a{
 <p>Each wing is 30 cm by 2.45 m. It turns within a circle of 24 cm radius: it passes 8 cm from the end of the handlebar and does not touch the rider. For the same area, two narrow wings push 5 to 13% harder than a single wide one.</p>
 <p>The rigid bar joins the two mastheads: they move half as much, and the masts can be thinner, 32 mm. It gives no extra thrust: 8 cm remain between it and the wings, which must be free to turn.</p>
 <p>The legs have at least 6 cm everywhere, seated or standing, for a rider of 1.60 to 2 m. No suspension: the tyres are enough, and the chassis is designed for a shock of 200 kg on a single wheel.</p>
+<h2 class="autre" id="tension-sandow">The bungee is set while riding</h2>
+<p>A single line tightens both bungees. It runs up to the frame, under the handlebar, and jams in a cleat: pull to tighten, take it out to slacken.</p>
+<table>
+<thead><tr><th scope="col">Forecast wind</th><th scope="col">Line</th><th scope="col">Side force</th></tr></thead>
+<tbody>
+<tr><td>up to 35 km/h</td><td>pulled right home, 8 cm</td><td>126 to 139 N</td></tr>
+<tr><td>40 km/h</td><td>pulled by 4.5 cm</td><td>109 to 125 N</td></tr>
+<tr><td>45 km/h</td><td>pulled by 3.5 cm</td><td>117 to 133 N</td></tr>
+<tr><td>stronger, or at a stop</td><td>let go</td><td>wings in neutral</td></tr>
+</tbody>
+</table>
+<p class="petit">Force exceeded 1% of the time, gusts included; a front wheel lifts at 160 N.</p>
+<p>Slackening does not make you faster. In 40 km/h of wind, it costs 1 km/h, but takes off a quarter of the side force: you keep the wings working where they would otherwise have to go to neutral.</p>
 </div>
 <div class="plan" id="plan">
 <h2>Everything is cut flat, from three panels</h2>
@@ -136,7 +151,7 @@ h1 .logo{height:1.1em;width:auto;vertical-align:-0.2em;margin-right:.3em}.bas a{
 <li><b>The rear arch.</b> Two half-ellipse webs, with six strips bent and stitched over them. Its feet fit into the hulls, with one peg each.</li>
 <li><b>The two wheels.</b> They are the front ends of two 16-inch children's bikes, with their simple fork and their brake. The head tube is glued upright in the hull, with the fork turned backwards so that the wheel follows by itself.</li>
 <li><b>The bike.</b> Take off its front wheel. The frame rests on the cradle of the cross beam and is lashed to it, the arch is lashed to the seat post. Clamp the lever in the fork with the quick release of the wheel, and hook up the two steering rods.</li>
-<li><b>The wings.</b> Each mast goes down into its hull, then the bar caps the two heads. The tail lever is set once and for all: 5° on both sides.</li>
+<li><b>The wings.</b> Each mast goes down into its hull, then the bar caps the two heads. The tail lever is set once and for all: 5° on both sides. Last, run the line of the bungees to its cleat, on the frame.</li>
 </ol>
 <p class="suite">The plans, the cutting files and the detail of each step: <a href="construction.html">building it</a>. The setting of the wings: <a href="aile.html">self-trimming wings</a> and <a href="queue.html">the lever in motion</a>. What you gain by wind: <a href="calculateur.html">the calculator</a>.</p>
 </div>
@@ -147,6 +162,7 @@ h1 .logo{height:1.1em;width:auto;vertical-align:-0.2em;margin-right:.3em}.bas a{
 <li>The frame of the bike. In a tight bend, the machine twists it with about 165 N·m; a pothole taken by a single wheel, with 300. To be tried first on a steel frame, and never on carbon.</li>
 <li>The braking. The front brake of the bike is no longer used: a single lever must pull the cables of both front wheels, equally hard.</li>
 <li>Holding a course. The wings push sideways at the front, so gusts will be felt in the handlebar.</li>
+<li>The return to neutral. With the line let go, each bobbin must come back against its mast by itself. When the wing is almost in line, the large bungee no longer pulls on it: a second, smaller one does the job.</li>
 <li>Getting on. You step over a hull, whose deck is 53 cm above ground.</li>
 <li>The law. With wings, it is no longer a bike under the highway code: first trials on private ground.</li>
 </ul>
@@ -189,7 +205,7 @@ const sun=new THREE.DirectionalLight(0xffffff,0.58);sun.position.set(3.6,7,-5.2)
 const grid=new THREE.GridHelper(8,16,0x888780,0x888780);grid.material.transparent=true;grid.material.opacity=0.28;grid.position.set(0.5,0,0);scene.add(grid);
 const sol=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.ShadowMaterial({opacity:0.17}));sol.rotation.x=-Math.PI/2;sol.position.y=0.001;sol.receiveShadow=true;scene.add(sol);
 const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.62,metalness:0.08},o||{})),V=(x,y,z)=>new THREE.Vector3(x,y,z),UP=V(0,1,0);
-const mCadre=M(0x7C8A92,{metalness:0.25,roughness:0.45}),mPneu=M(0x3A3B3A),mGris=M(0x9A9C98,{metalness:0.35,roughness:0.4}),mNoir=M(0x2E3236),mDir=M(0x6A60D8,{roughness:0.5}),mCord=M(0xD9622F,{roughness:0.85}),mSan=M(0x9C4FDB,{roughness:0.7}),mQueue=M(0x1D9E75,{roughness:0.5}),
+const mCadre=M(0x7C8A92,{metalness:0.25,roughness:0.45}),mPneu=M(0x3A3B3A),mGris=M(0x9A9C98,{metalness:0.35,roughness:0.4}),mNoir=M(0x2E3236),mDir=M(0x6A60D8,{roughness:0.5}),mCord=M(0xD9622F,{roughness:0.85}),mSan=M(0x9C4FDB,{roughness:0.7}),mRegl=M(0x1F62B4,{roughness:0.6}),mQueue=M(0x1D9E75,{roughness:0.5}),
   mMat=M(0x5A5F62,{roughness:0.45}),mBois=M(0xBF9E6A,{roughness:0.75}),mRib=M(0xB9935D,{roughness:0.75}),mCyc=M(0xB4B2A9,{transparent:true,opacity:0.34,roughness:0.9}),
   mToile=M(0xF2F7F4,{roughness:0.9,transparent:true,opacity:0.72,side:THREE.DoubleSide}),mFen=M(0xBFD9E2,{roughness:0.2,transparent:true,opacity:0.20,side:THREE.DoubleSide,depthWrite:false}),mVent=M(0x2F7FC2,{transparent:true,opacity:0.85,roughness:0.6}),mElec=M(0xE3A018,{roughness:0.6}),mMot=M(0x33383D,{metalness:0.45,roughness:0.35}),mAlu=M(0xB9BEC2,{metalness:0.55,roughness:0.35}),mSol=M(0x17294F,{metalness:0.35,roughness:0.22,side:THREE.DoubleSide}),mCoq=M(0xE4D3AE,{roughness:0.55,side:THREE.DoubleSide}),mCuiv=M(0xC77B3A,{metalness:0.6,roughness:0.3}),mBat=M(0x2D6E5E,{roughness:0.5});
 const PLY={coqueg:M(0xC6A06A,{side:THREE.DoubleSide,roughness:0.6,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),bras:M(0xB98C50,{side:THREE.DoubleSide,roughness:0.6,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),arceau:M(0xAA7A42,{side:THREE.DoubleSide,roughness:0.6,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})};PLY.coqued=PLY.coqueg;
@@ -270,7 +286,12 @@ function braquer(g){const T=autour(BOUT,g);dirG.quaternion.setFromAxisAngle(UX,g
   a.g.rotation.y=d;const B=a.L0.clone().applyAxisAngle(UP,d).add(K);tendre(BIEL[i],T,B);ROT[i][0].position.copy(T);ROT[i][1].position.copy(B);return d;});}
 
 /* un seul levier de frein tire les deux câbles des roues avant */
-const fixG=new THREE.Group();scene.add(fixG);[-1,1].forEach(k=>corde([V(.925,.985,k*.235),V(.945,.900,k*.110),V(.905,.720,k*.045),V(.842,.566,k*.060),V(.846,.548,k*.300),V(.880,.552,k*.505),V(.985,.480,k*.545),V(1.050,.398,k*.588)],.0026,fixG,false,mNoir));
+const fixG=new THREE.Group();scene.add(fixG);
+/* un fil dont le tracé change : il passe par les points donnés */
+const fil=(r,m,p)=>{const q=ombre(new THREE.Mesh(new THREE.BufferGeometry(),m));q.userData.r=r;q.frustumCulled=false;p.add(q);return q;},refaire=(q,p)=>{q.geometry.dispose();q.geometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p,false,'catmullrom',.4),p.length*6,q.userData.r,7,false);};
+/* les câbles montent de chaque côté du cadre, derrière la fourche ; leur bout suit le guidon, g */
+const FREINS=[-1,1].map(k=>({q:fil(.0026,mNoir,fixG),a:[V(.925,.985,k*.235),V(.925,.905,k*.140)],b:[V(.880,.800,k*.074),V(.845,.715,k*.066),V(.834,.640,k*.070),V(.850,.562,k*.080),V(.854,.547,k*.300),V(.880,.552,k*.505),V(.985,.480,k*.545),V(1.050,.398,k*.588)]}));
+let cabG=99;function cables(g){if(Math.abs(g-cabG)<.004)return;cabG=g;FREINS.forEach(f=>refaire(f.q,[autour(f.a[0],g),autour(f.a[1],.5*g),...f.b]));}
 {const e=pour(1,new THREE.Group());dirI.add(e);const b=boite(.050,.012,.078,.900,1.036,0,mNoir,e);b.rotation.z=.35;const f=boite(.036,.002,.060,.8985,1.0425,0,mSol,e);f.rotation.z=.35;}
 
 /* ---- Le cycliste ---- */
@@ -294,10 +315,12 @@ function catTex(){const cv=document.createElement('canvas');cv.width=cv.height=5
   [['M9 29 L12 5 L26.5 17.5 Q32 16 37.5 17.5 L52 5 L55 29 C57.5 45 46.5 57 32 57 C17.5 57 6.5 45 9 29 Z','#1d4e63'],['M14.5 11.5 L23 18.6 L16.2 22.8 Z M49.5 11.5 L41 18.6 L47.8 22.8 Z','#2f7a8f'],['M17 35 Q23 28.5 29 35 Q23 41.5 17 35 Z M35 35 Q41 28.5 47 35 Q41 41.5 35 35 Z','#f2b33d'],['M23 30.8 Q24.6 35 23 39.2 Q21.4 35 23 30.8 Z M41 30.8 Q42.6 35 41 39.2 Q39.4 35 41 30.8 Z','#1d4e63'],['M29 42.5 L35 42.5 L32 46 Z','#D85A30']].forEach(([d,f])=>{x.fillStyle=f;x.fill(new Path2D(d));});
   const w=new Path2D('M24 46 L4 43 M24 48.8 L5 51.5 M40 46 L60 43 M40 48.8 L59 51.5');x.lineCap='round';x.strokeStyle='#eef1f2';x.lineWidth=1.6;x.stroke(w);const t=new THREE.CanvasTexture(cv);t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t;}
 const mChat=new THREE.MeshStandardMaterial({map:catTex(),transparent:true,depthWrite:false,roughness:.6,side:THREE.DoubleSide});
-/* Au pied : le levier de la queue tourne avec l'aile, à PIV derrière le mât ; la bobine, elle, tient à la coque, à BOB. Cotes du calcul */
-const PIV=.165,LEV=.040,BOB=.105,YA=Y0-.041,HM=PAS*NP/3,EPA=u=>5*.18*CO*(.2969*Math.sqrt(u)-.126*u-.3516*u*u+.2843*u*u*u-.1036*u*u*u*u);
+/* Au pied : le levier de la queue tourne avec l'aile, à PIV derrière le mât ; la bobine, elle, reste sur la coque. Cotes du calcul */
+let ten=1,tenA=1,pb=.105;
+/* la bobine coulisse derrière le mât : contre lui, le sandow est mou et l'aile ne pousse pas ; à 10,5 cm, il est tendu à fond. ten : part de la course tirée, 0 à 1 ; pb : place de la bobine */
+const pont=x=>.57+.11*(x-.835),PIV=.165,LEV=.040,BOB0=.0235,COURSE=.0815,YA=Y0-.041,HM=PAS*NP/3,GLI=.162,EPA=u=>5*.18*CO*(.2969*Math.sqrt(u)-.126*u-.3516*u*u+.2843*u*u*u-.1036*u*u*u*u);
 /* l'anneau de sandow, enveloppe de trois ronds : le mât, la bobine, le bout du levier ; a : aile, l : levier */
-function anneau(a,l){const x=-PIV+LEV*Math.cos(l),z=-LEV*Math.sin(l),c=[[0,0,.0182],[-BOB,0,.0082],[x*Math.cos(a)+z*Math.sin(a),-x*Math.sin(a)+z*Math.cos(a),.0052]],q=[];
+function anneau(a,l){const x=-PIV+LEV*Math.cos(l),z=-LEV*Math.sin(l),c=[[0,0,.0182],[-pb,0,.0082],[x*Math.cos(a)+z*Math.sin(a),-x*Math.sin(a)+z*Math.cos(a),.0052]],q=[];
   for(let k=0;k<64;k++){const t=Math.PI*k/32,u=Math.cos(t),v=Math.sin(t);let m=-9,j=0;c.forEach((o,i)=>{const h=o[0]*u+o[1]*v+o[2];if(h>m){m=h;j=i;}});q.push(V(c[j][0]+c[j][2]*u,YA,c[j][1]+c[j][2]*v));}return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q,true,'catmullrom',.2),150,.0021,6,true);}
 /* six cellules de 125 mm par face et par module, sur l'arrière du profil, là où il est presque plat */
 function cellules(y0,p){const P_=[],I=[];[1,-1].forEach(f=>{for(let k=0;k<6;k++){const y=y0+.0235+.129*k,n=P_.length/3;for(let i=0;i<=6;i++){const u=.445+.4167*i/6;[y,y+.125].forEach(h=>P_.push(LEA-CO*u,h,f*(EPA(u)+.0011)));}for(let i=0;i<6;i++){const q=n+2*i;I.push(q,q+1,q+2,q+1,q+3,q+2);}}});
@@ -314,22 +337,42 @@ const AIL=[-1,1].map(s=>{const g=new THREE.Group();g.position.set(XM,0,s*VO);ail
   const yb=3.150;tube(V(.40,yb,0),V(-.60,yb,0),.0095,mMat,w);const cp=mesh(new THREE.CylinderGeometry(.021,.021,.050,20),mNoir,w,.40,yb,0);cp.rotation.z=Math.PI/2;mesh(new THREE.CylinderGeometry(.023,.023,.030,20),mMat,w,0,yb,0);
   const t=new THREE.Group();t.position.set(-.55,yb-.018,0);w.add(t);mesh(debout(contour(NAC(.17,.12,.037)),.62),mQueue,t,0,-.625,0);tube(V(0,-.63,0),V(0,.02,0),.004,mGris,t);boite(.010,.006,.076,0,.024,0,mGris,t);
   /* le levier, la bobine, le sandow et les deux cordelettes qui montent à la queue */
-  const lv=new THREE.Group();lv.position.set(-PIV,YA,0);w.add(lv);boite(LEV+.010,.006,.012,LEV/2,0,0,mQueue,lv);boite(.010,.006,.066,0,.004,0,mQueue,lv);tube(V(LEV,-.010,0),V(LEV,.006,0),.0032,mGris,lv);tube(V(0,-.008,0),V(0,.022,0),.004,mGris,lv);
-  const bob=pour(0,new THREE.Group());g.add(bob);mesh(new THREE.CylinderGeometry(.0066,.0066,.024,18),mAlu,bob,-BOB,YA,0);boite(.120,.004,.020,-BOB+.012,YA-.014,0,mBois,bob);const san=ombre(new THREE.Mesh(anneau(0,0),mSan));bob.add(san);
-  corde([V(-BOB,YA-.006,0),V(-.175,YA-.010,0),V(-.215,.590,-s*.010),V(-.200,.566,-s*.085),V(-.160,.546,-s*.120),V(-.158,.541,-s*.300),V(-.150,.560,-s*.545),V(-.095,.720,-s*.565),V(-.110,.960,-s*.545)],.0019,bob,false,mCord);
+  const lv=new THREE.Group();lv.position.set(-PIV,YA,0);w.add(lv);boite(LEV+.010,.006,.012,LEV/2,0,0,mQueue,lv);boite(.010,.006,.066,0,.004,0,mQueue,lv);tube(V(LEV,-.007,0),V(LEV,.006,0),.0032,mGris,lv);tube(V(0,-.008,0),V(0,.022,0),.004,mGris,lv);
+  const gl=pour(0,new THREE.Group());g.add(gl);{const cale=new THREE.ExtrudeGeometry(new THREE.Shape([[-.031,.5795],[-GLI,.5650],[-GLI,.5922],[-.031,.5922]].map(p=>new THREE.Vector2(...p))),{depth:.026,bevelEnabled:false});cale.translate(0,0,-.013);mesh(cale,mRib,gl);}
+  [-1,1].forEach(k=>{boite(GLI-.031,.0046,.0076,-(GLI+.031)/2,.5943,k*.0092,mBois,gl);for(let i=0;i<=8;i++)boite(.0012,.0006,i%4?.0045:.0076,-BOB0-COURSE*i/8,.5968,k*(i%4?.0108:.0092),mNoir,gl).castShadow=false;});
+  const bo=new THREE.Group();gl.add(bo);mesh(new THREE.CylinderGeometry(.0066,.0066,.020,20),mAlu,bo,0,YA+.0005,0);[.0100,-.0070].forEach(h=>mesh(new THREE.CylinderGeometry(.0080,.0080,.0018,24),mAlu,bo,0,YA+h,0));boite(.018,.0036,.0098,-.004,.5945,0,mNoir,bo);boite(.0060,.0018,.0290,-.003,.5985,-s*.0085,mNoir,bo);tube(V(-.003,.5975,-s*.0205),V(-.003,.6035,-s*.0205),.0016,mGris,bo);
+  /* le petit sandow de rappel : de la bobine à un œillet, devant le mât */
+  const oe=mesh(new THREE.TorusGeometry(.0042,.0014,8,20),mGris,gl,.200,pont(XM+.200)+.0045,-s*.031);mesh(new THREE.CylinderGeometry(.006,.006,.0016,18),mGris,gl,.200,pont(XM+.200)+.0006,-s*.031);const rap=membre(.0013,mSan,gl);
+  const san=ombre(new THREE.Mesh(anneau(0,0),mSan));gl.add(san);const brin=membre(.0019,mRegl,gl);
   [-1,1].forEach(k=>{tube(V(-PIV,YA+.006,k*.0085),V(-PIV,yb-.012,k*.0085),.0011,mCord,wl).castShadow=false;tube(V(-PIV,yb-.012,k*.0095),V(-.55,yb+.004,k*.036),.0011,mCord,wl).castShadow=false;});
   /* high-tech : un servo tient le levier ; un collecteur tournant passe le courant des cellules à la coque */
   const se=pour(1,new THREE.Group());w.add(se);boite(.042,.034,.020,-PIV+.004,Y0-.046,.0235,mNoir,se);mesh(new THREE.CylinderGeometry(.006,.006,.006,16),mAlu,se,-PIV+.014,Y0-.062,.0235);tube(V(-PIV+.014,Y0-.064,.0235),V(-PIV+LEV,YA-.008,.002),.0016,mGris,se);mesh(new THREE.CylinderGeometry(.034,.034,.016,30),mNoir,se,0,Y0-.038,0);
   const co=pour(1,new THREE.Group());g.add(co);mesh(new THREE.CylinderGeometry(.034,.034,.010,30),mNoir,co,0,Y0-.052,0);const an=mesh(new THREE.TorusGeometry(.0335,.0016,8,40),mCuiv,co,0,Y0-.0465,0);an.rotation.x=Math.PI/2;corde([V(-.034,Y0-.053,0),V(-.060,Y0-.056,.010),V(-.085,.588,.012),V(-.105,.576,.012)],.0036,co,false,mElec);
-  const col=mesh(new THREE.TorusGeometry(.0195,.0045,10,30),mCord,g,0,.5905,0);col.rotation.x=Math.PI/2;return{g,w,t,lv,s,san,k:9};});
+  const col=mesh(new THREE.TorusGeometry(.0195,.0045,10,30),mCord,g,0,.5905,0);col.rotation.x=Math.PI/2;return{g,w,t,lv,s,san,bo,brin,rap,k:9999};});
+/* ---- Le réglage : une cordelette tire les deux bobines. Elle longe le bras, monte à droite du cadre et se coince dans un taquet, sur la douille de direction : tourner le guidon ne la tire pas ---- */
+const regG=pour(0,new THREE.Group()),taqG=pour(0,new THREE.Group());fixG.add(regG);veloG.add(taqG);
+const MONTE=new THREE.CatmullRomCurve3([V(.848,.552,.0535),V(.834,.590,.0535),V(.819,.640,.0520),V(.823,.700,.0495),V(.841,.746,.0425),V(.8613,.7786,.0365)],false,'catmullrom',.4),LMO=MONTE.getLength(),ecarte=(p,k)=>p.add(V(0,0,k*.0022));
+const PIEDS=[1,-1].map(s=>[V(XM-GLI,.5945,s*VO),V(.812,.5930,s*VO),V(.792,.5850,s*.590),V(.790,.5725,s*.562),V(.796,.5670,s*.530),V(.822,.5440,s*.488),V(.834,.5385,s*.440),V(.834,.5385,s*.200),...(s>0?[V(.842,.5400,.085)]:[V(.858,.5378,-.090),V(.8708,.5375,-.040),V(.8708,.5375,.022),V(.861,.5400,.045)])]);
+const BRINS=PIEDS.map(()=>fil(.0019,mRegl,regG)),TIGE=fil(.0019,mRegl,regG),NOEUD=boule(.0050,0,0,0,mRegl,regG);
+taqG.position.set(.8515,.807,.021);taqG.rotation.z=Math.atan2(-UX.x,UX.y);boite(.026,.066,.006,0,0,.0035,mBois,taqG);[-1,1].forEach(k=>{const c=mesh(new THREE.TorusGeometry(.0243,.0017,8,36),mNoir,taqG,0,k*.027,-.0195);c.rotation.x=Math.PI/2;
+  const j=boite(.0036,.036,.0115,k*.0052,0,.0142,mAlu,taqG);j.rotation.y=k*.24;for(let i=0;i<6;i++){const d=boite(.0016,.0016,.0110,k*.0036,-.0140+.0056*i,.0144,mGris,taqG);d.rotation.set(0,k*.24,k*.5);}});boite(.0135,.044,.0030,0,0,.0080,mAlu,taqG);{const o=mesh(new THREE.TorusGeometry(.0042,.0015,8,20),mAlu,taqG,0,-.0235,.0155);o.rotation.x=Math.PI/2;}
+/* le bout libre monte hors du taquet, passe derrière et pend le long du cadre ; une boule l'arrête contre le taquet quand on le lâche */
+const BOUTL=new THREE.CatmullRomCurve3([V(.8417,.8354,.0365),V(.8372,.8485,.0368),V(.8300,.8570,.0372),V(.8215,.8560,.0378),V(.8172,.8470,.0384),V(.8165,.8300,.0390),V(.8165,.7840,.0396)],false,'catmullrom',.4),LBO=BOUTL.getLength(),PEND=fil(.0019,mRegl,regG),POMME=boule(.0095,0,0,0,mRegl,regG),REP=[0,1,2].map(()=>mesh(new THREE.CylinderGeometry(.0027,.0027,.0034,12),mNoir,regG));
+let corT=9;function cordelette(){if(ver||Math.abs(tenA-corT)<.003)return;corT=tenA;const u=1-(.030+COURSE*(1-tenA))/LMO,n=MONTE.getPointAt(u),suite=(a,b,m)=>[...Array(m+1)].map((_,i)=>MONTE.getPointAt(a+(b-a)*i/m));
+  BRINS.forEach((q,i)=>{const k=i?-1:1;refaire(q,[...PIEDS[i],...suite(0,u,7).map((p,j)=>j<7?ecarte(p,k):p)]);});refaire(TIGE,[...suite(u,1,4),BOUTL.getPointAt(0)]);NOEUD.position.copy(n);
+  const L=(.016+COURSE*tenA)/LBO;refaire(PEND,[...Array(9)].map((_,i)=>BOUTL.getPointAt(Math.min(1,L*i/8))));POMME.position.copy(BOUTL.getPointAt(Math.min(1,L+.006)));
+  REP.forEach((r,i)=>{const v=L-(.020+.020*i)/LBO;r.visible=v>.02;if(!r.visible)return;r.position.copy(BOUTL.getPointAt(v));r.quaternion.setFromUnitVectors(UP,BOUTL.getTangentAt(v));});}
 /* ---- La barre du haut : profilée, emmanchée sur les deux têtes de mât, au-dessus des perches ---- */
 const barG=new THREE.Group();ailG.add(barG);{const b=ombre(new THREE.Mesh(new THREE.ExtrudeGeometry(contour(NAC(.130,.16,.045)),{depth:2*VO,bevelEnabled:false}),PLY.bras));b.position.set(XM,3.207,-VO);barG.add(b);[-1,1].forEach(k=>mesh(new THREE.CylinderGeometry(.0205,.0205,.068,24),mNoir,barG,XM,3.204,k*VO));}
 /* ---- La batterie dans la coque gauche, les contrôleurs dans la droite, chacun sous une trappe ---- */
-const pont=x=>.57+.11*(x-.835),INC=Math.atan(.11),coffreG=pour(1,new THREE.Group());scene.add(coffreG);const CAI=[-1,1].map(s=>{const g=new THREE.Group();coffreG.add(g);const x=.32,y=pont(x);
+const INC=Math.atan(.11),coffreG=pour(1,new THREE.Group());scene.add(coffreG);const CAI=[-1,1].map(s=>{const g=new THREE.Group();coffreG.add(g);const x=.32,y=pont(x);
   const d=new THREE.Group();d.position.set(x,y+.0035,s*.60);d.rotation.z=INC;coffreG.add(d);boite(.270,.005,.092,0,0,0,mBois,d);[-.10,.10].forEach(a=>boite(.030,.006,.014,a,.004,0,mNoir,d));
   const c=new THREE.Group();c.position.set(x,y-.056,s*.60);c.rotation.z=INC;g.add(c);if(s<0){boite(.215,.078,.088,0,0,0,mBat,c);boite(.030,.030,.060,.120,0,0,mNoir,c);}else{[-.055,.055].forEach(a=>{boite(.090,.040,.070,a,-.010,0,mNoir,c);for(let i=0;i<5;i++)boite(.006,.012,.070,a-.034+.017*i,.016,0,mAlu,c);});}return{g,d,s};});
 /* b : d'où vient le vent apparent, 0 devant, positif à droite, en degrés. L'aile se met à quelques degrés de lui, la queue l'y tient */
-let ven=25,venA=25;function orienter(b){const s=Math.tanh(b/5),a=b-(ver?9.5:7.5)*s,t=(ver?6.5:5)*s;AIL.forEach(o=>{o.w.rotation.y=-a*D2R;o.t.rotation.y=o.lv.rotation.y=-t*D2R;const k=a+40*t;if(!ver&&Math.abs(k-o.k)>.4){o.k=k;o.san.geometry.dispose();o.san.geometry=anneau(-a*D2R,-t*D2R);}});ventG.rotation.y=-b*D2R;}
+let ven=25,venA=25;
+/* place de la bobine en cm, puis ce que donne le calcul : incidence et angle de la queue (30 km/h de vent apparent, à 30°), poussée et effort de côté en % du réglage à fond (30 km/h de vent annoncé, rafales) */
+const REGL=[[2.35,.9,.5,15,23],[3,2,1.2,31,30],[4,3.8,2.3,55,42],[5,5.4,3.4,72,57],[6,7.2,4.7,82,70],[7,7.9,5,89,75],[8,8.2,5,94,84],[9,8.6,5,97,93],[10.5,9.4,5,100,100]],regl=e=>{let i=1;while(i<REGL.length-1&&REGL[i][0]<e)i++;const p=REGL[i-1],q=REGL[i],f=(e-p[0])/(q[0]-p[0]);return p.map((v,j)=>v+f*(q[j]-v));};
+function orienter(b){pb=BOB0+COURSE*tenA;const [,i,q]=regl(100*pb),s=Math.tanh(b/5),a=b-(ver?9.5:i)*s,t=(ver?6.5:q)*s;AIL.forEach(o=>{o.w.rotation.y=-a*D2R;o.t.rotation.y=o.lv.rotation.y=-t*D2R;if(!ver){o.bo.position.x=-pb;tendre(o.brin,V(-pb-.010,.5945,0),V(-GLI-.0005,.5945,0));tendre(o.rap,V(-pb-.003,.6015,-o.s*.0205),V(.1965,pont(XM+.200)+.0045,-o.s*.031));}const k=a+40*t+600*pb;if(!ver&&Math.abs(k-o.k)>.4){o.k=k;o.san.geometry.dispose();o.san.geometry=anneau(-a*D2R,-t*D2R);}});ventG.rotation.y=-b*D2R;}
 const ventG=new THREE.Group();ventG.position.set(1.0,0,0);scene.add(ventG);[[1.55,1.05,0],[1.75,1.75,.42],[1.75,1.75,-.42]].forEach(([x,y,z])=>{const t=tube(V(x+.50,y,z),V(x+.10,y,z),.011,mVent,ventG);t.castShadow=false;const c=mesh(new THREE.ConeGeometry(.036,.12,20),mVent,ventG,x+.05,y,z);c.rotation.z=Math.PI/2;c.castShadow=false;});
 
 /* ---- Étiquettes et cotes ---- */
@@ -339,7 +382,9 @@ const dans=(g,x,y,z)=>()=>g.localToWorld(pp.set(x,y,z));
 L('narrow cloth wing',()=>AIL[0].w.localToWorld(pp.set(-.05,2.05,0)),()=>!ver&&monte()&&ailOn&&pres('ventier','vface','vcote'));L('rigid wing, solar cells',()=>AIL[0].w.localToWorld(pp.set(-.10,1.75,0)),()=>ver&&monte()&&ailOn&&pres('ventier','vface','vcote'));L('rigid bar',()=>barG.localToWorld(pp.set(XM,3.225,.10)),()=>ailOn&&pla<.02&&(sep>.6||(monte()&&pres('ventier','vface'))));L('tail',()=>AIL[0].w.localToWorld(pp.set(-.62,2.72,0)),()=>monte()&&ailOn&&pres('ventier','vcote'));
 L('apparent wind',()=>ventG.localToWorld(pp.set(2.0,1.14,0)),()=>monte()&&ailOn&&!pres('vdir','varc','vdessus'));
 L('steered wheel, cable brake',dans(avG,1.14,.24,-.64),()=>!ver&&monte()&&pres('ventier','vchassis','vface','vdir'));L('motor, brake and generator',dans(avG,1.06,.27,-.66),()=>ver&&monte()&&pres('ventier','vchassis','vface','vdir'));L('battery',()=>coffreG.localToWorld(pp.set(.32,sep>.6?.82:.56,-.60)),()=>ver&&pla<.02&&(sep>.6||(monte()&&pres('vchassis','vcote'))));L('controllers',()=>coffreG.localToWorld(pp.set(.32,sep>.6?.80:.56,.60)),()=>ver&&pla<.02&&(sep>.6||(monte()&&pres('vchassis','vdessus'))));
-L('mast',()=>AIL[0].g.localToWorld(pp.set(.0,Y0-.028,.022)),()=>monte()&&pres('vpied'));L('tail lever',()=>AIL[0].lv.localToWorld(pp.set(0,.010,0)),()=>monte()&&pres('vpied'));L('bungee',()=>AIL[0].g.localToWorld(pp.set(-.060,YA+.004,-.016)),()=>!ver&&monte()&&pres('vpied'));L('bobbin',()=>AIL[0].g.localToWorld(pp.set(-BOB,YA-.014,0)),()=>!ver&&monte()&&pres('vpied'));L('neutral cord',()=>AIL[0].g.localToWorld(pp.set(-.205,.585,.02)),()=>!ver&&monte()&&pres('vpied'));L('servo',()=>AIL[0].w.localToWorld(pp.set(-PIV+.004,Y0-.060,.030)),()=>ver&&monte()&&pres('vpied'));L('slip ring',()=>AIL[0].g.localToWorld(pp.set(.036,Y0-.046,0)),()=>ver&&monte()&&pres('vpied'));L('steering rod',()=>pp.copy(BIEL[0].position),()=>monte()&&pres('vchassis','vdir','vdessus'));L('lever, in place of the wheel',()=>dirI.localToWorld(pp.set(1.09,.385,0)),()=>monte()&&pres('vchassis','vdir','vdessus'));
+L('mast',()=>AIL[0].g.localToWorld(pp.set(.0,Y0-.028,.022)),()=>monte()&&pres('vpied'));L('tail lever',()=>AIL[0].lv.localToWorld(pp.set(0,.010,0)),()=>monte()&&pres('vpied'));L('bungee',()=>AIL[0].g.localToWorld(pp.set(-Math.max(.030,.55*pb),YA+.004,-.016)),()=>!ver&&monte()&&pres('vpied'));L('bobbin, in its slide',()=>AIL[0].g.localToWorld(pp.set(-.148,.598,.034)),()=>!ver&&monte()&&pres('vpied'));L('small return bungee',()=>AIL[0].g.localToWorld(pp.set(.120,.612,.0285)),()=>!ver&&monte()&&pres('vpied'));L('control line',()=>pp.set(.834,.545,-.405),()=>!ver&&monte()&&pres('vpied'));
+L('jam cleat',()=>pp.set(.905,.800,.045),()=>!ver&&monte()&&pres('vtaq'));L('pull here: the bungee tightens',()=>{POMME.getWorldPosition(pp);if(camera.aspect<1){pp.x-=.012;pp.y-=.031;}else{pp.x-=.046;pp.y-=.005;}return pp;},()=>!ver&&monte()&&pres('vtaq'));L('to the two bobbins',()=>pp.set(.850,.655,.060),()=>!ver&&monte()&&pres('vtaq'));L('brake cable',()=>pp.set(.892,.845,.100),()=>!ver&&monte()&&pres('vtaq'));
+L('servo',()=>AIL[0].w.localToWorld(pp.set(-PIV+.004,Y0-.060,.030)),()=>ver&&monte()&&pres('vpied'));L('slip ring',()=>AIL[0].g.localToWorld(pp.set(.036,Y0-.046,0)),()=>ver&&monte()&&pres('vpied'));L('steering rod',()=>pp.copy(BIEL[0].position),()=>monte()&&pres('vchassis','vdir','vdessus'));L('lever, in place of the wheel',()=>dirI.localToWorld(pp.set(1.09,.385,0)),()=>monte()&&pres('vchassis','vdir','vdessus'));
 L('cross beam',dans(chassG,.84,.545,-.36),()=>monte()&&pres('ventier','vchassis','vdir','vdessus'));L('hull',dans(chassG,.42,.53,-.60),()=>monte()&&(pres('ventier')||(!ver&&pres('vchassis','vcote'))));L('rear arch',dans(arcG,.055,.80,-.33),()=>monte()&&pres('ventier','vchassis','vcote','varc'));
 L('the frame rests here',dans(veloG,.80,.725,0),()=>monte()&&pres('vdir'));L('block lashed to the seat post',dans(veloG,.20,.905,0),()=>monte()&&pres('varc'));L('room for a luggage rack',dans(arcG,.02,.755,0),()=>monte()&&pres('varc'));
 L('bike without its front wheel',dans(veloG,.60,1.06,0),()=>sep>.6&&pla<.02);L('rear arch',dans(arcG,.055,.90,0),()=>sep>.6&&pla<.02);L('chassis: two hulls and a cross beam, glued',dans(chassG,.835,.56,.10),()=>sep>.6&&pla<.02);L('front end of a child’s bike, 16 inches',dans(avG,1.10,.46,-.60),()=>sep>.6&&pla<.02);L('mast and wing',()=>AIL[1].g.localToWorld(pp.set(0,1.1,0)),()=>sep>.6&&pla<.02&&ailOn);
@@ -355,8 +400,8 @@ const target=V(.5,1.45,0);let az=-.72,el=.20,rad=7,vol=null;
 function setCam(){camera.position.set(target.x+rad*Math.cos(el)*Math.cos(az),target.y+rad*Math.sin(el),target.z+rad*Math.cos(el)*Math.sin(az));camera.lookAt(target);}
 const poser=c=>{az=c[0];el=c[1];rad=c[2];target.set(c[3],c[4],c[5]);setCam();};
 /* vue : azimut, hauteur, distance, point visé, largeur utile sur hauteur */
-const VUES={ventier:[-.72,.20,6.35,.52,1.56,0,.70],vchassis:[-.76,.42,3.15,.60,.46,0,1.10],vdir:[-.46,.42,1.75,.98,.46,-.10,1.08],vface:[0,.06,6.4,.5,1.52,0,.66],vcote:[-Math.PI/2,.07,6.4,.52,1.52,0,.76],vdessus:[Math.PI,1.52,4.3,.56,.4,0,.86],varc:[-2.45,.28,2.75,.12,.62,0,1.02],vpied:[-2.25,.92,.50,.895,.600,-.60,1.15],plat:[-Math.PI/2+.001,1.22,7.6,.70,0,.02,.86],ecl:[-.76,.24,8.0,.62,1.72,0,.78]};
-function viser(id,net){const v=VUES[id],d=((v[0]-az+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI,c=[az+d,v[1],v[2]*Math.max(1,v[6]/camera.aspect),v[3],v[4],v[5]];renderer.clippingPlanes=id==='vdessus'?[new THREE.Plane(V(0,-1,0),1.075)]:id==='vpied'?[new THREE.Plane(V(0,-1,0),.6225)]:[];if(net||reduceMo){poser(c);vol=null;return;}vol={t:0,a:[az,el,rad,target.x,target.y,target.z],b:c};}
+const VUES={ventier:[-.72,.20,6.35,.52,1.56,0,.70],vchassis:[-.76,.42,3.15,.60,.46,0,1.10],vdir:[-.46,.42,1.75,.98,.46,-.10,1.08],vface:[0,.06,6.4,.5,1.52,0,.66],vcote:[-Math.PI/2,.07,6.4,.52,1.52,0,.76],vdessus:[Math.PI,1.52,4.3,.56,.4,0,.86],varc:[-2.45,.28,2.75,.12,.62,0,1.02],vpied:[-2.25,.92,.54,.925,.600,-.60,1.15],vtaq:[1.92,.24,.40,.846,.786,.030,1.10],plat:[-Math.PI/2+.001,1.22,7.6,.70,0,.02,.86],ecl:[-.76,.24,8.0,.62,1.72,0,.78]};
+function viser(id,net){const v=VUES[id],d=((v[0]-az+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI,c=[az+d,v[1],v[2]*Math.max(1,v[6]/camera.aspect),v[3],v[4],v[5]];renderer.clippingPlanes=id==='vdessus'?[new THREE.Plane(V(0,-1,0),1.075)]:id==='vpied'?[new THREE.Plane(V(0,-1,0),.6212)]:[];if(net||reduceMo){poser(c);vol=null;return;}vol={t:0,a:[az,el,rad,target.x,target.y,target.z],b:c};}
 function regarder(id,net){vue=id;viser(id,net);document.querySelectorAll('[data-vue]').forEach(b=>b.setAttribute('aria-pressed',b.id===id));}
 const _r=V(0,0,0),_u=V(0,0,0);function pan(dx,dy){const k=2*rad*Math.tan(camera.fov*Math.PI/360)/Math.max(1,H());camera.updateMatrixWorld();_r.setFromMatrixColumn(camera.matrixWorld,0);_u.setFromMatrixColumn(camera.matrixWorld,1);target.addScaledVector(_r,-dx*k).addScaledVector(_u,dy*k);target.x=Math.max(-3,Math.min(3.5,target.x));target.y=Math.max(-.5,Math.min(4,target.y));target.z=Math.max(-3.5,Math.min(3.5,target.z));setCam();}
 const cv=renderer.domElement;let drag=null,pinch0=0,rad0=rad,mid=null;const ptrs=new Map(),midOf=()=>{const q=[...ptrs.values()];return[(q[0][0]+q[1][0])/2,(q[0][1]+q[1][1])/2];},lache=()=>{vol=null;if(renderer.clippingPlanes.length){renderer.clippingPlanes=[];vue='vchassis';}};
@@ -368,16 +413,19 @@ const fin=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2){pinch0=0;mid=null;}if(!pt
 cv.addEventListener('wheel',e=>{e.preventDefault();vol=null;rad=Math.max(.5,Math.min(14,rad*(1+Math.sign(e.deltaY)*.08)));setCam();},{passive:false});
 
 /* ---- Commandes ---- */
-let gui=0,guiA=0,pedOn=!reduceMo,tPed=-.9;const guiEl=$('guidon'),venEl=$('vent'),pedEl=$('pedaler'),sepBtn=$('bsep'),plaBtn=$('bplat');
+let gui=0,guiA=0,pedOn=!reduceMo,tPed=-.9;const guiEl=$('guidon'),venEl=$('vent'),tenEl=$('tension'),pedEl=$('pedaler'),sepBtn=$('bsep'),plaBtn=$('bplat');
 const dit=(v,z)=>v===0?z:Math.abs(v)+'° to the '+(v<0?'left':'right');
-function lire(){gui=-+guiEl.value;ven=+venEl.value;$('guidonOut').textContent=dit(+guiEl.value,'straight ahead');$('ventOut').textContent=dit(+venEl.value,'head-on');guiEl.setAttribute('aria-valuetext',$('guidonOut').textContent);venEl.setAttribute('aria-valuetext',$('ventOut').textContent);}
+const pc=v=>Math.round(v)+' %';
+function lire(){gui=-+guiEl.value;ven=+venEl.value;ten=+tenEl.value/8;const c=+tenEl.value,r=regl(100*(BOB0+COURSE*ten));$('tensionOut').textContent=ver?'set by a servo':c===8?'fully home':c===0?'let go':(''+c)+' cm pulled';tenEl.setAttribute('aria-valuetext',$('tensionOut').textContent);
+  $('tenTxt').textContent=ver?'In the high-tech version, a servo replaces the bungee.':c===0?'Line let go: the wings follow the wind, with almost no push.':c===8?'Line pulled by 8 cm: the wings push best.':'In 30 km/h of wind, you keep '+pc(r[3])+' of the thrust and '+pc(r[4])+' of the side force.';$('guidonOut').textContent=dit(+guiEl.value,'straight ahead');$('ventOut').textContent=dit(+venEl.value,'head-on');guiEl.setAttribute('aria-valuetext',$('guidonOut').textContent);venEl.setAttribute('aria-valuetext',$('ventOut').textContent);}
+tenEl.addEventListener('input',()=>{lire();if(plaT||sepT){sepT=plaT=0;marquer();}if(!pres('vpied','vtaq'))regarder('vpied');});
 [guiEl,venEl].forEach(e=>e.addEventListener('input',()=>{lire();if(plaT||sepT){sepT=plaT=0;marquer();regarder(e===guiEl?'vdir':'ventier');}}));
 function marquer(){sepBtn.setAttribute('aria-pressed',sepT>0);sepBtn.textContent=sepT>0?'Put back together':'Take the parts apart';plaBtn.setAttribute('aria-pressed',plaT>0);plaBtn.textContent=plaT>0?'Put back together from the panels':'Lay the panels flat';}
 sepBtn.addEventListener('click',()=>{sepT=sepT>0?0:1;plaT=0;marquer();if(sepT)viser('ecl');else regarder('ventier');if(reduceMo){sep=sepT;pla=plaT;}});
 plaBtn.addEventListener('click',()=>{plaT=plaT>0?0:1;sepT=0;marquer();if(plaT)viser('plat');else regarder('vchassis');if(reduceMo){sep=sepT;pla=plaT;}});
 Object.keys(VUES).forEach(id=>{const b=$(id);if(b)b.addEventListener('click',()=>{sepT=plaT=0;marquer();if(reduceMo)sep=pla=0;regarder(id);});});
-const bLow=$('vlow'),bHigh=$('vhigh'),verT=$('verTxt'),TV=['Two simple forks, bike brakes, cloth wings, a bungee to set the tail.','A variant for later: a motor in each front wheel, rigid wings with solar cells, a servo for each tail, a battery.'];
-function version(v){ver=v;parVer[0].forEach(o=>{o.visible=!v;});parVer[1].forEach(o=>{o.visible=!!v;});AIL.forEach(o=>{o.k=999;});bLow.setAttribute('aria-pressed',!v);bHigh.setAttribute('aria-pressed',!!v);verT.textContent=TV[v];}
+const bLow=$('vlow'),bHigh=$('vhigh'),verT=$('verTxt'),TV=['Two simple forks, bike brakes, cloth wings, a bungee set by a line and a cleat.','A variant for later: a motor in each front wheel, rigid wings with solar cells, a servo for each tail, a battery.'];
+function version(v){ver=v;parVer[0].forEach(o=>{o.visible=!v;});parVer[1].forEach(o=>{o.visible=!!v;});AIL.forEach(o=>{o.k=9999;});corT=9;tenEl.disabled=!!v;$('vtaq').hidden=!!v;if(v&&vue==='vtaq')regarder('vdir');lire();bLow.setAttribute('aria-pressed',!v);bHigh.setAttribute('aria-pressed',!!v);verT.textContent=TV[v];}
 [bLow,bHigh].forEach((b,i)=>b.addEventListener('click',()=>version(i)));
 pedEl.checked=pedOn;pedEl.addEventListener('change',()=>{pedOn=pedEl.checked;});
 [['etiq',v=>{showL=v;}],['cotes',v=>{cotOn=v;if(v&&!sepT&&!plaT)regarder('ventier');}],['ailes',v=>{ailOn=v;}],['cycliste',v=>{cycOn=v;}]].forEach(([i,f])=>{const e=$(i);e.addEventListener('change',()=>f(e.checked));});
@@ -386,13 +434,13 @@ pedEl.checked=pedOn;pedEl.addEventListener('change',()=>{pedOn=pedEl.checked;});
 const vers=(a,b,p)=>Math.abs(b-a)<=p?b:a+Math.sign(b-a)*p;let plaF=-1;
 function etat(){const u=ease(sep),t=pla>.004;if(pla!==plaF){aPlat(pla);plaF=pla;}
   veloG.position.set(-.05*u,.62*u,0);arcG.position.set(-.55*u,.20*u,0);avG.position.set(.42*u,.02*u,0);ailG.position.set(.10*u,.42*u,0);bielG.position.set(.26*u,.03*u,0);corG.visible=u<.02;
-  [veloG,avG,bielG].forEach(g=>{g.visible=!t;});fixG.visible=!t&&u<.02;coffreG.visible=ver===1&&!t;barG.position.y=.24*u;CAI.forEach(c=>{c.g.position.y=.30*u;c.d.position.y=pont(.32)+.0035+.44*u;});ailG.visible=!t&&ailOn;cycG.visible=cycOn&&u<.02;ventG.visible=!t&&ailOn&&u<.02&&vue!=='vdir'&&vue!=='varc';feuG.visible=pla>.5;cotG.visible=cotOn&&monte()&&vol===null;
-  const g=guiA*(1-u);braquer(g*D2R);bras(g*D2R);orienter(venA);pedaler(tPed);roueAr.rotation.z=2.4*tPed;AV.forEach(a=>{a.r.rotation.z=2.4*tPed*.345/.20;});}
+  [veloG,avG,bielG].forEach(g=>{g.visible=!t;});fixG.visible=!t&&u<.02;coffreG.visible=ver===1&&!t;barG.position.y=.24*u;CAI.forEach(c=>{c.g.position.y=.30*u;c.d.position.y=pont(.32)+.0035+.44*u;});ailG.visible=!t&&ailOn;cycG.visible=cycOn&&u<.02&&vue!=='vtaq';ventG.visible=!t&&ailOn&&u<.02&&vue!=='vdir'&&vue!=='varc';feuG.visible=pla>.5;cotG.visible=cotOn&&monte()&&vol===null;
+  const g=guiA*(1-u);braquer(g*D2R);bras(g*D2R);cables(g*D2R);orienter(venA);cordelette();pedaler(tPed);roueAr.rotation.z=2.4*tPed;AV.forEach(a=>{a.r.rotation.z=2.4*tPed*.345/.20;});}
 let tp=null;function frame(t){const dt=tp===null?0:Math.min(.1,(t-tp)/1000);tp=t;if(vol){vol.t+=dt/.9;const u=ease(Math.min(1,vol.t));poser(vol.a.map((a,i)=>a+(vol.b[i]-a)*u));if(vol.t>=1)vol=null;}
-  sep=vers(sep,sepT,dt/1.1);if(pla!==plaT&&sep<.02)pla=vers(pla,plaT,dt/2.6);if(pedOn&&monte())tPed-=dt*4.4;guiA=reduceMo?gui:guiA+(gui-guiA)*Math.min(1,dt*9);venA=reduceMo?ven:venA+(ven-venA)*Math.min(1,dt*5);
+  sep=vers(sep,sepT,dt/1.1);if(pla!==plaT&&sep<.02)pla=vers(pla,plaT,dt/2.6);if(pedOn&&monte())tPed-=dt*4.4;guiA=reduceMo?gui:guiA+(gui-guiA)*Math.min(1,dt*9);venA=reduceMo?ven:venA+(ven-venA)*Math.min(1,dt*5);tenA=reduceMo?ten:vers(tenA,ten,dt*1.6);
   etat();renderer.render(scene,camera);placeLabels();requestAnimationFrame(frame);}
 new ResizeObserver(()=>{renderer.setSize(W(),H());camera.aspect=W()/H();camera.updateProjectionMatrix();if(!drag&&!ptrs.size){const v=plaT?'plat':sepT?'ecl':vue;viser(v,true);}}).observe(wrap);
-lire();guiA=gui;venA=ven;version(ver);marquer();regarder('ventier',true);
+lire();guiA=gui;venA=ven;tenA=ten;version(ver);marquer();regarder('ventier',true);
 requestAnimationFrame(frame);
 }
 }
