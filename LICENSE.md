@@ -6,9 +6,9 @@ https://creativecommons.org/licenses/by/4.0/deed.fr
 
 Exceptions :
 
-- la section Amike et Catamike, `bike/` et `en/bike/`, est © 2026 jdb666, sous deux licences :
+- la section Catabike, `bike/` et `en/bike/`, est © 2026-2027 jdb666, sous deux licences :
   - les plans et la notice de construction (`construction.html` et tous les fichiers de `bike/construction/` : SVG, PNG,
-    DXF, ZIP) et la maquette 3D (`velo-prao-3d.html`), en français et en anglais, sont sous CERN Open Hardware Licence
+    DXF, ZIP) et la maquette 3D (`catabike-3d.html`), en français et en anglais, sont sous CERN Open Hardware Licence
     version 2, fortement réciproque (CERN-OHL-S-2.0) : texte complet dans `bike/construction/CERN-OHL-S-2.0.txt`, notice
     dans `bike/construction/NOTICE.txt` ;
   - tout le reste (textes, images, calculateurs, brouillons de l'article en PDF), ainsi que ses phrases dans la mémoire de
@@ -29,9 +29,9 @@ https://creativecommons.org/licenses/by/4.0/
 
 Exceptions:
 
-- the Amike and Catamike section, `bike/` and `en/bike/`, is © 2026 jdb666, under two licenses:
+- the Catabike section, `bike/` and `en/bike/`, is © 2026-2027 jdb666, under two licenses:
   - the plans and building instructions (`construction.html` and every file in `bike/construction/`: SVG, PNG, DXF, ZIP)
-    and the 3D model (`velo-prao-3d.html`), in French and in English, are under the CERN Open Hardware Licence version 2,
+    and the 3D model (`catabike-3d.html`), in French and in English, are under the CERN Open Hardware Licence version 2,
     strongly reciprocal (CERN-OHL-S-2.0): full text in `bike/construction/CERN-OHL-S-2.0.txt`, notice in
     `bike/construction/NOTICE.txt`;
   - everything else (texts, images, calculators, drafts of the article in PDF), and its sentences in the translation

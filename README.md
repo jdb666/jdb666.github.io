@@ -1,6 +1,6 @@
 # jdb666.github.io
 
-Personal site: boats and bikes (`boats-bikes/`, a group of three subsections: Sail and Row in `sail/`, Bi-Plane Sail (YinYang) in `biplane/`, the Nacra 5.80 Rando, whose pages stay in `sail/`, and Amike and Catamike in `bike/`), math, Dao, whistling (deep thoughts stays online at deep-thoughts/, but is no longer linked). Plain HTML and CSS with no build step, served by GitHub Pages
+Personal site: boats and bikes (`boats-bikes/`, a group of three subsections: Sail and Row in `sail/`, Bi-Plane Sail (YinYang) in `biplane/`, the Nacra 5.80 Rando, whose pages stay in `sail/`, and Catabike in `bike/`), math, Dao, whistling (deep thoughts stays online at deep-thoughts/, but is no longer linked). Plain HTML and CSS with no build step, served by GitHub Pages
 (`.nojekyll` turns Jekyll off).
 
 ## Two languages
@@ -51,10 +51,10 @@ sail/nacra580/                 Nacra 5.80 Rando: synthesis and rig analysis page
 biplane/index.html            the Bi-Plane Sail section (Voile biplan): the Nacra 5.80 Rando pages, which stay in sail/
 sail/p160/                     E’vva’a (HC16 Rando, platform 160): 3D model and drawings, from the cao_hc160 repository
 sail/vendor/                   three.js (r128 and 0.160) and fonts for the 3D pages, served locally
-bike/*.html                   Amike and Catamike, or (CAT)AMIKE: AMIKE (AMa + bIKE), the sail bike, and
-                              CATAMIKE, its two-bike catamaran version; 3D model (velo-prao-3d.html), calculators, the
-                              tail lever in motion (queue.html), building the modules (construction.html), bibliography; logo bike/img/catamike.svg
-bike/amike-catalyst-*.pdf      draft of the article on (CAT)AMIKE for Catalyst, the journal of the AYRS, in French (-fr) and English (-en)
+bike/*.html                   Catabike, the sail bike as a small catamaran: 3D model (catabike-3d.html), calculators, self-trimming wings (aile.html),
+                              the tail lever in motion (queue.html), building it (construction.html), bibliography; logo bike/img/catabike.svg;
+                              velo-prao-3d.html only redirects to catabike-3d.html. Until 1 January 2027 the project was (CAT)AMIKE: see commit 2445b74
+bike/amike-catalyst-*.pdf      draft of the article for Catalyst, the journal of the AYRS, in French (-fr) and English (-en); still about (CAT)AMIKE
 bike/construction/            its drawings (SVG, PNG), cutting files (DXF) and their ZIP, under CERN-OHL-S 2.0 (NOTICE.txt, full text in
                               CERN-OHL-S-2.0.txt), like construction.html and the 3D model; the scripts that draw them are not in
                               this repository
@@ -77,8 +77,7 @@ LICENSE.md            license of the site, in French and English
 
 Edit the HTML files directly, in both languages. The menu of each section page has two levels: the
 sections (`div.sections-main`: boats and bikes, math, Dao, whistling) and, on a second line, the
-subsections of boats and bikes (`div.subsections`: Sail and Row, Bi-Plane Sail (YinYang), Amike and
-Catamike); on the home page, the subsections are listed under the words boats and bikes. To add a
+subsections of boats and bikes (`div.subsections`: Sail and Row, Bi-Plane Sail (YinYang), Catabike); on the home page, the subsections are listed under the words boats and bikes. To add a
 section, copy one of the section folders (and its English twin under `en/`), then add its link to the
 list on `index.html` and `en/index.html` and to the menu of each section page, then run
 `python3 tools/lang.py`.
@@ -111,7 +110,7 @@ http://localhost:8000.
 ## License
 
 Unless otherwise noted, the site is © 2026 jdb666, licensed under Creative Commons Attribution 4.0
-International (CC BY 4.0). In the Amike and Catamike section (`bike/`, `en/bike/`), the plans, the building page, the
+International (CC BY 4.0). In the Catabike section (`bike/`, `en/bike/`), the plans, the building page, the
 cutting files and the 3D model are open hardware, under the CERN Open Hardware Licence version 2, strongly reciprocal
 (CERN-OHL-S-2.0); everything else is under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The
 math section (`math/`, `en/math/`) stays © Inria, all rights reserved; credited photos, quotations, and the libraries and fonts in the `vendor/` folders and

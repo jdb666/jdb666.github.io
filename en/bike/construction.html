@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <!--
-Copyright 2026 Jean-David Benamou (jdb666)
+Copyright 2026-2027 Jean-David Benamou (jdb666)
 SPDX-License-Identifier: CERN-OHL-S-2.0
 This source describes Open Hardware and is licensed under the CERN-OHL-S v2 (https://ohwr.org/cern_ohl_s_v2.txt).
 You may redistribute and modify this source and make products using it under the terms of the CERN-OHL-S v2.
@@ -25,518 +25,271 @@ maintain the Source Location visible on the product, its packaging or its docume
 <!-- /lang:head -->
 <meta content="Jean-David Benamou" name="author"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>(CAT)AMIKE: building the modules</title>
-<meta content="The case modules of (CAT)AMIKE in 3 mm plywood: CNC cutting, dry, tool-free assembly by half-height slots, epoxy fillets, as light as possible. Plans, DXF files, masses, the wing bearings and the wing modules." name="description"/>
+<title>CATABIKE: building it</title>
+<meta content="Building CATABIKE, the low-tech version: two hulls, a cross beam and a rear arch in CNC-cut plywood, stitched and glued, the front ends of two children's bikes, two cloth wings. Plans, DXF files, weights, calculated stresses." name="description"/>
 <meta content="light dark" name="color-scheme"/>
-<link href="/bike/img/catamike.svg" rel="icon" type="image/svg+xml"/>
+<link href="/bike/img/catabike.svg" rel="icon" type="image/svg+xml"/>
 <link href="/assets/site.css" rel="stylesheet"/>
 <script>if (window.self !== window.top) document.documentElement.classList.add("is-framed");</script>
 </head>
 <body>
 <!-- lang:switch --><nav class="lang-switch" aria-label="Langue / Language"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.7" ry="6.4"/><path d="M1.6 8h12.8"/></svg><a class="lang-alt" href="/bike/construction.html" hreflang="fr" lang="fr" title="Lire cette page en français" aria-label="Lire cette page en français">FR</a><span class="lang-cur" lang="en" aria-current="true">EN</span></nav><!-- /lang:switch -->
 <div class="frame doc-frame">
-<p class="doc-up"><a href="./">(CAT)AMIKE</a></p>
+<p class="doc-up"><a href="./">CATABIKE</a></p>
 <article class="doc">
-<h1>(CAT)AMIKE: building the modules</h1>
+<h1>CATABIKE: building it</h1>
 <nav aria-label="Contents" class="doc-toc">
 <p>Contents</p>
 <ol>
-<li><a href="#principe">Principle</a></li>
-<li><a href="#fentes-et-tenons">Slots and tabs</a></li>
-<li><a href="#ligatures">Rope joints</a></li>
-<li><a href="#les-trois-modules">The three modules</a></li>
-<li><a href="#etambrai">Mast foot and partner</a></li>
-<li><a href="#attache-du-velo">Holding the bike</a></li>
-<li><a href="#directions">CATAMIKE: two linked steerings</a></li>
+<li><a href="#principe">What you build</a></li>
 <li><a href="#plans-de-decoupe">Cutting plans and files</a></li>
-<li><a href="#montage-et-collage">Assembly and gluing sequence</a></li>
+<li><a href="#coudre-et-coller">Stitch and glue</a></li>
+<li><a href="#coques">The two hulls</a></li>
+<li><a href="#bras">The cross beam and the cradle</a></li>
+<li><a href="#arceau">The rear arch</a></li>
+<li><a href="#roues">The front wheels and the steering</a></li>
+<li><a href="#velo">Fitting the bike</a></li>
+<li><a href="#mats">The masts and the top bar</a></li>
+<li><a href="#ailes">The cloth wings</a></li>
+<li><a href="#levier">The tail lever</a></li>
 <li><a href="#materiaux-et-masses">Materials and masses</a></li>
-<li><a href="#paliers-de-l-aile">Wing bearings</a></li>
-<li><a href="#modules-d-aile">Wing modules: to choose</a></li>
-<li><a href="#aile-qu-on-abaisse">A wing that comes down: study</a></li>
-<li><a href="#levier">Tail lever</a></li>
+<li><a href="#efforts">What the calculation checked</a></li>
+<li><a href="#high-tech">High-tech version</a></li>
 <li><a href="#points-a-regler">Open points</a></li>
 <li><a href="#sources">Sources</a></li>
 </ol>
 </nav>
-<p>The three modules of the case are cut by CNC from light 3 mm poplar plywood, on panels of 2,500 × 1,220 mm. The parts fit together dry, without tools: the walls and frames that cross are slotted to mid-height, and their tabs position the plates. Everything is then glued with epoxy fillets, and the corners and plates are reinforced with glass cloth, keeping the weight as low as possible. No joint has any metal: the modules, the bike, the wheel and the mast are held by ropes, pads and wooden dowels, as on James Wharram's Tiki catamarans. Updated: 1 January 2027.</p>
-<p id="avant-de-rouler" style="border-left:4px solid #c2512b;padding:.1em 0 .1em 1em"><strong>Before you ride.</strong> In a bend towards the ama, AMIKE tips over from 11 km/h at a radius of 10 m and 20 km/h at 30 m. A <a href="#petite-roue">small wheel</a>, under the opposite side, catches it: according to the calculation, on a smooth road, it then holds up to 19 and 33 km/h. Nothing has been tried yet: do not go on an open road. The first tests are to be done without the wing, then with it, on closed ground or an authorised beach.</p>
-<p style="border-left:4px solid var(--sea);padding:.1em 0 .1em 1em"><strong>New plans.</strong> They replace those of 28 December 2026. Both wheels are now sprung by a bungee cord. The small wheel is in the middle of the free side, in a single well: it is left alone when the bike is turned round. For the ama wheel, the bungee replaces the slats. CATAMIKE's mast module is shorter: it no longer sticks out past AMIKE's edge. If you took the files before then, take them all again. Everything has been calculated and checked on screen, nothing has been built yet: cut the test piece first, then assemble one module dry before gluing.</p>
-<h2 id="principe">Principle</h2>
+<p>CATABIKE is a small catamaran on wheels, built around a whole bike: only the front wheel comes off. This page describes the low-tech version: CNC-cut plywood, stitched and glued, the front ends of two children's bikes, cable brakes, cloth wings and bungee cord. Updated 2 January 2027.</p>
+<p id="avant-de-rouler" style="border-left:4px solid #c2512b;padding:.1em 0 .1em 1em"><strong>Before you ride.</strong> Nothing has been built yet: everything is calculated and checked on screen. CATABIKE does not lean. Without wind, a front wheel lifts above 18 km/h in a bend of 10 m radius, and above 32 km/h in a bend of 30 m; a side wind lowers these speeds. Do not go on an open road. The first trials are on foot, then without wings, then with them, helmet on, on closed ground or an authorised beach.</p>
+<p style="border-left:4px solid var(--sea);padding:.1em 0 .1em 1em"><strong>These plans replace all the earlier ones.</strong> Until 1 January 2027 this page described AMIKE and CATAMIKE, two cases with a side wheel. They have been dropped; their plans remain <a href="https://github.com/jdb666/jdb666.github.io/tree/2445b74/bike" rel="noopener" target="_blank">in the history of the site</a>.</p>
+<h2 id="principe">What you build</h2>
 <ol>
-<li><strong>CNC cutting, as few parts as possible.</strong> AMIKE's case has 39 parts, of only 22 shapes, and CATAMIKE's 66, without screws or nails; the mast foot and the partner add 7 on AMIKE and 10 on CATAMIKE, the leg of the small wheel 16, and the box hatch 2 per ama module. Since everything is symmetric, a wall from the front, turned over, also serves at the back. One more panel carries the twenty plies of the two attachment hoops and the twelve of the fork's cheeks; the pads of the lashings come out of the offcuts. Each plate of the ama module is cut in one piece, one per panel. The walls are flat, one per facet of the outline; only the bottom plate is bent, to a radius of 94 cm, and the plywood works there at no more than 6 MPa. The outer walls are set back 6 mm from the edge of the plates, so that the mortises stay within the material.</li>
-<li><strong>Dry assembly, without tools.</strong> Where two panels cross at right angles, one is slotted from one edge, the other from the opposite edge, up to mid-height: they interlock in a cross, like the dividers of a bottle crate, and the grid of walls and frames stands by itself. Each panel also has 40 mm tabs, roughly every 250 mm, which go through both plates: the plates act as a template and position everything, without a square or a clamp.</li>
-<li><strong>Fillets everywhere.</strong> All the inner corners are glued with a fillet of about 6 mm radius, in epoxy thickened with microballoons, which is lighter. Under the plate fitted last, a hand cannot reach: the fillet comes from the bead of glue that squeezes out when the plate is pressed down, and it is smoothed wherever it can be reached, through the box hatch, the well of the small wheel and the opening for the ama wheel.</li>
-<li><strong>Lightened lamination.</strong> 50 mm glass tapes on all outer corners, rounded first; glass cloth on the outer faces of the plates only, both for the ama module, the lower one for the other two; two coats of epoxy on the walls. Inside, one coat of epoxy applied flat to the parts before assembly, and the fillets.</li>
+<li><strong>The bike stays whole, in the middle.</strong> Only its front wheel comes off. The frame rests on a cradle and is lashed to it; the seat post is lashed to an arch. Nothing on the bike is drilled or welded.</li>
+<li><strong>Two slim hulls</strong>, 60 cm on either side, clear of the legs. A straight beam joins them behind the fork, an arch behind the saddle.</li>
+<li><strong>Two 16-inch wheels</strong>, one under the front of each hull, turn with the handlebar.</li>
+<li><strong>Two narrow wings</strong>, one above each wheel, trim themselves. A rigid bar joins the two mastheads.</li>
+<li><strong>No shape is carved.</strong> Every part is cut flat from a panel; the strips are bent dry, then stitched to their neighbour.</li>
 </ol>
-<h2 id="fentes-et-tenons">Slots and tabs</h2>
 <figure>
-<img alt="A wall slotted from the top and a frame slotted from the bottom fit together in a cross; a tab goes through the plate" height="372" src="/bike/construction/fentes-tenons.svg" width="820"/>
-<figcaption>Sketch, not to scale: the wall is slotted from the top, the frame from the bottom; it comes down onto the wall and the two form a cross.</figcaption>
+<img alt="Exploded view: the one-piece chassis, two hulls and a cross beam glued together, the rear arch, the bike without its front wheel, the two masts with their wings, the rigid bar" height="915" src="/bike/construction/vue-eclate-en.png" width="1600"/>
+<figcaption>The parts taken apart: the chassis, the arch, the bike, the wings and the bar. The <a href="catabike-3d.html">3D model</a> can be turned, taken apart and laid flat.</figcaption>
 </figure>
-<p>The slots are 3.3 mm wide and stop 2 mm from mid-height, to leave room for the rounded corners the cutter leaves at the bottom of each. The frames thus slot into the walls and the partitions wherever they cross at right angles. At the corners of the outline and of the well, the walls simply meet end to end, positioned by the mortises of the plates; the fillet fills the corner.</p>
-<p>The outer walls go in first, then the partitions, slotted from the top; the frames, slotted from the bottom, then come down into their slots. The ama module is assembled upside down, top plate on the table: its slots are on the other side, but the order stays the same. The tabs stick out of the plates by 1 mm, to be sanded off after gluing. The 0.3 mm of play in the slots and mortises is set on a test piece cut first from an offcut, after measuring the actual thickness of the plywood.</p>
-<h2 id="ligatures">Rope joints</h2>
-<p>On a James Wharram Tiki, the beams are lashed to the hulls: a few turns of rope pass under a pad glued to the hull and over the beam, then turns across tighten them. The plans of the Tiki 21 call for five full turns of a 5 mm low-stretch rope; its rudders turn on a figure-eight lacing. AMIKE uses both. A lashing does not concentrate the force as a bolt does in 3 mm plywood; it can be seen, retightened and redone without tools.</p>
 <div class="doc-table"><table>
-<thead><tr><th>Joint</th><th>Rope</th><th>Greatest force</th><th>What it holds</th></tr></thead>
 <tbody>
-<tr><td>Between modules: four lashings per joint, five turns each</td><td>pre-stretched polyester, 4 mm</td><td>2.0 kN per lashing</td><td>25 kN</td></tr>
-<tr><td>Hoops on the bike: two lashings per block, four turns each</td><td>pre-stretched polyester, 4 mm</td><td>120 N per strand</td><td>2.5 kN per strand</td></tr>
-<tr><td>Feet of the hoops: one twisted rope per foot</td><td>pre-stretched polyester, 4 mm</td><td>490 N per foot</td><td>9 kN</td></tr>
-<tr><td>Four ties, from the rear of the frame to the case</td><td>high-modulus polyethylene (Dyneema), 4 mm</td><td>210 N</td><td>15 kN at break</td></tr>
-<tr><td>Fork of the ama wheel: hinge laced in figure eight</td><td>pre-stretched polyester, 4 mm</td><td>470 N per strand</td><td>2.5 kN per strand</td></tr>
-<tr><td>Small wheel: two ropes at the front, two at the rear</td><td>pre-stretched polyester, 4 mm</td><td>980 N per rope</td><td>4.2 kN at break</td></tr>
+<tr><th>Width, length, height</th><td>1.33 m, 1.75 m without the rear of the bike, 3.24 m</td></tr>
+<tr><th>Track of the front wheels</th><td>1.20 m</td></tr>
+<tr><th>Height of the deck to step over</th><td>53 cm</td></tr>
+<tr><th>Rider</th><td>from 1.60 to 2 m: the legs keep at least 6 cm everywhere, seated or standing</td></tr>
+<tr><th>Added weight</th><td>about 21 kg, less the front wheel of the bike</td></tr>
 </tbody>
 </table></div>
-<p>One manufacturer's 4 mm pre-stretched polyester breaks at about 420 daN. Only 60% of the sum of the strands is counted: in tests, polyester and nylon lashings broke between 60 and 70% of that sum, because the turns do not all pull equally. The mast, for its part, sits in two holes; its pin is ash, its collar a whipping of 4 mm rope, glued with epoxy. What stays in metal is the bought parts: the wheels, their axles and the brake, the bike's rear end, the sheaves and the bearings of the wing.</p>
-<h3 id="jonction">Joint between modules</h3>
-<figure>
-<img alt="A lashing between two modules: seen from above, five turns of rope pass behind two pads and turns across tighten them in the middle; in section, the two walls back to back, the pads doweled into their blocks and the disc that locates the module" height="497" src="/bike/construction/jonction.svg" width="1132"/>
-<figcaption>A lashing, to scale: seen from above, then in cross-section.</figcaption>
-</figure>
-<p>The modules hold together by their two joint walls, back to back, flush with the plates and without tabs. On either side of the joint, a plywood pad is glued to each module. Five turns of rope pass behind both; then three or four turns across, in the middle, pull the strands together and tighten them. Pulled by hand to 150 N, these turns give more than 4 kN; the calculation counts only 2, for what the rope loses with time.</p>
-<ul>
-<li><strong>Four lashings.</strong> Two at the front, two at the back, 45 cm from the middle: one on the top plate, the other under the bottom plate. On both modules, the pads face each other. As everything is symmetric, a second ama module, turned by half a turn, also lines up on the other side of the mast module.</li>
-<li><strong>Pads.</strong> Six plies of 3 mm: four for the base, two for the lip, which overhangs by 6 mm behind and holds the rope. 78 mm along the joint, 38 across, 18 high, edges rounded so as not to wear the strands. Two 10 mm ash dowels go through them into a block glued underneath, in the corner of the plate and the wall: 40 mm wide, 25 high.</li>
-<li><strong>Three discs</strong> of 60 mm, one ply glued at mid-height on the wall of the wheel-and-mast or mast module, in the middle and 20 cm to either side, enter three holes in the wall of the ama module. They locate the module before it is lashed, and take the shear, 1.2 kN at most. A square glued behind each hole closes it.</li>
-<li><strong>Retightening.</strong> The wood settles and the rope stretches a little: redo the turns across after the first outing, then from time to time.</li>
-</ul>
-<p>Finite element calculation, both modules together, their walls bearing on each other: at the wing's limit, 274 N, the most loaded lashing on AMIKE only goes from 2.00 to 2.03 kN and the joint opens by 0.6 mm at most, at the level of the top plate. The most loaded plywood works at 45% of its strength, 39 for a 2 kN shock on the wheel. On CATAMIKE, counted at 620 N, more than its mast can take, it goes from 2.00 to 2.05 kN, the joint opens by 0.4 mm and the top of the socket, 0.935 m above the ground, moves by 7 to 8 mm. Glass cloth at 12.5 GPa and 170 MPa at break, cautious values for hand lay-up; glass tapes and fillets ignored.</p>
-<h2 id="les-trois-modules">The three modules</h2>
-<div class="doc-table"><table>
-<thead><tr><th>Module</th><th>Plates</th><th>Walls</th><th>Frames and partitions</th><th>Half-height crossings</th><th>Tabs</th><th>Plywood</th></tr></thead>
-<tbody>
-<tr><td>Ama module</td><td>2: bottom and top</td><td>14: 6 on the outline, 8 in the bike's well</td><td>12 frames</td><td>20</td><td>92</td><td>4.1 m²</td></tr>
-<tr><td>Wheel-and-mast module</td><td>2: bottom and top</td><td>4</td><td>4 frames, 1 partition</td><td>8</td><td>26</td><td>1.5 m²</td></tr>
-<tr><td>Mast module</td><td>2: bottom and top</td><td>4, 2 of them sloped</td><td>1 frame, 1 partition, each in two halves</td><td>2</td><td>8</td><td>2.7 m²</td></tr>
-</tbody>
-</table></div>
-<h3 id="module-ama">Ama module</h3>
-<p>Six walls follow the outline (E1 to E4), eight the bike's well (P1 to P4). At the two ends, there is no longer room for a wall: a 30 mm pine bar closes the gap between the plates. Four solid frames (C1) link wall P2 of the well to wall E4, the joint wall: they carry into the ring around the bike whatever the ama wheel and the wing bear. Two stand behind the feet of the hoops, 50 cm from the middle, two in line with the frames of the wheel-and-mast module. On the opposite side, two frames (C2) stand behind the other two feet; between them, four more (C4): two form the well of the <a href="#petite-roue">small wheel</a>, in the middle, and the other two hold its ropes. At each end, a cross frame (C3) keeps the plates from buckling. Wall E4 is flush with the plates, without tabs, with three holes for the discs of the other module. All the walls are solid: P1, on the side opposite the ama, carries the small wheel, and P2 the start of the beam.</p>
-<p><strong>A single module, for both sides.</strong> It is the same at both ends: to move the ama from the left to the right of the bike, you lift the bike out, turn it round and put it back. Neither the case's wheels nor their bungees are touched. CATAMIKE's two ama modules are identical, one turned by half a turn. The long walls fit either way round; the others, turned over, go at the front or at the back.</p>
-<figure>
-<img alt="Plan of the ama module seen from above, with the mark of each wall and each frame; in pale blue, the two ends, where the bottom plate rises" height="654" src="/bike/construction/plan-ama.svg" width="1331"/>
-<figcaption>Ama module seen from above: walls in brown, frames in orange; in the middle of the beam, the box hatch; on the opposite side, the small wheel in its well, and its four ropes; in the bike's well, the feet of the hoops and, at both ends, the cleats of the ties. White dots: the vents.</figcaption>
-</figure>
-<p id="trappe"><strong>The box hatch.</strong> The box is in the middle of the beam, between the two middle C1 frames: 36 litres, loaded from above. The opening in the top plate is 30 × 18 cm. A ring (T1), glued underneath, stiffens it; the lid (T2) overlaps by 22 mm all round and rests on a 10 × 5 mm self-adhesive foam seal. The offcuts of the two openings (T3), glued under the lid, centre it and stiffen it. One metre of 6 mm bungee cord, tied in a loop, passes under two notched pine battens and presses down its edges: push it aside to open. The wing turns 4 cm above the plate; the hatch stands only 15 mm above it. This hatch is made for rain and spray, not for immersion; it has yet to be tested.</p>
-<figure>
-<img alt="Box hatch: left, a cross-section, with the ring glued under the plate, the foam seal, the lid with its two offcuts, and the bungee cord that passes under the two battens; right, the hatch seen from above" height="376" src="/bike/construction/trappe.svg" width="1080"/>
-<figcaption>Box hatch, in section and seen from above.</figcaption>
-</figure>
-<p id="events"><strong>The vents.</strong> If it were sealed, the case would swell in the sun: 30 °C more would make each plate bulge by about 7 mm and load the plywood to more than half its strength. A 4 mm hole at the top of each frame, 22 mm from the plate, therefore links the compartments as far as the well of the small wheel, open underneath. In the wheel-and-mast module and the mast module, the air leaves through the drain hole of the mast foot; on CATAMIKE, it gets there through a 4 mm hole in the socket. The epoxy plugs these holes: drill them out again before fitting the last plate.</p>
-<p id="nez"><strong>The raised ends.</strong> The top plate is flat. The bottom one is flat over 1.06 m, in the middle, then rises at each end: a 30 cm arc, then a straight slope of 18°. The case is 20 cm deep in the middle, 9 at the end of the well, 3 at the tip.</p>
-<figure>
-<img alt="One end of the ama module, cut along the axis: the top plate is flat, the bottom one rises to a pine end bar; below, the walls laid flat, whose lower edge follows the curve" height="640" src="/bike/construction/bouts.svg" width="1010"/>
-<figcaption>One end of the ama module, cut along the axis, and its walls laid flat.</figcaption>
-</figure>
-<ul>
-<li><strong>A plate cut flat.</strong> Laid flat, the bottom plate is 24 mm longer than the other at each end. In the file, its outline and its mortises are placed so that they fall into place once the plate is bent. Where it slopes, the mortises are 1.6 mm longer, because the tabs go through them at an angle.</li>
-<li><strong>Walls that set the curve.</strong> Their top edge is straight, the bottom one follows the curve: no jig is needed. You lay the plate on the tabs in the middle, then fold each end down onto its own, as far as the pine bar: 1 to 2 kg of force is enough. An okoume manufacturer asks for a 1 m radius with 5 mm plywood: 94 cm, with 3 mm, is no trouble.</li>
-<li><strong>The end bar.</strong> Pine, 30 mm wide, planed to a bevel, from 27 mm high outside to 36 inside. Cut it to 40 cm, then trim its ends flush with the plates.</li>
-</ul>
-<p>These slim ends drag less than ends 20 cm deep. According to a 3D airflow calculation, the case and its open well still add about 0.15 m² of CdA, some thirty watts at 25 km/h with no wind; the calculators take this into account.</p>
-<h3 id="petite-roue">Small wheel, under the free side</h3>
-<p>The ama only holds AMIKE on one side. In a bend to that side, or when a gust comes from the ama's side, it lifts, and nothing keeps the vehicle from tipping over the other way: its centre of gravity is only 10 cm from the plane of the bike. A 20 cm scooter wheel, under that other side, 1.2 cm above ground, then takes over, like the stabiliser wheel of a child's bike. It does not replace the ama: you still set the wing, and take in a reef, so that the ama stays on the ground.</p>
-<div class="doc-table"><table>
-<thead><tr><th>AMIKE tips over beyond</th><th>Without the small wheel</th><th>With it</th></tr></thead>
-<tbody>
-<tr><td>Bend of 10 m radius, towards the ama</td><td>11 km/h</td><td>19 km/h</td></tr>
-<tr><td>Bend of 30 m</td><td>20 km/h</td><td>33 km/h</td></tr>
-<tr><td>Bend of 50 m</td><td>25 km/h</td><td>43 km/h</td></tr>
-<tr><td>Wing force, from the ama's side</td><td>61 N</td><td>170 N</td></tr>
-<tr><td>Gust caught aback, full cloth</td><td>25 km/h</td><td>42 km/h</td></tr>
-</tbody>
-</table></div>
-<p>Calculation of the rigid vehicle on its four wheels, as it heaves, rolls and pitches; 3 kg of ballast at the bottom of the box; the bend or the gust builds up in one second. If the bend tightens in 0.2 s, the limit falls from 33 to 30 km/h at a radius of 30 m. These figures hold on a smooth, level road. A 3 cm bump under the small wheel does not tip AMIKE over in the calculation, even very close to the limit; a cambered road, a pothole or a bump under another wheel have not been calculated.</p>
-<figure>
-<img alt="The small wheel, in cross-section then in lengthwise section: a 20 cm scooter wheel, at the bottom of a plywood leg that goes up into a well in the case; a bungee cord wound between a peg, at the top of the leg, and a bar that bears under the bottom plate; four ropes, two forwards and two backwards, to two toggles laid inside the case" height="568" src="/bike/construction/petite-roue.svg" width="1122"/>
-<figcaption>The small wheel in its well, to scale: in cross-section, then in lengthwise section. The bungee is in purple.</figcaption>
-</figure>
-<ul>
-<li><strong>A single well, in the middle.</strong> Everything is the same at the front and at the back. The centre of gravity is 14 cm further back: the small wheel holds it a little less well than if it were right below, and the limit drops by 3 km/h, at a radius of 30 m, compared with the plans of 28 December. In exchange, there is nothing left to move, nor to forget.</li>
-<li><strong>The well.</strong> Two frames C4, between walls E1 and P1; a 12 mm pine batten in each of the four corners, over the full height. Underneath, an opening of 12.2 × 8 cm; on top, an 8.5 mm hole for the rope that the leg hangs from. 28 cm to either side, the other two C4 frames and their battens hold the ropes.</li>
-<li><strong>The leg.</strong> Two cheeks of four plies (SJ) and two webs (SF), whose tabs go into the cheeks. Inside each cheek, three heart-shaped doublers (SR) reach the hub; an 8 mm axle goes through it all. The leg slides in from below, with the case on trestles.</li>
-<li><strong>The bungee.</strong> Four metres of 8 mm bungee cord, in thirteen turns, run from a peg, at the top of the leg, to a bar that goes through a slot in both cheeks and bears under the bottom plate. Pre-stretched by 40%, it pulls 1,000 N: in a bend, the leg moves by only one millimetre. On a bump, the leg rises and the bar stays; the bungee stretches, and pulls 1,280 N at the end of its travel, 4.2 cm. Each turn is stretched by hand, one after the other.</li>
-<li><strong>Four ropes.</strong> A bump also pushes the wheel backwards. Two 4 mm ropes, from the bottom of the cheeks to a toggle laid inside the case, ahead, hold it, and the leg tilts a little around its peg instead of jamming. Two others do the same the other way.</li>
-<li><strong>The pads.</strong> Under the bottom plate, at the foot of walls E1 and P1, two notched pine battens, 15 cm long, seat the bar. Four others, 6 cm long, reinforce the plate where the ends of the toggles bear: without them, according to the calculation, it would break on a 3 cm bump taken in a bend.</li>
-<li><strong>The height.</strong> 3 mm shims, between the bar and the top of the slots, set it, two to start with, sawn from the offcut of the opening. Aim for 1.2 cm above ground, rider seated, tyres pumped up, on flat ground. Any higher, and the wheel comes in too late: at 3 cm, the limit falls from 33 to 26 km/h at a radius of 30 m. Any lower, and it would bear on the slightest bump.</li>
-</ul>
-<div class="doc-table"><table>
-<thead><tr><th>Bump under the small wheel, at 25 km/h</th><th>Rigid, in a 0.2 g bend</th><th>On its bungee, in a 0.2 g bend</th><th>On its bungee, in a straight line</th></tr></thead>
-<tbody>
-<tr><td>2 cm</td><td>4,300 N</td><td>1,700 N</td><td>1,200 N</td></tr>
-<tr><td>3 cm</td><td>6,000 N</td><td>1,900 N</td><td>1,500 N</td></tr>
-<tr><td>4 cm</td><td>7,600 N</td><td>5,300 N, it bottoms out</td><td>1,700 N</td></tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>Strength.</strong> In a bend, at the limit, it carries 1,070 N, and 310 sideways: the leg works at no more than 44% of its strength, the case at 35. On a 3 cm bump taken in a bend, 53 and 38%. Against the stop, under 3,300 N, 53 and 69%. A 4 cm bump taken in a bend, at 25 km/h, would exceed the strength of the case: avoid it. The glass and the fillets are not counted.</li>
-<li><strong>Weight and drag.</strong> 1.6 kg, wheel included, and about 4 W more to supply at 25 km/h without wind: this is an estimate, counted in the calculators. CATAMIKE does not need it: its wells stay empty.</li>
-</ul>
-<h3 id="module-roue-mat">Wheel-and-mast module</h3>
-<p>Two corridors side by side: against the ama module, the wheel's, 194 mm wide; behind a partition (L1), the foot of the mast. The wheel and the mast are both at mid-length, and AMIKE is 1.31 m wide. The ends of the module extend the diagonals of the ama module. The bottom plate has the wheel opening, the top plate the hole for the mast. Wall E1 is the joint wall, flush with the plates, without tabs; the two E2 walls, set at an angle, close the ends, and E3 the outside. The two C1 frames stiffen the corridor; the two C2 frames stand on either side of the mast foot. On the bottom plate, a 20 × 20 mm pine batten on one side of the wheel opening, and the crosspiece of the hinge on the other, run from E1 to L1: without them, the plate would buckle when the mast pushes it to its limit.</p>
-<figure>
-<img alt="Plan of the wheel-and-mast module from above: the wheel corridor, the fork, its hinge and its bungee; behind the partition, the mast in its step; the joint pads and the mark of each part" height="324" src="/bike/construction/plan-roue-mat.svg" width="761"/>
-<figcaption>Wheel-and-mast module seen from above: the wheel in its fork, the rope hinge on one side, the bungee, in purple, on the other; behind the partition, the mast in its step.</figcaption>
-</figure>
-<p id="suspension"><strong>Ama wheel suspension: a bungee.</strong> The wheel is salvaged: child's bike, folding bike, trailer, any wheel with a through axle from 12 to 16 inches, with a hub no wider than 100 mm. Its axle sits in the notch of the two cheeks of a small plywood fork, clamped by its own nuts. The fork turns on a rope hinge; on the other side of the wheel, it extends by 25 cm, and that is where a bungee cord holds it.</p>
-<figure>
-<img alt="Side section of the wheel-and-mast module through the middle of the wheel corridor: the wheel, its fork and its three notches, the rope hinge, the bungee wound between the peg, at the end of the fork, and the bar, under the bottom plate, the stop; behind the partition, the mast and the bottom of the wing" height="586" src="/bike/construction/couloir-roue-mat.svg" width="1050"/>
-<figcaption>Section through the middle of the corridor, to scale; dashed, the wheel and its fork 4.5 cm higher.</figcaption>
-</figure>
-<ul>
-<li><strong>Bungee.</strong> The same as that of the small wheel: 2.5 m of 8 mm cord, in eight turns, barely stretched. It runs from a peg, at the end of the two cheeks, to a bar slipped under the bottom plate, in two pine pads; both are 20 mm beech dowel. When the wheel rises, the peg moves away from the bar and the bungee stretches. The wheel carries 170 N with the box empty and 290 N with 20 kg of luggage, and sinks by only 2 mm at most. A rubber pad, on a crosspiece, stops the fork at 45 mm, at about 1,350 N. One turn fewer makes it 12% softer.</li>
-<li><strong>Both ways.</strong> When the bike is turned round, it is left alone: the fork was pulling the wheel, it now pushes it. At 25 km/h, a 3 cm bump sends about 1,300 N to the wheel in both cases, and 4 cm bring it close to the stop. With 200 N of wind loading the ama, it touches the stop at 3 cm, and bottoms out at 4: about 5,000 N.</li>
-<li><strong>Why a fork.</strong> An axle hung on its own, by its two ends, would lean as soon as the wing pushes sideways. The fork, two cheeks of six plies and a pine block, keeps the wheel upright. It weighs 1.2 kg, block and crosspiece included.</li>
-<li><strong>Hinge.</strong> The fork turns against a pine crosspiece, glued between the two walls and to the bottom plate. A 4 mm rope laces them in figure eight, through eight holes on each side: the axis of rotation is where the strands cross, and the rope rubs on no edge. Holes drilled oversize, filled with epoxy, then drilled again, so that water does not get into the wood.</li>
-<li><strong>Damping.</strong> The bungee gives back a little less than it is given: the calculation counts a 10% loss. If the wheel bounces, clamp two leather washers between the fork and the walls.</li>
-<li><strong>Upkeep.</strong> A bungee cord wears in the sun and slackens: look at it before every outing, and change it as soon as its sheath frays. That of the small wheel, slackened by 20%, costs almost nothing in a bend: 1 km/h of gust less. If it breaks, the wheel rises by 4 cm and holds almost nothing any more: stop.</li>
-<li><strong>Three axle heights.</strong> The notches, open towards the front, are 14.8, 17.4 and 20 cm above the ground, for wheels of 12, 14 and 16 inches; the case stays at 30 cm. A 20 inch wheel would touch the top plate.</li>
-<li><strong>Brake.</strong> The rim caliper of the same child's bike, fixed by its own bolt to a spacer of the fork.</li>
-<li><strong>Position.</strong> The axle is at mid-length of the case, 60 cm ahead of the bike's rear axle: nothing changes when the bike is turned round. The price is that the wheel scrubs a little in tight bends, and the steering gets heavier.</li>
-</ul>
-<h3 id="module-mat">Mast module</h3>
-<p>A case 48 cm wide, without a wheel, between CATAMIKE's two ama modules, in place of the two wheel-and-mast modules. Two joint walls (E1) are each lashed to wall E4 of an ama module. In the middle, a lengthwise partition (L1) and a cross frame (C1) stop on either side of the mast: each is in two halves, which rise through the top plate, slotted in a cross, and become the four brackets of the mast. The top plate stops flush with AMIKE's edge, at 1.29 m long; the bottom one stops 11.5 cm sooner at each end, where that of the ama module starts to rise. The two end walls (E2) therefore slope at 60°. They are the only stitched parts: they rest on the edge of the two plates, without tabs; a wire holds them there, through 3 mm holes roughly every 15 cm, while the fillet is made.</p>
-<figure>
-<img alt="Plan of the mast module from above: in the middle, the mast in its socket and its four brackets in a cross; the joint pads and the mark of each part" height="424" src="/bike/construction/plan-mat.svg" width="761"/>
-<figcaption>Mast module seen from above: in blue, the four brackets of the mast; in yellow, the two sloped walls.</figcaption>
-</figure>
-<h2 id="etambrai">Mast foot and partner</h2>
-<figure>
-<img alt="Section through the axis of the mast, for AMIKE and for CATAMIKE: on AMIKE, the heel of the mast fits into the step, and the top plate, thickened, serves as partner; on CATAMIKE, the mast drops into a socket held by four brackets, up to a collar; the halyard and the bottom of the wing, just above" height="660" src="/bike/construction/etambrai.svg" width="1322"/>
-<figcaption>Section through the axis of the mast, to scale: light, what lies behind the cut; dark, what it cuts through.</figcaption>
-</figure>
-<p>The mast has no stays, and it does not tip: the cloth is raised and lowered with the mast upright. It drops in from above through a round hole, the partner, then fits into a second one, the step, at the bottom of the case. The edges of these two holes hold it, without any metal fitting. The side force of the wing, well above, acts as a lever: the closer they are, the harder they work. On AMIKE, the partner is the top plate. It is only 18.5 cm above the foot, but that is enough for a 50 mm mast that stands 2.70 m above it, and the wing starts only 0.54 m above the ground. On CATAMIKE, the 70 mm mast stands 3.99 m above its partner: a socket holds it over 62.8 cm, itself held by four brackets, and the wing starts at 0.975 m.</p>
-<h3 id="pied-de-mat">On AMIKE: a hole in five plies</h3>
-<figure>
-<img alt="AMIKE's mast foot: on the left, the step seen from above, a round hole and its two notches; on the right, the mast in place, cut across, held by the step and by the top plate" height="487" src="/bike/construction/pied-de-mat.svg" width="1087"/>
-<figcaption>AMIKE's mast foot, to scale.</figcaption>
-</figure>
-<ul>
-<li><strong>The step.</strong> Five 3 mm plies, glued to the bottom plate between the four panels that surround the mast: two solid, then three drilled to the mast's diameter, with 0.3 mm of play. Without the solid plies, the bottom plate would break at the edge of the hole. The mast heel goes 9 mm into it. An 8 mm ash pin runs through it fore and aft and enters two notches: the mast does not turn with the wing. An 8.5 mm hole, at the bottom, lets the water out.</li>
-<li><strong>The partner.</strong> Two 3 mm plies, glued under the top plate between the same panels, bring it to 9 mm around the mast. The hole lets through the mast and a 5 mm POM sleeve, tight on it, which protects the carbon and spreads the load.</li>
-<li><strong>The plug.</strong> A 20 cm wooden plug, glued into the mast from the heel to just above the partner, keeps the tube from being crushed against the edges of the holes.</li>
-<li><strong>Loads.</strong> Under 274 N of side force 1.86 m above ground, AMIKE's limit with the ama to leeward, the partner takes 2.3 kN and the foot 2.0 kN: about 4.4 MPa on the edge of the holes. A finite element calculation of the two modules that carry the mast gives what each part bears, as a share of its strength:</li>
-</ul>
-<div class="doc-table"><table>
-<thead><tr><th>274 N, 1.86 m above ground</th><th>Step</th><th>Partner</th><th>Walls and plates</th></tr></thead>
-<tbody>
-<tr><td>Sideways</td><td>19 %</td><td>44 %</td><td>25 %</td></tr>
-<tr><td>Fore and aft</td><td>38 %</td><td>19 %</td><td>11 %</td></tr>
-</tbody>
-</table></div>
-<p>Strengths counted: 36 MPa in bending along the grain and 24 across it for poplar plywood, average values from manufacturers, and 30 for plies glued to one another. The glass cloth and the fillets are not counted. The step, the partner and what the mast carries there weigh 0.45 kg.</p>
-<h3 id="fourreau">On CATAMIKE: a socket and four brackets</h3>
-<figure>
-<img alt="CATAMIKE's mast foot: on the left, seen from above, the mast in its socket, the four brackets in a cross in the slots of the top plate, and the collar in dashes; on the right, one half of the frame laid flat, which extends into a bracket" height="640" src="/bike/construction/fourreau.svg" width="1179"/>
-<figcaption>CATAMIKE's mast foot, to scale: seen from above, and one half of the frame, laid flat.</figcaption>
-</figure>
-<ul>
-<li><strong>The socket.</strong> A glass and epoxy tube, moulded on the mast itself: 71 mm inside, 2 mm thick, 63.5 cm high. Eight turns of 160 g/m² cloth, that is 1.2 m², over a release film. It stands on a solid ply, glued to the bottom plate; two drilled plies, 15 cm in diameter, hold it in place. An 8 mm glass rod, across its foot, enters a slot in the heel of the mast: the mast does not turn with the wing. A 6 cm wooden plug, glued into this heel, keeps the tube from being crushed. Just above the plies, a 4 mm hole lets the air out of the case.</li>
-<li><strong>The brackets.</strong> The two halves of the partition and those of the frame, each doubled with a second layer of plywood (DE), stand up through the top plate and are glued to the socket. They are 15 cm wide at the base, 12 mm at the top and 43 cm high. A collar of three plies (CO), 0.935 m above ground, caps them; the halyard runs over its rounded edge.</li>
-<li><strong>The glass is required here.</strong> A cloth on both faces of the brackets, and another, 66 cm long, in the middle of the top plate: without that one, the plate would buckle at 1.5 times the load counted, instead of 2.6.</li>
-<li><strong>Loads.</strong> The mast limits the force to 435 N; the case is counted at 620 N, 2.94 m above ground, what it would take to lift one of the bikes. The mast then pushes the socket with 2.6 kN at the top and 2.0 kN at the foot. The most loaded part works at 58% of its strength with the load sideways, and at 59% fore and aft; the top of the socket moves by 7 to 8 mm.</li>
-<li><strong>Weight.</strong> 1.5 kg, mast plug included, against 1.9 for the earlier tower.</li>
-</ul>
-<p id="sortir-le-mat"><strong>Taking the mast out.</strong> Undo the line that holds it, to a cleat on the plate on AMIKE, to the hole in a bracket on CATAMIKE, and lift it: by 20 cm on AMIKE, where the mast and its wing weigh about 6 kg; by 64 cm on CATAMIKE, preferably with two people and the cloth lowered. The halyard leaves the mast just above the partner: there is nothing to undo inside the case.</p>
-<h2 id="attache-du-velo">Holding the bike</h2>
-<figure>
-<img alt="The bike under its two hoops, side view: one lashed to the seat post, the other to the head tube, and four rope ties; a hoop from the front; a foot and its rack, in cross-section and from above; a head block and its lashing" height="766" src="/bike/construction/attache-velo.svg" width="948"/>
-<figcaption>The bike attachment, to scale: plywood, pine and rope, without metal.</figcaption>
-</figure>
-<p>Two identical hoops, in bent plywood, sit over the bike like a bell. They carry the case and hold it sideways. The wing's thrust goes lower, in a straight line, through four rope ties.</p>
-<ul>
-<li><strong>Hoops.</strong> Ten plies of 3 mm poplar, 50 mm wide, glued on a form: 30 mm thick, a half circle of 28 cm radius and two straight legs of 34 cm. Dry, this plywood does not go below a 30 cm radius; soaked in hot water, it bends down to 10: soak the strips, strap them to the form, let them dry, then glue them.</li>
-<li><strong>At the top.</strong> A pine block, glued to the hoop, bears on the seat post for one, on the head tube for the other, through a groove lined with rubber. Two lashings of four turns clamp it, at the top and bottom of the block. It takes 9 cm of free tube. A carbon seat post or frame must not be lashed this way without the manufacturer's agreement.</li>
-<li><strong>At the foot, adjustable in height.</strong> Each leg goes down into the well, against the edge of the plates, between two pine guides. Its rack, eleven notches every 2.5 cm, hooks onto two beech rungs glued to the wall: they carry the case. A twisted rope presses the leg in place; it is twisted with a stick, which is then wedged against the leg. To change the height, untwist, move the leg 6 mm away, change notch.</li>
-<li><strong>Four ties.</strong> Two forwards, two backwards, from the rear corner of the frame, just above the axle, to the guides and to two cleats at the end of the well. There are such cleats at both ends, for both directions of the bike. Tensioned to 250 N, the ties work both ways: thrust, braking, the wing caught aback. With them, the bike moves by 2 mm at most in all the cases calculated, instead of 9; it oscillates at 15 Hz instead of 8.</li>
-<li><strong>If the ties let go.</strong> The hoops alone still hold everything: 7.4 MPa at most in the plywood, for 25 counted at break, against 4.3 with the ties.</li>
-<li><strong>Clearances.</strong> You can steer to 60° without the front wheel touching the hoop. The thighs pass at least 3 cm from the rear hoop, the feet 5 cm.</li>
-<li><strong>Taking the bike out, or turning it round.</strong> You undo the four ties and the four twisted ropes, prop up the case, then lift the bike with its hoops. Their four feet are at the same distance from the middle: the bike goes back in either way round. The bike keeps its blocks, or you undo their lashings too.</li>
-</ul>
-<div class="doc-table"><table>
-<thead><tr><th>Greatest force</th><th>Ties</th><th>Twisted rope of one foot</th><th>One strand at the top</th><th>The bike moves by</th></tr></thead>
-<tbody>
-<tr><td>Cruising: 60 N of thrust, 100 N of side load</td><td>120 N</td><td>80 N</td><td>30 N</td><td>0.2 mm</td></tr>
-<tr><td>Leeward limit: 274 N of side force</td><td>190 N</td><td>310 N</td><td>80 N</td><td>0.9 mm</td></tr>
-<tr><td>Strong thrust: 274 N forwards</td><td>210 N</td><td>380 N</td><td>100 N</td><td>2.0 mm</td></tr>
-<tr><td>Wing aback: 274 N backwards</td><td>200 N</td><td>490 N</td><td>70 N</td><td>1.7 mm</td></tr>
-<tr><td>Braking at 0.5 g, without the ama brake</td><td>70 N</td><td>120 N</td><td>30 N</td><td>0.9 mm</td></tr>
-<tr><td>Out of the saddle: 160 N·m of roll on the frame</td><td>100 N</td><td>250 N</td><td>10 N</td><td>1.5 mm</td></tr>
-<tr><td>Cornering at 0.3 g, ama on the outside</td><td>160 N</td><td>420 N</td><td>50 N</td><td>1.7 mm</td></tr>
-<tr><td>0.31 g bend, ama on the inside, on the small wheel</td><td>160 N</td><td>430 N</td><td>50 N</td><td>1.7 mm</td></tr>
-<tr><td>1,000 N shock at the ama wheel</td><td>210 N</td><td>480 N</td><td>60 N</td><td>1.8 mm</td></tr>
-<tr><td>2,000 N shock at the rear wheel</td><td>210 N</td><td>180 N</td><td>120 N</td><td>0.9 mm</td></tr>
-</tbody>
-</table></div>
-<p>The attachment weighs 3.5 kg, ties and ropes included. Assumptions: rigid bike and case, standing on three wheels; AMIKE at 29 kg, bike and rider at 93; glued poplar at 2,650 MPa; ties pre-tensioned, counted both ways. Forces calculated, not measured.</p>
-<h2 id="directions">CATAMIKE: two linked steerings</h2>
-<p>CATAMIKE has two handlebars. It rolls without linking them, but it is better to link them, for three reasons.</p>
-<ul>
-<li><strong>Scrubbing.</strong> If the two front wheels disagree by 3°, their tyres pull against each other, with 145 N each: about 40 W lost at 20 km/h. One degree costs next to nothing.</li>
-<li><strong>Grip.</strong> A wheel whose handlebar is let go follows the road by itself, like a caster, but no longer holds sideways. On wet ground, a bend of 10 m radius then has to be taken at 16 km/h instead of 23.</li>
-<li><strong>Braking.</strong> If only one bike brakes at 0.3 g, it takes 260 N sideways at the front to stay straight: a quarter of the load on each wheel when both work, more than half for a single one, which a wet road cannot hold.</li>
-</ul>
-<p>A wooden pole is enough, like the bar that links the two rudders of a sport catamaran.</p>
-<figure>
-<img alt="CATAMIKE's two steerings, linked by a pole: left, seen from above in a bend, a plywood arm under each handlebar and the pole between them; right, from the side, the arm lashed under the handlebar and the pin that carries the pole" height="410" src="/bike/construction/directions.svg" width="1120"/>
-<figcaption>Left, seen from above; right, from the side: the arm, its lashing and the pin.</figcaption>
-</figure>
-<ul>
-<li><strong>Two arms.</strong> Under each handlebar, a plywood U, four plies of 3 mm, passes on both sides of the steering column. Its two legs, trimmed to the length of the stem, are lashed to the handlebar, each over a 7 cm pine block. The two arms are the same part, one of them turned over.</li>
-<li><strong>One pole.</strong> A 28 mm spruce or beech handle, 1.54 m between two 12 mm ash pins, held in by a cord; the two bikes are 1.64 m apart. It passes under the arms, above the top tube, and at least 1.5 cm below the hands. When one rider pushes and the other resists, it carries 410 N; it would buckle at about 1,400.</li>
-<li><strong>In a bend.</strong> The inside wheel must steer more than the outside one. The pin is therefore 12 cm from the steering axis, towards the rear and turned by 25° towards the other bike. The difference from the ideal is 0.6° in a bend of 10 m, 2.3° at 5 m. Dead centre is at 65° of steering: a length of rope, from the handlebar to the frame, stops the handlebar at about 50.</li>
-<li><strong>Setting.</strong> With the pole in place, loosen both stems, set the wheels parallel, tighten again. The distance between the two rims must be the same in front and behind, to within 5 mm, or half a degree.</li>
-<li><strong>Who steers?</strong> Each rider keeps a handlebar and brakes. One leads, the other can let go. If the pole breaks or is taken off, each steers their own wheel again.</li>
-</ul>
-<p>The whole weighs 0.85 kg. Calculated, not measured; the side force of a tyre is taken as 20 % of its load per degree of slip, 15 to 30 % depending on the tyre. No lashing on a carbon handlebar without the maker's agreement.</p>
 <h2 id="plans-de-decoupe">Cutting plans and files</h2>
-<p>AMIKE, ama module and wheel-and-mast module, fits on 3 panels, plus one for the hoops and the fork of the ama wheel. The leg of the small wheel (S-SJ, S-SF, S-SR) comes out of the same three panels. In their offcuts, the four plies of the steering arm (D-PA) are only for CATAMIKE. The wheel-and-mast module and some walls nest in the well of the ama module's plates: the program places each part by its shape, not by its bounding box, turning it a quarter turn at a time. For CATAMIKE, it all depends on what you already have. Starting from a single AMIKE, the CATAMIKE extension puts the mast module, the second ama module and the second steering arm on 3 panels; cut separately, the two modules take 4. You still need the hoops of the second bike, so a second hoop panel, without the plies of the fork. Starting from two AMIKEs, the mast module is enough, on 2 panels, the second holding only one joint wall (E1), 1.29 × 0.20 m. Parts with the same mark are identical; turn them over as needed. The bottom plate of the ama module is 2,478 mm long when flat: it clears the edges of the panel by 11 mm. Two kinds of offcuts are to be kept: T3, those of the two hatch openings, go under the lid; CL, those of the small wheel's openings, give its shims. The files were read back and the modules reassembled on screen, raised plate included: every tab enters its mortise with at least 0.1 mm of play on each side, and the slots cross. The DXF files are in millimetres, one per panel, with five layers: PANNEAU, DECOUPE_EXT, DECOUPE_INT, PERCAGE and REPERES (panel, outer cuts, inner cuts, drilling, marks). The part marks are to be engraved or copied in pencil; they are not to be cut.</p>
+<p>Everything fits in three poplar plywood panels of 250 × 122 cm: two of 3 mm and one of 6 mm. The lines are the exact edges of the parts: the software of the router adds the radius of the bit. The grain runs along the length of the panel.</p>
+<div class="doc-table"><table>
+<thead><tr><th>Panel</th><th>Parts</th><th>Files</th></tr></thead>
+<tbody>
+<tr><td>1, 3 mm</td><td>bottoms and sides of the two hulls, left deck, fairing of the cross beam, top of the arch</td><td><a href="/bike/construction/panneau-1.svg">SVG</a>, <a href="/bike/construction/panneau-1.dxf">DXF</a></td></tr>
+<tr><td>2, 3 mm</td><td>right deck, fairing of the arch, 34 wing ribs</td><td><a href="/bike/construction/panneau-2.svg">SVG</a>, <a href="/bike/construction/panneau-2.dxf">DXF</a></td></tr>
+<tr><td>3, 6 mm</td><td>box of the cross beam, webs of the arch, bulkheads, cradle, seat post block, rings</td><td><a href="/bike/construction/panneau-3.svg">SVG</a>, <a href="/bike/construction/panneau-3.dxf">DXF</a></td></tr>
+</tbody>
+</table></div>
+<p>All at once: <a href="/bike/construction/catabike-dxf.zip">catabike-dxf.zip</a>, the three DXF files, the parts list and the licence.</p>
+<figure>
+<img alt="Panel 1, 3 mm plywood: hull bottoms and sides, left deck, strips of the cross beam, top of the arch" height="1232" src="/bike/construction/panneau-1.svg" width="2512"/>
+<figcaption>Panel 1, 3 mm. The red dots are the stitch holes.</figcaption>
+</figure>
+<figure>
+<img alt="Panel 2, 3 mm plywood: right deck, strips of the arch, wing ribs" height="1232" src="/bike/construction/panneau-2.svg" width="2512"/>
+<figcaption>Panel 2, 3 mm.</figcaption>
+</figure>
+<figure>
+<img alt="Panel 3, 6 mm plywood: box of the cross beam, webs of the arch, bulkheads, cradle, seat post block, rings" height="1232" src="/bike/construction/panneau-3.svg" width="2512"/>
+<figcaption>Panel 3, 6 mm.</figcaption>
+</figure>
 <ul>
-<li>AMIKE: <a href="/bike/construction/amike-1.dxf">panel 1</a> · <a href="/bike/construction/amike-2.dxf">panel 2</a> · <a href="/bike/construction/amike-3.dxf">panel 3</a></li>
-<li>Hoops and fork of the ama wheel: <a href="/bike/construction/arceaux-1.dxf">one panel</a></li>
-<li>CATAMIKE extension, if you have a single AMIKE: <a href="/bike/construction/extension-catamike-1.dxf">panel 1</a> · <a href="/bike/construction/extension-catamike-2.dxf">panel 2</a> · <a href="/bike/construction/extension-catamike-3.dxf">panel 3</a></li>
-<li>Mast module alone, if you have two AMIKEs: <a href="/bike/construction/mat-1.dxf">panel 1</a> · <a href="/bike/construction/mat-2.dxf">panel 2</a></li>
-<li>Ama module alone: <a href="/bike/construction/ama-1.dxf">panel 1</a> · <a href="/bike/construction/ama-2.dxf">panel 2</a></li>
-<li>Ribs of the cloth wing, in the offcuts: <a href="/bike/construction/aile-nervures.dxf">AMIKE panel 3</a></li>
-<li>All the DXF files: <a href="/bike/construction/dxf-caisson.zip">dxf-caisson.zip</a></li>
+<li><strong>The DXF layers.</strong> COUTURE (stitching): 2 mm holes, to be drilled first. OUVERTURE (openings): holes and passages, next. DECOUPE (cutting): the outline of the parts, last. REPERE (codes): the name of each part, to engrave or write in pencil. PANNEAU (panel): the edge of the sheet, not to be cut. Dimensions in millimetres.</li>
+<li><strong>The codes.</strong> K, hulls: KP deck, KF bottom, KI and KE inner and outer sides, KC1 to KC5 bulkheads, then G or D for left or right. B, cross beam: BA webs, BS top and bottom, BN nose, BQ tail, BG formers. A, arch: AA webs, AD top, AS bottom, AN nose, AQ tail. J, cheeks of the cradle; JS, cheeks of the seat post block. E, rings: EP and EC mast step, EM mast passage, ED head tube. N, ribs; NR, doublers.</li>
+<li><strong>What is not in the panels.</strong> The top bar, the masts, the tubes of the wings and tails, the levers and the steering rods.</li>
+<li><strong>A test piece first.</strong> From an offcut, cut two 30 cm strips, stitch them and glue them. Check the real thickness of the plywood and the clearance of the openings: 0.6 mm around the cross beam, to be adjusted if the panel is thicker than 6 mm.</li>
 </ul>
-<p id="licence"><strong>Licence.</strong> These plans, these building instructions, the cutting files and the <a href="velo-prao-3d.html">3D model</a> are open hardware, licensed under <a href="/bike/construction/CERN-OHL-S-2.0.txt">CERN-OHL-S 2.0</a>. You may copy them, change them and build from them, even for sale, provided you pass on the complete plans, your changes included, under the same licence, and leave the address of this page visible where practicable. They come without any warranty.</p>
+<p id="licence"><strong>Licence.</strong> These plans, these building instructions, the cutting files and the <a href="catabike-3d.html">3D model</a> are open hardware, licensed under <a href="/bike/construction/CERN-OHL-S-2.0.txt">CERN-OHL-S 2.0</a>. You may copy them, change them and build from them, even for sale, provided you pass on the complete plans, your changes included, under the same licence, and leave the address of this page visible where practicable. They come without any warranty.</p>
+<h2 id="coudre-et-coller">Stitch and glue</h2>
+<p>This is the technique of small plywood boats such as the Mirror dinghy. The panels are stitched edge to edge, tacked with epoxy, then glued. It takes no outer mould, no clamps and no joinery.</p>
 <figure>
-<img alt="AMIKE panel 1: the bottom plate of the ama module; in its well, the bottom plate of the wheel-and-mast module, its partition L1, a wall E2 and the parts of the hatch; at the bottom, the well of the small wheel and the two openings for its toggles; around it, more walls, frames and pads" height="1294" src="/bike/construction/amike-1.svg" width="2528"/>
-<figcaption>AMIKE, panel 1: the bottom plate of the ama module, laid flat, with the well of the small wheel and, on either side, the openings for its toggles; in its well, the bottom plate and partition L1 of the wheel-and-mast module, and the parts of the hatch, T1 to T3; at the top, wall P2.</figcaption>
+<img alt="Three steps: a tie every 12 cm holds the two edges; dabs of epoxy between the ties, which are then cut; an epoxy fillet inside and glass cloth on the bias outside" height="345" src="/bike/construction/couture-en.svg" width="1230"/>
+<figcaption>An edge, seen end on.</figcaption>
 </figure>
-<figure>
-<img alt="AMIKE panel 2: the top plate of the ama module, with the hatch opening; in its well, the top plate of the wheel-and-mast module, wall P1 and three frames; around it, more walls, frames and plies of the step" height="1294" src="/bike/construction/amike-2.svg" width="2528"/>
-<figcaption>AMIKE, panel 2: the top plate of the ama module and the hatch opening, whose offcut T3 is used for the lid; in its well, the top plate of the wheel-and-mast module and wall P1; at the top, wall E1.</figcaption>
-</figure>
-<figure>
-<img alt="AMIKE panel 3: the two joint walls, oblique walls with a curved edge, the eight plies of the small wheel's cheeks, its frames and the last plies of the mast foot" height="1294" src="/bike/construction/amike-3.svg" width="2528"/>
-<figcaption>AMIKE, panel 3: the two walls of the joint, including E4 and its three disc holes, walls with a curved edge, the last plies of the mast foot, the C4 frames and the leg of the small wheel, SJ and SF; the rest is used for the ribs of the wing.</figcaption>
-</figure>
-<figure>
-<img alt="Panel of the hoops: twenty 50 mm strips, 1.47 to 1.56 m long, and the twelve plies of the fork cheeks" height="1294" src="/bike/construction/arceaux-1.svg" width="2528"/>
-<figcaption>Hoops and fork: twenty strips, 1.47 to 1.56 m long, grain lengthwise, and the twelve plies of the cheeks. The notches are sawn after gluing.</figcaption>
-</figure>
-<figure>
-<img alt="CATAMIKE extension, panel 1: the bottom plate of the second ama module; in its well, the top plate of the mast module, slotted in a cross, and the parts of the hatch; around it, the two end walls of the mast module, wall P2, two plies of the steering arm, plies of the foot and of the collar, discs and pads" height="1294" src="/bike/construction/extension-catamike-1.svg" width="2528"/>
-<figcaption>CATAMIKE extension, panel 1: the bottom plate of the second ama module; in its well, the top plate of the mast module and the parts of the hatch, T1 to T3; at the top, wall P2 between the two end walls of the mast module, E2.</figcaption>
-</figure>
-<figure>
-<img alt="CATAMIKE extension, panel 2: the top plate of the second ama module, with the hatch opening; in its well, the bottom plate of the mast module and five frames; around it, wall P1, two oblique walls and one half of the mast module's partition, with its bracket" height="1294" src="/bike/construction/extension-catamike-2.svg" width="2528"/>
-<figcaption>CATAMIKE extension, panel 2: the top plate of the second ama module; in its well, the bottom plate of the mast module and the C1 frames; at the top right, one half of partition L1, in one piece with its bracket.</figcaption>
-</figure>
-<figure>
-<img alt="CATAMIKE extension, panel 3: the two joint walls of the mast module, the other half of its partition, the two halves of its frame and their four doublers; the other walls and the last frames of the second ama module" height="1294" src="/bike/construction/extension-catamike-3.svg" width="2528"/>
-<figcaption>CATAMIKE extension, panel 3: the two joint walls of the mast module, E1, the other half of L1, the two halves of C1 and the four DE doublers; from the second ama module, the joint wall E4, holed for the discs, and the rest of the walls and frames.</figcaption>
-</figure>
-<figure>
-<img alt="First panel of CATAMIKE's mast module: its two plates, the top one slotted in a cross, the two halves of the partition and those of the frame, which extend into brackets, their four doublers, one joint wall, the two end walls, the plies of the foot and of the collar, the pads" height="1294" src="/bike/construction/mat-1.svg" width="2528"/>
-<figcaption>CATAMIKE's mast module, panel 1: its two plates, the halves of partition L1 and of frame C1, in one piece with their brackets, the four DE doublers, one joint wall E1, the end walls, the plies of the foot and of the collar.</figcaption>
-</figure>
-<figure>
-<img alt="Second panel of CATAMIKE's mast module: the second joint wall, alone; the rest of the panel is empty" height="1294" src="/bike/construction/mat-2.svg" width="2528"/>
-<figcaption>CATAMIKE's mast module, panel 2: the second joint wall, E1. An offcut of 1.30 × 0.21 m would do.</figcaption>
-</figure>
-<h2 id="montage-et-collage">Assembly and gluing sequence</h2>
 <ol>
-<li>First cut the test piece: a mortise and its tab, two slotted bits of panel that cross. Set the clearance, then cut the sheets and copy each part's mark onto it.</li>
-<li>Assemble each module dry. The ama module is assembled upside down: top plate on the table, walls of the outline and of the well in its mortises, frames in their slots, pine bars at both ends; then the bottom plate on the tabs in the middle, each end folded down and held by a strap. The other two are assembled the right way up, bottom plate on the table. Check, then remove the last plate.</li>
-<li>Coat with epoxy, flat, the inner faces of all the parts, and the edges of the openings, without touching the edges to be glued. Glue the plies of the step onto the bottom plate of the wheel-and-mast and mast modules, the solid ones first, and those of the partner under the top plate of the wheel-and-mast module, aligning the holes on a waxed offcut of the mast tube, or of the socket. Under the top plate of the ama module, glue the ring of the hatch, its opening flush with the other. On the joint walls, laminate the inner face with glass cloth, then glue the blocks of the joint and, in the ama module, the backs of the disc holes. Still in the ama module, glue onto P1 and E1 the corner battens of the small wheel's well and those the toggles lean on, and a batten at the foot of each C4 frame. For CATAMIKE, glue a doubler onto each half of the partition and of the frame. In the wheel-and-mast module, also glue the crosspiece of the hinge, that of the stop and the batten of the wheel opening.</li>
-<li>Reassemble on the first plate and make the inner fillets: along this plate and in the vertical corners. Drill out the 4 mm vents of the frames and of the partition again, doublers included.</li>
-<li>Lay a bead of thickened epoxy along the edges of the walls, frames, blocks and end bars, and fit the last plate. On the ama module, load it in the middle with sandbags, then fold both ends down and strap them until the glue sets. Smooth the fillets within reach.</li>
-<li>Mast module: stitch the two end walls to the edges of the plates, with a bead of thickened epoxy in between; once set, cut the wire flush and round the edge.</li>
-<li>CATAMIKE's mast: mould the socket beforehand on the mast, waxed and covered with a film, and try it dry. On reassembly, it stands on its solid ply, its 4 mm hole already drilled, and the two halves of the partition and of the frame come up against it; the top plate then goes down, its slots over the brackets. Glue the collar on top, make 1 cm fillets between the brackets, the socket and the plate, then lay the cloth on both faces of the brackets and over 66 cm in the middle of the plate.</li>
-<li>Small wheel: glue the four plies of each cheek, threaded on the axle and the peg, then the three heart-shaped doublers and the bushes of the ropes, cut from the same dowel; assemble the cheeks and the webs, with the wheel in place to keep the spacing, and make the fillets. Offer the leg up to the well, both ways round: it must slide in without forcing. Saw the shims from the CL offcut.</li>
-<li>Glue the pine pads under the bottom plate: two notched and four short ones for the small wheel, two notched ones for the bar of the ama wheel.</li>
-<li>Fit the bungees, with the case on trestles: with the leg in place and hanging from its toggle, slip in the bar, tie one end of the bungee to it, make the turns one by one, pulling each by hand, then tie the other end. Pass the four ropes through the toggles, a knot on top, just taut. For the ama wheel, with the fork laced on its hinge, eight turns barely stretched.</li>
-<li>Once set, sand the tabs, trim the end bars, round the outer edges and make a 4 mm fillet under the overhang of the plates.</li>
-<li>Lay the glass tapes on the outer corners, then the cloth on the outer faces of the plates and on the joint face, turned over by 25 mm onto the plates and the neighbouring walls; two coats of epoxy everywhere, then a paint or varnish against UV.</li>
-<li>Glue and dowel the pads, with the two modules clamped together so that they face each other; glue the discs, then, in the well, the guides and rungs of the hoops, using a leg as a jig, and the four cleats of the ties. Round every edge where a rope passes.</li>
-<li>Box hatch: glue the two offcuts together, then under the lid, exactly in the middle; glue the two battens onto the top plate, notches down; coat everything, then fit the foam seal under the edge of the lid and thread the bungee cord.</li>
-<li>Prepare the mast: glue in the plug; on AMIKE, drill for the heel pin and fit the sleeve to the partner hole; on CATAMIKE, cut a slot 8 mm wide in the heel; make the collar: three rows of 4 mm rope, tight and soaked with epoxy.</li>
+<li><strong>Stitch.</strong> 216 stitches, one every 12 cm, along 16 edges. A nylon tie or a copper wire goes through two 2 mm holes that face each other to within 0.6 mm. Fit them all loosely, then align and tighten.</li>
+<li><strong>Tack.</strong> Dabs of thickened epoxy between the ties. Once they are hard, cut the ties and pull them out.</li>
+<li><strong>Glue.</strong> Inside, an epoxy fillet of 9 mm radius along every edge. Outside, round the edge, then lay one layer of 160 g/m² glass cloth, threads on the bias: it covers the edge and stiffens the skin in torsion.</li>
+<li><strong>Protect.</strong> Two coats of epoxy inside before closing, varnish or paint against the sun outside. The edge of the openings soaks up water: saturate it with epoxy.</li>
 </ol>
+<p>The 3 mm plywood bends dry down to a radius of about 30 cm; the tightest curve, that of the arch, is 33.</p>
+<h2 id="coques">The two hulls</h2>
+<p>Each hull is 1.70 m long, 13 cm wide and 14 cm high at most. A deck, a bottom, two sides and five bulkheads: two around the foot of the arch, three around the mast and the head tube.</p>
+<figure>
+<img alt="Lengthwise section of the front of a hull: the cross beam goes through it, the mast drops into its step between two bulkheads, the head tube and the fork just ahead, the 16-inch wheel below; on the right, cross-section at the mast" height="850" src="/bike/construction/coupe-coque-en.svg" width="1255"/>
+<figcaption>The front of a hull, to scale.</figcaption>
+</figure>
+<ol>
+<li>Glue the mast step onto the bottom: a full ring (EP), then a ring with a 33 mm hole (EC). Under the deck, directly above, the ring with a 39 mm hole (EM), which lets through the mast and a 3 mm sleeve.</li>
+<li>Stitch the two sides to the bottom, the bulkheads between them, then make the fillets. Fit the head tube rings (ED), with 43 mm holes, one on the bottom and one under the deck.</li>
+<li>Do not close the deck before the cross beam has been threaded and glued into the openings of both hulls, on a flat floor, with the hulls parallel and 1.20 m apart between centres.</li>
+<li>Glue the head tube dead upright, with the fork in it as a jig. Close the deck, stitch, glue, lay the glass.</li>
+</ol>
+<h2 id="bras">The cross beam and the cradle</h2>
+<p>The cross beam carries the whole front of the bike and keeps the two hulls parallel. It is a 7 × 7 cm box in 6 mm plywood, faired with four 3 mm strips: at 25 km/h the apparent wind nearly always comes from ahead, and this nose and this tail divide its drag by three at least.</p>
+<figure>
+<img alt="Sections of the cross beam, 14.5 cm by 7, and of the rear arch, 16.5 cm by 6.2: two 6 mm webs in the middle, a nose and a tail in 3 mm strips, with the code of each part" height="450" src="/bike/construction/coupes-poutres-en.svg" width="1345"/>
+<figcaption>The sections of the cross beam and of the arch, to scale, with the codes of the parts.</figcaption>
+</figure>
+<ul>
+<li><strong>The box.</strong> The two webs (BA) between the top and the bottom (BS), glued with fillets. The four formers (BG) then place the strips of the nose (BN) and of the tail (BQ).</li>
+<li><strong>The joint.</strong> The cross beam goes right through both hulls and is glued to the four sides, with a fillet and two layers of glass on the bias all round.</li>
+<li><strong>The cradle.</strong> Two 6 mm cheeks (J1, J2), 26 mm on either side of the middle, rise from the beam to the down tube of the frame. Their notch has to be adapted to each bike. The frame sits in it on a strip of rubber and is then lashed: ten turns of 4 mm pre-stretched polyester, tightened by turns across.</li>
+</ul>
+<h2 id="arceau">The rear arch</h2>
+<p>The arch keeps the rear of the chassis from twisting and holds the bike upright. It makes a half-ellipse, from the hulls to the seat post, and passes behind the rider.</p>
+<figure>
+<img alt="The rear of the chassis: the arch rises from the two hulls, passes above the rear wheel and is lashed to the seat post" height="915" src="/bike/construction/vue-arceau-en.png" width="1600"/>
+<figcaption>The arch and its lashing to the seat post.</figcaption>
+</figure>
+<ol>
+<li>Stitch the top (AD) and the bottom (AS) to the two webs (AA): the half-ellipse forms by itself.</li>
+<li>Stitch the strips of the nose (AN), then those of the tail (AQ).</li>
+<li>Its feet fit into the two square openings of the decks and go down to the bottom of the hulls. A 12 mm wooden peg holds each of them: the arch can be taken off.</li>
+<li>The two cheeks of the seat post block (JS) are glued at the top and lashed to the seat post, like the cradle.</li>
+</ol>
+<h2 id="roues">The front wheels and the steering</h2>
+<p>Salvage the front ends of two 16-inch children's bikes: the wheel, the simple fork, the brake, and the head tube sawn off with its bearings. There is no suspension: the tyres are enough, and the chassis is designed for a shock of 2,000 N on a single wheel.</p>
+<figure>
+<img alt="The steering: a lever clamped in the fork of the bike, two rods, and a lever on each of the two small forks" height="915" src="/bike/construction/vue-direction-en.png" width="1600"/>
+<figcaption>The steering: the lever in the fork of the bike and the two rods, in purple.</figcaption>
+</figure>
+<ul>
+<li><strong>The pivot is vertical</strong>, 1.10 m ahead of the rear axle. The fork is fitted back to front, turned backwards: the wheel touches the ground 4 cm behind its pivot and straightens by itself.</li>
+<li><strong>The lever of the bike</strong> is clamped in its fork with the quick release of the wheel. Its arm is 8.5 cm long.</li>
+<li><strong>The two levers of the small forks</strong> are 15 cm long and open by 30°: in a bend, the inner wheel turns more than the other.</li>
+<li><strong>The two rods</strong>, 12 mm aluminium tube with an M6 ball joint at each end, are 53.4 cm long between joints. The toe-in of the two wheels is set on the thread; it must be zero with the handlebar straight.</li>
+</ul>
+<div class="doc-table"><table>
+<thead><tr><th>Handlebar</th><th>5°</th><th>10°</th><th>20°</th><th>30°</th><th>42°, at the stop</th></tr></thead>
+<tbody>
+<tr><td>Inner wheel</td><td>3,3°</td><td>6,7°</td><td>13,9°</td><td>21,6°</td><td>32,3°</td></tr>
+<tr><td>Outer wheel</td><td>3,2°</td><td>6,3°</td><td>12,1°</td><td>17,4°</td><td>23,0°</td></tr>
+</tbody>
+</table></div>
+<p>At the stop, the turning radius is about 2.3 m. A stop on each side, on the lever of the bike, keeps the rods from passing their dead centre.</p>
+<p><strong>Braking.</strong> The front brake of the bike is no longer used. A single lever pulls the cables of both front wheels, as on a recumbent trike, and the rear brake stays as it is. In the calculation, braking reaches 0.56 g at best, which means stopping in 4 to 5 m from 25 km/h. If one cable pulls more than the other, the machine swerves: adjust them by feel, wheels off the ground, then on foot.</p>
+<h2 id="velo">Fitting the bike</h2>
+<ol>
+<li>Start with a steel-framed bike with a round down tube. Never a carbon frame or fork.</li>
+<li>Take off the front wheel, rest the frame on the cradle and the seat post against its block. The rear wheel touches the ground, and the bike is level.</li>
+<li>Lash the frame, then the seat post. Tighten again after an hour, then after every outing.</li>
+<li>Clamp the lever in the fork and hook up the two rods. Turn the handlebar from stop to stop: nothing must touch, neither cables nor knees.</li>
+<li>Run the two brake cables and the cord of the wings through guides, along the cross beam.</li>
+</ol>
+<h2 id="mats">The masts and the top bar</h2>
+<p>The masts do not turn: the wings turn around them. Each mast goes down into its hull, through the deck, and rests in its step. There are no stays.</p>
+<ul>
+<li><strong>The masts.</strong> Two carbon tubes, 32 mm in diameter and 2 mm thick, 2.80 m long, about 0.8 kg each.</li>
+<li><strong>The top bar.</strong> A spruce plank of 125 × 13 × 2.1 cm, planed to a wing section, about 1 kg with its two sleeves. They cap the mastheads, 3.20 m above ground.</li>
+<li><strong>What it brings.</strong> When the wind pushes at the limit, the mastheads move by only 5 cm instead of 11, the load at the foot drops by a quarter and the tube works at only 55 MPa. Without it, the masts would have to be 40 mm.</li>
+<li><strong>What it does not bring.</strong> It gives no extra thrust. Joined to the wings, it would cut their drag by 11% at best; with the 8 cm of clearance they need to turn, nothing is left of that.</li>
+</ul>
+<h2 id="ailes">The cloth wings</h2>
+<p>Each wing has a chord of 30 cm and is 2.45 m high, 1.47 m² for the two. It is cloth over thirteen ribs, one every 20.4 cm, which slide and turn on the mast. It is raised, reefed and lowered with the mast upright.</p>
+<figure>
+<img alt="A rib seen from above: mast hole 60 mm from the nose, lightening holes, slot for the tail cords, trailing-edge tube at 250 mm, rear cut at 292 mm; the cloth wraps it and closes behind with a zip" height="360" src="/bike/construction/nervure-en.svg" width="1230"/>
+<figcaption>A rib and its cloth, in millimetres from the nose.</figcaption>
+</figure>
+<ul>
+<li><strong>The ribs.</strong> 26, in 3 mm plywood, 10 g each. Four per wing are doubled with a second skin (NR), with 8 mm of foam in between: at the top, at the bottom and at the two reefs, where the cloth pulls.</li>
+<li><strong>The mast hole</strong> is 35 mm for a 32 mm tube: room for a thin bush, or for slippery tape. Its centre is 60 mm from the nose, 20% of the chord. Do not move it back: at 27%, the wing no longer changes tack every time.</li>
+<li><strong>The trailing-edge tube</strong>, 10 mm, lines up the ribs and makes them turn together. It runs from the bottom platform to the tail boom.</li>
+<li><strong>The cloth</strong> is 62 cm around. An eyelet hooks onto the tooth at the nose; behind, a size 5 coil zip bears on the ends of the ribs, and closing it pulls the cloth tight. Level with the rider's eyes, a window of clear film.</li>
+<li><strong>The tension.</strong> Two rings of 8 mm bungee, under the bottom platform, pull the cloth down with about 280 N. A halyard raises it. To take in a reef, lower by four ribs, or eight, and hook the rings onto the doubled rib.</li>
+<li><strong>The friction.</strong> This tension bears on the mast: each wing needs a 35 × 52 mm needle thrust bearing at the top and at the bottom. All in all, the wing must turn with 60 g pulled at the trailing edge.</li>
+<li><strong>The tail</strong> is 17 × 62 cm. It hangs at the end of a boom, 55 cm behind the mast, at the top of the wing, more than 2.50 m above ground. Its hinge is 3.7 cm from its leading edge. In front, 40 cm from the mast, a 0.47 kg counterweight balances the whole.</li>
+</ul>
+<p id="torsion"><strong>What keeps the wing from twisting.</strong> The tail sets the top of the wing, the bungee of the lever pulls on the bottom. Between the two, the cloth, closed and tensioned, passes the load on. With an ordinary coated cloth, about 10 N/mm of stiffness on the bias, the foot turns 2 to 4° further than the head in an apparent wind of 25 km/h. In the calculation the thrust does not suffer, but the bottom of the wing stalls earlier. With a cloth with crossed threads, like X-Pac, 50 N/mm or more, the gap falls below 1°. Measure this stiffness on a sample before buying.</p>
+<h2 id="levier">The tail lever</h2>
+<p>A small lever, at the foot of each wing, controls its tail. A bungee ring tips it over when the wing crosses from one side to the other: the <a href="aile.html#queue">wing page</a> explains why, and the <a href="queue.html">animated diagram</a> shows it.</p>
+<figure>
+<img alt="The foot of a wing above the deck: the mast, the bobbin held by its cord, the T-shaped tail lever and the bungee ring that goes round them" height="915" src="/bike/construction/pied-aile-en.png" width="1600"/>
+<figcaption>The foot of the wing, cut above the deck: 6 cm separate the wing from the hull.</figcaption>
+</figure>
+<ul>
+<li><strong>The lever</strong> is shaped like a T: an arm of 4 cm towards the mast, a bar of 6.6 cm across. Its axis is under the platform of the wing, 16.5 cm behind that of the mast. A pin goes down from the tip of the arm, with a washer that retains the ring.</li>
+<li><strong>The stops.</strong> Two pegs behind the bar, in two slots of the platform. Set them by measuring the angle at the tail: 5° on each side, or 3.5 mm of travel at the tip of the arm.</li>
+<li><strong>The bobbin</strong>, 13 mm, slides on the deck in a small groove, straight behind the mast. A 2 mm cord holds it 10.5 cm from the mast; released, it lets the bobbin come back against it.</li>
+<li><strong>The ring</strong>: 3 mm bungee, 29 cm around at rest, around the mast, the bobbin and the pin. When the wing makes a full turn, it stretches by 11 to 71% and pulls 2 to 7 N per strand.</li>
+<li><strong>The tail cords.</strong> Two, 1.5 mm, that do not stretch, hooked to the two ends of the T. They go up through the slot of the ribs, turn at the top in two smooth eyelets and run to the two arms of the tail.</li>
+<li><strong>Neutral.</strong> The cords of the two bobbins meet at the handlebar, in a jam cleat. One flick releases them: both wings stop pushing. To set off again, pull 8 cm of cord back, with 3 kg of effort at most.</li>
+<li><strong>The test to do on the ground.</strong> Without the ring, 120 g pulled at the tip of the lever must be enough to tip it over, tail cords and tail included. In the calculation, the tail still changes side with this friction.</li>
+</ul>
+<p>The calculation tried six manoeuvres, a bend, a veering wind, a wind shift, a gust and full turns, with three wing models: in all eighteen cases, the tail ends up on the right side and the wing pushes. This still holds with four times the friction in the tail cords, three times on the mast, or the tail hinge moved by a centimetre.</p>
 <h2 id="materiaux-et-masses">Materials and masses</h2>
 <div class="doc-table"><table>
-<thead><tr><th>Module</th><th>Plywood</th><th>Inside fillets</th><th>Corners to tape</th><th>Glass cloth</th><th>Light mass</th></tr></thead>
+<thead><tr><th>Part</th><th>Mass</th><th>Made of</th></tr></thead>
 <tbody>
-<tr><td>Ama module, hatch included</td><td>4.1 m²</td><td>42 m</td><td>20 m</td><td>2.5 m²</td><td>8.1 kg</td></tr>
-<tr><td>Wheel-and-mast module, with mast foot and partner</td><td>1.5 m²</td><td>16 m</td><td>3.3 m</td><td>0.8 m²</td><td>2.9 kg</td></tr>
-<tr><td>Mast module, with socket and brackets</td><td>2.7 m²</td><td>21 m</td><td>6.6 m</td><td>3.4 m², of which 1.2 for the socket</td><td>5.6 kg</td></tr>
+<tr><td>Two hulls</td><td>4.4 kg</td><td>3 and 6 mm poplar, epoxy, 160 g/m² glass</td></tr>
+<tr><td>Cross beam and cradle</td><td>2.45 kg</td><td>3 and 6 mm poplar, lashings</td></tr>
+<tr><td>Arch and seat post block</td><td>2.55 kg</td><td>3 and 6 mm poplar</td></tr>
+<tr><td>Two front wheels, forks and brakes</td><td>4.9 kg</td><td>front ends of 16-inch children's bikes</td></tr>
+<tr><td>Steering</td><td>0.5 kg</td><td>levers, aluminium tube, four M6 ball joints</td></tr>
+<tr><td>Double brake lever, cables, cord</td><td>0.45 kg</td><td></td></tr>
+<tr><td>Two masts</td><td>1.6 kg</td><td>32 × 2 mm carbon tube</td></tr>
+<tr><td>Top bar and sleeves</td><td>1.0 kg</td><td>spruce</td></tr>
+<tr><td>Two wings, tails and counterweights</td><td>4.2 kg</td><td>poplar, cloth, carbon tubes</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>22 kg</strong></td><td>less 1.6 kg of front wheel taken off: about 21 kg more than the bike alone</td></tr>
 </tbody>
 </table></div>
-<p>In light poplar, AMIKE's case weighs 11.0 kg and CATAMIKE's 21.8 kg, hatch, mast foot, partner, reinforced joint walls and pads included, plus 0.15 kg of rope per joint. The mast foot and the partner account for 0.5 kg on AMIKE and 1.5 kg on CATAMIKE. The bike attachment adds 3.5 kg, the ama wheel, its fork and its bungee 3.3 kg, the small wheel and its leg 1.6 kg. With the cloth wing, the mast and 3 kg of ballast, AMIKE comes to about 29 kg.</p>
-<p id="caisson-entier"><strong>The whole case, calculated.</strong> AMIKE's two modules, raised plate included, were calculated together with finite elements, counting neither the glass nor the fillets.</p>
+<p>Counted on the real areas of the parts, the hulls, the cross beam and the arch weigh only 6.9 kg, 4.7 of it wood; the table keeps 2 more, for surplus glue. Also plan for 2 kg of epoxy, 3 m² of glass cloth, 4 m² of wing cloth, 15 m of 4 mm pre-stretched polyester. Poplar is light and cheap, but fears water: choose it glued for outdoor use, class 3 of EN 314-2.</p>
+<h2 id="efforts">What the calculation checked</h2>
+<p>A beam model takes the bike, the chassis and the supports together. Poplar plywood: 36 MPa at failure along the grain, 24 across.</p>
 <div class="doc-table"><table>
-<thead><tr><th>Load</th><th>Largest movement</th><th>Plywood, share of its strength</th><th>A plate would buckle at</th></tr></thead>
+<thead><tr><th>Case</th><th>Cross beam</th><th>Arch</th><th>Hulls</th></tr></thead>
 <tbody>
-<tr><td>Leeward limit: 274 N at 1.86 m, the ama wheel loaded with 920 N</td><td>2.4 mm</td><td>18 %</td><td>2.4 times this load</td></tr>
-<tr><td>Windward limit: 61 N at 1.86 m</td><td>0.8 mm</td><td>4 %</td><td>9.0 times</td></tr>
-<tr><td>274 N forwards, at 1.86 m</td><td>1.4 mm</td><td>10 %</td><td>4.2 times</td></tr>
-<tr><td>1,000 N shock at the ama wheel</td><td>2.3 mm</td><td>13 %</td><td>4.7 times</td></tr>
-<tr><td>One end lifted with 300 N</td><td>2.5 mm</td><td>16 %</td><td>3.3 times</td></tr>
-<tr><td>Bend on the small wheel: 1,150 N, and 370 sideways</td><td>0.8 mm at the small wheel</td><td>35 %</td><td>3.5 times</td></tr>
-<tr><td>Small wheel on a 3 cm bump, in a 0.2 g bend</td><td>0.7 mm at the small wheel</td><td>38 %</td><td>1.9 times</td></tr>
-<tr><td>Small wheel against its stop: 3,300 N</td><td>2.2 mm at the small wheel</td><td>69 %</td><td>1.5 times</td></tr>
-<tr><td>200 N from the ama's side, the small wheel loaded with 1,100 N</td><td>0.8 mm at the small wheel</td><td>28 %</td><td>2.8 times</td></tr>
+<tr><td>Side wind at the limit, 160 N</td><td>4.3</td><td>1.1</td><td>2.0</td></tr>
+<tr><td>Thrust of 200 N forward</td><td>4.2</td><td>1.2</td><td>2.3</td></tr>
+<tr><td>Bend at 0.28 g</td><td>3.8</td><td>1.7</td><td>2.1</td></tr>
+<tr><td>Braking at 0.5 g</td><td>4.6</td><td>1.7</td><td>3.3</td></tr>
+<tr><td>Standing on the pedals</td><td>3.1</td><td>1.2</td><td>1.6</td></tr>
+<tr><td>Kerb hit at the front, 1,000 N</td><td>11.0</td><td>6.8</td><td>12.3</td></tr>
+<tr><td>Shock of 2,000 N under a single wheel</td><td>17.4</td><td>8.2</td><td>12.0</td></tr>
 </tbody>
 </table></div>
-<p>The hatch opening is counted, with its ring, without any help from the lid, and so are those of the small wheel, with their battens and pads. Other openings in the plates would weaken the case, which works in torsion: they are ruled out. AMIKE can be lifted by one end; do not walk on the plates.</p>
-<p>Assumptions: mid-planes of the plates 200 mm apart, in the middle; light poplar at 400 kg/m³; cloth of 160 g/m² and 200 g/m² of resin; 50 mm tapes; two coats of epoxy at 100 g/m² on the walls; fillets of 6 mm radius inside and 4 mm outside, in epoxy with microballoons at 700 kg/m³; 100 g/m² of epoxy on the inner faces; joint walls: cloth on both faces, turned over by 25 mm, instead of tapes; 4 mm polyester at 12 g/m, 3.1 m per lashing; blocks and end bars in pine, at 450 kg/m³, 0.28 kg per joint, 0.31 for the two bars and 0.18 for the well of the small wheel, pads included; hatch, 0.29 kg more, battens, seal and bungee cord included; 150 g/m² of glue per joint between two plies; step, 0.18 and 0.06 kg; AMIKE's partner reinforcement, 0.07 kg; CATAMIKE's socket, 0.42 kg, and its brackets, cloth, fillets and tapes included, 0.83 kg; mast plug, 0.16 and 0.14 kg; mast pin and retaining line, 16 and 18 g; AMIKE's POM sleeve, 18 g.</p>
-<h2 id="paliers-de-l-aile">Wing bearings</h2>
-<p>The mast does not turn: its step holds it at the bottom, and the partner higher up. The wing turns freely around it; everything that turns weighs 5.0 kg: wing, tail, boom and counterweight.</p>
-<ul>
-<li><strong>Two POM bushings per wing module</strong>, at the top and bottom of its sleeve: 15 mm long, 4 mm wall, bored 0.5 mm over the mast diameter. POM does not take glue: they are grooved around their outside and locked in the epoxy of the sleeve. They stand 3 mm proud of each end of the module. One bushing weighs 14.5 g on the 50 mm mast: 29 g per module, 0.12 kg for AMIKE's wing; 40 g per module on the 70 mm mast.</li>
-<li><strong>They also join the modules.</strong> The top bushing carries two 10 mm dogs, which enter two notches in the bottom bushing of the next module: that module sits on it, POM on POM, 6 mm from the module below, and the stack turns as one. On the road, the dogs carry little: at the bottom joint, 8 N·m, that is 4 MPa, when the lock holds the wing square across in a following wind at 20 km/h of apparent wind. In a 60 km/h gust, it would be 74 N·m and 34 MPa: the lock must let go before, as it does as soon as the side force rises.</li>
-<li><strong>Friction.</strong> The bushings rub in proportion to what they carry. First the wing's force: 0.5° of error at 10° of incidence, whatever the wind (0.7° on CATAMIKE). Then the weight of the modules, whose centre of gravity lies behind the mast, brought back onto the axis by the counterweight at the top: 1.4° more in 10 km/h of apparent wind, 0.35° at 20 km/h. In all, the wing trims to within 1.9° in 10 km/h of apparent wind and to within 0.8° at 20 km/h; 2.6° and 1.2° on CATAMIKE.</li>
-<li><strong>At the foot of the wing, a thrust ball bearing</strong>, resting on the rope collar glued to the mast, carries the stack. On a plain POM washer, this weight would rub with a constant torque of 0.22 N·m: the wing would only settle to within 5.9° in 10 km/h of apparent wind. Bearing 51110 (50 × 70 × 14) for the 50 mm mast, 51114 for the 70 mm one, 51116 for the 80 mm one; in stainless steel, or with a plastic cage and glass balls, against corrosion.</li>
-</ul>
-<p>When you take modules off, the stack stays on the thrust bearing, and spacers, plain 0.23 kg tubes on the same bushings, take their place above: the boom stays at the masthead, 2.72 m above the ground. Sitting on a 2-module wing, it would swing at 1.43 m, at the height of the rider's shoulders.</p>
-<p>Assumptions: friction of POM on carbon 0.15; a 0.75 kg module, with a 0.20 kg sleeve on the axis and the rest at 45% of the chord; the two bushings of a module 0.625 m apart; POM at 1,410 kg/m³; dogs of 10 × 4 × 5 mm; wing square across like a flat plate (coefficient 1.2, centre of pressure at mid-chord) and a 0.20 m² tail at 1 m.</p>
-<h2 id="modules-d-aile">Wing modules: to choose</h2>
-<p>A wing module is 0.645 m in span and 0.55 m in chord, with an 18% symmetric section; the mast goes through it in a sleeve, at 22% of the chord. The model counts 0.75 kg for it. Three ways to make it, complete masses with the sleeve and the glue:</p>
-<figure>
-<img alt="Three sections of a wing module: 3 mm plywood skin; ribs and a 1.5 mm skin with a solid nose; plywood leading-edge box and heat-shrink covering on the rest" height="395" src="/bike/construction/ailes.svg" width="680"/>
-<figcaption>Three sections of a wing module; the mast sleeve is the grey circle.</figcaption>
-</figure>
-<ul>
-<li><strong>3 mm plywood skin</strong>, glued onto two ribs: the simplest, but 1.35 kg per module. And this plywood does not wrap around the leading edge, 20 mm in radius.</li>
-<li><strong>Ribs and a 1.5 mm skin</strong>, the simplest all in plywood, the one JD prefers: three ribs cut from 3 mm plywood carry the sleeve; a 1.5 mm skin covers them. This plywood bends down to a radius of about 38 mm: it goes on from 8 mm behind the leading edge, and a balsa strip makes the nose. 1.00 kg in mahogany, 1.11 kg in birch: 0.25 to 0.36 kg over budget, per module.</li>
-<li><strong>Leading-edge box and covering</strong>: the same ribs, with a balsa nose; 1.5 mm plywood only on the front, back to 30% of the chord, closed by a web behind the sleeve; the rest is covered with heat-shrink polyester fabric, tightened with an iron, like the wing of a light aircraft. 0.72 kg in mahogany, 0.75 kg in birch: within budget, but the fabric fears snags.</li>
-</ul>
-<p>Assumptions: 1.5 mm three-ply mahogany or birch plywood, at 0.92 and 1.07 kg/m² (6 and 7 pounds per 4 × 8 ft sheet); ribs and the skin of option 1 in okoume at 470 kg/m³, ribs lightened by half; balsa nose at 150 kg/m³, back to 5% of the chord for option 3; sleeve in 1 mm glass-epoxy tube, 0.20 kg; fabric and dope 100 g/m²; 50 g of glue.</p>
-<h2 id="aile-qu-on-abaisse">A wing that comes down: study</h2>
-<p>With modules slid onto the mast, you have to stop and take the mast out to make the wing smaller. A telescopic wing would come down with the mast upright. Two ways of making one are compared here, on AMIKE, with the same mast and the same area, 1.42 m²: rigid shells that nest inside one another, and a cloth over sliding ribs. The cloth is the option kept; the <a href="velo-prao-3d.html">3D model</a> opens on it: you raise it, take a reef, lower it.</p>
-<figure>
-<img alt="AMIKE from the side with three wings: modules slid onto the mast, nesting rigid shells, raised then lowered, cloth on sliding ribs, raised then lowered" height="374" src="/bike/construction/aile-abaissee.svg" width="836"/>
-<figcaption>The three wings to scale, raised and lowered.</figcaption>
-</figure>
-<div class="doc-table"><table>
-<thead><tr><th></th><th>Modules slid onto the mast</th><th>Nesting rigid shells</th><th>Cloth on sliding ribs</th></tr></thead>
-<tbody>
-<tr><td>Mass of the wing</td><td>3.0 kg; 4.0 to 4.4 all in plywood</td><td>3.8 to 4.3 kg</td><td>2.5 kg</td></tr>
-<tr><td>Parts</td><td>4 identical modules</td><td>4 different shells, 45 to 65 cm in chord</td><td>13 ribs with the same outline, one cloth, one tube</td></tr>
-<tr><td>Once lowered</td><td>modules taken off, mast out</td><td>top of the wing at 1.3 m, boom at 1.0 m</td><td>top of the wing at 0.8 m, boom at the masthead</td></tr>
-<tr><td>Gust allowed, raised</td><td>26 km/h</td><td>28 km/h</td><td>25 km/h</td></tr>
-<tr><td>Gust allowed, lowered</td><td>35 km/h with 2 modules</td><td>54 km/h</td><td>45 km/h</td></tr>
-<tr><td>Average speed at the ideal incidence, 20 km/h wind</td><td>21.8 km/h</td><td>21.9 km/h</td><td>21.6 km/h</td></tr>
-</tbody>
-</table></div>
-<p>The cloth wins: lighter, it comes down in one movement and takes a single rib shape.</p>
-<ul>
-<li><strong>Rigid shells: possible, but tricky at this size.</strong> Each shell goes down into the next: it can only carry a rib at its base, or the one above would not pass. But a 1.5 mm skin dishes in by 5 to 11 mm under 100 Pa, that is 46 km/h of apparent wind, for a clearance of 5 mm: it would rub and jam. With that clearance, each chord exceeds the previous one by 7 cm: it takes four templates. And the boom, carried by the top shell, comes down beside the rider.</li>
-<li><strong>Cloth: the principle.</strong> Thirteen ribs in 3 mm plywood, one every 21.5 cm, slide and turn on the mast on a POM bushing. A cloth covers them, fastened to each one and closed at the trailing edge by a zip (<a href="#habiller-l-aile">assembly</a>). A 16 mm carbon tube, 47.5 cm from the nose, lines them up and makes them turn together; it runs from the bottom platform to the boom, which stays at the masthead.</li>
-<li><strong>Raising and lowering.</strong> A halyard pulls the top rib by two parts, one ahead of the mast, the other near the trailing edge. It goes up inside the mast and comes out on its axis at the masthead; at the bottom, it comes out just above the partner and runs on the top plate to a cleat, near the rider. You raise it by hand, without a tackle: it is not the halyard that stretches the cloth. It then carries 500 N: you need a cleat that can be released under load. To lower, you free the wing, which weathervanes, and let the halyard go: the cloth comes down under its own weight, 14 N against 1 N of friction. With the wing loaded, friction would hold it up: 15 N for 100 N of side force.</li>
-<li><strong>Stretching the cloth: a bungee downhaul.</strong> Two 8 mm rods run across the bottom rib and stick out on each side. Over each one goes a ring of 10 mm bungee cord, which passes around the platform from below. Stretched by about 60%, the two rings together pull 400 to 600 N; each one is hooked on by hand, with a 13 kg pull.</li>
-<li><strong>Reefing.</strong> You ease the halyard by four panels, or eight, and cleat it. Then you slip two other rings, longer ones, over the rods of the reefing rib: they pull it towards the platform, squeeze the folded cloth and stretch what remains above. The gust allowed goes from 25 to 30, then 37 km/h.</li>
-<li><strong>What the cloth costs.</strong> Its seams and closure add a little drag: 0.1 to 0.5 km/h less on average, in 10 to 30 km/h of wind. It wears, and so does the bungee cord. Tensioned, it pulls the platform up and the boom down. The trailing-edge tube keeps them apart, with 200 N of compression, and the mast takes the rest: 300 N at the bottom and 800 at the masthead, where the halyard bears a second time. On plain POM bushings, friction would reach 5 N·m, whereas the apparent wind, at 15 km/h, turns the wing back by only 0.15 N·m per degree of error: it would no longer follow it. A needle thrust bearing is needed at each end, under the boom and under the platform, around the rope collar. Friction then falls to 0.1 N·m.</li>
-<li><strong>What lowering does not solve.</strong> The mast stays up, at 3.2 m: to go under an obstacle, you take it out. And the gust still catches the mast, the tube and the tail. On the road, a wing left free to weathervane only drags 15 to 25 N in 100 km/h of wind anyway: lowering it is mostly useful when stopped and to reef.</li>
-</ul>
-<figure>
-<img alt="Principle of the cloth wing on sliding ribs: the raised wing from the side, with the halyard, the trailing-edge tube, the downhaul and the boom at the masthead; a rib from above, with its bushing, the trailing-edge tube and its holes" height="522" src="/bike/construction/aile-toile.svg" width="820"/>
-<figcaption>Cloth on sliding ribs: the raised wing and one rib, at two different scales; thick lines, the four sandwich ribs.</figcaption>
-</figure>
-<figure>
-<img alt="The bungee downhaul: full cloth, two rings pass under the platform and over the rods of the bottom rib; one reef taken, two longer rings go around the folded cloth and pull the reefing rib; section through the front rod" height="396" src="/bike/construction/aile-tirant.svg" width="820"/>
-<figcaption>The downhaul: two rings of bungee cord, one ahead of the mast, the other near the trailing edge.</figcaption>
-</figure>
-<h3 id="habiller-l-aile">Covering the wing</h3>
-<p>The cloth opens from top to bottom at the trailing edge. It is offered up from the front, fastened to each rib, then closed: it is the zip that tightens it. A lacing, planned at first, could not be done from the inside.</p>
-<figure>
-<img alt="A rib and its cloth, seen from above: the eyelet on the nose tooth, the webbing loops in the hooks cut on the sides, the zip bearing on the tip of the rib; below, the details enlarged" height="672" src="/bike/construction/aile-habillage.svg" width="820"/>
-<figcaption>A rib and its cloth: the eyelet at the nose, the loops in their hooks, the zip behind.</figcaption>
-</figure>
-<ol>
-<li><strong>At the nose, an eyelet.</strong> The rib has a tooth 4 mm wide, which sticks out by 3.5 mm. An eyelet of the cloth catches on it and sets its height.</li>
-<li><strong>On the sides, webbing loops in hooks.</strong> Loops of 10 mm webbing are sewn inside the cloth, above and below the rib. They enter hooks cut in the rib and open towards the front: a 12 mm entry, then an 11 mm slot under a 4 mm lip. When the cloth is pulled backwards, they settle in. There are three per side on the nine ordinary ribs, at 12, 27 and 47% of the chord, and six on the four sandwich ribs, which take the tension of the bungee cord: 38 N per point.</li>
-<li><strong>At the trailing edge, a zip.</strong> A coil zip, size 5. Its chain bears on the tips of the ribs, 534 mm from the nose: closing it tightens the cloth on the profile. It stays closed when the wing is lowered, and folds with it.</li>
-</ol>
-<p>By calculation, in 40 km/h of apparent wind at 13° of incidence, with a cloth cut 2 mm too large, the gap to the profile goes from 11 mm without fastenings to 5 mm with three per side, and the profile drag drops by a fifth. A loop carries only 1.4 N, 5 at 75 km/h. The zip carries 320 N per metre at 60 km/h, that is 8 N over 25 mm; in the Japanese standard, those of its class hold at least 450. Charles Magnan, at the AYRS, also opens his cloth wing with a zip, but at the leading edge. Nothing has been measured yet: the zip must be tried folded, in the sun and with sand.</p>
-<h3 id="torsion">What keeps the wing from twisting</h3>
-<p>The tail, at the masthead, sets the top of the wing; the bottom has to follow. The trailing-edge tube, round, on ribs free around the mast, would not be enough. It is the cloth that holds: closed as a sleeve, fastened to thirteen ribs and tensioned by the bungee cord, it works like a tube, and a closed tube resists torsion well. Calculated stiffness: about 75 N·m². The bottom of the wing then turns only 1 to 2° more or less than the top in 36 km/h of apparent wind, and 2 to 4° in 60.</p>
-<p>So everything depends on the tension: with slack cloth, the difference would grow to 8 to 13°. This is one more role for the downhaul, and a reason to choose a cloth that is stiff on the bias, with sewn and glued seams. The most fragile assumption: 10 N/mm of bias stiffness for the coated cloth, between 5 and 20 depending on the fabric, to be measured on a sample.</p>
-<h3 id="ajuster-la-toile">Fitting the cloth to the profile</h3>
-<p>Between two ribs, only its tension holds the cloth. Near the nose, the wind makes it bulge on the suction side and hollows it on the other. In the first version, nine ribs and a halyard at 300 N, it strayed from the profile by 7.6 mm in 36 km/h of apparent wind and by 12 mm in 50 km/h. Five changes bring this gap down to 2.6 and 4.5 mm. This calculation holds the cloth all along each rib; with the fastenings, count rather on 4 mm in 40 km/h, with the cloth cut to size.</p>
-<figure>
-<img alt="Section of the wing between two ribs: the cloth strays from the profile by 7.6 mm near the nose in the first version, by 2.6 mm in the fitted version" height="392" src="/bike/construction/aile-creux.svg" width="820"/>
-<figcaption>Section halfway between two ribs, to scale, in 36 km/h of apparent wind, on the verge of stalling, where the gap is largest.</figcaption>
-</figure>
-<ol>
-<li><strong>Ribs closer together</strong>: one every 21.5 cm instead of 32. This change alone brings the gap down to 4.1 mm.</li>
-<li><strong>A tighter cloth</strong>: 500 N instead of 300. This change alone brings the gap down to 5.2 mm. The bungee cord keeps this tension: if the cloth stretches by 5 mm, 400 N remain and the gap goes up to 3.2 mm; without anything elastic, only 300 would remain.</li>
-<li><strong>Stiff ribs where the cloth pulls</strong>: at the bottom, at the top and at both reefs. A single 3 mm plate would bend there. These four are sandwiches, two 3 mm plywood skins over 10 mm of PVC foam at 80 kg/m³, and only flex by about 2 mm.</li>
-<li><strong>A cloth cut to size</strong>: 1.116 m around, zip chain included, to within 2 mm. Better 2 mm too tight than 2 mm too large: too tight, it strays from the profile by 2 to 4 mm; too large, by 5.</li>
-<li><strong>A low-stretch cloth</strong>: coated polyester of 130 g/m², warp along the mast, the direction of the highest tension.</li>
-</ol>
-<p>The average speed gains almost nothing from this in the calculation: 21.6 km/h in 20 km/h of wind, at the ideal incidence, before and after. What is gained is a cloth that keeps its shape better in gusts. These gaps are calculated, not measured: a test section of three ribs would allow them to be checked.</p>
-<h3 id="plan-des-nervures">Rib plan</h3>
-<p>The seventeen parts, nine plain ribs (N-C) and eight skins for the four sandwich ribs (N-S), all nest in the offcuts of AMIKE's panel 3. <a href="/bike/construction/aile-nervures.dxf">aile-nervures.dxf</a> overlays amike-3.dxf; its DEJA_POSE layer recalls the parts of the panel and is not to be cut. The wood grain follows the chord. The foam core of the four sandwiches has the N-S outline.</p>
-<figure>
-<img alt="AMIKE panel 3: nine standard ribs, hollowed, and the eight skins of the sandwich ribs, nested in the offcuts; in grey, the parts of the case" height="1294" src="/bike/construction/aile-nervures.svg" width="2528"/>
-<figcaption>The ribs in the offcuts of AMIKE's panel 3; in grey, the parts of the case.</figcaption>
-</figure>
-<ul>
-<li><strong>Dimensions, from the nose.</strong> Mast axis at 110 mm, 58.5 mm hole for the bushing; trailing-edge tube at 475 mm, 17 mm hole; back cut off at 534 mm, where the chain of the zip bears.</li>
-<li><strong>Rods and rings.</strong> In the core of the sandwich ribs, two 8 mm glass-fibre rods, 54 and 456 mm from the nose, stick out by 14 mm on each side, through an eyelet in the cloth. In the top rib, the halyard is tied around them, through the 8 mm holes. The rings measure 16 cm around at rest for the full cloth, 38 for one reef and 59 for two; cut them long and adjust them with a luggage scale, 125 N on each side.</li>
-<li><strong>Fastenings.</strong> The nose tooth and the hooks are part of the outline: no hole to drill for the cloth. The outline is set back by 1 mm, for the cloth and its seams.</li>
-<li><strong>CATAMIKE.</strong> Same outline, nineteen ribs, and a 78.5 mm bushing hole for the 70 mm mast. Its file is not made yet.</li>
-</ul>
-<p>Assumptions: crosswind gust catching the wing and the tail aback, ama to windward, until it lifts, coefficient 1.2, mast, tube and stacked cloth counted; average speed over all wind directions, 100 W at the pedals, with the calculator's model; for the cloth, minimum drag of 0.026 instead of 0.022, estimated and not measured, and maximum lift of 1.05 instead of 1.1. The gap to the profile is that of a membrane stretched between two ribs, under the pressures calculated by NeuralFoil around a NACA 0018. Bungee cord: 80 to 120 N per 10 mm strand at 100% elongation, according to a manufacturer. Plywood at 4 GPa along the chord; cloth of 130 g/m²; shell skin in three birch plies, calculated as a clamped flat strip 30 to 36 cm wide. The precedents, on ships and in patents, are in the <a href="biblio.html">bibliography</a>.</p>
-<h2 id="levier">Tail lever</h2>
-<p>A small lever, under the platform of the wing, sets the tail. A ring of bungee cord flips it when the wing crosses from one side of the bike to the other; the <a href="aile.html#queue">wing page</a> explains why, and the <a href="queue.html">animated diagram</a> shows it. It replaces the cam at the masthead, its roller, its push rod, its pulley and its elastics.</p>
-<figure>
-<img alt="The tail lever, from the side and to scale, then from above in four situations: wind from the bike's side, wind from the ama's side, cord released, bike turned round" height="2160" src="/bike/construction/levier-queue-en.png" width="2000"/>
-<figcaption>The lever, from the side, then from above.</figcaption>
-</figure>
-<ul>
-<li><strong>The lever.</strong> A bar 14 cm long, 8 mm wide and 5 thick, flush against the underside of the platform. Its pivot is 26 cm behind the axis of the mast. The front arm is 6 cm long; a pin, an 8 mm glass rod, goes down from its tip almost to the case, with a washer at the bottom to hold the ring. The rear arm is 7 cm long: it ends just before the rear ring of the downhaul.</li>
-<li><strong>The stops.</strong> Two pegs, on either side of the rear arm, each in a slot of the platform. Set them by measuring the angle at the tail: 7° when the wind comes from the bike's side, that is about 8 mm of travel at the end of the arm; 5°, or 6 mm, when it comes from the ama's side. Once the bike is turned round, swap the two settings.</li>
-<li><strong>The bobbins.</strong> Two, 12 mm in diameter, with a flange at the top, each tied to the end of a 2 mm cord. When pulled, a bobbin seats on a hole in the top plate, slightly smaller than itself, in line with the mast lengthwise, 17.5 cm behind it in the direction you ride; so there are two holes, the same front and back. The other bobbin stays against the mast, inside the ring. Each cord runs under the plate for 6 cm, comes out through a second hole, beyond the circle swept by the pin, and lies flat to the edge of the well, then goes to the handlebar, where a jam cleat holds it. Give it 14 cm of travel, no more: the bobbin then comes against the mast and cannot go round it.</li>
-<li><strong>The ring.</strong> 3 mm bungee cord, 45 cm round at rest, around the mast, the pin and both bobbins. It stretches by 15 to 77% as the wing makes a full turn, and then pulls 3 to 8 N per strand.</li>
-<li><strong>The thin cords.</strong> Two, 1.5 to 2 mm, that do not stretch, tied to the front tip of the lever. Each goes through a smooth eyelet in the platform, 2 cm from the centreline of the wing, runs straight up to the boom, turns in a second eyelet and goes to one of the two arms of the tail, 6 cm long; the left one stays on the left. They pass through the openings of the nine thin ribs; in the four sandwich ribs, drill two 6 mm holes, 31 cm from the nose.</li>
-<li><strong>The axis of the tail.</strong> 5.5 cm from its leading edge, 1 cm ahead of its centre of pressure: the wind hardly pushes on the lever.</li>
-<li><strong>The test to do on the ground.</strong> Everything depends on friction. Without the ring, pull sideways on the pin with a luggage scale: 150 g, or 1.5 N, must be enough to turn the lever, thin cords and tail included. By calculation, the tail still changes direction with 2.5 N of friction; at 3.3, the lever stays stuck one time in three. So the thin cords must be just taut, and the eyelets well polished, or small pulleys.</li>
-</ul>
-<p>Assumptions: a 3 mm bungee that pulls 9 N per strand when stretched to double its length; 0.1 N·m of friction of the wing on the mast, and a little more as the wind rises. The calculation tried six manoeuvres, a bend, a turning wind, a wind shift, a gust and full turns, with three models of the wing: in all eighteen cases, the tail ends up on the right side and the wing pushes. Nothing is built yet.</p>
+<p>Highest stresses, in MPa. The calculation counts neither gluing faults, nor fatigue, nor damp.</p>
+<h2 id="high-tech">High-tech version</h2>
+<p>For later, on the same chassis: a front end like the AddBike+, widened; two motors in the front wheels, which help, brake and recharge; a servo for each tail; solar cells on rigid wings; a battery in one hull. The whole would weigh 35 kg instead of 21. The <a href="catabike-3d.html#high-tech">full list</a>, with what each part would bring, is below the 3D model. The low-tech version is built first.</p>
 <h2 id="points-a-regler">Open points</h2>
 <ul>
-<li>Raised plate: before cutting the ama module, cut a trial end, a strip 20 cm wide and its two walls, to check the bending, the flat length and the play of the mortises.</li>
-<li>Box hatch: test it with a water jet and on a bumpy road, then adjust the length of the bungee cord.</li>
-<li>Small wheel: try it on foot first, then at low speed and without the wing; set the shims and the tension of the ropes; see what it does on bumps. Measure the pull of the bungee with a dynamometer when the leg starts to move: 1,000 N. Also check that it does not brake suddenly when it touches.</li>
-<li>CATAMIKE's socket: mould a 20 cm length first, and check that it comes off the mast.</li>
-<li>Ama suspension: load the wheel with 1,000 N and measure how far it rises; the calculation gives 18 mm. Adjust the spacing of the cheeks and the notches to the wheel you find. Follow the tension of the two bungees after a few weeks: how much they lose is not known yet.</li>
-<li>Linked steerings: design the length of rope that stops each handlebar at about 50°; adapt the arm to the stem and steering column of each bike; check that cables and brakes clear, stop to stop; try it first on foot, then at low speed.</li>
-<li>Step and partner: fit the heel and the sleeve. A 1 mm gap at AMIKE's partner shows as 1.5 cm at the masthead.</li>
-<li>Mast foot and joint: load a mock-up of the middle of the two modules before riding under sail; the calculation counts neither gluing defects nor fatigue.</li>
-<li>AMIKE's mast: at the partner, it carries 2.3 kN and a moment of 0.37 kN·m, and the halyard comes out 1 cm higher, through a hole; choose a carbon tube made for it, with crosswise fibres, or thicken it at that height.</li>
-<li>AMIKE's wing passes 4 cm above the case: apart from the halyard and the bobbins of the lever, put nothing there and let nothing stick out. Right at the mast, the platform, the collar, the bungee ring and the halyard share these 4 cm, and about 7 mm are missing: recess the collar by as much into the platform, or raise the wing by a centimetre. The halyard and the line that holds the mast down lie flat on the plate, under the ring.</li>
-<li>Tail lever: build a trial one on a board, with a tube in place of the mast; check that it flips to both sides, that the ring slides without catching over a full turn, and that it goes back to neutral when the cord is released; weigh the friction.</li>
-<li>Bike attachment: first glue a test hoop and load it with 1,000 N; adjust the groove of the blocks and their height on the bike; check that the twisted ropes do not come undone while riding.</li>
-<li>Lashings: make one on two offcuts and load it to 5 kN; monitor the loss of tension in the polyester, and protect the strands from the sun and from edges.</li>
-<li>Drag of the case: measure it coasting downhill, with and without the case.</li>
-<li>Lightweight poplar: take it with an exterior bond (class 3 of EN 314-2); otherwise, seal it entirely in epoxy, edges of the openings included.</li>
-<li>Cloth wing: measure the gap between the cloth and the profile on a section of three ribs; on this section, try the zip folded, in the sun and with sand; adjust the rings with a luggage scale; draw the platform, its collar and its bearing, and the halyard exits, at the masthead and at the foot of the wing.</li>
-<li>1.5 mm plywood for the wing modules: not found in poplar, whose lightweight panels start at 3 mm; it exists in three-ply birch or mahogany, hence the masses above.</li>
-<li>Under the last plate, the fillets are made by the squeezed-out bead. Inspection holes would make them reachable everywhere, at the cost of lids.</li>
+<li><strong>The drag</strong>, the biggest unknown: 0.10 m² of CdA more than the bike, between 0.06 and 0.15. Measure it coasting downhill, with and without CATABIKE. It decides from which wind you gain.</li>
+<li><strong>The frame of the bike.</strong> A tight bend twists it with about 165 N·m, a pothole taken by a single wheel with 300. First load the machine at a standstill, look at the frame and the lashings, then do it again after every outing.</li>
+<li><strong>Holding a course.</strong> The wings push sideways above the steered wheels: gusts will be felt in the handlebar. If they are a nuisance, increase the trail, or add a small steering damper.</li>
+<li><strong>The braking</strong> of the two front wheels, to be balanced.</li>
+<li><strong>The mast foot.</strong> A play of 1 mm at the deck shows as 2 cm at the masthead: adjust the sleeve. Load the bar sideways, at a standstill, with a spring balance: 160 N at mid-height of the wings.</li>
+<li><strong>The two tails.</strong> Their circles overlap by 16 cm in the middle. They can only touch if they point towards each other, which a single wind does not ask for; watch for it at a standstill, in calm air.</li>
+<li><strong>The wing.</strong> First make a section with three ribs, and measure on it the gap between cloth and profile, the torsion and the friction.</li>
+<li><strong>The lashings.</strong> Watch how they lose tension, and protect them from the sun and from sharp edges.</li>
+<li><strong>The law.</strong> With wings, it is no longer a cycle under the highway code.</li>
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>
-<li>Tiki lashings: <a href="https://tiki21littlecat.blogspot.com/2013/02/frap.html" rel="noopener" target="_blank">Little Cat, a Tiki 21</a>, for the five turns in the plans and the turns across; <a href="https://tiki26element2.blogspot.com/2008/06/beam-and-shroud-lashing-cleats.html" rel="noopener" target="_blank">Element II, a Tiki 26</a>, for the pads; <a href="https://tiki30build.blogspot.com/2011/09/rudder-hinges-80-hours.html" rel="noopener" target="_blank">a Tiki 30 under construction</a> and the <a href="https://www.wharram.com/node/262" rel="noopener" target="_blank">Wharram forum</a>, for the rudders laced in figure eight</li>
-<li>Strength of lashings, 60 to 70% of the sum of the strands: <a href="https://www.practical-sailor.com/sails-rigging-deckgear/lashing-for-strength/" rel="noopener" target="_blank">Practical Sailor tests</a>; 4 mm pre-stretched polyester, 420 daN: <a href="https://www.liros.com/catalog/en/prestretch-4mm-p3427/" rel="noopener" target="_blank">Liros</a>; 4 mm Dyneema, 1,500 daN: <a href="https://www.hellopro.fr//documentation/pdf_prod/2/9/3/1567101_72eec4bae72514e9d1a6a3d4ce9fe0b1.pdf" rel="noopener" target="_blank">Cousin Trestec, Dynalight</a></li>
-<li>Bending radii of aircraft plywood, dry and soaked, from FAA circular AC 43.13-1B: <a href="https://ns1.engineersedge.com/civil_engineering/plywood_minimum_bend_radius_15396.htm" rel="noopener" target="_blank">Engineers Edge</a></li>
-<li>8 mm bungee cord, force against stretch: <a href="https://www.fabrique-a-filets.com/fiches_techniques/SDW08-001.pdf" rel="noopener" target="_blank">La Fabrique à Filets, data sheet SDW08</a>; 16 inch front wheel, 100 mm hub: <a href="https://www.lecyclo.com/products/roue-avant-16-pouces-pour-velo-junior" rel="noopener" target="_blank">Lecyclo</a></li>
-<li>Bending radius of okoume plywood: <a href="https://www.hellopro.fr/documentation/pdf_prod/1/5/2/164294_7a1f2dc249381d68bc29e8e2f60c04de_5823251.pdf" rel="noopener" target="_blank">Rougier, Okoucent data sheet</a></li>
-<li>Okoume density and sheet sizes: <a href="https://www.cmesmat.fr/media/akeneo_documents/9/0/9092c354aca4974955422bde54fc907b5f06359b_1684180253274.pdf" rel="noopener" target="_blank">Thébault, okoume-poplar plywood data sheet</a></li>
-<li>1/16 inch (1.5 mm) plywoods, mahogany and birch, and their weights: <a href="https://aircraftspruce.com/pdf/2025Individual/Cat25031.pdf" rel="noopener" target="_blank">Aircraft Spruce, catalogue</a>; bending of 0.8 and 1.5 mm birch: <a href="https://www.leevalley.com/en-gb/shop/tools/supplies/wood/32736-finnish-birch-plywoods" rel="noopener" target="_blank">Lee Valley</a>; lightweight poplar, 3 to 25 mm: <a href="https://asset.source.thenbs.com/api/pdf/45f9a15e-60d1-4f0f-b8a6-53073cb93a83" rel="noopener" target="_blank">Hanson, plywood specifiers guide</a></li>
-<li>Marine okoume thicknesses: <a href="https://www.nauticexpo.com/prod/nord-compensati/product-23321-341160.html" rel="noopener" target="_blank">Nord Compensati, 3 to 40 mm</a>; <a href="https://www.batiproduits.com/fiche/produits/contreplaque-marine-tout-okoume-certifie-fsc-i-p244350100.html" rel="noopener" target="_blank">Joubert, 4 to 40 mm</a></li>
+<li>Two-wheel module that replaces the front wheel, the starting idea of this chassis: <a href="https://cache.natureetdecouvertes.com/Medias/Pdf/Articles/97357740/3f1bf0abb1c46cb626f86d0490c12d706bddb1ef_97357740_Notice_N.pdf" rel="noopener" target="_blank">AddBike+ manual</a></li>
+<li>Stitched and glued plywood, on faired bikes: <a href="https://plywoodvelomobile.blogspot.com/2013/11" rel="noopener" target="_blank">a plywood velomobile</a>, <a href="https://www.bentrideronline.com/messageboard/showthread.php?p=1707480" rel="noopener" target="_blank">discussion on BentRider</a></li>
+<li>Lashings of the Tikis: <a href="https://tiki21littlecat.blogspot.com/2013/02/frap.html" rel="noopener" target="_blank">Little Cat, a Tiki 21</a>, for the turns across; <a href="https://tiki26element2.blogspot.com/2008/06/beam-and-shroud-lashing-cleats.html" rel="noopener" target="_blank">Element II, a Tiki 26</a>, for the cleats</li>
+<li>Strength of lashings, 60 to 70% of the sum of the strands: <a href="https://www.practical-sailor.com/sails-rigging-deckgear/lashing-for-strength/" rel="noopener" target="_blank">tests by Practical Sailor</a>; 4 mm pre-stretched polyester, 420 daN: <a href="https://www.liros.com/catalog/en/prestretch-4mm-p3427/" rel="noopener" target="_blank">Liros</a></li>
+<li>Bending radii of plywood, dry and soaked, after FAA circular AC 43.13-1B: <a href="https://ns1.engineersedge.com/civil_engineering/plywood_minimum_bend_radius_15396.htm" rel="noopener" target="_blank">Engineers Edge</a></li>
 <li>Strength of three-ply poplar plywood: 36 MPa and a modulus of 4,000 MPa in 3 mm, <a href="https://medias.groupe-samse.fr/Fiche_technique/Fiche_technique_932306.pdf" rel="noopener" target="_blank">Garnica, Poplarply data sheet</a>; 42 and 24 MPa, along and across the grain, in 4 mm, <a href="https://shop.leyendecker.de/upload/rm/35/01/3501532365-produktdatenblatt-2.pdf" rel="noopener" target="_blank">data sheet of an Italian poplar plywood</a></li>
-<li>Bungee cord from 3 to 10 mm, load at 100% elongation: <a href="https://www.shopusa.marlowropes.com/content/files/datasheets/arboriculture/standard%20shockcord%20poly%20ma%20da%20014%20.pdf" rel="noopener" target="_blank">Marlow, data sheet MA-DA-014</a></li>
-<li>Zip, crosswise strength over 25 mm according to the JIS S 3015 standard: <a href="https://initibag.com/custom-bag-zipper-hardware-guide/" rel="noopener" target="_blank">Initi Bag, zipper guide</a>; Charles Magnan's cloth wing with a zip: <a href="https://www.ayrs.org/zoom-mtg-16-may-20/" rel="noopener" target="_blank">AYRS, meeting of 16 May 2020</a></li>
-<li>Module geometry: the <a href="velo-prao-3d.html">3D model</a>; masses and friction computed separately, from the areas given by the parts program.</li>
+<li>16-inch front wheel, 100 mm hub: <a href="https://www.lecyclo.com/products/roue-avant-16-pouces-pour-velo-junior" rel="noopener" target="_blank">Lecyclo</a>; bungee cord of 3 to 10 mm, pull at 100% stretch: <a href="https://www.shopusa.marlowropes.com/content/files/datasheets/arboriculture/standard%20shockcord%20poly%20ma%20da%20014%20.pdf" rel="noopener" target="_blank">Marlow, data sheet MA-DA-014</a></li>
+<li>Zip, crosswise strength to JIS S 3015: <a href="https://initibag.com/custom-bag-zipper-hardware-guide/" rel="noopener" target="_blank">Initi Bag, zipper guide</a>; Charles Magnan's cloth wing with a zip: <a href="https://www.ayrs.org/zoom-mtg-16-may-20/" rel="noopener" target="_blank">AYRS, meeting of 16 May 2020</a></li>
+<li>The other related ideas, with their sources: the <a href="biblio.html">bibliography</a></li>
 </ul>
 </article>
 </div>
-<!-- lang:licence --><p class="lang-licence">Plans, cutting files and 3D model: open hardware, licensed under <a rel="license" href="/bike/construction/CERN-OHL-S-2.0.txt">CERN-OHL-S 2.0</a>, without any warranty. The other texts and images of the Amike and Catamike section are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; photos and quotations by others remain theirs. © 2026 jdb666.</p><!-- /lang:licence -->
+<!-- lang:licence --><p class="lang-licence">Plans, cutting files and 3D model: open hardware, licensed under <a rel="license" href="/bike/construction/CERN-OHL-S-2.0.txt">CERN-OHL-S 2.0</a>, without any warranty. The other texts and images of the Catabike section are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; photos and quotations by others remain theirs. © 2026-2027 jdb666.</p><!-- /lang:licence -->
 </body>
 </html>

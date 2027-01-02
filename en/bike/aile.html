@@ -13,9 +13,9 @@
 <script src="/assets/lang.js" defer></script>
 <!-- /lang:head -->
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>The bike’s self-trimming wing</title>
+<title>CATABIKE: self-trimming wings</title>
 <link href="/bike/vendor/fonts.css" rel="stylesheet"/>
-<link href="/bike/img/catamike.svg" rel="icon" type="image/svg+xml"/>
+<link href="/bike/img/catabike.svg" rel="icon" type="image/svg+xml"/>
 <style>
 :root{
   /* Plan : réglages à gauche, vue de dessus et chiffres clés à droite, puis deux courbes (équilibre, rafale) et les notes ; une colonne au téléphone. */
@@ -90,7 +90,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .fiche{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;gap:12px;scroll-margin-top:16px}
 .fiche h2{font-size:21px}
-.fiche a{color:var(--wind)}
+a{color:var(--wind)}
 .fiche p{margin:0;max-width:78ch}
 .fiche figure{border:0;padding:0;background:none}
 .fiche img{display:block;width:100%;height:auto;background:#fff;border-radius:8px;padding:10px;box-sizing:border-box}
@@ -141,36 +141,36 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <!-- lang:switch --><nav class="lang-switch" aria-label="Langue / Language"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.7" ry="6.4"/><path d="M1.6 8h12.8"/></svg><a class="lang-alt" href="/bike/aile.html" hreflang="fr" lang="fr" title="Lire cette page en français" aria-label="Lire cette page en français">FR</a><span class="lang-cur" lang="en" aria-current="true">EN</span></nav><!-- /lang:switch -->
 <main class="wrap">
 <header>
-<div class="kicker">AMIKE · wing-mast side module</div>
-<h1>The bike’s self-trimming wing</h1>
-<p class="lead">The same principle as the Saildrone sailing drones and the Greenbird land yacht before them: the wing turns freely on the mast, and a small tail carried on a boom sets its angle of attack. The equilibrium does not depend on the strength of the wind: the wing follows the apparent wind by itself when you speed up or a gust veers. This model computes the angle of attack obtained, the stability, the counterweight, the response to a gust and the sweep of the tail around you.</p>
+<div class="kicker">CATABIKE · two narrow wings</div>
+<h1>Self-trimming wings</h1>
+<p class="lead">The same principle as the Saildrone sailing drones and the Greenbird land yacht before them: each wing turns freely on its mast, and a small tail, carried by a boom, sets its incidence. The balance does not depend on the wind strength: the wing follows the apparent wind by itself when you speed up or when a gust veers. This model works out, for one of the two wings, the incidence obtained, the stability, the counterweight, the response to a gust and the way the tail passes around you.</p>
 </header>
 <div class="top">
 <section aria-label="Settings" class="panel">
 <div class="grp">
 <div class="kicker">Control</div>
-<div class="field"><div class="row"><label for="dl">Tail angle</label><output class="val" id="dlO">5,0°</output></div><input id="dl" max="15" min="-15" step="0.5" type="range" value="5"/><div class="hint">What the two stops of the lever give: 7° or 5° (see below). Positive: the wing lifts to the right.</div></div>
-<button class="btn" id="full" type="button">Set for 13° of angle of attack</button>
+<div class="field"><div class="row"><label for="dl">Tail angle</label><output class="val" id="dlO">5,0°</output></div><input id="dl" max="15" min="-15" step="0.5" type="range" value="5"/><div class="hint">The lever stops at 5° on both sides (see below). Positive: the wing lifts to the right.</div></div>
+<button class="btn" id="full" type="button">Set for 11° of incidence</button>
 </div>
 <div class="grp">
 <div class="kicker">Geometry</div>
-<div class="field"><div class="row"><label for="h">Pivot position</label><output class="val" id="hO">20 %</output></div><input id="h" max="35" min="10" step="1" type="range" value="20"/><div class="hint">As a percentage of the chord (0.55 m) from the leading edge.</div></div>
-<div class="field"><div class="row"><label for="st">Tail area</label><output class="val" id="stO">0,20 m²</output></div><input id="st" max="0.40" min="0.05" step="0.01" type="range" value="0.20"/></div>
-<div class="field"><div class="row"><label for="lt">Tail boom length</label><output class="val" id="ltO">1,00 m</output></div><input id="lt" max="1.6" min="0.4" step="0.05" type="range" value="1.0"/><div class="hint">From the mast to the tail’s centre of pressure.</div></div>
-<div class="field"><div class="row"><label for="ht">Tail height</label><output class="val" id="htO">2,8 m</output></div><input id="ht" max="3.2" min="0.8" step="0.1" type="range" value="2.8"/></div>
+<div class="field"><div class="row"><label for="h">Pivot position</label><output class="val" id="hO">20 %</output></div><input id="h" max="35" min="10" step="1" type="range" value="20"/><div class="hint">As a percentage of the chord (0.30 m) from the leading edge.</div></div>
+<div class="field"><div class="row"><label for="st">Tail area</label><output class="val" id="stO">0,105 m²</output></div><input id="st" max="0.2" min="0.03" step="0.005" type="range" value="0.105"/></div>
+<div class="field"><div class="row"><label for="lt">Tail boom length</label><output class="val" id="ltO">0,55 m</output></div><input id="lt" max="1" min="0.3" step="0.05" type="range" value="0.55"/><div class="hint">From the mast to the tail’s centre of pressure.</div></div>
+<div class="field"><div class="row"><label for="ht">Height of the bottom of the tail</label><output class="val" id="htO">2,5 m</output></div><input id="ht" max="2.6" min="0.8" step="0.1" type="range" value="2.5"/></div>
 <div class="field"><div class="row"><label for="ep">Downwash from the wing at the tail</label><output class="val" id="epO">0,45</output></div><input id="ep" max="0.7" min="0" step="0.05" type="range" value="0.45"/><div class="hint">0 if the tail is out of the wake, about 0.5 behind the middle of the wing.</div></div>
 </div>
 <div class="grp">
 <div class="kicker">Masses</div>
-<div class="field"><div class="row"><label for="mw">Wing mass</label><output class="val" id="mwO">3,0 kg</output></div><input id="mw" max="6" min="1.5" step="0.1" type="range" value="3.0"/></div>
-<div class="field"><div class="row"><label for="mt">Tail, its two arms and its thin cords</label><output class="val" id="mtO">0,47 kg</output></div><input id="mt" max="1.2" min="0.2" step="0.01" type="range" value="0.47"/></div>
-<div class="field"><div class="row"><label for="dc">Counterweight arm</label><output class="val" id="dcO">0,70 m</output></div><input id="dc" max="0.7" min="0.15" step="0.05" type="range" value="0.7"/><div class="hint">Ahead of the mast. Tail boom counted at 0.25 kg/m.</div></div>
+<div class="field"><div class="row"><label for="mw">Wing mass</label><output class="val" id="mwO">1,35 kg</output></div><input id="mw" max="3" min="0.6" step="0.05" type="range" value="1.35"/></div>
+<div class="field"><div class="row"><label for="mt">Tail, its two arms and its thin cords</label><output class="val" id="mtO">0,15 kg</output></div><input id="mt" max="0.5" min="0.05" step="0.01" type="range" value="0.15"/></div>
+<div class="field"><div class="row"><label for="dc">Counterweight arm</label><output class="val" id="dcO">0,40 m</output></div><input id="dc" max="0.6" min="0.15" step="0.05" type="range" value="0.4"/><div class="hint">Ahead of the mast. Tail boom counted at 0.15 kg/m.</div></div>
 </div>
 <div class="grp">
 <div class="kicker">Wind</div>
 <div class="field"><div class="row"><label for="va">Apparent wind</label><output class="val" id="vaO">25 km/h</output></div><input id="va" max="45" min="5" step="1" type="range" value="25"/></div>
 <div class="field"><div class="row"><label for="gs">Wind shift in the gust</label><output class="val" id="gsO">15°</output></div><input id="gs" max="30" min="5" step="1" type="range" value="15"/></div>
-<div class="field"><div class="row"><label for="dir">Apparent wind direction (top view)</label><output class="val" id="dirO">37° gauche</output></div><input id="dir" max="180" min="-180" step="1" type="range" value="37"/><div class="hint">Positive: the wind comes from the left, the module side. Negative: from the right.</div></div>
+<div class="field"><div class="row"><label for="dir">Apparent wind direction (top view)</label><output class="val" id="dirO">30° gauche</output></div><input id="dir" max="180" min="-180" step="1" type="range" value="30"/><div class="hint">Positive: the wind comes from the left. Negative: from the right.</div></div>
 </div>
 </section>
 <div class="right">
@@ -186,8 +186,8 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <div class="cell"><div class="k">Tail sweep</div><div class="n" id="rP">–</div><span class="pill" id="rP2"></span></div>
 </div>
 <div class="scheme">
-<svg aria-label="Top view of the bike, the module, the wing, the tail boom and the counterweight" id="scheme" role="img" viewbox="0 0 330 360"></svg>
-<p class="cap">Top view, bike pointing up. Dashed: circle swept by the tail when the wing turns, and the rider’s zone.</p>
+<svg aria-label="Top view of the bike, the two hulls, the two wings, their tails and their counterweights" id="scheme" role="img" viewbox="0 0 330 360"></svg>
+<p class="cap">Top view, bike pointing up. Dashed: circles swept by the tails as the wings turn, and the rider's zone.</p>
 </div>
 </div>
 <section aria-label="Charts" class="charts">
@@ -204,47 +204,46 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 </div>
 <section aria-labelledby="queue-t" class="fiche" id="queue">
 <h2 id="queue-t">The tail: a lever, a bungee, two stops</h2>
-<p>The tail angle is set once and for all. Its direction is not: when the wind changes side, the tail must swing to the other side, otherwise the wing pushes backwards. On a country road this happens all the time; a ring of bungee cord does it instead of the rider.</p>
+<p>The tail angle is set once and for all. Its direction is not: when the wind changes side, the tail must swing to the other side, otherwise the wing pushes backwards. On a country road this happens all the time; on each wing, a ring of bungee cord does it instead of the rider.</p>
 <figure>
-<img alt="The tail lever. From the side, to scale: under the platform of the wing, the lever, its pivot 26 cm behind the mast, its pin and its stops; the bungee ring goes round the mast, the pin and the bobbin, which sits on the case 17.5 cm behind the mast. From above, four situations: wind from the bike's side, tail at 7°; wind from the ama's side, tail at 5° the other way; cord released, lever and tail in line; bike turned round, the other cord pulled." height="2160" src="/bike/construction/levier-queue-en.png" width="2000"/>
-<p class="cap">The foot of the wing, then four situations seen from above. In the <a href="queue.html">animated diagram</a> you can turn the bike and the wind; the <a href="velo-prao-3d.html">3D model</a> shows the lever in the round.</p>
+<img alt="The foot of a wing, above the hull: the mast comes out of the deck; behind it, a bobbin held by a cord, then the tail lever, shaped like a T. A bungee ring goes round the mast, the bobbin and the tip of the lever." height="915" src="/bike/construction/pied-aile-en.png" width="1600"/>
+<p class="cap">The foot of a wing, cut above the hull to show the lever. In the <a href="queue.html">animated diagram</a> you can turn the bike and the wind; the <a href="catabike-3d.html">3D model</a> shows the lever in the round, with the button “Foot of the wing”.</p>
 </figure>
-<p><strong>The lever.</strong> It pivots under the platform of the wing and turns with it. The bungee ring goes round the mast, a pin at the tip of the lever, and a bobbin that sits on the case, behind the mast. When the wing crosses from one side of the bike to the other, the bungee pulls the pin towards the bobbin, so to the other side, until it meets a stop. Two thin cords go up inside the wing, follow the boom and turn the tail by the same angle. A bend, a wind shift or a full turn makes no difference: the ring slides round the mast, and nothing winds up.</p>
-<p><strong>The two stops.</strong> They are all there is to set. Wind from the bike's side: 7° of tail, 9° of incidence; the wing pushes towards the ama, which holds up to 274 N. Wind from the ama's side: 5° and 6°, because the ama lifts at 61 N.</p>
-<p><strong>Neutral.</strong> A cord, held in a jam cleat on the handlebar, keeps the bobbin in place. One flick frees it: when stopped, in a village, when a truck comes the other way. The bobbin then goes back to the mast, the bungee brings the lever and the tail back in line, and the wing follows the wind without pushing. The same happens if the cord breaks. To set off again, pull 14 cm of cord back by hand, with 1.6 kg of effort at most.</p>
-<p><strong>When the bike is turned round.</strong> The ama moves to the other side of the bike, and the tail must be set the opposite way. So there is a bobbin and a cord for each direction of travel. Cleat the cord of the direction you ride in, and swap the two stops. Set to 6° on both sides, they would no longer need swapping: the speed would be the same but, in 20 km/h of wind from the ama's side, the peaks of side force would rise by about 5 N.</p>
+<p><strong>The lever.</strong> It pivots under the wing, 16.5 cm behind the mast, and turns with it. The bungee ring goes round the mast, a pin at the tip of the lever, and a bobbin that sits on the hull, 10.5 cm behind the mast. When the wing crosses from one side to the other, the bungee pulls the pin towards the bobbin, so to the other side, until it meets a stop. Two thin cords go up inside the wing, follow the boom and turn the tail by the same angle. A bend, a wind shift or a full turn makes no difference: the ring slides round the mast, and nothing winds up.</p>
+<p><strong>The two stops.</strong> They are all there is to set: 5° on both sides, because the machine is the same on the left and on the right. The wing then sits at between 7 and 12° of incidence as soon as the apparent wind exceeds 25 km/h. In lighter wind the bungee, which also pulls a little on the wing, turns it further.</p>
+<p><strong>Neutral.</strong> A cord, held in a jam cleat on the handlebar, keeps the two bobbins in place. One flick frees it: when stopped, in a village, when a truck comes the other way. The bobbins go back to the masts, the bungees bring the levers and the tails back in line, and the wings follow the wind without pushing. The same happens if the cord breaks. To set off again, pull 8 cm of cord back by hand, with 3 kg of effort at most.</p>
 <div class="tab"><table>
-<thead><tr><th>Wind, 10 m above ground</th><th>10 km/h</th><th>15 km/h</th><th>20 km/h</th><th>25 km/h</th><th>30 km/h</th></tr></thead>
+<thead><tr><th>Wind, 10 m above ground</th><th>10 km/h</th><th>15 km/h</th><th>20 km/h</th><th>25 km/h</th><th>30 km/h</th><th>40 km/h</th></tr></thead>
 <tbody>
-<tr><td>Bike alone</td><td>21.7</td><td>21.2</td><td>20.5</td><td>19.6</td><td>18.3</td></tr>
-<tr><td>AMIKE, the earlier cam</td><td>19.2 to 19.8</td><td>19.4 to 20.4</td><td>19.4 to 20.9</td><td>19.1 to 21.2</td><td>18.7 to 21.0</td></tr>
-<tr class="on"><td>AMIKE, the lever, 7° and 5°</td><td>19.5 to 19.8</td><td>19.6 to 20.4</td><td>19.8 to 20.9</td><td>19.9 to 21.1</td><td>19.5 to 20.8</td></tr>
-<tr><td>The same, with a 2 m² wing, under study</td><td>19.9 to 20.3</td><td>20.4 to 21.5</td><td>21.0 to 22.2</td><td>21.4 to 22.6</td><td>21.2 to 22.5</td></tr>
-<tr><td>The same, with a 2.5 m² wing, under study</td><td>20.3 to 20.7</td><td>21.2 to 22.3</td><td>21.9 to 23.1</td><td>22.4 to 23.6</td><td>22.4 to 23.6</td></tr>
+<tr><td>Bike alone</td><td>21.7</td><td>21.2</td><td>20.5</td><td>19.6</td><td>18.3</td><td>16.4</td></tr>
+<tr class="on"><td>CATABIKE, the lever, 5°</td><td>20.9 to 21.2</td><td>21.6 to 22.2</td><td>22.1 to 22.9</td><td>22.3 to 23.1</td><td>22.0 to 22.8</td><td>21.1 to 21.9</td></tr>
+<tr><td>The same, with a tail driven by a servo</td><td>21.2 to 21.3</td><td>22.0 to 22.2</td><td>22.7 to 22.9</td><td>23.1 to 23.3</td><td>23.1</td><td>22.2 to 22.3</td></tr>
+<tr><td>AMIKE, the previous version</td><td>19.5 to 19.8</td><td>19.6 to 20.4</td><td>19.8 to 20.9</td><td>19.9 to 21.1</td><td>19.5 to 20.8</td><td>–</td></tr>
 </tbody>
 </table></div>
-<p class="cap">Average speed, in km/h, over all road directions, on the flat, in open country, in gusty air, 100 W at the pedals; 93 kg and a CdA of 0.50 m² for bike and rider, 122 kg and 0.74 m² with AMIKE. First figure: centre of pressure of the wing at the quarter chord, as above. Second: sections calculated in turbulent air, centre of pressure between 18 and 22% of the chord. Calculated, not measured; the air disturbed by the rider is not counted.</p>
-<p>With its 1.43 m² wing, AMIKE therefore catches up with the bike alone between 18 and 24 km/h of wind, and between 17 and 22 if the ama is kept to leeward. In 30 km/h of wind, it saves 20 to 38 minutes over 100 km. In light wind, it costs more than it brings: without wind, at 25 km/h, it takes about 200 W, against 135 for the bike alone. A 2 m² wing would catch up between 14 and 18 km/h of wind, a 2.5 m² one between 12 and 15. But a bigger wing is not enough: with 2 m², when the wind comes from the ama's side, the ama would lift from about 10 km/h of wind, instead of 20, unless some ten kilos of ballast are added. Better to cut the drag of the case first: it is what costs the most. Uphill, the extra 29 kg cost about three quarters of an hour per 1,000 m climbed, at 100 W. These figures changed on 1 January 2027: they now count the gusts.</p>
-<p>Gusts matter sideways too. In 20 km/h of wind from the ama's side, the side force exceeds 59 to 67 N for 1% of the time, against 65 to 74 with the cam: the ama, which lifts at 61 N, may therefore lift for a moment, and the small wheel on the opposite side takes over. Beyond 20 km/h, on that side, take in a reef. What keeps the wing from twisting between the tail, at the top, and its foot: <a href="construction.html#torsion">the cloth, closed and tensioned</a>. The parts of the lever, their dimensions and how to set it: <a href="construction.html#levier">the building page</a>.</p>
+<p class="cap">Average speed, in km/h, over all road directions, on the flat, in open country, in gusty air, 100 W at the pedals; 93 kg and a CdA of 0.50 m² for bike and rider, 114 kg and 0.60 m² with CATABIKE. First figure: centre of pressure of the wing at the quarter chord, as above. Second: sections calculated in turbulent air, centre of pressure between 19 and 23% of the chord. Calculated, not measured; the air disturbed by the rider is not counted.</p>
+<p>CATABIKE therefore catches up with the bike alone between 12 and 13 km/h of wind. At 20 km/h, it saves 21 to 30 minutes over 100 km; at 30 km/h, about an hour. In light wind, it costs more than it brings: without wind, at 25 km/h, it takes about 170 W, against 135 for the bike alone. Everything depends on its drag, which is still to be measured: at the lowest estimate, it catches up with the bike alone from 10 or 11 km/h of wind; at the highest, it takes 15 to 18. Uphill, the extra 21 kg cost about 34 minutes per 1,000 m climbed, at 100 W. The servo gains little in speed, 1 km/h at most and in strong wind: it is part of the <a href="catabike-3d.html#high-tech">high-tech version</a>, for later.</p>
+<p>Gusts matter sideways too. In 20 km/h of wind, the side force exceeds 67 to 72 N for only 1% of the time; at 30 km/h, 105 to 114 N; at 40 km/h, 150 to 164 N, and a front wheel lifts from 160 N. So above 35 km/h of forecast wind, set the wings to neutral, where 30 to 40 N remain, or lower them. What keeps the wing from twisting between the tail, at the top, and its foot: <a href="construction.html#torsion">the cloth, closed and tensioned</a>. The parts of the lever, their dimensions and how to set it: <a href="construction.html#levier">the building page</a>.</p>
 </section>
 <section aria-label="Reading and assumptions" class="notes">
 <div>
 <h2>What the model shows</h2>
 <ul>
 <li>The incidence is set by the tail angle, whatever the wind strength: that is the whole point. The angle can therefore stay fixed; only its direction changes, and the lever takes care of that.</li>
-<li>The pivot ahead of the centre of pressure and the tail make the wing stable, like a weathervane. A margin of 5 to 15% of the chord is a good compromise: too little and it floats; too much and it takes a lot of tail angle.</li>
-<li>The counterweight is not a detail: without it, the side acceleration of a turn swings the wing by several degrees, and can even stall it.</li>
-<li>The tail sweeps a large circle. When the wind comes from the left, the module side, it passes over the bike: raise it above head height.</li>
-<li>The mast goes all the way up. The cloth wing is reefed and lowered with the mast upright; with the wing in slid-on modules, you take the mast out to add or remove some. Nothing is added to what turns, or to the counterweight.</li>
+<li>The pivot ahead of the centre of pressure and the tail make the wing stable, like a weathervane. A margin of 10 to 20% of the chord is a good compromise: too little and it floats; too much and it takes a lot of tail angle.</li>
+<li>The pivot is at 20% of the chord. At 27%, as in a first drawing, the wing stays stuck on the wrong side in 4 tack changes out of 18 in the calculation, as soon as the stop exceeds 5°.</li>
+<li>The counterweight is not a detail: without it, the acceleration of a turn swings the wing by several degrees.</li>
+<li>The tail sweeps a circle of 68 cm radius, 2.50 m above ground: it passes above the rider. The wing itself turns within a circle of 24 cm, and passes 8 cm from the end of the handlebar.</li>
+<li>For the same area, two narrow wings push 5 to 13% harder than a single wide one. The bar that joins the mastheads does not make them push any harder, but it halves their movement.</li>
 </ul>
 </div>
 <div>
 <h2>Assumptions</h2>
 <ul>
-<li>Wing mast 0.55 × 2.6 m (aspect ratio 4.7), symmetrical section, centre of pressure at the forward quarter of the chord, maximum CL 1.1. Centre of gravity of the wing at 42% of the chord.</li>
-<li>Tail of aspect ratio 3, maximum CL 1.0, set as one piece relative to the wing. Downwash taken as a fixed fraction of the angle of attack.</li>
-<li>Yaw motion only, mast vertical. Damping from the tail only, which underestimates it a little.</li>
-<li>The mast of the wing is on the left of the bike, 0.84 m from its axis and halfway along the case; once the bike is turned round, it is on the right.</li>
+<li>One wing of 0.30 × 2.45 m; its neighbour disturbs it a little, and an aspect ratio of 6.6 is counted instead of 8.2. Symmetrical 18% section, centre of pressure at the quarter chord, maximum CL 1.05. Centre of gravity of the wing at 42% of the chord.</li>
+<li>Tail of 17 × 62 cm, maximum CL 1.0, set as one piece relative to the wing. Downwash taken as a fixed fraction of the incidence.</li>
+<li>Yaw motion only, mast vertical. Damping from the tail only, which underestimates it a little. The bungee is not counted here; the <a href="queue.html">animated diagram</a> counts it.</li>
+<li>The masts are 0.60 m on either side of the bike, 1.00 m ahead of its rear axle.</li>
 <li>Masses of the wing and parts to be adjusted after weighing. This is a first sizing, not a plan.</li>
 </ul>
 </div>
@@ -252,7 +251,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 </main>
 <script id="model">
 var WS=(function(){
-  var RHO=1.225,C=0.55,B=2.6,SW=C*B,ARW=B/C,CD0=0.022,EO=0.85,CLM=1.1,ART=3,CLMT=1.0;
+  var RHO=1.225,C=0.30,B=2.45,SW=C*B,ARW=6.6,CD0=0.032,EO=0.85,CLM=1.05,ART=3.65,CLMT=1.0; /* une aile ; ARW compte la gêne de sa voisine */
   function slope(ar){return 2*Math.PI*ar/(2+Math.sqrt(ar*ar+4));}
   var AW=slope(ARW),KI=1/(Math.PI*EO*ARW),AT=slope(ART),AS=CLM/AW,AST=CLMT/AT;
   function wing(a){var s=a<0?-1:1,x=Math.abs(a),CL,CD,cp,st=false;
@@ -260,10 +259,10 @@ var WS=(function(){
     return {CN:s*(CL*Math.cos(x)+CD*Math.sin(x)),CL:s*CL,cp:cp,stall:st};}
   function tail(a){var s=a<0?-1:1,x=Math.abs(a);if(AT*x<=CLMT)return s*AT*x*Math.cos(x);return s*1.2*Math.sin(x);}
   function derived(p){var ct=Math.sqrt(p.St/ART),xcg=0.42;
-    var aft=p.mw*(xcg-p.h)*C+p.mb*p.lt*p.lt/2+p.mt*p.lt,mcw=Math.max(0,aft/p.dcw);
-    var I=p.mw*(Math.pow(0.28*C,2)+Math.pow((xcg-p.h)*C,2))+p.mb*p.lt*p.lt*p.lt/3+p.mt*p.lt*p.lt+mcw*p.dcw*p.dcw;
+    var aft=p.mw*(xcg-p.h)*C+p.mb*(p.lt*p.lt-p.dcw*p.dcw)/2+p.mt*p.lt,mcw=Math.max(0,aft/p.dcw);
+    var I=p.mw*(Math.pow(0.28*C,2)+Math.pow((xcg-p.h)*C,2))+p.mb*(Math.pow(p.lt,3)+Math.pow(p.dcw,3))/3+p.mt*p.lt*p.lt+mcw*p.dcw*p.dcw;
     var K=SW*AW*(0.25-p.h)*C+p.St*AT*(1-p.eps)*p.lt,SM=K/(SW*AW*C),G=K>0?p.St*AT*p.lt/K:0;
-    return {ct:ct,bt:p.St/ct,aft:aft,mcw:mcw,mtot:p.mw+p.mt+p.mb*p.lt+mcw,I:I,K:K,SM:SM,G:G,rtip:p.lt+0.75*ct};}
+    return {ct:ct,bt:p.St/ct,aft:aft,mcw:mcw,mtot:p.mw+p.mt+p.mb*(p.lt+p.dcw)+mcw,I:I,K:K,SM:SM,G:G,rtip:p.lt+0.78*ct};}
   function moment(p,a,rate,Va){var w=wing(a),at=(1-p.eps)*a-p.delta-(Va>0.1?rate*p.lt/Va:0);return SW*w.CN*(w.cp-p.h)*C+p.St*tail(at)*p.lt;}
   function tailAlpha(p,a){return (1-p.eps)*a-p.delta;}
   function equilibrium(p){var f=function(a){return moment(p,a,0,1);},d=derived(p),guess=d.K>0?d.G*p.delta:0,best=null;
@@ -291,10 +290,11 @@ var WS=(function(){
   var $=function(id){return document.getElementById(id);},D=180/Math.PI;
   var nf0=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1}),nf2=new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
   function r0(x){var v=Math.round(x);return v===0?0:v;}
-  var st={dl:5,h:20,st:0.20,lt:1.0,ht:2.8,ep:0.45,mw:3.0,mt:0.47,dc:0.7,va:25,gs:15,dir:37};
-  function P(){return {h:st.h/100,St:st.st,lt:st.lt,eps:st.ep,mw:st.mw,mt:st.mt,mb:0.25,dcw:st.dc,delta:st.dl/D,ht:st.ht};}
-  function labels(){$('dlO').textContent=nf1.format(st.dl)+'°';$('hO').textContent=st.h+' %';$('stO').textContent=nf2.format(st.st)+' m²';$('ltO').textContent=nf2.format(st.lt)+' m';
-    $('htO').textContent=nf1.format(st.ht)+' m';$('epO').textContent=nf2.format(st.ep);$('mwO').textContent=nf1.format(st.mw)+' kg';$('mtO').textContent=nf2.format(st.mt)+' kg';$('dcO').textContent=nf2.format(st.dc)+' m';
+  var st={dl:5,h:20,st:0.105,lt:0.55,ht:2.5,ep:0.45,mw:1.35,mt:0.15,dc:0.4,va:25,gs:15,dir:30};
+  var nf3=new Intl.NumberFormat('en-GB',{minimumFractionDigits:3,maximumFractionDigits:3});
+  function P(){return {h:st.h/100,St:st.st,lt:st.lt,eps:st.ep,mw:st.mw,mt:st.mt,mb:0.15,dcw:st.dc,delta:st.dl/D,ht:st.ht};}
+  function labels(){$('dlO').textContent=nf1.format(st.dl)+'°';$('hO').textContent=st.h+' %';$('stO').textContent=nf3.format(st.st)+' m²';$('ltO').textContent=nf2.format(st.lt)+' m';
+    $('htO').textContent=nf1.format(st.ht)+' m';$('epO').textContent=nf2.format(st.ep);$('mwO').textContent=nf2.format(st.mw)+' kg';$('mtO').textContent=nf2.format(st.mt)+' kg';$('dcO').textContent=nf2.format(st.dc)+' m';
     $('vaO').textContent=st.va+' km/h';$('gsO').textContent=st.gs+'°';$('dirO').textContent=st.dir===0?'head-on':Math.abs(st.dir)===180?'from behind':Math.abs(st.dir)+'° '+(st.dir>0?'left':'right');}
   function pill(el,txt,cls){el.textContent=txt;el.className='pill '+cls;}
 
@@ -322,31 +322,31 @@ var WS=(function(){
     return pts.concat(pts.slice().reverse().map(function(p){return [p[0],-p[1]];}));})();
   function foilPath(cx,cy,ux,uy,chord,piv,thick){var d='';FOIL.forEach(function(q,i){var a=(piv-q[0])*chord,b=q[1]*chord*(thick||1),X=cx+a*ux-b*uy,Y=cy+a*uy+b*ux;d+=(i?'L':'M')+X.toFixed(1)+','+Y.toFixed(1);});return d+'Z';}
 
+  /* CATABIKE vu de dessus : deux coques, le bras, l'arceau et les roues ; cx, axe du vélo ; cy, axe de la roue arrière ; K, pixels par mètre */
+  function engin(cx,cy,K){
+    var hb=function(x){return Math.max(0.0015,x>0.95?0.065*(1-Math.pow((x-0.95)/0.45,2.2)):0.065*(1-Math.pow((0.95-x)/1.25,3.5)));};
+    var P=function(x,w){return (cx+w*K).toFixed(1)+','+(cy-x*K).toFixed(1);},s='',roue=function(x,w,l,e){return '<rect class="s-wheel" x="'+(cx+(w-e/2)*K).toFixed(1)+'" y="'+(cy-(x+l/2)*K).toFixed(1)+'" width="'+(e*K).toFixed(1)+'" height="'+(l*K).toFixed(1)+'" rx="'+(e*K/2).toFixed(1)+'"/>';};
+    [[0.91,0.765],[0.11,0]].forEach(function(q){s+='<path class="s-case" d="M'+P(q[0],-0.55)+'L'+P(q[0],0.55)+'L'+P(q[1],0.55)+'L'+P(q[1],-0.55)+'Z"/>';});
+    [-1,1].forEach(function(q){var d='',i,x;for(i=0;i<=20;i++){x=-0.3+0.085*i;d+=(i?'L':'M')+P(x,q*0.6-hb(x));}for(i=20;i>=0;i--){x=-0.3+0.085*i;d+='L'+P(x,q*0.6+hb(x));}s+=roue(1.06,q*0.6,0.4,0.05)+'<path class="s-case" d="'+d+'Z"/>';});
+    return s+roue(0,0,0.69,0.05)+'<line class="s-bike" x1="'+cx+'" y1="'+(cy-0.92*K).toFixed(1)+'" x2="'+cx+'" y2="'+cy+'"/><line class="s-bike" x1="'+(cx-0.3*K).toFixed(1)+'" y1="'+(cy-0.86*K).toFixed(1)+'" x2="'+(cx+0.3*K).toFixed(1)+'" y2="'+(cy-0.86*K).toFixed(1)+'"/><ellipse class="s-rider" cx="'+cx+'" cy="'+(cy-0.34*K).toFixed(1)+'" rx="'+(0.16*K).toFixed(1)+'" ry="'+(0.21*K).toFixed(1)+'"/>';}
   function drawScheme(p,d,a0){
-    var S=80,bx=248,yR=214,yF=yR-1.1*S,mx=bx-S*0.84,my=yR-S*0.5985,s='';
-    var head=1.9,zone={x0:bx-0.3*S,x1:bx+0.3*S,y0:yR-1.35*S,y1:yR+0.1*S};
-    var reach=Math.max(0,zone.x0-mx)/S<d.rtip,low=st.ht<head,bad=reach&&low;
-    /* caisson symétrique d'avant en arrière, mât au milieu : plaque haute de la maquette 3D */
-    s+='<path class="s-case" d="'+[[0.7,-0.4],[1.1,-0.225],[1.1,0.225],[0.645,0.58],[0.235,0.9],[-0.235,0.9],[-0.645,0.58],[-1.1,0.225],[-1.1,-0.225],[-0.7,-0.4]].map(function(q,i){return (i?'L':'M')+(bx-q[1]*S).toFixed(1)+','+(my-q[0]*S).toFixed(1);}).join('')+'Z"/>';
+    var S=105,bx=165,yR=285,my=yR-S,s='',ms=[-0.6,0.6];
+    var head=1.9,zone={x0:bx-0.3*S,x1:bx+0.3*S,y0:yR-1.05*S,y1:yR+0.1*S},reach=d.rtip>0.3,bad=reach&&st.ht<head;
+    s+=engin(bx,yR,S);
     s+='<rect class="'+(bad?'s-zonebad':'s-zone')+'" x="'+zone.x0+'" y="'+zone.y0+'" width="'+(zone.x1-zone.x0)+'" height="'+(zone.y1-zone.y0)+'" rx="6"/>';
-    s+='<text class="s-txt" x="'+(zone.x1+4)+'" y="'+(zone.y0+12)+'" text-anchor="start">rider</text>';
-    s+='<rect class="s-wheel" x="'+(bx-5)+'" y="'+(yF-23)+'" width="10" height="46" rx="5"/><rect class="s-wheel" x="'+(bx-5)+'" y="'+(yR-23)+'" width="10" height="46" rx="5"/>';
-    s+='<line class="s-bike" x1="'+bx+'" y1="'+yF+'" x2="'+bx+'" y2="'+yR+'"/><line class="s-bike" x1="'+(bx-15)+'" y1="'+(yF+12)+'" x2="'+(bx+15)+'" y2="'+(yF+12)+'"/><ellipse class="s-rider" cx="'+bx+'" cy="'+(yR-34)+'" rx="15" ry="20"/>';
-    s+='<rect class="s-wheel" x="'+(bx-0.68*S-4)+'" y="'+(my-16)+'" width="8" height="32" rx="4"/>';
-    s+='<circle class="'+(bad?'s-sweepbad':'s-sweep')+'" cx="'+mx+'" cy="'+my+'" r="'+(d.rtip*S).toFixed(1)+'"/>';
-    var b=st.dir*Math.PI/180,sg=st.dir>=0?1:-1,al=a0==null?0:a0,th=b-sg*Math.abs(al);
-    var ux=-Math.sin(th),uy=-Math.cos(th);
-    var tx=mx-ux*p.lt*S,ty=my-uy*p.lt*S;s+='<line class="s-boom" x1="'+mx+'" y1="'+my+'" x2="'+tx.toFixed(1)+'" y2="'+ty.toFixed(1)+'"/>';
-    var dt=-sg*p.delta,tux=ux*Math.cos(dt)-uy*Math.sin(dt),tuy=ux*Math.sin(dt)+uy*Math.cos(dt);
-    s+='<path class="s-tail" d="'+foilPath(tx,ty,tux,tuy,d.ct*S,0.21,0.7)+'"/>';
-    var cwx=mx+ux*p.dcw*S,cwy=my+uy*p.dcw*S;s+='<line class="s-boom" x1="'+mx+'" y1="'+my+'" x2="'+cwx.toFixed(1)+'" y2="'+cwy.toFixed(1)+'"/><circle class="s-cw" cx="'+cwx.toFixed(1)+'" cy="'+cwy.toFixed(1)+'" r="'+(4+Math.min(5,d.mcw)).toFixed(1)+'"/>';
-    s+='<path class="s-wing" d="'+foilPath(mx,my,ux,uy,WS.C*S,p.h)+'"/>';
-    s+='<circle cx="'+mx+'" cy="'+my+'" r="3" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>';
-    var wx=-Math.sin(b),wy=-Math.cos(b),ix=58,iy=62;
-    s+='<circle cx="'+ix+'" cy="'+iy+'" r="34" fill="none" stroke="var(--line)"/>'+arrow(ix+wx*34,iy+wy*34,ix-wx*26,iy-wy*26,'s-wind',2.6);
-    s+='<text class="s-wtxt" x="'+ix+'" y="'+(iy+50)+'" text-anchor="middle">apparent wind</text>';
-    s+='<text class="s-txt" x="'+(cwx+8).toFixed(1)+'" y="'+(cwy-8).toFixed(1)+'">counterweight</text><text class="s-atxt halo" x="'+(tx+(tx>mx?10:-10)).toFixed(1)+'" y="'+(ty+4).toFixed(1)+'" text-anchor="'+(tx>mx?'start':'end')+'">tail</text>';
-    s+='<text class="s-txt" x="'+bx+'" y="14" text-anchor="middle">forward</text>'+arrow(bx,34,bx,20,'s-wind',1.2).replace(/s-wind/g,'s-boom');
+    s+='<text class="s-txt" x="'+(bx+0.75*S)+'" y="'+(yR-20)+'" text-anchor="start">rider</text><line class="s-boom" stroke-width="1" x1="'+(bx+0.73*S)+'" y1="'+(yR-24)+'" x2="'+(zone.x1+1)+'" y2="'+(yR-34)+'"/>';
+    var b=st.dir*Math.PI/180,sg=st.dir>=0?1:-1,al=a0==null?0:a0,th=b-sg*Math.abs(al),ux=-Math.sin(th),uy=-Math.cos(th),dt=-sg*p.delta,tux=ux*Math.cos(dt)-uy*Math.sin(dt),tuy=ux*Math.sin(dt)+uy*Math.cos(dt);
+    ms.forEach(function(w){s+='<circle class="'+(bad?'s-sweepbad':'s-sweep')+'" cx="'+(bx+w*S)+'" cy="'+my+'" r="'+(d.rtip*S).toFixed(1)+'"/>';});
+    ms.forEach(function(w){var mx=bx+w*S,tx=mx-ux*p.lt*S,ty=my-uy*p.lt*S,cwx=mx+ux*p.dcw*S,cwy=my+uy*p.dcw*S;
+      s+='<line class="s-boom" x1="'+cwx.toFixed(1)+'" y1="'+cwy.toFixed(1)+'" x2="'+tx.toFixed(1)+'" y2="'+ty.toFixed(1)+'"/><path class="s-tail" d="'+foilPath(tx,ty,tux,tuy,d.ct*S,0.22,0.7)+'"/><circle class="s-cw" cx="'+cwx.toFixed(1)+'" cy="'+cwy.toFixed(1)+'" r="'+(3+Math.min(5,3*d.mcw)).toFixed(1)+'"/>';
+      s+='<path class="s-wing" d="'+foilPath(mx,my,ux,uy,WS.C*S,p.h)+'"/><circle cx="'+mx+'" cy="'+my+'" r="2.4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>';});
+    var wx=-Math.sin(b),wy=-Math.cos(b),ix=44,iy=46;
+    s+='<circle cx="'+ix+'" cy="'+iy+'" r="30" fill="none" stroke="var(--line)"/>'+arrow(ix+wx*30,iy+wy*30,ix-wx*23,iy-wy*23,'s-wind',2.6);
+    s+='<text class="s-wtxt" x="'+(ix+38)+'" y="'+(iy-16)+'">apparent wind</text>';
+    /* étiquettes sur l'aile dont la queue est la plus à l'extérieur */
+    var o=ux>0?-0.6:0.6,mo=bx+o*S,tx=mo-ux*p.lt*S,ty=my-uy*p.lt*S,cx=mo+ux*p.dcw*S,cy=my+uy*p.dcw*S,k=o>0?1:-1;
+    s+='<text class="s-atxt halo" x="'+(tx-ux*0.28*S).toFixed(1)+'" y="'+(ty-uy*0.28*S+4).toFixed(1)+'" text-anchor="middle">tail</text><text class="s-txt halo" x="'+(cx+k*9).toFixed(1)+'" y="'+(cy-7).toFixed(1)+'" text-anchor="'+(k>0?'start':'end')+'">counterweight</text>';
+    s+='<text class="s-txt" x="'+bx+'" y="'+(yR-1.72*S)+'" text-anchor="middle">front</text>'+arrow(bx,yR-1.42*S,bx,yR-1.64*S,'s-wind',1.2).replace(/s-wind/g,'s-boom');
     $('scheme').innerHTML=s;
     return {bad:bad,reach:reach};
   }
@@ -355,10 +355,10 @@ var WS=(function(){
     labels();var p=P(),d=WS.derived(p),a0=WS.equilibrium(p),va=st.va/3.6,dy=WS.dynamics(p,va),stable=d.K>0;
     if(!stable||a0==null){$('rA').textContent='–';pill($('rA2'),'no stable equilibrium','bad');}
     else{$('rA').innerHTML=nf1.format(a0*D)+'<small>°</small>';var aa=Math.abs(a0);
-      if(aa>WS.AS)pill($('rA2'),'wing stalled: reduce the tail angle','bad');else if(aa>WS.AS*0.93)pill($('rA2'),'on the edge of stall','warn');else if(aa>9/D)pill($('rA2'),'full power','good');else if(aa<1/D)pill($('rA2'),'wing feathered','good');else pill($('rA2'),'reduced power','good');}
+      if(aa>WS.AS)pill($('rA2'),'wing stalled: reduce the tail angle','bad');else if(aa>WS.AS*0.93)pill($('rA2'),'on the edge of stall','warn');else if(aa>6/D)pill($('rA2'),'good thrust','good');else if(aa<1/D)pill($('rA2'),'wing feathered','good');else pill($('rA2'),'reduced power','good');}
     $('rS').innerHTML=nf0.format(r0(d.SM*100))+'<small>% of chord</small>';
     if(!stable)pill($('rS2'),'unstable: enlarge the tail or move the pivot forward','bad');else if(d.SM<0.04)pill($('rS2'),'only just stable','warn');else if(d.SM>0.25)pill($('rS2'),'very stable, slow to answer the control','warn');else pill($('rS2'),'stable','good');
-    $('rC').innerHTML=nf1.format(d.mcw)+'<small>kg</small>';$('rC2').textContent=''+nf2.format(st.dc)+' m ahead of the mast; rotating mass '+nf1.format(d.mtot)+' kg';
+    $('rC').innerHTML=nf2.format(d.mcw)+'<small>kg</small>';$('rC2').textContent=''+nf2.format(st.dc)+' m ahead of the mast; rotating mass '+nf1.format(d.mtot)+' kg';
     if(stable){$('rD').innerHTML=nf2.format(dy.f)+'<small>Hz</small>';$('rD2').textContent='damping '+nf2.format(dy.zeta)+' at '+st.va+' km/h of apparent wind'+(dy.zeta<0.3?': the wing oscillates':'');}
     else{$('rD').textContent='–';$('rD2').textContent='';}
     var g=stable?WS.gust(p,va,st.gs/D,4):null;
@@ -369,7 +369,7 @@ var WS=(function(){
     else{$('rL').textContent='–';$('rL2').textContent='';}
     var sc=drawScheme(p,d,a0);
     $('rP').innerHTML=nf2.format(d.rtip)+'<small>m radius</small>';
-    if(sc.bad)pill($('rP2'),'may hit the rider: raise the tail above 1.9 m','bad');else if(sc.reach)pill($('rP2'),'passes over the bike','good');else pill($('rP2'),'stays clear of the bike','good');
+    if(sc.bad)pill($('rP2'),'may hit the rider: raise the tail above 1.9 m','bad');else if(sc.reach)pill($('rP2'),'passes above the rider','good');else pill($('rP2'),'stays clear of the bike','good');
     var pts=[],dd;for(dd=-15;dd<=15.0001;dd+=0.25){var pp=P();pp.delta=dd/D;var e=WS.equilibrium(pp);if(e!=null)pts.push([dd,e*D]);}
     var as=WS.AS*D;
     chart($('chA'),{id:'ca',aria:'Angle of attack against tail angle',x0:-15,x1:15,xs:5,xf:function(t){return nf0.format(t)+'°';},y0:-40,y1:40,ys:10,xlab:'tail angle (°)',ylab:'wing angle of attack (°)',
@@ -381,13 +381,13 @@ var WS=(function(){
   }
   var pend=false;function schedule(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;render();});}
   ['dl','h','st','lt','ht','ep','mw','mt','dc','va','gs','dir'].forEach(function(id){$(id).addEventListener('input',function(e){st[id]=+e.target.value;schedule();});});
-  $('full').addEventListener('click',function(){var best=null;for(var dd=0;dd<=15;dd+=0.5){var pp=P();pp.delta=dd/D;var e=WS.equilibrium(pp);if(e!=null&&e*D<=13.05&&(best==null||dd>best))best=dd;}
+  $('full').addEventListener('click',function(){var best=null;for(var dd=0;dd<=15;dd+=0.5){var pp=P();pp.delta=dd/D;var e=WS.equilibrium(pp);if(e!=null&&e*D<=11.05&&(best==null||dd>best))best=dd;}
     if(best!=null){st.dl=best;$('dl').value=best;schedule();}});
   render();
 })();
 </script>
 <a href="./" id="back-to-bike" style="position:fixed;right:14px;bottom:14px;z-index:9999;padding:6px 12px;border-radius:4px;background:#14222c;color:#f0f3f4;font:500 14px/1.2 'IBM Plex Sans',sans-serif;text-decoration:none;opacity:.88">Back to bike</a>
 <script>if(window.self!==window.top){var b=document.getElementById("back-to-bike");if(b)b.remove();}</script>
-<!-- lang:licence --><p class="lang-licence">The Amike and Catamike section is licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a>, except the plans, the cutting files and the 3D model, licensed under <a href="/bike/construction/CERN-OHL-S-2.0.txt">CERN-OHL-S 2.0</a>; photos and quotations by others remain theirs. © 2026 jdb666.</p><!-- /lang:licence -->
+<!-- lang:licence --><p class="lang-licence">The Catabike section is licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a>, except the plans, the cutting files and the 3D model, licensed under <a href="/bike/construction/CERN-OHL-S-2.0.txt">CERN-OHL-S 2.0</a>; photos and quotations by others remain theirs. © 2026-2027 jdb666.</p><!-- /lang:licence -->
 </body>
 </html>

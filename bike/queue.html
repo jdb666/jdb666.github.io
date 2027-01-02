@@ -12,10 +12,10 @@
 <script src="/assets/lang.js" defer></script>
 <!-- /lang:head -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AMIKE : le levier de la queue, en mouvement</title>
+<title>CATABIKE : le levier de la queue, en mouvement</title>
 <meta name="description" content="Schéma animé, vu de dessus : un anneau de sandow fait basculer la queue de l'aile quand le vélo vire ou quand le vent tourne. On règle les butées, le vent et la taille de l'aile, et la page donne la poussée, comparée au vélo seul.">
 <link rel="stylesheet" href="vendor/fonts.css">
-<link rel="icon" href="/bike/img/catamike.svg" type="image/svg+xml">
+<link rel="icon" href="/bike/img/catabike.svg" type="image/svg+xml">
 <style>
 /* Plan : le vélo et l'aile vus de dessus, la poussée et les réglages à côté ; au-dessous, le pied de l'aile et la queue de près, puis les hypothèses ; une colonne au téléphone.
    Violet : le sandow ; vert : la queue et son levier ; jaune : les bobines, comme dans la maquette 3D. */
@@ -86,58 +86,57 @@ text{font-family:var(--font-body);fill:var(--muted)}
 <!-- lang:switch --><nav class="lang-switch" aria-label="Langue / Language"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.7" ry="6.4"/><path d="M1.6 8h12.8"/></svg><span class="lang-cur" lang="fr" aria-current="true">FR</span><a class="lang-alt" href="/en/bike/queue.html" hreflang="en" lang="en" title="Read this page in English" aria-label="Read this page in English">EN</a></nav><!-- /lang:switch -->
 <main class="wrap">
 <header>
-  <div class="kicker">AMIKE · commande de la queue</div>
+  <div class="kicker">CATABIKE · commande des queues</div>
   <h1>Le levier de la queue, en mouvement</h1>
-  <p class="lead">Quand l'aile passe d'un côté du vélo à l'autre, un anneau de sandow fait basculer un petit levier au pied de l'aile, et ce levier fait basculer la queue. Deux butées règlent l'angle. Fais virer le vélo, tourne le vent, puis agrandis l'aile.</p>
+  <p class="lead">Quand une aile passe d'un côté à l'autre, un anneau de sandow fait basculer un petit levier à son pied, et ce levier fait basculer la queue. Deux butées règlent l'angle. Fais virer le vélo ou tourner le vent : les deux ailes changent de bord toutes seules.</p>
 </header>
 
 <section class="sim" aria-label="Simulateur">
-<div class="vue"><svg id="scene" viewBox="-262 -248 524 496" role="img" aria-label="Vue de dessus : le vélo et son caisson tournent sous l'aile, et la queue bascule quand l'aile change de côté"></svg></div>
+<div class="vue"><svg id="scene" viewBox="-262 -248 524 496" role="img" aria-label="Vue de dessus : le vélo et ses deux coques tournent sous les ailes, et les queues basculent quand les ailes changent de côté"></svg></div>
 
 <div class="cote">
   <div class="etat">
-    <div class="lab">Poussée de l'aile</div>
+    <div class="lab">Poussée des deux ailes</div>
     <output id="F">–</output>
     <p class="bilan" id="bil">&nbsp;</p>
     <p id="dit" aria-live="polite">&nbsp;</p>
     <div class="mes"><span id="mA"></span><span id="mY"></span><span id="mV"></span></div>
-    <div class="bande"><svg id="trace" viewBox="0 0 600 64" preserveAspectRatio="none" role="img" aria-label="Poussée des trente dernières secondes : au-dessus de la ligne, l'aile pousse ; au-dessous, elle freine"></svg>
+    <div class="bande"><svg id="trace" viewBox="0 0 600 64" preserveAspectRatio="none" role="img" aria-label="Poussée des trente dernières secondes : au-dessus de la ligne, les ailes poussent ; au-dessous, elles freinent"></svg>
       <div class="temps"><span>il y a 30&nbsp;s</span><span>maintenant</span></div>
-      <p>Au-dessus de la ligne, l'aile pousse le vélo ; au-dessous, elle le freine.</p></div>
+      <p>Au-dessus de la ligne, les ailes poussent le vélo ; au-dessous, elles le freinent.</p></div>
   </div>
   <div class="act" role="group" aria-label="Essais">
     <button type="button" data-e="vire">Le vélo vire</button><button type="button" data-e="vent">Le vent tourne</button>
     <button type="button" data-e="saute">Saute de vent</button><button type="button" data-e="tour">Tour complet du vélo</button>
   </div>
   <div class="reg">
-    <div><label for="bD">Butée, vent du côté du vélo <output id="bDO"></output></label><input type="range" id="bD" min="0" max="12" step="0.5" value="7"></div>
-    <div><label for="bG">Butée, vent du côté de l'ama <output id="bGO"></output></label><input type="range" id="bG" min="0" max="12" step="0.5" value="5"></div>
-    <label class="ligne" for="neu"><input type="checkbox" id="neu"> Aile au neutre : cordon lâché</label>
+    <div><label for="but">Butées du levier, des deux côtés <output id="butO"></output></label><input type="range" id="but" min="0" max="12" step="0.5" value="5"></div>
+    <label class="ligne" for="neu"><input type="checkbox" id="neu"> Ailes au neutre : cordon lâché</label>
     <div><label for="vt">Vent annoncé par la météo <output id="vtO"></output></label><input type="range" id="vt" min="5" max="40" step="1" value="20"></div>
     <div><label for="dir">Direction du vent <output id="dirO"></output></label><input type="range" id="dir" min="-180" max="180" step="5" value="90"></div>
     <label class="ligne" for="agi"><input type="checkbox" id="agi"> Rafales</label>
     <div><label for="vb">Vitesse du vélo <output id="vbO"></output></label><input type="range" id="vb" min="0" max="35" step="1" value="25"></div>
-    <div><label for="aire">Surface de l'aile <output id="aireO"></output></label><input type="range" id="aire" min="1.4" max="2.6" step="0.1" value="1.4"></div>
-    <div><label for="cp">Centre de poussée de l'aile</label><select id="cp"><option value="0">au quart de la corde, comme sur la page de l'aile</option><option value="1">18 à 22 % de la corde, calculé en air agité</option></select></div>
+    <div><label for="cp">Centre de poussée de l'aile</label><select id="cp"><option value="0">au quart de la corde, comme sur la page de l'aile</option><option value="1">19 à 23 % de la corde, calculé en air agité</option></select></div>
   </div>
 </div>
 
 <div class="loupes">
   <div class="loupe"><svg id="pied" viewBox="-150 -150 300 300" role="img" aria-label="Le pied de l'aile vu de dessus : l'anneau de sandow tire le bout du levier vers la bobine, jusqu'à une butée"></svg>
-    <div><h2>Au pied de l'aile</h2><p>L'anneau de sandow entoure le mât, le bout du levier et une bobine, qu'un cordon tient derrière le mât. Quand l'aile passe de l'autre côté, le sandow tire le levier dans l'autre sens, jusqu'à sa butée. La petite bobine, devant le mât, sert quand on a retourné le vélo.</p></div></div>
-  <div class="loupe"><svg id="queue" viewBox="-115 -62 230 240" role="img" aria-label="La queue vue de dessus, au bout du balancier, avec ses deux bras et ses deux cordelettes"></svg>
-    <div><h2>Au bout du balancier</h2><p>Deux cordelettes relient le levier à la queue, qui tourne du même angle que lui et donne à l'aile son incidence. Cordon lâché, la bobine revient contre le mât, le sandow remet le levier au milieu, et la queue revient dans l'axe.</p></div></div>
+    <div><h2>Au pied de l'aile</h2><p>L'anneau de sandow entoure le mât, le bout du levier et une bobine, qu'un cordon tient derrière le mât. Quand l'aile passe de l'autre côté, le sandow tire le levier dans l'autre sens, jusqu'à sa butée, en rouge. Les deux ailes ont le même montage.</p></div></div>
+  <div class="loupe"><svg id="queue" viewBox="-115 -62 230 240" role="img" aria-label="La queue vue de dessus, au bout de son tube, avec ses deux bras et ses deux cordelettes"></svg>
+    <div><h2>Au bout du tube de queue</h2><p>Deux cordelettes montent des deux bouts du levier jusqu'à la queue, qui tourne du même angle que lui et donne à l'aile son incidence. Cordon lâché, la bobine revient contre le mât, le sandow remet le levier au milieu, et la queue revient dans l'axe.</p></div></div>
 </div>
 </section>
 
 <section class="fiche" aria-labelledby="lire-t">
 <h2 id="lire-t">Ce que le schéma calcule</h2>
 <ul>
-<li>Le modèle est celui de la <a href="aile.html#queue">page de l'aile</a>, avec en plus les rafales, l'anneau de sandow et l'articulation de la queue. Avec le vélo et le cycliste, AMIKE pèse 122 kg, pour 0,74 m² de SCx ; le vélo seul, 93 kg et 0,50 m².</li>
-<li>La force nécessaire compte le roulement et l'air, à plat. Sans vent, à 25 km/h, il faut environ 200 W avec AMIKE, contre 135 au vélo seul : l'aile doit d'abord rembourser le caisson.</li>
+<li>Le modèle est celui de la <a href="aile.html#queue">page de l'aile</a>, avec en plus les rafales, l'anneau de sandow et l'articulation de la queue. Les deux ailes reçoivent le même vent et bougent ensemble. Avec le vélo et le cycliste, CATABIKE pèse 114 kg, pour 0,60 m² de SCx ; le vélo seul, 93 kg et 0,50 m².</li>
+<li>La force nécessaire compte le roulement et l'air, à plat. Sans vent, à 25 km/h, il faut environ 170 W avec CATABIKE, contre 135 au vélo seul : les ailes doivent d'abord rembourser le châssis.</li>
 <li>Le centre de poussée de l'aile n'est pas bien connu à ces vitesses. Les deux choix encadrent le résultat.</li>
-<li>L'aile d'AMIKE fait 1,43 m². Au-delà, c'est une piste : ni le mât, ni le lest, ni la place du cycliste n'ont encore été vérifiés pour elle.</li>
-<li>Tout est calculé, rien n'est mesuré. Les cotes et les pièces sont dans la <a href="construction.html#levier">construction</a> ; le levier se voit aussi en volume, dans la <a href="velo-prao-3d.html">maquette 3D</a>.</li>
+<li>Par vent apparent faible, le sandow tire trop fort pour le vent : l'aile se braque trop, décroche et pousse moins. C'est le prix de la simplicité.</li>
+<li>Une roue avant se lève à partir de 160 N d'effort de côté. Au-dessus de 35 km/h de vent annoncé, on met les ailes au neutre.</li>
+<li>Tout est calculé, rien n'est mesuré. Les cotes et les pièces sont dans la <a href="construction.html#levier">construction</a> ; le levier se voit aussi en volume, dans la <a href="catabike-3d.html">maquette 3D</a>.</li>
 </ul>
 </section>
 </main>
@@ -145,20 +144,21 @@ text{font-family:var(--font-body);fill:var(--muted)}
 <script>
 {
 /* Modèle : celui de la page « Aile autoréglante », plus la queue commandée au pied par un anneau de sandow. Unités SI, angles en radians. */
-const D2=Math.PI/180,RHO=1.225,S=1.43,C=.55,AR=4.73,AW=2*Math.PI*AR/(2+Math.sqrt(AR*AR+4)),KI=1/(Math.PI*.85*AR),AT=2*Math.PI*3/(2+Math.sqrt(13));
+/* S : une aile ; AR : l'allongement compte la gêne de sa voisine ; lt : bras de la queue ; St, ct : sa surface et sa corde */
+const D2=Math.PI/180,RHO=1.225,S=.735,C=.30,AR=6.586,AW=2*Math.PI*AR/(2+Math.sqrt(AR*AR+4)),KI=1/(Math.PI*.85*AR),AT=3.7203,lt=.55,St=.1054,ct=.17,LIM=160;
 const tour=x=>{x=(x+Math.PI)%(2*Math.PI);return (x<0?x+2*Math.PI:x)-Math.PI;};
 /* Aile : [portance, traînée, centre de poussée en part de corde] pour une incidence a > 0 */
-function polPage(a){const CL=AW*a,as=1.05/AW;if(CL<=1.05)return [CL,.026+KI*CL*CL,.25];
-  const N=1.2*Math.sin(a),x=Math.min(a,Math.PI-a),p=.25+.25*Math.max(0,Math.min(1,(x-as)/(Math.PI/2-as)));return [N*Math.cos(a),.026+N*Math.sin(a),a>Math.PI/2?1-p:p];}
+function polPage(a){const CL=AW*a,as=1.05/AW;if(CL<=1.05)return [CL,.032+KI*CL*CL,.25];
+  const N=1.2*Math.sin(a),x=Math.min(a,Math.PI-a),p=.25+.25*Math.max(0,Math.min(1,(x-as)/(Math.PI/2-as)));return [N*Math.cos(a),.032+N*Math.sin(a),a>Math.PI/2?1-p:p];}
 const polTable=T=>a=>{const d=a/D2;let i=1;while(i<T.length-1&&T[i][0]<d)i++;const p=T[i-1],q=T[i],f=(d-p[0])/(q[0]-p[0]);return [1,2,3].map(k=>p[k]+f*(q[k]-p[k]));};
-const queueCN=a=>{a=tour(a);const s=a<0?-1:1,x=Math.abs(a),y=Math.min(x,Math.PI-x);return s*(AT*y<=1?AT*y*Math.cos(y):1.2*Math.sin(y));};
+const queueCN=a=>{a=tour(a);const s=a<0?-1:1,x=Math.abs(a),y=Math.min(x,Math.PI-x);return s*(AT*y<=.95?AT*y*Math.cos(y):1.2*Math.sin(y));};
 const sillage=a=>.45*Math.max(0,Math.min(1,(Math.PI/2-Math.abs(a))/(Math.PI/2-.35)));
-/* Au pied de l'aile, en mètres : la bobine derrière le mât, cordon tiré, ou contre lui ; l'axe du levier, ses deux bras, la distance des butées, les œillets des cordelettes ;
-   le tour de l'anneau au repos ; r : rayons du mât, de la bobine et de la goupille, sandow compris */
-const LEV={fixe:.175,repos:.031,pivot:.26,bras:.06,arr:.07,but:.066,oeil:.02,anneau:.45,d:3,r:[.0265,.0075,.0055]};
-/* L'anneau, enveloppe de quatre ronds : le mât, la goupille, la bobine du cordon qu'on tire, et celle de l'autre sens, au repos devant le mât. th : orientation de l'aile dans le
+/* Au pied de l'aile, en mètres : la bobine derrière le mât, cordon tiré, ou contre lui ; l'axe du levier, son bras, la demi-largeur de sa barre et la place des butées ;
+   le tour de l'anneau au repos et son diamètre, en mm ; r : rayons du mât, de la bobine et de la goupille, sandow compris */
+const LEV={fixe:.105,repos:.0235,pivot:.165,bras:.040,barre:.033,but:.028,anneau:.29,d:3,r:[.0175,.0065,.0045]};
+/* L'anneau, enveloppe de trois ronds : le mât, la goupille et la bobine. th : orientation de l'aile dans le
    repère du vélo ; fi : angle du levier, le même que celui de la queue */
-function anneau(th,fi,tire){const e=tire?LEV.fixe:LEV.repos,x=Math.cos(th),y=Math.sin(th),c=[[0,0,LEV.r[0]],[LEV.pivot-LEV.bras*Math.cos(fi),LEV.bras*Math.sin(fi),LEV.r[2]],[e*x,e*y,LEV.r[1]],[-LEV.repos*x,-LEV.repos*y,LEV.r[1]]],o=[];let t=0;
+function anneau(th,fi,tire){const e=tire?LEV.fixe:LEV.repos,x=Math.cos(th),y=Math.sin(th),c=[[0,0,LEV.r[0]],[LEV.pivot-LEV.bras*Math.cos(fi),LEV.bras*Math.sin(fi),LEV.r[2]],[e*x,e*y,LEV.r[1]]],o=[];let t=0;
   for(let k=0;k<180;k++){const a=k*2*D2,u=Math.cos(a),v=Math.sin(a);let b=-9,j=0;for(let i=0;i<c.length;i++){const h=c[i][0]*u+c[i][1]*v+c[i][2];if(h>b){b=h;j=i;}}o.push([c[j][0]+c[j][2]*u,c[j][1]+c[j][2]*v]);t+=b;}
   return {pts:o,tour:t*2*D2};}
 /* Couples tirés de l'énergie de l'anneau, sur l'aile (A) et sur le levier (L), cordon tiré ou lâché */
@@ -167,60 +167,61 @@ function couples(tire){const U=[];for(let i=0;i<=NT;i++){const r=[];for(let j=0;
   return {A:U.map((r,i)=>r.map((_,j)=>{const a=Math.max(0,i-1),b=Math.min(NT,i+1);return (U[b][j]-U[a][j])/((b-a)*2*Math.PI/NT);})),L:U.map(r=>r.map((_,j)=>{const a=Math.max(0,j-1),b=Math.min(NF,j+1);return -(r[b]-r[a])/((b-a)*2*FM/NF);}))};}
 const TIRE=couples(true),LACHE=couples(false);
 const lit=(T,th,fi)=>{const x=(tour(th)+Math.PI)/(2*Math.PI)*NT,i=Math.min(NT-1,Math.floor(x)),f=x-i,y=Math.max(0,Math.min(NF-1e-6,(fi/FM+1)/2*NF)),j=Math.floor(y),g=y-j;return (1-f)*((1-g)*T[i][j]+g*T[i][j+1])+f*((1-g)*T[i+1][j]+g*T[i+1][j+1]);};
-/* Un pas de temps. e : état {psi, om, d, dd}, orientation de l'aile et angle de la queue, avec leurs vitesses ; s : {neutre, butees:[vent côté vélo, vent côté ama]} en degrés */
+/* Un pas de temps. e : état {psi, om, d, dd}, orientation de l'aile et angle de la queue, avec leurs vitesses ; s : {neutre, butees:[un côté, l'autre]} en degrés */
 function pas(e,s,pol,H,Hd,V,b,dt){
-  const U=Math.max(V,.3),q=.5*RHO*U*U,th=tour(e.psi-H),a=tour(b-th),sg=a<0?-1:1,I=2,xt=.01,mt=.3,dc=.04,It=mt*(dc*dc+.0676/12)+.0015,M12=It+mt*dc*(1-xt),K=s.neutre?LACHE:TIRE,B=s.butees[0]*D2,P=s.butees[1]*D2;
-  const [l,D,cp]=pol(Math.abs(a)),CL=sg*l,CN=CL*Math.cos(a)+D*Math.sin(a),Fq=q*.2*queueCN(a*(1-sillage(a))-e.d-(e.om+xt*e.dd)/U);
+  const U=Math.max(V,.3),q=.5*RHO*U*U,th=tour(e.psi-H),a=tour(b-th),sg=a<0?-1:1,I=.1526,xt=.006,mt=.15,dc=.02,It=mt*(dc*dc+ct*ct/12)+.0003,M12=It+mt*dc*(lt-xt),K=s.neutre?LACHE:TIRE,B=s.butees[0]*D2,P=s.butees[1]*D2;
+  const [l,D,cp]=pol(Math.abs(a)),CL=sg*l,CN=CL*Math.cos(a)+D*Math.sin(a),Fq=q*St*queueCN(a*(1-sillage(a))-e.d-(lt*e.om+xt*e.dd)/U);
   let T=lit(K.A,th,e.d);T*=1+.2*Math.tanh((e.om-Hd)*(T>0?1:-1)/.05);
-  const Q1=q*S*CN*(cp-.2)*C+Fq-.35*q*S*C*C*e.om/U-T-(.1+.0047*q)*Math.tanh((e.om-Hd)/.02),Q2=Fq*xt+lit(K.L,th,e.d)-.15*q*.2*.0676*(e.dd+e.om)/U-.03*Math.tanh(e.dd/.05),det=I*It-M12*M12;
+  const Q1=q*S*CN*(cp-.2)*C+Fq*lt-.35*q*S*C*C*e.om/U-T-(.05+.0015*q)*Math.tanh((e.om-Hd)/.02),Q2=Fq*xt+lit(K.L,th,e.d)-.15*q*St*ct*ct*(e.dd+e.om)/U-.012*Math.tanh(e.dd/.05),det=I*It-M12*M12;
   let od=(It*Q1-M12*Q2)/det,ddd=(I*Q2-M12*Q1)/det;
   if((e.d>=B&&ddd>0&&e.dd>=0)||(e.d<=-P&&ddd<0&&e.dd<=0)){od=Q1/I;ddd=0;e.dd=0;}
   e.dd+=dt*ddd;e.om+=dt*od;e.d+=dt*e.dd;
-  if(e.d>B){e.d=B;if(e.dd>0)e.dd*=-.15;}if(e.d<-P){e.d=-P;if(e.dd<0)e.dd*=-.15;}
+  /* le choc du levier sur une butée agit aussi sur l'aile */
+  if((e.d>B&&e.dd>0)||(e.d<-P&&e.dd<0)){const v=Math.abs(e.dd)>.05?-.15*e.dd:0;e.om+=M12/I*(e.dd-v);e.dd=v;}e.d=Math.max(-P,Math.min(B,e.d));
   e.psi+=dt*e.om;
   const L=q*S*CL,X=q*S*D;return {a,th,V,b,avant:L*Math.sin(b)-X*Math.cos(b),cote:-L*Math.cos(b)-X*Math.sin(b)};}
 function apparent(H,phi,Vt,vb){const g=phi-H,x=Vt*Math.cos(g)+vb,y=Vt*Math.sin(g);return [Math.hypot(x,y),Math.atan2(y,x)];}
-const AGITE=[[0,0.0,0.0156,0.1804],[1,0.0632,0.0118,0.1804],[2,0.1248,0.0131,0.183],[3,0.1863,0.015,0.1831],[4,0.2483,0.0172,0.1828],[5,0.3109,0.0201,0.1833],[6,0.3742,0.0237,0.1848],[7,0.4408,0.0281,0.1888],[8,0.5138,0.0338,0.1963],[9,0.5877,0.0403,0.2037],[10,0.6605,0.0478,0.2095],[11,0.7288,0.0534,0.2142],[12,0.7997,0.0649,0.2176],[13,0.8627,0.0705,0.2199],[14,0.908,0.0818,0.2151],[15,0.9443,0.0902,0.2098],[16,0.9691,0.0967,0.2053],[17,0.9968,0.1075,0.2026],[18,1.0128,0.1162,0.201],[19,0.9396,0.1294,0.2135],[20,0.8358,0.1569,0.2394],[21,0.7575,0.1754,0.258],[22,0.7034,0.1912,0.271],[23,0.641,0.2013,0.2828],[24,0.5819,0.2154,0.2952],[25,0.5259,0.2338,0.3084],[26,0.4728,0.2566,0.3222],[27,0.4854,0.2733,0.325],[28,0.4974,0.2905,0.3278],[29,0.5088,0.308,0.3306],[30,0.5196,0.326,0.3333],[35,0.5638,0.4208,0.3472],[40,0.5909,0.5218,0.3611],[45,0.6,0.626,0.375],[50,0.5909,0.7302,0.3889],[55,0.5638,0.8312,0.4028],[60,0.5196,0.926,0.4167],[65,0.4596,1.0117,0.4306],[70,0.3857,1.0856,0.4444],[75,0.3,1.1456,0.4583],[80,0.2052,1.1898,0.4722],[85,0.1042,1.2169,0.4861],[90,0.0,1.226,0.5],[95,-0.1042,1.2169,0.5139],[100,-0.2052,1.1898,0.5278],[105,-0.3,1.1456,0.5417],[110,-0.3857,1.0856,0.5556],[115,-0.4596,1.0117,0.5694],[120,-0.5196,0.926,0.5833],[125,-0.5638,0.8312,0.5972],[130,-0.5909,0.7302,0.6111],[135,-0.6,0.626,0.625],[140,-0.5909,0.5218,0.6389],[145,-0.5638,0.4208,0.6528],[150,-0.5196,0.326,0.6667],[155,-0.4596,0.2403,0.6806],[160,-0.3857,0.1664,0.6944],[165,-0.3,0.1064,0.7083],[170,-0.2052,0.0622,0.7222],[175,-0.1042,0.0351,0.7361],[180,-0.0,0.026,0.75]];
+const AGITE=[[0,0.0,0.0199,0.1925],[1,0.0723,0.0181,0.1925],[2,0.1427,0.0191,0.1954],[3,0.2145,0.0208,0.199],[4,0.2884,0.0232,0.2034],[5,0.3656,0.0264,0.2092],[6,0.4463,0.0306,0.2155],[7,0.5259,0.0355,0.2196],[8,0.6041,0.0412,0.2224],[9,0.6802,0.0475,0.2246],[10,0.7545,0.0545,0.2268],[11,0.8222,0.0618,0.2278],[12,0.8615,0.0678,0.2209],[13,0.8888,0.0735,0.2123],[14,0.9123,0.0798,0.2051],[15,0.9319,0.087,0.2],[16,0.9457,0.0953,0.197],[17,0.8739,0.108,0.2083],[18,0.7998,0.123,0.2227],[19,0.7073,0.1508,0.2487],[20,0.6357,0.1694,0.2673],[21,0.581,0.1836,0.2815],[22,0.5315,0.1985,0.2943],[23,0.4871,0.2114,0.3052],[24,0.4459,0.2285,0.3167],[25,0.4596,0.2443,0.3194],[26,0.4728,0.2606,0.3222],[27,0.4854,0.2773,0.325],[28,0.4974,0.2945,0.3278],[29,0.5088,0.312,0.3306],[30,0.5196,0.33,0.3333],[35,0.5638,0.4248,0.3472],[40,0.5909,0.5258,0.3611],[45,0.6,0.63,0.375],[50,0.5909,0.7342,0.3889],[55,0.5638,0.8352,0.4028],[60,0.5196,0.93,0.4167],[65,0.4596,1.0157,0.4306],[70,0.3857,1.0896,0.4444],[75,0.3,1.1496,0.4583],[80,0.2052,1.1938,0.4722],[85,0.1042,1.2209,0.4861],[90,0.0,1.23,0.5],[95,-0.1042,1.2209,0.5139],[100,-0.2052,1.1938,0.5278],[105,-0.3,1.1496,0.5417],[110,-0.3857,1.0896,0.5556],[115,-0.4596,1.0157,0.5694],[120,-0.5196,0.93,0.5833],[125,-0.5638,0.8352,0.5972],[130,-0.5909,0.7342,0.6111],[135,-0.6,0.63,0.625],[140,-0.5909,0.5258,0.6389],[145,-0.5638,0.4248,0.6528],[150,-0.5196,0.33,0.6667],[155,-0.4596,0.2443,0.6806],[160,-0.3857,0.1704,0.6944],[165,-0.3,0.1104,0.7083],[170,-0.2052,0.0662,0.7222],[175,-0.1042,0.0391,0.7361],[180,-0.0,0.03,0.75]];
 const $=i=>document.getElementById(i),nf=(x,n=0)=>{const v=x.toFixed(n).replace('.',',');return (/^-[0,.]*$/.test(v)?v.slice(1):v).replace('-','−');};
 const POL=[polPage,polTable(AGITE)],KH=.7104,calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const sysn={neutre:false,butees:[7,5]};
+const sysn={neutre:false,butees:[5,5]};
 
 /* ---------- dessins fixes ---------- */
 const profil=(c,t,nez,k)=>{const h=[];for(let i=0;i<=22;i++){const x=(1-Math.cos(Math.PI*i/22))/2;h.push([5*t*c*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1036*x**4),nez+c*x]);}
   return 'M'+h.concat(h.slice().reverse().map(p=>[-p[0],p[1]])).map(p=>(p[0]*k).toFixed(1)+','+(p[1]*k).toFixed(1)).join('L')+'Z';};
-const caisson=[[.7,-.4],[1.215,-.175],[1.215,.175],[.645,.58],[.235,.9],[-.235,.9],[-.645,.58],[-1.215,.175],[-1.215,-.175],[-.7,-.4]].map(p=>(84-p[1]*100).toFixed(1)+','+(-p[0]*100).toFixed(1)).join(' ');
+/* l'engin vu de dessus : EV pixels par mètre, x vers l'avant depuis l'axe de la roue arrière, w vers la droite ; il tourne autour de XC */
+const EV=150,XC=.62,pv=(x,w)=>(w*EV).toFixed(1)+','+((XC-x)*EV).toFixed(1),MA=[-.6,.6].map(w=>[w*EV,(XC-1)*EV]);
+const demi=x=>Math.max(.0015,x>.95?.065*(1-((x-.95)/.45)**2.2):.065*(1-((.95-x)/1.25)**3.5)),coque=w=>{const a=[...Array(21)].map((_,i)=>-.3+.085*i);return 'M'+a.map(x=>pv(x,w-demi(x))).concat(a.slice().reverse().map(x=>pv(x,w+demi(x)))).join('L')+'Z';};
+const roue=(x,w,l,e)=>`<rect x="${((w-e/2)*EV).toFixed(1)}" y="${((XC-x-l/2)*EV).toFixed(1)}" width="${e*EV}" height="${l*EV}" rx="${e*EV/2}" fill="var(--ink)"/>`,bande=(a,b)=>`<path d="M${pv(a,-.56)}L${pv(a,.56)}L${pv(b,.56)}L${pv(b,-.56)}Z" fill="var(--wood)" stroke="var(--muted)" stroke-width="1.2"/>`;
 $('scene').innerHTML=`
 <g id="air">${Array.from({length:15},(_,i)=>`<line class="f" x1="${(i-7)*58}" x2="${(i-7)*58}" y1="-420" y2="420" stroke="var(--wind)" stroke-width="2" stroke-linecap="round" stroke-dasharray="30 110" opacity=".28"/>`).join('')}
 <path d="M0,-240V-202M-9,-211L0,-196L9,-211" fill="none" stroke="var(--wind)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g id="velo"><polygon points="${caisson}" fill="var(--wood)" stroke="var(--muted)" stroke-width="1.2"/>
-<rect x="12" y="-19" width="8" height="38" rx="4" fill="var(--ink)"/><rect x="79.5" y="-84" width="9" height="68" rx="4.5" fill="var(--ink)"/><rect x="79.5" y="26" width="9" height="68" rx="4.5" fill="var(--ink)"/>
-<path d="M84,-50V60M62,-36Q84,-46 106,-36" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
-<ellipse cx="84" cy="19" rx="21" ry="15" fill="var(--muted)"/><path d="M67,14Q62,-14 64,-34M101,14Q106,-14 104,-34" fill="none" stroke="var(--muted)" stroke-width="7" stroke-linecap="round"/><circle cx="84" cy="4" r="11" fill="var(--ink)"/>
+<g id="velo">${bande(.91,.765)}${bande(.11,0)}${[-.6,.6].map(w=>roue(1.06,w,.4,.05)+`<path d="${coque(w)}" fill="var(--wood)" stroke="var(--muted)" stroke-width="1.2"/>`).join('')}${roue(0,0,.69,.05)}
+<path d="M${pv(.92,0)}L${pv(0,0)}M${pv(.82,-.3)}Q${pv(.9,-.1)} ${pv(.9,0)}Q${pv(.9,.1)} ${pv(.82,.3)}" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+<path d="M${pv(.36,-.17)}Q${pv(.66,-.3)} ${pv(.8,-.28)}M${pv(.36,.17)}Q${pv(.66,.3)} ${pv(.8,.28)}" fill="none" stroke="var(--muted)" stroke-width="10" stroke-linecap="round"/><ellipse cx="0" cy="${(XC-.3)*EV}" rx="30" ry="21" fill="var(--muted)"/><circle cx="0" cy="${(XC-.4)*EV}" r="15" fill="var(--ink)"/>
 <path id="fl" fill="var(--good)"/></g>
-<g id="aile"><line y1="-73" y2="94" stroke="var(--ink)" stroke-width="4"/><rect x="-5" y="-77" width="10" height="12" rx="2" fill="var(--ink)"/>
-<g id="t1"><path id="q1" fill="var(--tail)"/></g>
-<path id="a1" fill="color-mix(in srgb,var(--wind) 55%,var(--surface))" fill-opacity=".82" stroke="var(--wind)" stroke-width="1.5"/>
-<path id="b1" fill="none" stroke="var(--band)" stroke-width="2.5"/></g>
-<circle r="4.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+${[0,1].map(()=>`<g class="aile"><line y1="${-.4*EV}" y2="${lt*EV}" stroke="var(--ink)" stroke-width="4"/><rect x="-5" y="${-.4*EV-6}" width="10" height="12" rx="2" fill="var(--ink)"/>
+<g class="t1"><path d="__TAIL__" fill="var(--tail)"/></g>
+<path d="__WING__" fill="color-mix(in srgb,var(--wind) 55%,var(--surface))" fill-opacity=".82" stroke="var(--wind)" stroke-width="1.5"/>
+<path class="b1" fill="none" stroke="var(--band)" stroke-width="2.5"/><circle r="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></g>`).join('').replaceAll('__TAIL__',profil(ct,.12,-.037,EV)).replaceAll('__WING__',profil(C,.18,-.2*C,EV))}
 <text id="lV" font-size="15" font-weight="600" style="fill:var(--wind)" text-anchor="middle" class="h"></text><text id="lQ" font-size="15" style="fill:var(--tail)" font-weight="600" text-anchor="middle" class="h"></text>`;
-const EP=380,EQ=520,bout=LEV.pivot-LEV.bras,ox=LEV.oeil*EP,g6=LEV.bras*EQ;
+const EP=620,EQ=800,g6=.036*EQ;
 $('pied').innerHTML=`
 <rect x="-150" y="-150" width="300" height="300" rx="8" fill="var(--wood)" opacity=".55"/>
-<g id="p2"><path id="a2" fill="var(--wind)" opacity=".16"/><path id="c2" fill="none" stroke="var(--tail)" stroke-width="2"/><path id="b2" fill="none" stroke="var(--band)" stroke-width="5" stroke-linejoin="round"/>
-<g id="lev"><path d="M0,${-LEV.bras*EP}V${LEV.arr*EP}" stroke="var(--tail)" stroke-width="7" stroke-linecap="round"/><circle cy="${-LEV.bras*EP}" r="3.6" fill="var(--ink)"/><circle r="4.6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.4"/></g>
-<circle cx="${-ox}" cy="${bout*EP}" r="2.6" fill="var(--surface)" stroke="var(--tail)" stroke-width="1.6"/><circle cx="${ox}" cy="${bout*EP}" r="2.6" fill="var(--surface)" stroke="var(--tail)" stroke-width="1.6"/>
+<g id="p2"><path d="${profil(C,.18,-.2*C,EP)}" fill="var(--wind)" opacity=".16"/><path id="b2" fill="none" stroke="var(--band)" stroke-width="5" stroke-linejoin="round"/>
+<g id="lev"><path d="M0,${-LEV.bras*EP}V0M${-LEV.barre*EP},0H${LEV.barre*EP}" stroke="var(--tail)" stroke-width="7" stroke-linecap="round"/><circle cy="${-LEV.bras*EP}" r="3.6" fill="var(--ink)"/><circle r="4.6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.4"/><circle cx="${-LEV.barre*EP}" r="2.4" fill="var(--surface)"/><circle cx="${LEV.barre*EP}" r="2.4" fill="var(--surface)"/></g>
 <circle id="sD" r="3.8" fill="var(--bad)"/><circle id="sG" r="3.8" fill="var(--bad)"/></g>
-<circle r="9.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><circle cy="${-LEV.repos*EP-1.5}" r="3.2" fill="var(--cord)" stroke="var(--ink)" stroke-width="1.2"/><circle id="pf" r="4.6" fill="var(--cord)" stroke="var(--ink)" stroke-width="1.5"/>
+<circle r="${.016*EP}" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><circle id="pf" r="4.6" fill="var(--cord)" stroke="var(--ink)" stroke-width="1.5"/>
 <path d="M0,-142l7,12h-14z" fill="var(--muted)"/><text id="lA" x="12" y="-131" font-size="13"></text>
 <text id="lM" x="17" y="-10" font-size="14" class="h"></text><text id="lP" class="h" font-size="14"></text><text id="lL" font-size="14" class="h"></text>`;
 $('queue').innerHTML=`<path d="M0,-62V0" stroke="var(--ink)" stroke-width="13"/><path id="c1" fill="none" stroke="var(--tail)" stroke-width="2.5"/><text id="lC" x="42" y="-44" font-size="13"></text><text id="lC2" x="42" y="-28" font-size="13"></text><text id="lB" x="-42" y="-44" font-size="13" text-anchor="end"></text>
-<g id="t2"><path d="${profil(.26,.12,-.055,EQ)}" fill="var(--tail)"/><path d="M${-g6},0H${g6}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g><circle r="4.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>
+<g id="t2"><path d="${profil(ct,.12,-.037,EQ)}" fill="var(--tail)"/><path d="M${-g6},0H${g6}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g><circle r="4.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>
 <text id="lD" y="156" font-size="15" font-weight="600" text-anchor="middle" style="fill:var(--tail)"></text>`;
 const ecrit=(i,t)=>{$(i).textContent=t;};
-ecrit('lV','vent apparent');ecrit('lQ','queue');ecrit('lA','avant du vélo');ecrit('lM','mât');ecrit('lL','levier');ecrit('lC','cordelettes,');ecrit('lC2','vers le levier');ecrit('lB','balancier');
+ecrit('lV','vent apparent');ecrit('lQ','queue');ecrit('lA','avant du vélo');ecrit('lM','mât');ecrit('lL','levier');ecrit('lC','cordelettes,');ecrit('lC2','vers le levier');ecrit('lB','tube');
 
 /* ---------- état ---------- */
-let pol=POL[0],Vt=20*KH/3.6,vb=25/3.6,k=1,H=0,phi=90*D2,bouge=false,tps=0,off=0,auto=calme?0:3,prochain=1.6,ouT=[0,0],ouF=[0,0],hist=[],dit='',moyF=0,moyR=0,moyS=0;
+let pol=POL[0],Vt=20*KH/3.6,vb=25/3.6,loin=1,H=0,phi=90*D2,bouge=false,tps=0,off=0,auto=calme?0:3,prochain=1.6,ouT=[0,0],ouF=[0,0],hist=[],dit='',moyF=0,moyR=0,moyS=0;
 const e={psi:0,om:0,d:0,dd:0};
 const cale=()=>{const [,b]=apparent(H,phi,Vt,vb);e.psi=H+b-Math.sign(b)*.2;e.om=0;e.d=Math.sign(b)*4*D2;e.dd=0;};cale();
 const lisse=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
@@ -233,35 +234,35 @@ function avance(dt){tps+=dt;let Hd=0;
   for(const q of ['H','phi']){const m=R[q];if(!m)continue;const x=(tps-m.t0)/m.d,v=m.a+(m.b-m.a)*lisse(x);if(q==='H'){Hd=(v-H)/dt;H=v;}else phi=v;if(!m.main)bouge=true;if(x>=1)R[q]=null;}
   let u=0,w=0;if($('agi').checked){const a=Math.exp(-dt/3.75),s=Math.sqrt(1-a*a),f=Math.exp(-dt/.25);for(let i=0;i<2;i++){ouT[i]=a*ouT[i]+s*Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());ouF[i]=f*ouF[i]+(1-f)*ouT[i];}u=.23*Vt*ouF[0];w=.19*Vt*ouF[1];}
   const g=phi-H,al=Vt+u,x=al*Math.cos(g)-w*Math.sin(g)+vb,y=al*Math.sin(g)+w*Math.cos(g),V=Math.hypot(x,y),r=pas(e,sysn,pol,H,Hd,V,Math.atan2(y,x),dt);
-  r.avant*=k;r.cote*=k;r.faut=.0055*(122+3.75*(k-1))*9.81+.5*RHO*.74*V*x;r.seul=.005*93*9.81+.5*RHO*.5*V*x;const z=dt/.8;moyF+=(r.avant-moyF)*z;moyR+=(r.faut-moyR)*z;moyS+=(r.seul-moyS)*z;return r;}
+  r.avant*=2;r.cote*=2;r.faut=.0059*114*9.81+.5*RHO*.60*V*x;r.seul=.005*93*9.81+.5*RHO*.5*V*x;const z=dt/.8;moyF+=(r.avant-moyF)*z;moyR+=(r.faut-moyR)*z;moyS+=(r.seul-moyS)*z;return r;}
 function dessine(r){
   const th=tour(e.psi-H),W=(H+r.b)/D2,env=anneau(th,e.d,!sysn.neutre).pts,chemin=q=>'M'+env.filter((_,i)=>i%3===0).map(p=>(p[1]*q).toFixed(1)+','+(p[0]*q).toFixed(1)).join('L')+'Z',dd=(e.d/D2).toFixed(2);
-  $('velo').setAttribute('transform',`rotate(${(H/D2).toFixed(2)})`);$('aile').setAttribute('transform',`rotate(${(e.psi/D2).toFixed(2)})`);$('air').setAttribute('transform',`rotate(${W.toFixed(2)})`);
-  $('t1').setAttribute('transform',`translate(0,93.5) rotate(${dd})`);$('t2').setAttribute('transform',`rotate(${dd})`);$('lev').setAttribute('transform',`translate(0,${LEV.pivot*EP}) rotate(${dd})`);
-  for(const [i,q] of [['b1',100],['b2',EP]])$(i).setAttribute('d',chemin(q));$('p2').setAttribute('transform',`rotate(${(th/D2).toFixed(2)})`);
-  const bx=(LEV.bras*Math.sin(e.d)*EP).toFixed(1),by=((LEV.pivot-LEV.bras*Math.cos(e.d))*EP).toFixed(1);$('c2').setAttribute('d',`M${-ox},${bout*EP}L${bx},${by}L${ox},${bout*EP}`);
+  const ch=Math.cos(H),sh=Math.sin(H),pm=MA.map(([x,y])=>[x*ch-y*sh,x*sh+y*ch]),q=e.psi;
+  $('velo').setAttribute('transform',`rotate(${(H/D2).toFixed(2)})`);document.querySelectorAll('.aile').forEach((g,i)=>g.setAttribute('transform',`translate(${pm[i].map(v=>v.toFixed(1))}) rotate(${(q/D2).toFixed(2)})`));$('air').setAttribute('transform',`rotate(${W.toFixed(2)})`);
+  document.querySelectorAll('.t1').forEach(g=>g.setAttribute('transform',`translate(0,${lt*EV}) rotate(${dd})`));$('t2').setAttribute('transform',`rotate(${dd})`);$('lev').setAttribute('transform',`translate(0,${LEV.pivot*EP}) rotate(${dd})`);
+  document.querySelectorAll('.b1').forEach(g=>g.setAttribute('d',chemin(EV)));$('b2').setAttribute('d',chemin(EP));$('p2').setAttribute('transform',`rotate(${(th/D2).toFixed(2)})`);
+  /* le mot « queue » suit l'aile dont la queue est la plus loin du centre */
+  const au=pm.map(([x,y])=>-x*Math.sin(q)+y*Math.cos(q));if(au[1-loin]>au[loin]+25)loin=1-loin;$('lQ').setAttribute('x',(pm[loin][0]-Math.sin(q)*125).toFixed(1));$('lQ').setAttribute('y',(pm[loin][1]+Math.cos(q)*122+5).toFixed(1));
   const cx=g6*Math.cos(e.d),cy=g6*Math.sin(e.d);$('c1').setAttribute('d',`M${-g6*.9},-62L${-cx.toFixed(1)},${-cy.toFixed(1)}M${g6*.9},-62L${cx.toFixed(1)},${cy.toFixed(1)}`);
   if(!calme){off-=r.V*.55;document.querySelectorAll('.f').forEach((l,i)=>l.setAttribute('stroke-dashoffset',(off+i*53).toFixed(1)));}
-  const F=r.avant,L=Math.min(80,Math.abs(F)*1.9),y0=F>=0?-94:104,s=F>=0?-1:1;$('fl').setAttribute('d',Math.abs(F)<1?'':`M78,${y0}V${y0+s*L}H70L84,${y0+s*(L+18)}L98,${y0+s*L}H90V${y0}Z`);$('fl').setAttribute('fill',F>=0?'var(--good)':'var(--bad)');
+  const F=r.avant,L=Math.min(62,Math.abs(F)*1.9),y0=F>=0?-124:150,s=F>=0?-1:1;$('fl').setAttribute('d',Math.abs(F)<1?'':`M-6,${y0}V${y0+s*L}H-14L0,${y0+s*(L+18)}L14,${y0+s*L}H6V${y0}Z`);$('fl').setAttribute('fill',F>=0?'var(--good)':'var(--bad)');
   const a=W*D2,vx=Math.max(-200,Math.min(200,Math.sin(a)*218)),vy=Math.max(-226,Math.min(240,-Math.cos(a)*218)),de=Math.abs(Math.sin(a))<.5;$('lV').setAttribute('x',vx+(de&&Math.abs(vx)<140?75*(Math.sin(a)<0?-1:1):0));$('lV').setAttribute('y',vy+(Math.cos(a)>0?-2:14)+(de?0:Math.cos(a)>0?-22:22));
-  const q=e.psi;$('lQ').setAttribute('x',(-Math.sin(q)*140).toFixed(1));$('lQ').setAttribute('y',(Math.cos(q)*138+5).toFixed(1));
   const c=Math.cos(th),sn=Math.sin(th),g=th>=0?-1:1,pb=sysn.neutre?LEV.repos*EP+2:LEV.fixe*EP;$('pf').setAttribute('cy',pb);$('lP').setAttribute('x',-g*13);$('lP').setAttribute('y',pb+(sysn.neutre?10:5));$('lP').setAttribute('text-anchor',g<0?'start':'end');
-  $('lL').setAttribute('x',(-sn*112+g*14*Math.abs(c)).toFixed(1));$('lL').setAttribute('y',Math.max(-118,Math.min(144,c*112+(Math.abs(c)<.5?20:4))).toFixed(1));$('lL').setAttribute('text-anchor',g<0?'end':'start');
+  $('lL').setAttribute('x',(-sn*124+g*26*Math.abs(c)).toFixed(1));$('lL').setAttribute('y',Math.max(-118,Math.min(144,c*108+(Math.abs(c)<.5?30:5))).toFixed(1));$('lL').setAttribute('text-anchor',g<0?'end':'start');
   ecrit('lD',nf(Math.abs(e.d/D2),1)+'° '+(Math.abs(e.d)<.05*D2?'':e.d>0?'à gauche':'à droite'));
 }
 function affiche(r){const F=moyF;$('F').innerHTML=nf(Math.abs(F))+'<small> N vers '+(F>=-.5?"l'avant":"l'arrière")+'</small>';$('F').style.color=F<-2?'var(--bad)':F>2?'var(--good)':'';
   const reste=Math.max(0,(moyR-F)*vb),seul=Math.max(0,moyS*vb);
-  $('bil').innerHTML=vb<1?'&nbsp;':`À ${nf(vb*3.6)} km/h, elle fournit <b>${nf(Math.max(0,F*vb))} W</b>, soit <b>${moyR>1?nf(Math.max(0,100*F/moyR)):'–'} %</b> de la force nécessaire.<br>Il te reste <b>${nf(reste)} W</b> à fournir, contre <b>${nf(seul)} W</b> au vélo seul.`;
-  const d=F<-4?"L'aile retient le vélo.":reste<seul-4?"Tu pédales moins qu'au vélo seul.":reste>seul+4?"Tu pédales plus qu'au vélo seul.":"Tu pédales autant qu'au vélo seul.";if(d!==dit){dit=d;ecrit('dit',vb<1?'':d);}$('dit').style.color=F<-4||reste>seul+4?'var(--bad)':reste<seul-4?'var(--good)':'';
-  ecrit('mA','incidence '+nf(Math.abs(r.a/D2))+'°');ecrit('mY','effort de côté '+nf(Math.abs(r.cote))+' N');ecrit('mV','vent apparent '+nf(r.V*3.6)+' km/h');
+  $('bil').innerHTML=vb<1?'&nbsp;':`À ${nf(vb*3.6)} km/h, elles fournissent <b>${nf(Math.max(0,F*vb))} W</b>, soit <b>${moyR>1?nf(Math.max(0,100*F/moyR)):'–'} %</b> de la force nécessaire.<br>Il te reste <b>${nf(reste)} W</b> à fournir, contre <b>${nf(seul)} W</b> au vélo seul.`;
+  const d=F<-4?"Les ailes retiennent le vélo.":reste<seul-4?"Tu pédales moins qu'au vélo seul.":reste>seul+4?"Tu pédales plus qu'au vélo seul.":"Tu pédales autant qu'au vélo seul.";if(d!==dit){dit=d;ecrit('dit',vb<1?'':d);}$('dit').style.color=F<-4||reste>seul+4?'var(--bad)':reste<seul-4?'var(--good)':'';
+  ecrit('mA','incidence '+nf(Math.abs(r.a/D2))+'°');ecrit('mY','effort de côté '+nf(Math.abs(r.cote))+' N sur '+LIM);ecrit('mV','vent apparent '+nf(r.V*3.6)+' km/h');
   hist.push(r.avant);if(hist.length>300)hist.shift();const X=i=>(600*(i+300-hist.length)/300).toFixed(1),K=30/Math.max(25,...hist.map(Math.abs)),Y=v=>(32-v*K).toFixed(1),pts=hist.map((v,i)=>X(i)+','+Y(v)),aire=f=>`M${X(0)},32L`+hist.map((v,i)=>X(i)+','+Y(f(v))).join('L')+`L600,32Z`;
   $('trace').innerHTML=`<path d="${aire(v=>Math.max(0,v))}" fill="var(--good)" opacity=".35"/><path d="${aire(v=>Math.min(0,v))}" fill="var(--bad)" opacity=".45"/><path d="M0,32H600" stroke="var(--muted)" vector-effect="non-scaling-stroke"/><path d="M${pts.join('L')}" fill="none" stroke="var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
   if(bouge){bouge=false;$('dir').value=Math.round(tour(phi-H)/D2/5)*5;libelles();}}
-function libelles(){const g=+$('dir').value,b=x=>nf(+$(x).value,1)+'°';ecrit('aireO',+$('aire').value<1.45?'1,43 m²':nf(+$('aire').value,1)+' m²');ecrit('dirO',g===0?'de face':Math.abs(g)===180?'arrière':Math.abs(g)+'°, '+(g>0?'côté vélo':'côté ama'));ecrit('vtO',$('vt').value+' km/h');ecrit('vbO',$('vb').value+' km/h');ecrit('bDO',b('bD'));ecrit('bGO',b('bG'));ecrit('lP',sysn.neutre?'bobine lâchée':'bobine');}
-function lire(ev){if(ev&&ev.isTrusted)auto=0;sysn.neutre=$('neu').checked;sysn.butees=[+$('bD').value,+$('bG').value];const A=+$('aire').value;k=A<1.45?1:A/1.43;
+function libelles(){const g=+$('dir').value;ecrit('dirO',g===0?'de face':Math.abs(g)===180?'arrière':Math.abs(g)+'°, '+(g>0?'de droite':'de gauche'));ecrit('vtO',$('vt').value+' km/h');ecrit('vbO',$('vb').value+' km/h');ecrit('butO',nf(+$('but').value,1)+'°');ecrit('lP',sysn.neutre?'bobine lâchée':'bobine');}
+function lire(ev){if(ev&&ev.isTrusted)auto=0;sysn.neutre=$('neu').checked;sysn.butees=[+$('but').value,+$('but').value];
   pol=POL[+$('cp').value];Vt=$('vt').value*KH/3.6;vb=$('vb').value/3.6;if(ev&&ev.target.id==='dir'){const h=vise()[0];R.phi={a:phi,b:phi+tour($('dir').value*D2-(phi-h)),t0:tps,d:.8,main:1};}
-  const z=Math.sqrt(k);$('a1').setAttribute('d',profil(.55*z,.18,-.11*z,100));$('a2').setAttribute('d',profil(.55*z,.18,-.11*z,EP));$('q1').setAttribute('d',profil(.26*z,.12,-.055*z,100));
-  [['sD',sysn.butees[0],1],['sG',sysn.butees[1],-1]].forEach(([i,g,s])=>{$(i).setAttribute('cx',(s*(-LEV.but*EP*Math.sin(g*D2)-7.4)).toFixed(1));$(i).setAttribute('cy',(LEV.pivot*EP+LEV.but*EP*Math.cos(g*D2)).toFixed(1));});libelles();}
+  [['sD',1],['sG',-1]].forEach(([i,s])=>{$(i).setAttribute('cx',(s*LEV.but*EP).toFixed(1));$(i).setAttribute('cy',(LEV.pivot*EP+7.3+LEV.but*EP*Math.sin(sysn.butees[0]*D2)).toFixed(1));});libelles();}
 document.querySelectorAll('.cote input,.cote select').forEach(i=>i.addEventListener('input',lire));
 document.querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>{auto=0;essai(b.dataset.e);}));
 /* On part d'un régime établi : trente secondes sont calculées d'avance, avec un virage, pour que la courbe ne soit pas vide */
@@ -274,6 +275,6 @@ requestAnimationFrame(image);
 
 <a id="back-to-bike" href="./" style="position:fixed;right:14px;bottom:14px;z-index:9999;padding:6px 12px;border-radius:4px;background:#14222c;color:#f0f3f4;font:500 14px/1.2 'IBM Plex Sans',sans-serif;text-decoration:none;opacity:.88">Retour à la page vélo</a>
 <script>if(window.self!==window.top){var b=document.getElementById("back-to-bike");if(b)b.remove();}</script>
-<!-- lang:licence --><p class="lang-licence">La section Amike et Catamike est sous licence <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">Creative Commons Attribution, Partage dans les mêmes conditions 4.0 (CC BY-SA 4.0)</a>, sauf les plans, les fichiers de découpe et la maquette 3D, sous licence <a href="/bike/construction/CERN-OHL-S-2.0.txt">CERN-OHL-S 2.0</a> ; les photos et citations d’autres auteurs restent à eux. © 2026 jdb666.</p><!-- /lang:licence -->
+<!-- lang:licence --><p class="lang-licence">La section Catabike est sous licence <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">Creative Commons Attribution, Partage dans les mêmes conditions 4.0 (CC BY-SA 4.0)</a>, sauf les plans, les fichiers de découpe et la maquette 3D, sous licence <a href="/bike/construction/CERN-OHL-S-2.0.txt">CERN-OHL-S 2.0</a> ; les photos et citations d’autres auteurs restent à eux. © 2026-2027 jdb666.</p><!-- /lang:licence -->
 </body>
 </html>

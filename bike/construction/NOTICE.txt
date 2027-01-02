@@ -1,7 +1,7 @@
-(CAT)AMIKE : plans, fichiers de découpe et maquette 3D
-(CAT)AMIKE: plans, cutting files and 3D model
+CATABIKE : plans, fichiers de découpe et maquette 3D
+CATABIKE: plans, cutting files and 3D model
 
-Copyright 2026 Jean-David Benamou (jdb666)
+Copyright 2026-2027 Jean-David Benamou (jdb666)
 SPDX-License-Identifier: CERN-OHL-S-2.0
 This source describes Open Hardware and is licensed under the CERN-OHL-S v2 (https://ohwr.org/cern_ohl_s_v2.txt).
 You may redistribute and modify this source and make products using it under the terms of the CERN-OHL-S v2.
@@ -11,20 +11,20 @@ Source location: https://jdb666.github.io/bike/construction.html
 As per CERN-OHL-S v2 section 4, should You produce hardware based on this source, You must where practicable
 maintain the Source Location visible on the product, its packaging or its documentation.
 
-This notice covers every file of the folder bike/construction/ and of dxf-caisson.zip, and the pages
-construction.html (plans and building instructions) and velo-prao-3d.html (3D model), in French and in English.
+This notice covers every file of the folder bike/construction/ and of catabike-dxf.zip, and the pages
+construction.html (plans and building instructions) and catabike-3d.html (3D model), in French and in English.
 The full text of the licence is in CERN-OHL-S-2.0.txt, next to this file.
 
 ---
 
 En français, pour information ; seul le texte de la licence fait foi.
 
-Copyright 2026 Jean-David Benamou (jdb666)
+Copyright 2026-2027 Jean-David Benamou (jdb666)
 
 Ces plans sont du matériel libre, sous licence CERN-OHL-S version 2. Vous pouvez les copier, les modifier et en tirer
 des engins, même pour les vendre, à condition de donner les plans complets, modifications comprises, sous la même
 licence. Ils sont fournis sans aucune garantie. L'adresse des sources, https://jdb666.github.io/bike/construction.html,
 doit rester visible, quand c'est possible, sur l'engin, son emballage ou sa documentation.
 
-Cette notice couvre tous les fichiers du dossier bike/construction/ et de dxf-caisson.zip, et les pages
-construction.html (plans et notice de construction) et velo-prao-3d.html (maquette 3D), en français et en anglais.
+Cette notice couvre tous les fichiers du dossier bike/construction/ et de catabike-dxf.zip, et les pages
+construction.html (plans et notice de construction) et catabike-3d.html (maquette 3D), en français et en anglais.

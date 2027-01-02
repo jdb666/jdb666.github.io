@@ -12,9 +12,9 @@
 <script src="/assets/lang.js" defer></script>
 <!-- /lang:head -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aile autoréglante du vélo</title>
+<title>CATABIKE : ailes autoréglantes</title>
 <link rel="stylesheet" href="vendor/fonts.css">
-<link rel="icon" href="/bike/img/catamike.svg" type="image/svg+xml">
+<link rel="icon" href="/bike/img/catabike.svg" type="image/svg+xml">
 <style>
 :root{
   /* Plan : réglages à gauche, vue de dessus et chiffres clés à droite, puis deux courbes (équilibre, rafale) et les notes ; une colonne au téléphone. */
@@ -89,7 +89,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .fiche{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;gap:12px;scroll-margin-top:16px}
 .fiche h2{font-size:21px}
-.fiche a{color:var(--wind)}
+a{color:var(--wind)}
 .fiche p{margin:0;max-width:78ch}
 .fiche figure{border:0;padding:0;background:none}
 .fiche img{display:block;width:100%;height:auto;background:#fff;border-radius:8px;padding:10px;box-sizing:border-box}
@@ -140,37 +140,37 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <!-- lang:switch --><nav class="lang-switch" aria-label="Langue / Language"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.7" ry="6.4"/><path d="M1.6 8h12.8"/></svg><span class="lang-cur" lang="fr" aria-current="true">FR</span><a class="lang-alt" href="/en/bike/aile.html" hreflang="en" lang="en" title="Read this page in English" aria-label="Read this page in English">EN</a></nav><!-- /lang:switch -->
 <main class="wrap">
   <header>
-    <div class="kicker">AMIKE · module latéral à mât-aile</div>
-    <h1>Aile autoréglante du vélo</h1>
-    <p class="lead">Même principe que les drones à voile Saildrone et le char à voile Greenbird avant eux : l'aile tourne librement sur le mât, et une petite queue portée par un tube règle son incidence. L'équilibre ne dépend pas de la force du vent : l'aile suit seule le vent apparent quand tu accélères ou qu'une rafale tourne. Ce modèle calcule l'incidence obtenue, la stabilité, le contrepoids, la réponse à une rafale et le passage de la queue autour de toi.</p>
+    <div class="kicker">CATABIKE · deux ailes étroites</div>
+    <h1>Ailes autoréglantes</h1>
+    <p class="lead">Même principe que les drones à voile Saildrone et le char à voile Greenbird avant eux : chaque aile tourne librement sur son mât, et une petite queue, portée par un tube, règle son incidence. L'équilibre ne dépend pas de la force du vent : l'aile suit seule le vent apparent quand tu accélères ou qu'une rafale tourne. Ce modèle calcule, pour une des deux ailes, l'incidence obtenue, la stabilité, le contrepoids, la réponse à une rafale et le passage de la queue autour de toi.</p>
   </header>
 
   <div class="top">
     <section class="panel" aria-label="Réglages">
       <div class="grp">
         <div class="kicker">Commande</div>
-        <div class="field"><div class="row"><label for="dl">Angle de la queue</label><output class="val" id="dlO">5,0°</output></div><input type="range" id="dl" min="-15" max="15" step="0.5" value="5"><div class="hint">Ce que donnent les deux butées du levier : 7° ou 5° (voir plus bas). Positif : l'aile porte vers la droite.</div></div>
-        <button type="button" class="btn" id="full">Régler pour 13° d'incidence</button>
+        <div class="field"><div class="row"><label for="dl">Angle de la queue</label><output class="val" id="dlO">5,0°</output></div><input type="range" id="dl" min="-15" max="15" step="0.5" value="5"><div class="hint">Le levier bute à 5° des deux côtés (voir plus bas). Positif : l'aile porte vers la droite.</div></div>
+        <button type="button" class="btn" id="full">Régler pour 11° d'incidence</button>
       </div>
       <div class="grp">
         <div class="kicker">Géométrie</div>
-        <div class="field"><div class="row"><label for="h">Position du pivot</label><output class="val" id="hO">20 %</output></div><input type="range" id="h" min="10" max="35" step="1" value="20"><div class="hint">En pourcentage de la corde (0,55 m) depuis le bord d'attaque.</div></div>
-        <div class="field"><div class="row"><label for="st">Surface de la queue</label><output class="val" id="stO">0,20 m²</output></div><input type="range" id="st" min="0.05" max="0.40" step="0.01" value="0.20"></div>
-        <div class="field"><div class="row"><label for="lt">Longueur du tube de queue</label><output class="val" id="ltO">1,00 m</output></div><input type="range" id="lt" min="0.4" max="1.6" step="0.05" value="1.0"><div class="hint">Du mât au centre de poussée de la queue.</div></div>
-        <div class="field"><div class="row"><label for="ht">Hauteur de la queue</label><output class="val" id="htO">2,8 m</output></div><input type="range" id="ht" min="0.8" max="3.2" step="0.1" value="2.8"></div>
+        <div class="field"><div class="row"><label for="h">Position du pivot</label><output class="val" id="hO">20 %</output></div><input type="range" id="h" min="10" max="35" step="1" value="20"><div class="hint">En pourcentage de la corde (0,30 m) depuis le bord d'attaque.</div></div>
+        <div class="field"><div class="row"><label for="st">Surface de la queue</label><output class="val" id="stO">0,105 m²</output></div><input type="range" id="st" min="0.03" max="0.2" step="0.005" value="0.105"></div>
+        <div class="field"><div class="row"><label for="lt">Longueur du tube de queue</label><output class="val" id="ltO">0,55 m</output></div><input type="range" id="lt" min="0.3" max="1" step="0.05" value="0.55"><div class="hint">Du mât au centre de poussée de la queue.</div></div>
+        <div class="field"><div class="row"><label for="ht">Hauteur du bas de la queue</label><output class="val" id="htO">2,5 m</output></div><input type="range" id="ht" min="0.8" max="2.6" step="0.1" value="2.5"></div>
         <div class="field"><div class="row"><label for="ep">Déviation de l'air par l'aile, à la queue</label><output class="val" id="epO">0,45</output></div><input type="range" id="ep" min="0" max="0.7" step="0.05" value="0.45"><div class="hint">0 si la queue est hors du sillage, vers 0,5 derrière le milieu de l'aile.</div></div>
       </div>
       <div class="grp">
         <div class="kicker">Masses</div>
-        <div class="field"><div class="row"><label for="mw">Masse de l'aile</label><output class="val" id="mwO">3,0 kg</output></div><input type="range" id="mw" min="1.5" max="6" step="0.1" value="3.0"></div>
-        <div class="field"><div class="row"><label for="mt">Queue, ses deux bras et ses cordelettes</label><output class="val" id="mtO">0,47 kg</output></div><input type="range" id="mt" min="0.2" max="1.2" step="0.01" value="0.47"></div>
-        <div class="field"><div class="row"><label for="dc">Bras du contrepoids</label><output class="val" id="dcO">0,70 m</output></div><input type="range" id="dc" min="0.15" max="0.7" step="0.05" value="0.7"><div class="hint">Devant le mât. Tube de queue compté à 0,25 kg/m.</div></div>
+        <div class="field"><div class="row"><label for="mw">Masse de l'aile</label><output class="val" id="mwO">1,35 kg</output></div><input type="range" id="mw" min="0.6" max="3" step="0.05" value="1.35"></div>
+        <div class="field"><div class="row"><label for="mt">Queue, ses deux bras et ses cordelettes</label><output class="val" id="mtO">0,15 kg</output></div><input type="range" id="mt" min="0.05" max="0.5" step="0.01" value="0.15"></div>
+        <div class="field"><div class="row"><label for="dc">Bras du contrepoids</label><output class="val" id="dcO">0,40 m</output></div><input type="range" id="dc" min="0.15" max="0.6" step="0.05" value="0.4"><div class="hint">Devant le mât. Tube de queue compté à 0,15 kg/m.</div></div>
       </div>
       <div class="grp">
         <div class="kicker">Vent</div>
         <div class="field"><div class="row"><label for="va">Vent apparent</label><output class="val" id="vaO">25 km/h</output></div><input type="range" id="va" min="5" max="45" step="1" value="25"></div>
         <div class="field"><div class="row"><label for="gs">Saut de direction de la rafale</label><output class="val" id="gsO">15°</output></div><input type="range" id="gs" min="5" max="30" step="1" value="15"></div>
-        <div class="field"><div class="row"><label for="dir">Direction du vent apparent (vue de dessus)</label><output class="val" id="dirO">37° gauche</output></div><input type="range" id="dir" min="-180" max="180" step="1" value="37"><div class="hint">Positif : le vent vient de gauche, côté module. Négatif : de droite.</div></div>
+        <div class="field"><div class="row"><label for="dir">Direction du vent apparent (vue de dessus)</label><output class="val" id="dirO">30° gauche</output></div><input type="range" id="dir" min="-180" max="180" step="1" value="30"><div class="hint">Positif : le vent vient de gauche. Négatif : de droite.</div></div>
       </div>
     </section>
 
@@ -187,8 +187,8 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
         <div class="cell"><div class="k">Passage de la queue</div><div class="n" id="rP">–</div><span class="pill" id="rP2"></span></div>
       </div>
       <div class="scheme">
-        <svg id="scheme" viewBox="0 0 330 360" role="img" aria-label="Vue de dessus du vélo, du module, de l'aile, du tube de queue et du contrepoids"></svg>
-        <p class="cap">Vue de dessus, vélo vers le haut. Tiretés : cercle balayé par la queue quand l'aile tourne, et zone du cycliste.</p>
+        <svg id="scheme" viewBox="0 0 330 360" role="img" aria-label="Vue de dessus du vélo, des deux coques, des deux ailes, de leurs queues et de leurs contrepoids"></svg>
+        <p class="cap">Vue de dessus, vélo vers le haut. Tiretés : cercles balayés par les queues quand les ailes tournent, et zone du cycliste.</p>
       </div>
     </div>
   <section class="charts" aria-label="Courbes">
@@ -206,28 +206,26 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 
   <section class="fiche" id="queue" aria-labelledby="queue-t">
     <h2 id="queue-t">La queue&nbsp;: un levier, un sandow, deux butées</h2>
-    <p>L'angle de la queue se règle une fois pour toutes. Son sens, non&nbsp;: quand le vent change de côté, la queue doit se braquer de l'autre côté, sinon l'aile pousse vers l'arrière. Sur une route de campagne, cela arrive sans arrêt&nbsp;; un anneau de sandow le fait à la place du cycliste.</p>
+    <p>L'angle de la queue se règle une fois pour toutes. Son sens, non&nbsp;: quand le vent change de côté, la queue doit se braquer de l'autre côté, sinon l'aile pousse vers l'arrière. Sur une route de campagne, cela arrive sans arrêt&nbsp;; sur chaque aile, un anneau de sandow le fait à la place du cycliste.</p>
     <figure>
-      <img src="/bike/construction/levier-queue.png" alt="Le levier de la queue. De côté, à l'échelle : sous le plateau de l'aile, le levier, son axe à 26 cm derrière le mât, sa goupille et ses butées ; l'anneau de sandow entoure le mât, la goupille et la bobine, posée sur le caisson à 17,5 cm derrière le mât. Vu de dessus, quatre situations : vent du côté du vélo, queue à 7° ; vent du côté de l'ama, queue à 5° dans l'autre sens ; cordon lâché, levier et queue dans l'axe ; vélo retourné, l'autre cordon tiré." width="2000" height="2160">
-      <p class="cap">Le pied de l'aile, puis quatre situations vues de dessus. Le <a href="queue.html">schéma animé</a> fait virer le vélo et tourner le vent&nbsp;; la <a href="velo-prao-3d.html">maquette 3D</a> montre le levier en volume.</p>
+      <img src="/bike/construction/pied-aile.png" alt="Le pied d'une aile, au-dessus de la coque : le mât sort du pont ; derrière lui, une bobine tenue par un cordon, puis le levier de la queue, en forme de T. Un anneau de sandow entoure le mât, la bobine et le bout du levier." width="1600" height="915">
+      <p class="cap">Le pied d'une aile, coupée au-dessus de la coque pour montrer le levier. Le <a href="queue.html">schéma animé</a> fait virer le vélo et tourner le vent&nbsp;; la <a href="catabike-3d.html">maquette 3D</a> montre le levier en volume, avec le bouton «&nbsp;Pied de l'aile&nbsp;».</p>
     </figure>
-    <p><strong>Le levier.</strong> Il pivote sous le plateau de l'aile et tourne avec elle. L'anneau de sandow entoure le mât, une goupille au bout du levier, et une bobine posée sur le caisson, derrière le mât. Quand l'aile passe d'un côté du vélo à l'autre, le sandow tire la goupille vers la bobine, donc de l'autre côté, jusqu'à une butée. Deux cordelettes montent dans l'aile, suivent le balancier et font tourner la queue du même angle. Un virage, une saute de vent ou un tour complet ne changent rien&nbsp;: l'anneau glisse autour du mât, et rien ne s'enroule.</p>
-    <p><strong>Les deux butées.</strong> C'est tout ce qu'il y a à régler. Le vent vient du côté du vélo&nbsp;: 7° de queue, 9° d'incidence&nbsp;; l'aile pousse vers l'ama, qui tient jusqu'à 274&nbsp;N. Il vient du côté de l'ama&nbsp;: 5° et 6°, car l'ama se soulève dès 61&nbsp;N.</p>
-    <p><strong>Le neutre.</strong> Un cordon, pris dans un taquet coinceur au guidon, tient la bobine à sa place. Un geste le libère&nbsp;: à l'arrêt, dans un village, au croisement d'un camion. La bobine revient alors contre le mât, le sandow remet le levier et la queue dans l'axe, et l'aile suit le vent sans pousser. Il en va de même si le cordon casse. Pour repartir, on retire à la main 14&nbsp;cm de cordon, avec 1,6&nbsp;kg d'effort au plus.</p>
-    <p><strong>Quand on retourne le vélo.</strong> L'ama passe de l'autre côté du vélo, et la queue doit braquer à l'inverse. Il y a donc une bobine et un cordon pour chaque sens de marche. On coince au guidon le cordon du sens où l'on roule, et l'on échange les deux butées. Réglées à 6° des deux côtés, elles n'auraient plus à être échangées&nbsp;: la vitesse serait la même, mais, par 20&nbsp;km/h de vent venu de l'ama, les pointes d'effort latéral monteraient d'environ 5&nbsp;N.</p>
+    <p><strong>Le levier.</strong> Il pivote sous l'aile, à 16,5&nbsp;cm derrière le mât, et tourne avec elle. L'anneau de sandow entoure le mât, une goupille au bout du levier, et une bobine posée sur la coque, 10,5&nbsp;cm derrière le mât. Quand l'aile passe d'un côté à l'autre, le sandow tire la goupille vers la bobine, donc de l'autre côté, jusqu'à une butée. Deux cordelettes montent dans l'aile, suivent le tube de queue et font tourner la queue du même angle. Un virage, une saute de vent ou un tour complet ne changent rien&nbsp;: l'anneau glisse autour du mât, et rien ne s'enroule.</p>
+    <p><strong>Les deux butées.</strong> C'est tout ce qu'il y a à régler&nbsp;: 5° des deux côtés, car l'engin est pareil à gauche et à droite. L'aile se tient alors entre 7 et 12° d'incidence dès que le vent apparent dépasse 25&nbsp;km/h. Par vent plus faible, le sandow, qui tire aussi un peu sur l'aile, la braque davantage.</p>
+    <p><strong>Le neutre.</strong> Un cordon, pris dans un taquet coinceur au guidon, tient les deux bobines à leur place. Un geste le libère&nbsp;: à l'arrêt, dans un village, au croisement d'un camion. Les bobines reviennent contre les mâts, les sandows remettent les leviers et les queues dans l'axe, et les ailes suivent le vent sans pousser. Il en va de même si le cordon casse. Pour repartir, on retire à la main 8&nbsp;cm de cordon, avec 3&nbsp;kg d'effort au plus.</p>
     <div class="tab"><table>
-      <thead><tr><th>Vent, à 10&nbsp;m du sol</th><th>10&nbsp;km/h</th><th>15&nbsp;km/h</th><th>20&nbsp;km/h</th><th>25&nbsp;km/h</th><th>30&nbsp;km/h</th></tr></thead>
+      <thead><tr><th>Vent, à 10&nbsp;m du sol</th><th>10&nbsp;km/h</th><th>15&nbsp;km/h</th><th>20&nbsp;km/h</th><th>25&nbsp;km/h</th><th>30&nbsp;km/h</th><th>40&nbsp;km/h</th></tr></thead>
       <tbody>
-      <tr><td>Vélo seul</td><td>21,7</td><td>21,2</td><td>20,5</td><td>19,6</td><td>18,3</td></tr>
-      <tr><td>AMIKE, l'ancienne came</td><td>19,2 à 19,8</td><td>19,4 à 20,4</td><td>19,4 à 20,9</td><td>19,1 à 21,2</td><td>18,7 à 21,0</td></tr>
-      <tr class="on"><td>AMIKE, le levier, 7° et 5°</td><td>19,5 à 19,8</td><td>19,6 à 20,4</td><td>19,8 à 20,9</td><td>19,9 à 21,1</td><td>19,5 à 20,8</td></tr>
-      <tr><td>Le même, avec une aile de 2&nbsp;m², à l'étude</td><td>19,9 à 20,3</td><td>20,4 à 21,5</td><td>21,0 à 22,2</td><td>21,4 à 22,6</td><td>21,2 à 22,5</td></tr>
-      <tr><td>Le même, avec une aile de 2,5&nbsp;m², à l'étude</td><td>20,3 à 20,7</td><td>21,2 à 22,3</td><td>21,9 à 23,1</td><td>22,4 à 23,6</td><td>22,4 à 23,6</td></tr>
+      <tr><td>Vélo seul</td><td>21,7</td><td>21,2</td><td>20,5</td><td>19,6</td><td>18,3</td><td>16,4</td></tr>
+      <tr class="on"><td>CATABIKE, le levier, 5°</td><td>20,9 à 21,2</td><td>21,6 à 22,2</td><td>22,1 à 22,9</td><td>22,3 à 23,1</td><td>22,0 à 22,8</td><td>21,1 à 21,9</td></tr>
+      <tr><td>Le même, avec une queue commandée par un servomoteur</td><td>21,2 à 21,3</td><td>22,0 à 22,2</td><td>22,7 à 22,9</td><td>23,1 à 23,3</td><td>23,1</td><td>22,2 à 22,3</td></tr>
+      <tr><td>AMIKE, la version d'avant</td><td>19,5 à 19,8</td><td>19,6 à 20,4</td><td>19,8 à 20,9</td><td>19,9 à 21,1</td><td>19,5 à 20,8</td><td>–</td></tr>
       </tbody>
     </table></div>
-    <p class="cap">Vitesse moyenne, en km/h, sur toutes les directions de route, à plat, en rase campagne, dans un air agité, 100&nbsp;W aux pédales&nbsp;; 93&nbsp;kg et 0,50&nbsp;m² de SCx pour le vélo et le cycliste, 122&nbsp;kg et 0,74&nbsp;m² avec AMIKE. Premier chiffre&nbsp;: centre de poussée de l'aile au quart de la corde, comme plus haut. Second&nbsp;: profils calculés en air agité, centre de poussée entre 18 et 22&nbsp;% de la corde. Calculé, pas mesuré&nbsp;; l'air dérangé par le cycliste n'est pas compté.</p>
-    <p>Avec son aile de 1,43&nbsp;m², AMIKE rattrape donc le vélo seul entre 18 et 24&nbsp;km/h de vent, et entre 17 et 22 si l'on garde l'ama sous le vent. Par 30&nbsp;km/h, il gagne de 20 à 38&nbsp;minutes sur 100&nbsp;km. Par vent faible, il coûte plus qu'il ne rapporte&nbsp;: sans vent, à 25&nbsp;km/h, il faut environ 200&nbsp;W, contre 135 au vélo seul. Une aile de 2&nbsp;m² le rattraperait entre 14 et 18&nbsp;km/h de vent, une de 2,5&nbsp;m² entre 12 et 15. Mais agrandir l'aile ne suffit pas&nbsp;: avec 2&nbsp;m², quand le vent vient de l'ama, celui-ci se lèverait dès 10&nbsp;km/h de vent environ, au lieu de 20, à moins d'ajouter une dizaine de kilos de lest. Mieux vaut d'abord réduire la traînée du caisson&nbsp;: c'est elle qui coûte le plus. En côte, les 29&nbsp;kg de plus coûtent environ trois quarts d'heure par 1&nbsp;000&nbsp;m montés, à 100&nbsp;W. Ces chiffres ont changé le 1er&nbsp;janvier 2027&nbsp;: ils comptent désormais les rafales.</p>
-    <p>Les rafales comptent aussi de côté. Par 20&nbsp;km/h de vent venu de l'ama, l'effort latéral dépasse 59 à 67&nbsp;N pendant 1&nbsp;% du temps, contre 65 à 74 avec la came&nbsp;: l'ama, qui se soulève dès 61&nbsp;N, peut donc se lever un instant, et la petite roue du bord opposé prend le relais. Au-delà de 20&nbsp;km/h, de ce côté, on prend un ris. Ce qui empêche l'aile de se vriller entre la queue, en haut, et son pied&nbsp;: <a href="/bike/construction.html#torsion">la toile, fermée et tendue</a>. Les pièces, leurs cotes et le réglage du levier&nbsp;: <a href="/bike/construction.html#levier">la construction</a>.</p>
+    <p class="cap">Vitesse moyenne, en km/h, sur toutes les directions de route, à plat, en rase campagne, dans un air agité, 100&nbsp;W aux pédales&nbsp;; 93&nbsp;kg et 0,50&nbsp;m² de SCx pour le vélo et le cycliste, 114&nbsp;kg et 0,60&nbsp;m² avec CATABIKE. Premier chiffre&nbsp;: centre de poussée de l'aile au quart de la corde, comme plus haut. Second&nbsp;: profils calculés en air agité, centre de poussée entre 19 et 23&nbsp;% de la corde. Calculé, pas mesuré&nbsp;; l'air dérangé par le cycliste n'est pas compté.</p>
+    <p>CATABIKE rattrape donc le vélo seul entre 12 et 13&nbsp;km/h de vent. Par 20&nbsp;km/h, il gagne de 21 à 30&nbsp;minutes sur 100&nbsp;km&nbsp;; par 30&nbsp;km/h, environ une heure. Par vent faible, il coûte plus qu'il ne rapporte&nbsp;: sans vent, à 25&nbsp;km/h, il faut environ 170&nbsp;W, contre 135 au vélo seul. Tout dépend de sa traînée, qui reste à mesurer&nbsp;: au plus bas de l'estimation, il rattrape le vélo seul dès 10 ou 11&nbsp;km/h de vent&nbsp;; au plus haut, il en faut 15 à 18. En côte, les 21&nbsp;kg de plus coûtent environ 34&nbsp;minutes par 1&nbsp;000&nbsp;m montés, à 100&nbsp;W. Le servomoteur, lui, gagne peu en vitesse, 1&nbsp;km/h au plus et par grand vent&nbsp;: il fait partie de la <a href="catabike-3d.html#high-tech">version high-tech</a>, pour plus tard.</p>
+    <p>Les rafales comptent aussi de côté. Par 20&nbsp;km/h de vent, l'effort de côté ne dépasse 67 à 72&nbsp;N que pendant 1&nbsp;% du temps&nbsp;; par 30&nbsp;km/h, 105 à 114&nbsp;N&nbsp;; par 40&nbsp;km/h, 150 à 164&nbsp;N, or une roue avant se lève à partir de 160&nbsp;N. Au-dessus de 35&nbsp;km/h de vent annoncé, on met donc les ailes au neutre, où il reste 30 à 40&nbsp;N, ou on les abaisse. Ce qui empêche l'aile de se vriller entre la queue, en haut, et son pied&nbsp;: <a href="/bike/construction.html#torsion">la toile, fermée et tendue</a>. Les pièces, leurs cotes et le réglage du levier&nbsp;: <a href="/bike/construction.html#levier">la construction</a>.</p>
   </section>
 
   <section class="notes" aria-label="Lecture et hypothèses">
@@ -235,19 +233,20 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
       <h2>Ce que montre le modèle</h2>
       <ul>
         <li>L'incidence est fixée par l'angle de la queue, quelle que soit la force du vent : c'est tout l'intérêt. Cet angle peut donc rester fixe ; seul son sens change, et le levier s'en charge.</li>
-        <li>Le pivot en avant du centre de poussée et la queue rendent l'aile stable comme une girouette. Une marge de 5 à 15 % de corde est un bon compromis : trop peu, elle flotte ; trop, il faut beaucoup d'angle de queue.</li>
-        <li>Le contrepoids n'est pas un détail : sans lui, l'accélération latérale d'un virage fait tourner l'aile de plusieurs degrés, voire la fait décrocher.</li>
-        <li>La queue balaie un grand cercle. Quand le vent vient de gauche, côté module, elle passe au-dessus du vélo : monte-la au-dessus de la tête.</li>
-        <li>Le mât va jusqu'en haut. L'aile en toile se réduit et s'abaisse mât debout ; avec l'aile en modules enfilés, on sort le mât pour en ajouter ou en retirer. Rien ne s'ajoute à ce qui tourne, ni au contrepoids.</li>
+        <li>Le pivot en avant du centre de poussée et la queue rendent l'aile stable comme une girouette. Une marge de 10 à 20 % de corde est un bon compromis : trop peu, elle flotte ; trop, il faut beaucoup d'angle de queue.</li>
+        <li>Le pivot est à 20 % de la corde. À 27 %, comme sur un premier dessin, l'aile reste bloquée du mauvais côté dans 4 changements de bord calculés sur 18, dès que la butée dépasse 5°.</li>
+        <li>Le contrepoids n'est pas un détail : sans lui, l'accélération d'un virage fait tourner l'aile de plusieurs degrés.</li>
+        <li>La queue balaie un cercle de 68 cm de rayon, à 2,50 m du sol : elle passe au-dessus du cycliste. L'aile, elle, tourne dans un cercle de 24 cm, et passe à 8 cm du bout du guidon.</li>
+        <li>À surface égale, deux ailes étroites poussent 5 à 13 % de plus qu'une seule aile large. La barre qui relie les têtes de mât ne les fait pas pousser davantage, mais elle divise par deux leur débattement.</li>
       </ul>
     </div>
     <div>
       <h2>Hypothèses</h2>
       <ul>
-        <li>Mât-aile 0,55 × 2,6 m (allongement 4,7), profil symétrique, centre de poussée au quart avant de la corde, CL maxi 1,1. Centre de gravité de l'aile à 42 % de la corde.</li>
-        <li>Queue d'allongement 3, CL maxi 1,0, réglée d'un bloc par rapport à l'aile. Déviation du sillage prise comme une fraction fixe de l'incidence.</li>
-        <li>Mouvement de lacet seul, mât vertical. Amortissement dû à la queue seulement, ce qui le sous-estime un peu.</li>
-        <li>Le mât de l'aile est à gauche du vélo, à 0,84 m de son axe et au milieu de la longueur du caisson ; une fois le vélo retourné, il est à droite.</li>
+        <li>Une aile de 0,30 × 2,45 m ; sa voisine la gêne un peu, et on compte un allongement de 6,6 au lieu de 8,2. Profil symétrique de 18 %, centre de poussée au quart avant de la corde, CL maxi 1,05. Centre de gravité de l'aile à 42 % de la corde.</li>
+        <li>Queue de 17 × 62 cm, CL maxi 1,0, réglée d'un bloc par rapport à l'aile. Déviation du sillage prise comme une fraction fixe de l'incidence.</li>
+        <li>Mouvement de lacet seul, mât vertical. Amortissement dû à la queue seulement, ce qui le sous-estime un peu. Le sandow n'est pas compté ici ; le <a href="queue.html">schéma animé</a> le compte.</li>
+        <li>Les mâts sont à 0,60 m de part et d'autre du vélo, à 1,00 m devant l'axe de sa roue arrière.</li>
         <li>Masse de l'aile et des pièces à ajuster après pesée. C'est un premier dimensionnement, pas un plan.</li>
       </ul>
     </div>
@@ -256,7 +255,7 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 
 <script id="model">
 var WS=(function(){
-  var RHO=1.225,C=0.55,B=2.6,SW=C*B,ARW=B/C,CD0=0.022,EO=0.85,CLM=1.1,ART=3,CLMT=1.0;
+  var RHO=1.225,C=0.30,B=2.45,SW=C*B,ARW=6.6,CD0=0.032,EO=0.85,CLM=1.05,ART=3.65,CLMT=1.0; /* une aile ; ARW compte la gêne de sa voisine */
   function slope(ar){return 2*Math.PI*ar/(2+Math.sqrt(ar*ar+4));}
   var AW=slope(ARW),KI=1/(Math.PI*EO*ARW),AT=slope(ART),AS=CLM/AW,AST=CLMT/AT;
   function wing(a){var s=a<0?-1:1,x=Math.abs(a),CL,CD,cp,st=false;
@@ -264,10 +263,10 @@ var WS=(function(){
     return {CN:s*(CL*Math.cos(x)+CD*Math.sin(x)),CL:s*CL,cp:cp,stall:st};}
   function tail(a){var s=a<0?-1:1,x=Math.abs(a);if(AT*x<=CLMT)return s*AT*x*Math.cos(x);return s*1.2*Math.sin(x);}
   function derived(p){var ct=Math.sqrt(p.St/ART),xcg=0.42;
-    var aft=p.mw*(xcg-p.h)*C+p.mb*p.lt*p.lt/2+p.mt*p.lt,mcw=Math.max(0,aft/p.dcw);
-    var I=p.mw*(Math.pow(0.28*C,2)+Math.pow((xcg-p.h)*C,2))+p.mb*p.lt*p.lt*p.lt/3+p.mt*p.lt*p.lt+mcw*p.dcw*p.dcw;
+    var aft=p.mw*(xcg-p.h)*C+p.mb*(p.lt*p.lt-p.dcw*p.dcw)/2+p.mt*p.lt,mcw=Math.max(0,aft/p.dcw);
+    var I=p.mw*(Math.pow(0.28*C,2)+Math.pow((xcg-p.h)*C,2))+p.mb*(Math.pow(p.lt,3)+Math.pow(p.dcw,3))/3+p.mt*p.lt*p.lt+mcw*p.dcw*p.dcw;
     var K=SW*AW*(0.25-p.h)*C+p.St*AT*(1-p.eps)*p.lt,SM=K/(SW*AW*C),G=K>0?p.St*AT*p.lt/K:0;
-    return {ct:ct,bt:p.St/ct,aft:aft,mcw:mcw,mtot:p.mw+p.mt+p.mb*p.lt+mcw,I:I,K:K,SM:SM,G:G,rtip:p.lt+0.75*ct};}
+    return {ct:ct,bt:p.St/ct,aft:aft,mcw:mcw,mtot:p.mw+p.mt+p.mb*(p.lt+p.dcw)+mcw,I:I,K:K,SM:SM,G:G,rtip:p.lt+0.78*ct};}
   function moment(p,a,rate,Va){var w=wing(a),at=(1-p.eps)*a-p.delta-(Va>0.1?rate*p.lt/Va:0);return SW*w.CN*(w.cp-p.h)*C+p.St*tail(at)*p.lt;}
   function tailAlpha(p,a){return (1-p.eps)*a-p.delta;}
   function equilibrium(p){var f=function(a){return moment(p,a,0,1);},d=derived(p),guess=d.K>0?d.G*p.delta:0,best=null;
@@ -296,10 +295,11 @@ var WS=(function(){
   var $=function(id){return document.getElementById(id);},D=180/Math.PI;
   var nf0=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1}),nf2=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
   function r0(x){var v=Math.round(x);return v===0?0:v;}
-  var st={dl:5,h:20,st:0.20,lt:1.0,ht:2.8,ep:0.45,mw:3.0,mt:0.47,dc:0.7,va:25,gs:15,dir:37};
-  function P(){return {h:st.h/100,St:st.st,lt:st.lt,eps:st.ep,mw:st.mw,mt:st.mt,mb:0.25,dcw:st.dc,delta:st.dl/D,ht:st.ht};}
-  function labels(){$('dlO').textContent=nf1.format(st.dl)+'°';$('hO').textContent=st.h+' %';$('stO').textContent=nf2.format(st.st)+' m²';$('ltO').textContent=nf2.format(st.lt)+' m';
-    $('htO').textContent=nf1.format(st.ht)+' m';$('epO').textContent=nf2.format(st.ep);$('mwO').textContent=nf1.format(st.mw)+' kg';$('mtO').textContent=nf2.format(st.mt)+' kg';$('dcO').textContent=nf2.format(st.dc)+' m';
+  var st={dl:5,h:20,st:0.105,lt:0.55,ht:2.5,ep:0.45,mw:1.35,mt:0.15,dc:0.4,va:25,gs:15,dir:30};
+  var nf3=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:3,maximumFractionDigits:3});
+  function P(){return {h:st.h/100,St:st.st,lt:st.lt,eps:st.ep,mw:st.mw,mt:st.mt,mb:0.15,dcw:st.dc,delta:st.dl/D,ht:st.ht};}
+  function labels(){$('dlO').textContent=nf1.format(st.dl)+'°';$('hO').textContent=st.h+' %';$('stO').textContent=nf3.format(st.st)+' m²';$('ltO').textContent=nf2.format(st.lt)+' m';
+    $('htO').textContent=nf1.format(st.ht)+' m';$('epO').textContent=nf2.format(st.ep);$('mwO').textContent=nf2.format(st.mw)+' kg';$('mtO').textContent=nf2.format(st.mt)+' kg';$('dcO').textContent=nf2.format(st.dc)+' m';
     $('vaO').textContent=st.va+' km/h';$('gsO').textContent=st.gs+'°';$('dirO').textContent=st.dir===0?'de face':Math.abs(st.dir)===180?'arrière':Math.abs(st.dir)+'° '+(st.dir>0?'gauche':'droite');}
   function pill(el,txt,cls){el.textContent=txt;el.className='pill '+cls;}
 
@@ -327,31 +327,31 @@ var WS=(function(){
     return pts.concat(pts.slice().reverse().map(function(p){return [p[0],-p[1]];}));})();
   function foilPath(cx,cy,ux,uy,chord,piv,thick){var d='';FOIL.forEach(function(q,i){var a=(piv-q[0])*chord,b=q[1]*chord*(thick||1),X=cx+a*ux-b*uy,Y=cy+a*uy+b*ux;d+=(i?'L':'M')+X.toFixed(1)+','+Y.toFixed(1);});return d+'Z';}
 
+  /* CATABIKE vu de dessus : deux coques, le bras, l'arceau et les roues ; cx, axe du vélo ; cy, axe de la roue arrière ; K, pixels par mètre */
+  function engin(cx,cy,K){
+    var hb=function(x){return Math.max(0.0015,x>0.95?0.065*(1-Math.pow((x-0.95)/0.45,2.2)):0.065*(1-Math.pow((0.95-x)/1.25,3.5)));};
+    var P=function(x,w){return (cx+w*K).toFixed(1)+','+(cy-x*K).toFixed(1);},s='',roue=function(x,w,l,e){return '<rect class="s-wheel" x="'+(cx+(w-e/2)*K).toFixed(1)+'" y="'+(cy-(x+l/2)*K).toFixed(1)+'" width="'+(e*K).toFixed(1)+'" height="'+(l*K).toFixed(1)+'" rx="'+(e*K/2).toFixed(1)+'"/>';};
+    [[0.91,0.765],[0.11,0]].forEach(function(q){s+='<path class="s-case" d="M'+P(q[0],-0.55)+'L'+P(q[0],0.55)+'L'+P(q[1],0.55)+'L'+P(q[1],-0.55)+'Z"/>';});
+    [-1,1].forEach(function(q){var d='',i,x;for(i=0;i<=20;i++){x=-0.3+0.085*i;d+=(i?'L':'M')+P(x,q*0.6-hb(x));}for(i=20;i>=0;i--){x=-0.3+0.085*i;d+='L'+P(x,q*0.6+hb(x));}s+=roue(1.06,q*0.6,0.4,0.05)+'<path class="s-case" d="'+d+'Z"/>';});
+    return s+roue(0,0,0.69,0.05)+'<line class="s-bike" x1="'+cx+'" y1="'+(cy-0.92*K).toFixed(1)+'" x2="'+cx+'" y2="'+cy+'"/><line class="s-bike" x1="'+(cx-0.3*K).toFixed(1)+'" y1="'+(cy-0.86*K).toFixed(1)+'" x2="'+(cx+0.3*K).toFixed(1)+'" y2="'+(cy-0.86*K).toFixed(1)+'"/><ellipse class="s-rider" cx="'+cx+'" cy="'+(cy-0.34*K).toFixed(1)+'" rx="'+(0.16*K).toFixed(1)+'" ry="'+(0.21*K).toFixed(1)+'"/>';}
   function drawScheme(p,d,a0){
-    var S=80,bx=248,yR=214,yF=yR-1.1*S,mx=bx-S*0.84,my=yR-S*0.5985,s='';
-    var head=1.9,zone={x0:bx-0.3*S,x1:bx+0.3*S,y0:yR-1.35*S,y1:yR+0.1*S};
-    var reach=Math.max(0,zone.x0-mx)/S<d.rtip,low=st.ht<head,bad=reach&&low;
-    /* caisson symétrique d'avant en arrière, mât au milieu : plaque haute de la maquette 3D */
-    s+='<path class="s-case" d="'+[[0.7,-0.4],[1.1,-0.225],[1.1,0.225],[0.645,0.58],[0.235,0.9],[-0.235,0.9],[-0.645,0.58],[-1.1,0.225],[-1.1,-0.225],[-0.7,-0.4]].map(function(q,i){return (i?'L':'M')+(bx-q[1]*S).toFixed(1)+','+(my-q[0]*S).toFixed(1);}).join('')+'Z"/>';
+    var S=105,bx=165,yR=285,my=yR-S,s='',ms=[-0.6,0.6];
+    var head=1.9,zone={x0:bx-0.3*S,x1:bx+0.3*S,y0:yR-1.05*S,y1:yR+0.1*S},reach=d.rtip>0.3,bad=reach&&st.ht<head;
+    s+=engin(bx,yR,S);
     s+='<rect class="'+(bad?'s-zonebad':'s-zone')+'" x="'+zone.x0+'" y="'+zone.y0+'" width="'+(zone.x1-zone.x0)+'" height="'+(zone.y1-zone.y0)+'" rx="6"/>';
-    s+='<text class="s-txt" x="'+(zone.x1+4)+'" y="'+(zone.y0+12)+'" text-anchor="start">cycliste</text>';
-    s+='<rect class="s-wheel" x="'+(bx-5)+'" y="'+(yF-23)+'" width="10" height="46" rx="5"/><rect class="s-wheel" x="'+(bx-5)+'" y="'+(yR-23)+'" width="10" height="46" rx="5"/>';
-    s+='<line class="s-bike" x1="'+bx+'" y1="'+yF+'" x2="'+bx+'" y2="'+yR+'"/><line class="s-bike" x1="'+(bx-15)+'" y1="'+(yF+12)+'" x2="'+(bx+15)+'" y2="'+(yF+12)+'"/><ellipse class="s-rider" cx="'+bx+'" cy="'+(yR-34)+'" rx="15" ry="20"/>';
-    s+='<rect class="s-wheel" x="'+(bx-0.68*S-4)+'" y="'+(my-16)+'" width="8" height="32" rx="4"/>';
-    s+='<circle class="'+(bad?'s-sweepbad':'s-sweep')+'" cx="'+mx+'" cy="'+my+'" r="'+(d.rtip*S).toFixed(1)+'"/>';
-    var b=st.dir*Math.PI/180,sg=st.dir>=0?1:-1,al=a0==null?0:a0,th=b-sg*Math.abs(al);
-    var ux=-Math.sin(th),uy=-Math.cos(th);
-    var tx=mx-ux*p.lt*S,ty=my-uy*p.lt*S;s+='<line class="s-boom" x1="'+mx+'" y1="'+my+'" x2="'+tx.toFixed(1)+'" y2="'+ty.toFixed(1)+'"/>';
-    var dt=-sg*p.delta,tux=ux*Math.cos(dt)-uy*Math.sin(dt),tuy=ux*Math.sin(dt)+uy*Math.cos(dt);
-    s+='<path class="s-tail" d="'+foilPath(tx,ty,tux,tuy,d.ct*S,0.21,0.7)+'"/>';
-    var cwx=mx+ux*p.dcw*S,cwy=my+uy*p.dcw*S;s+='<line class="s-boom" x1="'+mx+'" y1="'+my+'" x2="'+cwx.toFixed(1)+'" y2="'+cwy.toFixed(1)+'"/><circle class="s-cw" cx="'+cwx.toFixed(1)+'" cy="'+cwy.toFixed(1)+'" r="'+(4+Math.min(5,d.mcw)).toFixed(1)+'"/>';
-    s+='<path class="s-wing" d="'+foilPath(mx,my,ux,uy,WS.C*S,p.h)+'"/>';
-    s+='<circle cx="'+mx+'" cy="'+my+'" r="3" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>';
-    var wx=-Math.sin(b),wy=-Math.cos(b),ix=58,iy=62;
-    s+='<circle cx="'+ix+'" cy="'+iy+'" r="34" fill="none" stroke="var(--line)"/>'+arrow(ix+wx*34,iy+wy*34,ix-wx*26,iy-wy*26,'s-wind',2.6);
-    s+='<text class="s-wtxt" x="'+ix+'" y="'+(iy+50)+'" text-anchor="middle">vent apparent</text>';
-    s+='<text class="s-txt" x="'+(cwx+8).toFixed(1)+'" y="'+(cwy-8).toFixed(1)+'">contrepoids</text><text class="s-atxt halo" x="'+(tx+(tx>mx?10:-10)).toFixed(1)+'" y="'+(ty+4).toFixed(1)+'" text-anchor="'+(tx>mx?'start':'end')+'">queue</text>';
-    s+='<text class="s-txt" x="'+bx+'" y="14" text-anchor="middle">avant</text>'+arrow(bx,34,bx,20,'s-wind',1.2).replace(/s-wind/g,'s-boom');
+    s+='<text class="s-txt" x="'+(bx+0.75*S)+'" y="'+(yR-20)+'" text-anchor="start">cycliste</text><line class="s-boom" stroke-width="1" x1="'+(bx+0.73*S)+'" y1="'+(yR-24)+'" x2="'+(zone.x1+1)+'" y2="'+(yR-34)+'"/>';
+    var b=st.dir*Math.PI/180,sg=st.dir>=0?1:-1,al=a0==null?0:a0,th=b-sg*Math.abs(al),ux=-Math.sin(th),uy=-Math.cos(th),dt=-sg*p.delta,tux=ux*Math.cos(dt)-uy*Math.sin(dt),tuy=ux*Math.sin(dt)+uy*Math.cos(dt);
+    ms.forEach(function(w){s+='<circle class="'+(bad?'s-sweepbad':'s-sweep')+'" cx="'+(bx+w*S)+'" cy="'+my+'" r="'+(d.rtip*S).toFixed(1)+'"/>';});
+    ms.forEach(function(w){var mx=bx+w*S,tx=mx-ux*p.lt*S,ty=my-uy*p.lt*S,cwx=mx+ux*p.dcw*S,cwy=my+uy*p.dcw*S;
+      s+='<line class="s-boom" x1="'+cwx.toFixed(1)+'" y1="'+cwy.toFixed(1)+'" x2="'+tx.toFixed(1)+'" y2="'+ty.toFixed(1)+'"/><path class="s-tail" d="'+foilPath(tx,ty,tux,tuy,d.ct*S,0.22,0.7)+'"/><circle class="s-cw" cx="'+cwx.toFixed(1)+'" cy="'+cwy.toFixed(1)+'" r="'+(3+Math.min(5,3*d.mcw)).toFixed(1)+'"/>';
+      s+='<path class="s-wing" d="'+foilPath(mx,my,ux,uy,WS.C*S,p.h)+'"/><circle cx="'+mx+'" cy="'+my+'" r="2.4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>';});
+    var wx=-Math.sin(b),wy=-Math.cos(b),ix=44,iy=46;
+    s+='<circle cx="'+ix+'" cy="'+iy+'" r="30" fill="none" stroke="var(--line)"/>'+arrow(ix+wx*30,iy+wy*30,ix-wx*23,iy-wy*23,'s-wind',2.6);
+    s+='<text class="s-wtxt" x="'+(ix+38)+'" y="'+(iy-16)+'">vent apparent</text>';
+    /* étiquettes sur l'aile dont la queue est la plus à l'extérieur */
+    var o=ux>0?-0.6:0.6,mo=bx+o*S,tx=mo-ux*p.lt*S,ty=my-uy*p.lt*S,cx=mo+ux*p.dcw*S,cy=my+uy*p.dcw*S,k=o>0?1:-1;
+    s+='<text class="s-atxt halo" x="'+(tx-ux*0.28*S).toFixed(1)+'" y="'+(ty-uy*0.28*S+4).toFixed(1)+'" text-anchor="middle">queue</text><text class="s-txt halo" x="'+(cx+k*9).toFixed(1)+'" y="'+(cy-7).toFixed(1)+'" text-anchor="'+(k>0?'start':'end')+'">contrepoids</text>';
+    s+='<text class="s-txt" x="'+bx+'" y="'+(yR-1.72*S)+'" text-anchor="middle">avant</text>'+arrow(bx,yR-1.42*S,bx,yR-1.64*S,'s-wind',1.2).replace(/s-wind/g,'s-boom');
     $('scheme').innerHTML=s;
     return {bad:bad,reach:reach};
   }
@@ -360,10 +360,10 @@ var WS=(function(){
     labels();var p=P(),d=WS.derived(p),a0=WS.equilibrium(p),va=st.va/3.6,dy=WS.dynamics(p,va),stable=d.K>0;
     if(!stable||a0==null){$('rA').textContent='–';pill($('rA2'),'pas d\'équilibre stable','bad');}
     else{$('rA').innerHTML=nf1.format(a0*D)+'<small>°</small>';var aa=Math.abs(a0);
-      if(aa>WS.AS)pill($('rA2'),'aile décrochée : réduis l\'angle de queue','bad');else if(aa>WS.AS*0.93)pill($('rA2'),'au bord du décrochage','warn');else if(aa>9/D)pill($('rA2'),'pleine puissance','good');else if(aa<1/D)pill($('rA2'),'aile en drapeau','good');else pill($('rA2'),'puissance réduite','good');}
+      if(aa>WS.AS)pill($('rA2'),'aile décrochée : réduis l\'angle de queue','bad');else if(aa>WS.AS*0.93)pill($('rA2'),'au bord du décrochage','warn');else if(aa>6/D)pill($('rA2'),'bonne poussée','good');else if(aa<1/D)pill($('rA2'),'aile en drapeau','good');else pill($('rA2'),'puissance réduite','good');}
     $('rS').innerHTML=nf0.format(r0(d.SM*100))+'<small>% de corde</small>';
     if(!stable)pill($('rS2'),'instable : agrandis la queue ou avance le pivot','bad');else if(d.SM<0.04)pill($('rS2'),'stable de justesse','warn');else if(d.SM>0.25)pill($('rS2'),'très stable, peu sensible à la commande','warn');else pill($('rS2'),'stable','good');
-    $('rC').innerHTML=nf1.format(d.mcw)+'<small>kg</small>';$('rC2').textContent='à '+nf2.format(st.dc)+' m devant le mât ; masse qui tourne '+nf1.format(d.mtot)+' kg';
+    $('rC').innerHTML=nf2.format(d.mcw)+'<small>kg</small>';$('rC2').textContent='à '+nf2.format(st.dc)+' m devant le mât ; masse qui tourne '+nf1.format(d.mtot)+' kg';
     if(stable){$('rD').innerHTML=nf2.format(dy.f)+'<small>Hz</small>';$('rD2').textContent='amortissement '+nf2.format(dy.zeta)+' à '+st.va+' km/h de vent apparent'+(dy.zeta<0.3?' : l\'aile oscille':'');}
     else{$('rD').textContent='–';$('rD2').textContent='';}
     var g=stable?WS.gust(p,va,st.gs/D,4):null;
@@ -374,7 +374,7 @@ var WS=(function(){
     else{$('rL').textContent='–';$('rL2').textContent='';}
     var sc=drawScheme(p,d,a0);
     $('rP').innerHTML=nf2.format(d.rtip)+'<small>m de rayon</small>';
-    if(sc.bad)pill($('rP2'),'peut heurter le cycliste : monte la queue au-dessus de 1,9 m','bad');else if(sc.reach)pill($('rP2'),'passe au-dessus du vélo','good');else pill($('rP2'),'reste à l\'écart du vélo','good');
+    if(sc.bad)pill($('rP2'),'peut heurter le cycliste : monte la queue au-dessus de 1,9 m','bad');else if(sc.reach)pill($('rP2'),'passe au-dessus du cycliste','good');else pill($('rP2'),'reste à l\'écart du vélo','good');
     var pts=[],dd;for(dd=-15;dd<=15.0001;dd+=0.25){var pp=P();pp.delta=dd/D;var e=WS.equilibrium(pp);if(e!=null)pts.push([dd,e*D]);}
     var as=WS.AS*D;
     chart($('chA'),{id:'ca',aria:'Incidence selon l\'angle de la queue',x0:-15,x1:15,xs:5,xf:function(t){return nf0.format(t)+'°';},y0:-40,y1:40,ys:10,xlab:'angle de la queue (°)',ylab:'incidence de l\'aile (°)',
@@ -386,7 +386,7 @@ var WS=(function(){
   }
   var pend=false;function schedule(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;render();});}
   ['dl','h','st','lt','ht','ep','mw','mt','dc','va','gs','dir'].forEach(function(id){$(id).addEventListener('input',function(e){st[id]=+e.target.value;schedule();});});
-  $('full').addEventListener('click',function(){var best=null;for(var dd=0;dd<=15;dd+=0.5){var pp=P();pp.delta=dd/D;var e=WS.equilibrium(pp);if(e!=null&&e*D<=13.05&&(best==null||dd>best))best=dd;}
+  $('full').addEventListener('click',function(){var best=null;for(var dd=0;dd<=15;dd+=0.5){var pp=P();pp.delta=dd/D;var e=WS.equilibrium(pp);if(e!=null&&e*D<=11.05&&(best==null||dd>best))best=dd;}
     if(best!=null){st.dl=best;$('dl').value=best;schedule();}});
   render();
 })();
@@ -394,6 +394,6 @@ var WS=(function(){
 
 <a id="back-to-bike" href="./" style="position:fixed;right:14px;bottom:14px;z-index:9999;padding:6px 12px;border-radius:4px;background:#14222c;color:#f0f3f4;font:500 14px/1.2 'IBM Plex Sans',sans-serif;text-decoration:none;opacity:.88">Retour à la page vélo</a>
 <script>if(window.self!==window.top){var b=document.getElementById("back-to-bike");if(b)b.remove();}</script>
-<!-- lang:licence --><p class="lang-licence">La section Amike et Catamike est sous licence <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">Creative Commons Attribution, Partage dans les mêmes conditions 4.0 (CC BY-SA 4.0)</a>, sauf les plans, les fichiers de découpe et la maquette 3D, sous licence <a href="/bike/construction/CERN-OHL-S-2.0.txt">CERN-OHL-S 2.0</a> ; les photos et citations d’autres auteurs restent à eux. © 2026 jdb666.</p><!-- /lang:licence -->
+<!-- lang:licence --><p class="lang-licence">La section Catabike est sous licence <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">Creative Commons Attribution, Partage dans les mêmes conditions 4.0 (CC BY-SA 4.0)</a>, sauf les plans, les fichiers de découpe et la maquette 3D, sous licence <a href="/bike/construction/CERN-OHL-S-2.0.txt">CERN-OHL-S 2.0</a> ; les photos et citations d’autres auteurs restent à eux. © 2026-2027 jdb666.</p><!-- /lang:licence -->
 </body>
 </html>

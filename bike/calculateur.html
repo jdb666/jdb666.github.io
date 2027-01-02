@@ -12,9 +12,9 @@
 <script src="/assets/lang.js" defer></script>
 <!-- /lang:head -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculateur vélo à mât-aile</title>
+<title>CATABIKE : calculateur de vitesse et de poussée</title>
 <link rel="stylesheet" href="vendor/fonts.css">
-<link rel="icon" href="/bike/img/catamike.svg" type="image/svg+xml">
+<link rel="icon" href="/bike/img/catabike.svg" type="image/svg+xml">
 <style>
 :root{
   /* Plan : réglages à gauche, résultat chiffré et vue de dessus à droite, puis vitesse ou puissance et courbes en pleine largeur ; une colonne au téléphone. */
@@ -49,6 +49,7 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
 h1{font-weight:600;font-size:30px;line-height:1.12;letter-spacing:.1px}
 .lead{margin:8px 0 0;color:var(--muted);max-width:68ch}
 .kicker{font:600 12.5px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+a{color:var(--wind)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap>*,.top>*,.result>*,.charts>*,.notes>*{min-width:0}
 .top{display:grid;grid-template-columns:minmax(270px,320px) minmax(0,1fr);gap:22px;align-items:start}
@@ -157,16 +158,16 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <!-- lang:switch --><nav class="lang-switch" aria-label="Langue / Language"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.7" ry="6.4"/><path d="M1.6 8h12.8"/></svg><span class="lang-cur" lang="fr" aria-current="true">FR</span><a class="lang-alt" href="/en/bike/calculateur.html" hreflang="en" lang="en" title="Read this page in English" aria-label="Read this page in English">EN</a></nav><!-- /lang:switch -->
 <main class="wrap">
   <header>
-    <div class="kicker">AMIKE · module latéral à mât-aile</div>
-    <h1>Calculateur vélo à mât-aile</h1>
-    <p class="lead">Ici, la vitesse n'est pas un réglage : elle sort de l'équilibre entre ce que tu fournis, la poussée de l'aile réglée au mieux et la résistance du vélo. Choisis le vent et ta puissance ; choisis aussi une vitesse, pour lire en watts l'aide que l'aile y apporte.</p>
+    <div class="kicker">CATABIKE · deux ailes étroites</div>
+    <h1>Calculateur de vitesse et de poussée</h1>
+    <p class="lead">Ici, la vitesse n'est pas un réglage : elle sort de l'équilibre entre ce que tu fournis, la poussée des ailes réglées au mieux et la résistance de l'engin. Choisis le vent et ta puissance ; choisis aussi une vitesse, pour lire en watts l'aide que les ailes y apportent.</p>
   </header>
 
   <div class="top">
     <section class="panel" aria-labelledby="h-reg">
       <h2 id="h-reg" class="kicker">Réglages</h2>
       <div class="field">
-        <div class="row"><label for="vt">Vent réel à hauteur d'aile</label><output class="val" id="vtO" for="vt">15 km/h</output></div>
+        <div class="row"><label for="vt">Vent réel à hauteur des ailes</label><output class="val" id="vtO" for="vt">15 km/h</output></div>
         <input type="range" id="vt" min="0" max="40" step="1" value="15">
         <div class="hint" id="vt10">≈ 21 km/h annoncés par la météo (10 m, terrain dégagé)</div>
       </div>
@@ -174,13 +175,6 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
         <div class="row"><label for="ga">Direction du vent par rapport à la route</label><output class="val" id="gaO" for="ga">90°</output></div>
         <input type="range" id="ga" min="0" max="180" step="5" value="90">
         <div class="scale"><span>0° de face</span><span>90° de travers</span><span>180° arrière</span></div>
-      </div>
-      <div class="field">
-        <span class="lbl" id="side-l">Côté d'où vient le vent</span>
-        <div class="seg" role="radiogroup" aria-labelledby="side-l">
-          <button type="button" id="sideL" role="radio" aria-checked="false">De gauche<small>ama au vent</small></button>
-          <button type="button" id="sideR" role="radio" aria-checked="true">De droite<small>ama sous le vent</small></button>
-        </div>
       </div>
       <div class="field">
         <div class="row"><label for="pp">Puissance aux pédales</label><output class="val" id="ppO" for="pp">100 W</output></div>
@@ -197,25 +191,25 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
           <div class="meta"><span class="pill" id="rMode">–</span><span class="s" id="rV2"></span></div>
         </div>
         <div class="cell"><div class="k">Vent apparent</div><div class="n" id="rVa">–</div><div class="s" id="rVa2"></div></div>
-        <div class="cell"><div class="k">Poussée de l'aile</div><div class="n" id="rF">–</div><div class="s" id="rF2"></div></div>
-        <div class="cell"><div class="k">Aide de l'aile</div><div class="n" id="rM">–</div><div class="s" id="rM2"></div></div>
-        <div class="cell"><div class="k">Sans module, mêmes pédales</div><div class="n" id="rN">–</div><div class="s" id="rN2"></div></div>
+        <div class="cell"><div class="k">Poussée des ailes</div><div class="n" id="rF">–</div><div class="s" id="rF2"></div></div>
+        <div class="cell"><div class="k">Aide des ailes</div><div class="n" id="rM">–</div><div class="s" id="rM2"></div></div>
+        <div class="cell"><div class="k">Vélo seul, mêmes pédales</div><div class="n" id="rN">–</div><div class="s" id="rN2"></div></div>
       </div>
       <div class="scheme">
-        <svg id="scheme" viewBox="0 0 300 376" role="img" aria-label="Vue de dessus du vélo, du module et de l'aile au réglage choisi"></svg>
-        <p class="cap">Vue de dessus au réglage choisi, vélo vers le haut, aile tournée comme elle le serait vraiment. Triangle : vent réel (gris) + vent dû à ta vitesse (tirets) = vent apparent (bleu).</p>
+        <svg id="scheme" viewBox="0 0 300 376" role="img" aria-label="Vue de dessus du vélo, des deux coques et des deux ailes au réglage choisi"></svg>
+        <p class="cap">Vue de dessus au réglage choisi, vélo vers le haut, ailes tournées comme elles le seraient vraiment. Triangle : vent réel (gris) + vent dû à ta vitesse (tirets) = vent apparent (bleu).</p>
       </div>
     </section>
   </div>
 
   <section aria-labelledby="h-mot">
     <h2 id="h-mot">Vitesse ou puissance</h2>
-    <p class="sub">Deux lectures, pour le vent et les pédales ci-dessus. L'aide, c'est ce qu'AMIKE t'épargne par rapport à un vélo sans module, à la même vitesse, son poids et sa traînée déduits ; négative, il coûte plus qu'il ne rapporte. Clique une ligne pour l'afficher.</p>
+    <p class="sub">Deux lectures, pour le vent et les pédales ci-dessus. L'aide, c'est ce que CATABIKE t'épargne par rapport au vélo seul, à la même vitesse, son poids et sa traînée déduits ; négative, il coûte plus qu'il ne rapporte. Clique une ligne pour l'afficher.</p>
     <div class="tscroll">
       <table>
-        <thead><tr><th>Lecture</th><th class="num">Vitesse</th><th class="num">Vent apparent</th><th class="num">Poussée</th><th class="num">À fournir</th><th class="num">Vélo sans module</th><th class="num">Aide</th></tr></thead>
+        <thead><tr><th>Lecture</th><th class="num">Vitesse</th><th class="num">Vent apparent</th><th class="num">Poussée</th><th class="num">À fournir</th><th class="num">Vélo seul</th><th class="num">Aide</th></tr></thead>
         <tbody>
-          <tr class="opt" data-mode="off"><td><label class="optname"><input type="radio" name="mode" value="off" checked><span><b>Avec tes pédales</b><span class="s">La vitesse que tu tiens, l'aile aidant.</span></span></label></td><td class="num" id="t-off-v"></td><td class="num" id="t-off-a"></td><td class="num" id="t-off-f"></td><td class="num" id="t-off-p"></td><td class="num" id="t-off-n"></td><td class="num" id="t-off-m"></td></tr>
+          <tr class="opt" data-mode="off"><td><label class="optname"><input type="radio" name="mode" value="off" checked><span><b>Avec tes pédales</b><span class="s">La vitesse que tu tiens, les ailes aidant.</span></span></label></td><td class="num" id="t-off-v"></td><td class="num" id="t-off-a"></td><td class="num" id="t-off-f"></td><td class="num" id="t-off-p"></td><td class="num" id="t-off-n"></td><td class="num" id="t-off-m"></td></tr>
           <tr class="opt" data-mode="set"><td><label class="optname"><input type="radio" name="mode" value="set"><span><b>À la vitesse choisie</b><span class="s">La puissance qu'il faut fournir pour la tenir.</span></span></label>
             <div class="vc"><input type="range" id="vs" min="2" max="50" step="0.5" value="25" aria-label="Vitesse choisie"><output class="val" id="vsO" for="vs">25 km/h</output></div><span class="s" id="t-set-x"></span></td>
             <td class="num" id="t-set-v"></td><td class="num" id="t-set-a"></td><td class="num" id="t-set-f"></td><td class="num" id="t-set-p"></td><td class="num" id="t-set-n"></td><td class="num" id="t-set-m"></td></tr>
@@ -226,13 +220,13 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 
   <section class="charts" aria-label="Courbes selon la vitesse du vélo">
     <figure>
-      <figcaption>Puissance à fournir selon la vitesse<span>Avec l'aile réglée au mieux à chaque vitesse. Là où la courbe croise ta ligne de pédales, c'est ta vitesse.</span></figcaption>
-      <div class="legend"><span><i style="border-color:var(--wind)"></i>avec module</span><span><i style="border-color:var(--muted);border-top-style:dashed"></i>vélo sans module</span><span><i style="border-color:var(--ink);border-top-style:dotted"></i>tes pédales</span><span><i style="border-color:var(--good)"></i>aide de l'aile</span></div>
+      <figcaption>Puissance à fournir selon la vitesse<span>Avec les ailes réglées au mieux à chaque vitesse. Là où la courbe croise ta ligne de pédales, c'est ta vitesse.</span></figcaption>
+      <div class="legend"><span><i style="border-color:var(--wind)"></i>avec CATABIKE</span><span><i style="border-color:var(--muted);border-top-style:dashed"></i>vélo seul</span><span><i style="border-color:var(--ink);border-top-style:dotted"></i>tes pédales</span><span><i style="border-color:var(--good)"></i>aide des ailes</span></div>
       <div class="chart" id="chP"></div>
     </figure>
     <figure>
-      <figcaption>Poussée de l'aile selon la vitesse<span>Ce que l'aile pousse vers l'avant quand tu roules à cette vitesse, quelle que soit la façon dont tu la tiens.</span></figcaption>
-      <div class="legend"><span><i style="border-color:var(--accent)"></i>poussée de l'aile</span><span>limite d'effort latéral : 274 N ama sous le vent, 61 N au vent</span></div>
+      <figcaption>Poussée des ailes selon la vitesse<span>Ce que les ailes poussent vers l'avant quand tu roules à cette vitesse, quelle que soit la façon dont tu la tiens.</span></figcaption>
+      <div class="legend"><span><i style="border-color:var(--accent)"></i>poussée des ailes</span><span>limite d'effort de côté : 160 N, des deux bords</span></div>
       <div class="chart" id="chF"></div>
     </figure>
   </section>
@@ -241,24 +235,24 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
     <div>
       <h2>Comment lire</h2>
       <ul>
-        <li>L'écart entre la courbe grise et la bleue, c'est l'aide de l'aile à cette vitesse. Là où la bleue passe au-dessus, sans vent ou contre le vent, AMIKE coûte plus qu'il ne rapporte.</li>
-        <li>Sous zéro, l'aile pousse plus que tout ce qui freine : on accélère, on freine ou on prend un ris.</li>
+        <li>L'écart entre la courbe grise et la bleue, c'est l'aide des ailes à cette vitesse. Là où la bleue passe au-dessus, sans vent ou contre le vent, CATABIKE coûte plus qu'il ne rapporte.</li>
+        <li>Sous zéro, les ailes poussent plus que tout ce qui freine : on accélère, on freine, ou l'on met les ailes au neutre.</li>
         <li>Vent de travers : accélérer coûte peu, car le vent apparent qui monte paie une bonne part de la traînée en plus. La courbe bleue monte bien moins vite que la grise.</li>
-        <li>Vent arrière : rouler plus vite que le vent fait passer le vent apparent sur l'avant. L'aile se met alors en drapeau et le module ne fait que peser.</li>
+        <li>Vent arrière : rouler plus vite que le vent fait passer le vent apparent sur l'avant. Les ailes se mettent alors en drapeau, et il ne reste que le poids.</li>
         <li>La poussée maxi n'est pas le meilleur réglage : ce qui compte, c'est la puissance que tu dois fournir à la vitesse que tu veux.</li>
       </ul>
     </div>
     <div>
       <h2>Hypothèses du modèle</h2>
       <ul>
-        <li>Mât-aile 0,55 × 2,6 m (1,43 m², allongement 4,7), CL maxi 1,1, CD ≈ 1,2 en travers, incidence optimale à chaque vitesse. Le levier de la queue ne donne qu'un angle de chaque côté, et fait un peu moins bien : en moyenne 1,5 km/h de moins par 20 km/h de vent.</li>
-        <li>Effort latéral limité à 274 N ama sous le vent, 61 N au vent : c'est l'ama qui retient le véhicule, sa roue à 0,68 m du vélo, 3 kg de lest au fond du coffre ; avec 5 litres d'eau en plus, 74 N au vent. Au-delà de 61 N, l'ama se lève et la petite roue du bord opposé prend le relais, jusqu'à 170 N environ : elle est là par sécurité, et permettrait au besoin de continuer ainsi ; le calculateur n'en tient pas compte. L'aile a son centre de poussée à 1,86 m du sol. L'ama est à gauche du vélo ; une fois le vélo retourné, il est à droite : il faut alors échanger vent de gauche et vent de droite.</li>
-        <li>Vélo, cycliste et AMIKE : 122 kg (vélo et cycliste 93 kg ; AMIKE environ 29 kg : caisson, pied de mât et cordages 11, aile, queue et contrepoids 5, roue d'ama, sa fourche, son sandow et son frein 3, attache du vélo 3,5, lest 3, mât 1,5, petite roue et sa jambe 1,6), Crr 0,0055, SCx 0,74 m². Vélo seul : 93 kg, Crr 0,005, SCx 0,50 m².</li>
-        <li>Traînée d'AMIKE : 0,24 m² de SCx, soit environ 50 W à 25 km/h sans vent. Le caisson en fait 0,15, d'après un calcul 3D de l'air, avec les bouts fins retenus le 27 décembre 2026. Les deux arceaux et la roue d'ama, oubliés jusqu'au 30 décembre, ajoutent 0,07, et la petite roue 0,02 : ces deux chiffres sont estimés d'après leur surface de face.</li>
-        <li>L'air dérangé par le cycliste n'est pas compté. D'après le même calcul, par vent apparent à 40° de l'avant, il ajoute 12 % à la poussée de l'aile ama sous le vent et en retire 16 % ama au vent ; au-delà d'environ 50°, il en retire des deux côtés.</li>
-        <li>Pas d'assistance électrique : AMIKE n'en prévoit pas depuis le 27 décembre 2026, soit 11 kg de moins. Celle d'un vélo qui en a déjà une s'arrête à 25 km/h. Une piste, pour plus tard : un demi-mètre carré de cellules solaires sur le dessus du caisson, 120 W en plein soleil, et un moteur qui recharge au freinage. D'après un premier calcul, ombre de l'aile et du cycliste comprise, elles donneraient environ 370 Wh un jour moyen de juillet à Quimper, 50 en décembre ; le freinage, bien moins.</li>
-        <li>Aile debout. Repliée, verrouillée dans l'axe, elle ne se règle plus sur le vent : en air calme, elle traîne comme en drapeau, 1,1 N ; par vent de travers, c'est une plaque qui pousse de côté.</li>
-        <li>Vent régulier à hauteur d'aile, route plate, ni rafales ni abri : les chiffres sont optimistes.</li>
+        <li>Deux ailes de 0,30 × 2,45 m, soit 1,47 m², CL maxi 1,05, CD ≈ 1,2 en travers, incidence optimale à chaque vitesse. Chacune gêne un peu l'autre : on compte un allongement de 6,6 au lieu de 8,2. Le levier de la queue ne donne qu'un angle, et fait moins bien : avec des rafales, 1,5 à 2,3 km/h de moins en moyenne par 20 km/h de vent annoncé.</li>
+        <li>Effort de côté limité à 160 N, des deux bords : au-delà, une roue avant se lève. Les ailes ont leur centre de poussée à 1,87 m du sol, et les roues avant sont à 1,20 m l'une de l'autre.</li>
+        <li>Vélo, cycliste et CATABIKE : 114 kg (vélo et cycliste 93 kg ; CATABIKE environ 21 kg, roue avant du vélo déduite : châssis 9,4, roues avant et direction 5,4, ailes, queues et contrepoids 4,2, mâts et barre du haut 2,6, frein et câbles 0,5), Crr 0,0059, SCx 0,60 m². Vélo seul : 93 kg, Crr 0,005, SCx 0,50 m².</li>
+        <li>Traînée de CATABIKE : 0,10 m² de SCx de plus que le vélo seul, entre 0,06 et 0,15, estimée pièce par pièce. Avec le poids, il coûte 34 W à 25 km/h sans vent, entre 26 et 50. C'est le chiffre le plus incertain, et le premier à mesurer.</li>
+        <li>L'air dérangé par le cycliste n'est pas compté.</li>
+        <li>Pas de moteur dans cette version. Si le vélo a déjà une assistance, elle s'arrête à 25 km/h. Une <a href="catabike-3d.html#high-tech">version high-tech</a>, pour plus tard, tient en une liste.</li>
+        <li>Ailes hissées. Au neutre, elles suivent le vent sans pousser et ne traînent presque pas.</li>
+        <li>Vent régulier à hauteur des ailes, route plate, ni rafales ni abri : les chiffres sont optimistes.</li>
       </ul>
     </div>
   </section>
@@ -267,16 +261,16 @@ figcaption span{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--m
 <script id="model">
 /* Modèle physique : fonctions pures, sans DOM. */
 var MODEL=(function(){
-  var RHO=1.225,G=9.81,S=1.43,AR=4.73,CD0=0.022,EO=0.85,CLM=1.1;
+  var RHO=1.225,G=9.81,S=1.47,AR=6.6,CD0=0.032,EO=0.85,CLM=1.05;
   var aL=2*Math.PI*AR/(2+Math.sqrt(AR*AR+4)),kI=1/(Math.PI*EO*AR);
-  var MOD={m:122,crr:0.0055,cda:0.74},NU={m:93,crr:0.005,cda:0.50};
-  var LIM_LEE=274,LIM_WW=61;
+  var MOD={m:114,crr:0.0059,cda:0.60},NU={m:93,crr:0.005,cda:0.50};
+  var LIM_LEE=160,LIM_WW=160; /* la même des deux bords */
   var KH=Math.log(1.86/0.03)/Math.log(10/0.03);
   function polar(a){var sg=a<0?-1:1,x=Math.abs(a),CL=aL*x,CD,stall=false;
     if(CL<=CLM){CD=CD0+kI*CL*CL;}else{stall=true;var CN=1.2*Math.sin(x);CL=CN*Math.cos(x);CD=CD0+CN*Math.sin(x);}
     return {CL:sg*CL,CD:CD,stall:stall};}
   var ALS=[],POL=[];for(var d=-90;d<=90.0001;d+=0.5){ALS.push(d*Math.PI/180);}POL=ALS.map(polar);
-  /* W = {Vt (m/s), gam (rad, 0 = vent de face), side (+1 vent de gauche : ama au vent, -1 vent de droite : ama sous le vent)} ; v en m/s ; module à gauche */
+  /* W = {Vt (m/s), gam (rad, 0 = vent de face), side (+1 vent de gauche, -1 vent de droite : pareil)} ; v en m/s */
   function point(W,v){
     var wx=W.side*W.Vt*Math.sin(W.gam),head=W.Vt*Math.cos(W.gam)+v,wy=-head,Va=Math.hypot(wx,wy);
     var phw=Va>1e-6?Math.atan2(wy,wx):-Math.PI/2,q=0.5*RHO*Va*Va*S,sp=Math.sin(phw),cp=Math.cos(phw),b=null,ib=0;
@@ -338,7 +332,7 @@ var MODEL=(function(){
       $('t-'+m+'-m').textContent=sgnW(o.aide);
     });
     var q=res.rows.set.p.Pm,d=r0(q-st.pp);
-    $('t-set-x').textContent=q<-0.5?'L\'aile pousse trop pour cette vitesse : freine, ou prends un ris.':d>0?'Il manque '+nf0.format(d)+' W à tes pédales.':d<0?'Il te reste '+nf0.format(-d)+' W.':'';
+    $('t-set-x').textContent=q<-0.5?'Les ailes poussent trop pour cette vitesse : freine, ou mets-les au neutre.':d>0?'Il manque '+nf0.format(d)+' W à tes pédales.':d<0?'Il te reste '+nf0.format(-d)+' W.':'';
     document.querySelectorAll('tr.opt').forEach(function(tr){var on=tr.dataset.mode===st.mode;tr.classList.toggle('on',on);tr.querySelector('input').checked=on;});
   }
 
@@ -354,10 +348,10 @@ var MODEL=(function(){
     $('rVa').innerHTML=nf0.format(r0(p.Va*3.6))+'<small>km/h</small>';
     $('rVa2').textContent=p.Va<0.15?'aucun vent ressenti':'vient de '+deg(p.beta)+' de l\'avant';
     $('rF').innerHTML=nf0.format(r0(p.F))+'<small>N</small>';
-    var regime=p.Va<0.15?'pas de vent apparent':wb.stall&&Math.abs(wb.a)>1.05?'aile en travers, effet parachute':Math.abs(wb.a)<0.01?'aile en drapeau':'incidence '+deg(Math.abs(wb.a));
-    $('rF2').textContent=regime+' · latéral '+nf0.format(r0(Math.abs(wb.fx)))+' / '+p.lim+' N';
+    var regime=p.Va<0.15?'pas de vent apparent':wb.stall&&Math.abs(wb.a)>1.05?'ailes en travers, effet parachute':Math.abs(wb.a)<0.01?'ailes en drapeau':'incidence '+deg(Math.abs(wb.a));
+    $('rF2').textContent=regime+' · de côté '+nf0.format(r0(Math.abs(wb.fx)))+' / '+p.lim+' N';
     $('rM').innerHTML=sgnW(o.aide).replace(' W','<small>W</small>');$('rM').style.color=o.aide>0.5?'var(--good)':o.aide<-0.5?'var(--warn)':'';
-    $('rM2').textContent=p.Pm<0.5&&p.Pn<0.5?'rien à fournir, avec ou sans module':'il faut '+watts(Math.max(0,p.Pm))+' au lieu de '+watts(Math.max(0,p.Pn))+' sans module';
+    $('rM2').textContent=p.Pm<0.5&&p.Pn<0.5?'rien à fournir, avec ou sans CATABIKE':'il faut '+watts(Math.max(0,p.Pm))+' au lieu de '+watts(Math.max(0,p.Pn))+' au vélo seul';
     fillNu(o);drawScheme(o);
   }
   function fillNu(o){
@@ -365,7 +359,7 @@ var MODEL=(function(){
     if(A.vNu==null){$('rN').textContent='> 80';$('rN2').textContent='';return;}
     $('rN').innerHTML=kmh(A.vNu)+'<small>km/h</small>';
     if(A.vOff!=null){var d=(A.vOff-A.vNu)*3.6;
-      $('rN2').textContent=Math.abs(d)<0.05?'même vitesse qu\'avec le module':(d>0?'le module fait gagner ':'le module fait perdre ')+nf1.format(Math.abs(d))+' km/h';}
+      $('rN2').textContent=Math.abs(d)<0.05?'même vitesse qu\'avec CATABIKE':(d>0?'CATABIKE fait gagner ':'CATABIKE fait perdre ')+nf1.format(Math.abs(d))+' km/h';}
     else $('rN2').textContent='';
   }
 
@@ -401,7 +395,7 @@ var MODEL=(function(){
     var y0=Math.max(-400,Math.min(-50,Math.floor(mn/50)*50)),y1=Math.min(900,Math.max(250,Math.ceil((st.pp+250)/50)*50));
     var marks=[],gaps=[];
     if(A.vOff!=null&&st.mode!=='off')marks.push({x:A.vOff*3.6,y:st.pp,label:'avec tes pédales',cls:'m-lab2',dy:-10});
-    if(A.vNu!=null)marks.push({x:A.vNu*3.6,y:st.pp,label:'sans module',cls:'m-lab2',dy:18,left:true});
+    if(A.vNu!=null)marks.push({x:A.vNu*3.6,y:st.pp,label:'vélo seul',cls:'m-lab2',dy:18,left:true});
     if(o){var x=o.p.v*3.6;if(Math.abs(o.aide)>=0.5)gaps.push({x:x,ya:o.p.Pn,yb:o.p.Pm,cls:o.aide>0?'gap-good':'gap-warn'});
       marks.push({x:x,y:o.p.Pm,big:true,label:st.mode==='off'?kmh(o.p.v)+' km/h avec tes pédales':(o.aide>=0?'aide de ':'coût de ')+nf0.format(r0(Math.abs(o.aide)))+' W',cls:'m-lab',dy:o.aide>0?20:-12});}
     chart($('chP'),{id:'cp',aria:'Puissance à fournir selon la vitesse',x0:0,x1:60,y0:y0,y1:y1,ystep:niceStep(y1-y0,6),ylab:'puissance (W)',
@@ -409,7 +403,7 @@ var MODEL=(function(){
     var fF=g.map(function(p){return [p.v*3.6,p.F];}),fmax=Math.max.apply(null,fF.map(function(q){return q[1];})),fmin=Math.min.apply(null,fF.map(function(q){return q[1];}));
     var Y1=Math.max(10,Math.ceil(fmax*1.15/5)*5),Y0=Math.min(0,Math.floor(fmin/5)*5),mk=[];
     if(o)mk.push({x:o.p.v*3.6,y:o.p.F,big:true,label:nf0.format(r0(o.p.F))+' N à '+kmh(o.p.v)+' km/h',cls:'m-lab',dy:18});
-    chart($('chF'),{id:'cf',aria:'Poussée de l\'aile selon la vitesse',x0:0,x1:60,y0:Y0,y1:Y1,ystep:niceStep(Y1-Y0,5),ylab:'poussée (N)',
+    chart($('chF'),{id:'cf',aria:'Poussée des ailes selon la vitesse',x0:0,x1:60,y0:Y0,y1:Y1,ystep:niceStep(Y1-Y0,5),ylab:'poussée (N)',
       series:[{pts:fF,cls:'c-F'}],areas:[{pts:fF,cls:'c-area'}],marks:mk});
   }
 
@@ -419,29 +413,30 @@ var MODEL=(function(){
       '<path class="'+cls+'" stroke-width="0" d="M'+x1.toFixed(1)+','+y1.toFixed(1)+'L'+(x1-h*Math.cos(a-0.42)).toFixed(1)+','+(y1-h*Math.sin(a-0.42)).toFixed(1)+'L'+(x1-h*Math.cos(a+0.42)).toFixed(1)+','+(y1-h*Math.sin(a+0.42)).toFixed(1)+'Z"/>';}
   var FOIL=(function(){var pts=[],n=28,c=1,i,x,yt;for(i=0;i<=n;i++){x=(1-Math.cos(Math.PI*i/n))/2;yt=5*0.18*(0.2969*Math.sqrt(x)-0.126*x-0.3516*x*x+0.2843*x*x*x-0.1015*x*x*x*x);pts.push([x,yt]);}
     var up=pts.map(function(p){return [p[0],p[1]];}),lo=pts.slice().reverse().map(function(p){return [p[0],-p[1]];});return up.concat(lo);})();
+  /* CATABIKE vu de dessus : deux coques, le bras, l'arceau et les roues ; cx, axe du vélo ; cy, axe de la roue arrière ; K, pixels par mètre */
+  function engin(cx,cy,K){
+    var hb=function(x){return Math.max(0.0015,x>0.95?0.065*(1-Math.pow((x-0.95)/0.45,2.2)):0.065*(1-Math.pow((0.95-x)/1.25,3.5)));};
+    var P=function(x,w){return (cx+w*K).toFixed(1)+','+(cy-x*K).toFixed(1);},s='',roue=function(x,w,l,e){return '<rect class="s-wheel" x="'+(cx+(w-e/2)*K).toFixed(1)+'" y="'+(cy-(x+l/2)*K).toFixed(1)+'" width="'+(e*K).toFixed(1)+'" height="'+(l*K).toFixed(1)+'" rx="'+(e*K/2).toFixed(1)+'"/>';};
+    [[0.91,0.765],[0.11,0]].forEach(function(q){s+='<path class="s-case" d="M'+P(q[0],-0.55)+'L'+P(q[0],0.55)+'L'+P(q[1],0.55)+'L'+P(q[1],-0.55)+'Z"/>';});
+    [-1,1].forEach(function(q){var d='',i,x;for(i=0;i<=20;i++){x=-0.3+0.085*i;d+=(i?'L':'M')+P(x,q*0.6-hb(x));}for(i=20;i>=0;i--){x=-0.3+0.085*i;d+='L'+P(x,q*0.6+hb(x));}s+=roue(1.06,q*0.6,0.4,0.05)+'<path class="s-case" d="'+d+'Z"/>';});
+    return s+roue(0,0,0.69,0.05)+'<line class="s-bike" x1="'+cx+'" y1="'+(cy-0.92*K).toFixed(1)+'" x2="'+cx+'" y2="'+cy+'"/><line class="s-bike" x1="'+(cx-0.3*K).toFixed(1)+'" y1="'+(cy-0.86*K).toFixed(1)+'" x2="'+(cx+0.3*K).toFixed(1)+'" y2="'+(cy-0.86*K).toFixed(1)+'"/><ellipse class="s-rider" cx="'+cx+'" cy="'+(cy-0.34*K).toFixed(1)+'" rx="'+(0.16*K).toFixed(1)+'" ry="'+(0.21*K).toFixed(1)+'"/>';}
   function drawScheme(o){
     var s='',svg=$('scheme');
-    var bx=196,yF=88,yR=206,mx=108,my=143,ch=50;
-    /* caisson symétrique d'avant en arrière, mât au milieu : plaque haute de la maquette 3D, 105 px par mètre */
-    s+='<path class="s-case" d="'+[[0.7,-0.4],[1.215,-0.175],[1.215,0.175],[0.645,0.58],[0.235,0.9],[-0.235,0.9],[-0.645,0.58],[-1.215,0.175],[-1.215,-0.175],[-0.7,-0.4]].map(function(q,i){return (i?'L':'M')+(bx-q[1]*105).toFixed(1)+','+(my-q[0]*105).toFixed(1);}).join('')+'Z"/>';
-    s+='<text class="s-txt2" x="'+bx+'" y="11" text-anchor="middle">avant</text>'+arrowSVG(bx,54,bx,28,'s-true',1.4);
-    s+='<rect class="s-wheel" x="'+(bx-5)+'" y="'+(yF-24)+'" width="10" height="48" rx="5"/><rect class="s-wheel" x="'+(bx-5)+'" y="'+(yR-24)+'" width="10" height="48" rx="5"/>';
-    s+='<line class="s-bike" x1="'+bx+'" y1="'+yF+'" x2="'+bx+'" y2="'+yR+'"/><line class="s-bike" x1="'+(bx-15)+'" y1="'+(yF+14)+'" x2="'+(bx+15)+'" y2="'+(yF+14)+'"/>';
-    s+='<ellipse class="s-rider" cx="'+bx+'" cy="'+(yF+58)+'" rx="15" ry="22"/>';
-        s+='<rect class="s-wheel" x="'+(bx-75.5)+'" y="'+(my-19)+'" width="8" height="38" rx="4"/>';
-    s+='<text class="s-txt2" x="'+(mx+22)+'" y="'+(my+88)+'" text-anchor="end">module</text>';
+    var bx=150,K=100,cy=226,mx=bx,my=cy-K,ch=0.30*K;
+    s+=engin(bx,cy,K);
+    s+='<text class="s-txt2" x="270" y="342" text-anchor="middle">avant</text>'+arrowSVG(270,328,270,302,'s-true',1.4);
     if(!o){svg.innerHTML=s;return;}
     var p=o.p,wb=p.w;
     if(p.Va>=0.15){
       var psi=p.phw-wb.a,c=Math.cos(psi),sn=Math.sin(psi);
-      var d='';FOIL.forEach(function(q,i){var lx=(q[0]-0.25)*ch,ly=q[1]*ch,X=mx+lx*c-ly*sn,Y=my-(lx*sn+ly*c);d+=(i?'L':'M')+X.toFixed(1)+','+Y.toFixed(1);});
-      s+='<path class="s-wing" d="'+d+'Z"/>';
+      [-0.6,0.6].forEach(function(w){var d='',x0=bx+w*K;FOIL.forEach(function(q,i){var lx=(q[0]-0.20)*ch,ly=q[1]*ch,X=x0+lx*c-ly*sn,Y=my-(lx*sn+ly*c);d+=(i?'L':'M')+X.toFixed(1)+','+Y.toFixed(1);});
+      s+='<path class="s-wing" d="'+d+'Z"/>';});
       var ux=Math.cos(p.phw),uy=-Math.sin(p.phw);
-      s+=arrowSVG(mx-ux*120,my-uy*120,mx-ux*44,my-uy*44,'s-wind',2.6);
+      s+=arrowSVG(mx-ux*120,my-uy*120,mx-ux*26,my-uy*26,'s-wind',2.6);
       var lx2=mx-ux*128,ly2=my-uy*128,anc=ux>0.3?'start':ux<-0.3?'end':'middle';
-      lx2=Math.max(46,Math.min(254,lx2));ly2=Math.max(14,Math.min(292,ly2+(uy>0?-6:12)));
+      lx2=Math.max(46,Math.min(254,lx2));ly2=Math.max(26,Math.min(288,ly2+(uy>0?-6:12)));
       s+='<text class="s-wtxt halo" x="'+lx2.toFixed(1)+'" y="'+ly2.toFixed(1)+'" text-anchor="'+anc+'">vent apparent '+nf0.format(r0(p.Va*3.6))+' km/h</text>';
-    } else {s+='<rect class="s-wing" x="'+(mx-3)+'" y="'+(my-ch*0.25)+'" width="6" height="'+ch+'" rx="3"/><text class="s-txt2" x="'+mx+'" y="'+(my+ch)+'" text-anchor="middle">aucun vent ressenti</text>';}
+    } else {[-0.6,0.6].forEach(function(w){s+='<rect class="s-wing" x="'+(bx+w*K-3)+'" y="'+(my-ch*0.2)+'" width="6" height="'+ch+'" rx="3"/>';});s+='<text class="s-txt2" x="'+mx+'" y="'+(my+ch)+'" text-anchor="middle">aucun vent ressenti</text>';}
     s+='<circle cx="'+mx+'" cy="'+my+'" r="2.6" class="s-tot"/>';
     var k=1.6,cl=function(z){return Math.max(-100,Math.min(100,z));};
     var fyx=cl(wb.fy*k),fxx=cl(wb.fx*k);
@@ -466,14 +461,12 @@ var MODEL=(function(){
   function syncLabels(){
     $('vtO').textContent=st.vt+' km/h';$('gaO').textContent=st.ga+'°';$('ppO').textContent=st.pp+' W';$('vsO').textContent=nf1.format(st.vs)+' km/h';
     $('vt10').textContent=st.vt===0?'air calme':'≈ '+nf0.format(Math.round(st.vt/MODEL.KH))+' km/h annoncés par la météo (10 m, terrain dégagé)';
-    $('sideL').setAttribute('aria-checked',st.side===1?'true':'false');$('sideR').setAttribute('aria-checked',st.side===-1?'true':'false');
+    
   }
   $('vt').addEventListener('input',function(e){st.vt=+e.target.value;syncLabels();schedule();});
   $('ga').addEventListener('input',function(e){st.ga=+e.target.value;syncLabels();schedule();});
   $('pp').addEventListener('input',function(e){st.pp=+e.target.value;syncLabels();schedule();});
   $('vs').addEventListener('input',function(e){st.vs=+e.target.value;st.mode='set';syncLabels();schedule();});
-  $('sideL').addEventListener('click',function(){st.side=1;syncLabels();schedule();});
-  $('sideR').addEventListener('click',function(){st.side=-1;syncLabels();schedule();});
   document.querySelectorAll('tr.opt').forEach(function(tr){tr.addEventListener('click',function(e){if(e.target&&e.target.id==='vs')return;st.mode=tr.dataset.mode;schedule();});});
   document.querySelectorAll('input[name=mode]').forEach(function(r){r.addEventListener('change',function(){st.mode=r.value;schedule();});});
   syncLabels();render();
@@ -482,6 +475,6 @@ var MODEL=(function(){
 
 <a id="back-to-bike" href="./" style="position:fixed;right:14px;bottom:14px;z-index:9999;padding:6px 12px;border-radius:4px;background:#14222c;color:#f0f3f4;font:500 14px/1.2 'IBM Plex Sans',sans-serif;text-decoration:none;opacity:.88">Retour à la page vélo</a>
 <script>if(window.self!==window.top){var b=document.getElementById("back-to-bike");if(b)b.remove();}</script>
-<!-- lang:licence --><p class="lang-licence">La section Amike et Catamike est sous licence <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">Creative Commons Attribution, Partage dans les mêmes conditions 4.0 (CC BY-SA 4.0)</a>, sauf les plans, les fichiers de découpe et la maquette 3D, sous licence <a href="/bike/construction/CERN-OHL-S-2.0.txt">CERN-OHL-S 2.0</a> ; les photos et citations d’autres auteurs restent à eux. © 2026 jdb666.</p><!-- /lang:licence -->
+<!-- lang:licence --><p class="lang-licence">La section Catabike est sous licence <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">Creative Commons Attribution, Partage dans les mêmes conditions 4.0 (CC BY-SA 4.0)</a>, sauf les plans, les fichiers de découpe et la maquette 3D, sous licence <a href="/bike/construction/CERN-OHL-S-2.0.txt">CERN-OHL-S 2.0</a> ; les photos et citations d’autres auteurs restent à eux. © 2026-2027 jdb666.</p><!-- /lang:licence -->
 </body>
 </html>

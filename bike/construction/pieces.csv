@@ -1,0 +1,87 @@
+﻿repère / code;pièce;part;épaisseur mm / thickness mm;panneau / panel;encombrement mm / size mm
+AD;dessus de l’arceau;top of the arch;3;1;1800 x 65
+AN1;nez de l’arceau, dessus;nose of the arch, top;3;2;1446 x 299
+AQ1;queue de l’arceau, dessus;tail of the arch, top;3;2;1504 x 257
+AS;dessous de l’arceau;bottom of the arch;3;2;1605 x 65
+AN2;nez de l’arceau, dessous;nose of the arch, bottom;3;2;1372 x 283
+AQ2;queue de l’arceau, dessous;tail of the arch, bottom;3;2;1426 x 245
+AA1;âme arrière de l’arceau;rear web of the arch;6;3;1262 x 506
+AA2;âme avant de l’arceau;front web of the arch;6;3;1262 x 506
+KPG;pont, coque gauche;deck, left hull;3;1;1710 x 130
+KFG;fond, coque gauche;bottom, left hull;3;1;1728 x 130
+KIG;flanc intérieur, coque gauche;inner side, left hull;3;1;1726 x 141
+KEG;flanc extérieur, coque gauche;outer side, left hull;3;1;1726 x 141
+KC1G;cloison, coque gauche;bulkhead, left hull;6;3;82 x 103
+KC2G;cloison, coque gauche;bulkhead, left hull;6;3;96 x 112
+KC3G;cloison, coque gauche;bulkhead, left hull;6;3;130 x 140
+KC4G;cloison, coque gauche;bulkhead, left hull;6;3;137 x 125
+KC5G;cloison, coque gauche;bulkhead, left hull;6;3;108 x 125
+KPD;pont, coque droite;deck, right hull;3;2;1710 x 130
+KFD;fond, coque droite;bottom, right hull;3;1;1728 x 130
+KID;flanc intérieur, coque droite;inner side, right hull;3;1;1726 x 141
+KED;flanc extérieur, coque droite;outer side, right hull;3;1;1726 x 141
+KC1D;cloison, coque droite;bulkhead, right hull;6;3;82 x 103
+KC2D;cloison, coque droite;bulkhead, right hull;6;3;96 x 112
+KC3D;cloison, coque droite;bulkhead, right hull;6;3;130 x 140
+KC4D;cloison, coque droite;bulkhead, right hull;6;3;125 x 137
+KC5D;cloison, coque droite;bulkhead, right hull;6;3;108 x 125
+BA1;âme arrière du bras;rear web of the cross beam;6;3;1330 x 70
+BA2;âme avant du bras;front web of the cross beam;6;3;1330 x 70
+BS1;dessus du bras;top of the cross beam;6;3;1330 x 70
+BS2;dessous du bras;bottom of the cross beam;6;3;1330 x 70
+BN1;nez du bras, dessus;nose of the cross beam, top;3;1;53 x 1070
+BQ1;queue du bras, dessus;tail of the cross beam, top;3;1;50 x 1070
+BN2;nez du bras, dessous;nose of the cross beam, bottom;3;1;53 x 1070
+BQ2;queue du bras, dessous;tail of the cross beam, bottom;3;1;50 x 1070
+BG1;gabarit du bras;former of the cross beam;3;1;145 x 70
+BG2;gabarit du bras;former of the cross beam;3;1;145 x 70
+BG3;gabarit du bras;former of the cross beam;3;1;145 x 70
+BG4;gabarit du bras;former of the cross beam;3;1;145 x 70
+J1;joue du berceau;cheek of the cradle;6;3;102 x 167
+JS1;joue du bloc de selle;cheek of the seat post block;6;3;63 x 245
+J2;joue du berceau;cheek of the cradle;6;3;167 x 102
+JS2;joue du bloc de selle;cheek of the seat post block;6;3;63 x 245
+EP1;emplanture, pli plein;mast step, full ply;6;3;diam. 96
+EC1;emplanture, pli percé à 33 mm;mast step, ply with a 33 mm hole;6;3;diam. 96
+EM1;renfort du pont au mât, percé à 39 mm;deck ring at the mast, 39 mm hole;6;3;diam. 96
+EP2;emplanture, pli plein;mast step, full ply;6;3;diam. 96
+EC2;emplanture, pli percé à 33 mm;mast step, ply with a 33 mm hole;6;3;diam. 96
+EM2;renfort du pont au mât, percé à 39 mm;deck ring at the mast, 39 mm hole;6;3;diam. 96
+ED1;renfort du tube de direction, percé à 43 mm;head tube ring, 43 mm hole;6;3;diam. 96
+ED2;renfort du tube de direction, percé à 43 mm;head tube ring, 43 mm hole;6;3;diam. 96
+ED3;renfort du tube de direction, percé à 43 mm;head tube ring, 43 mm hole;6;3;diam. 96
+ED4;renfort du tube de direction, percé à 43 mm;head tube ring, 43 mm hole;6;3;diam. 96
+N1;nervure d’aile;wing rib;3;2;296 x 53
+N2;nervure d’aile;wing rib;3;2;296 x 53
+N3;nervure d’aile;wing rib;3;2;296 x 53
+N4;nervure d’aile;wing rib;3;2;296 x 53
+N5;nervure d’aile;wing rib;3;2;296 x 53
+N6;nervure d’aile;wing rib;3;2;296 x 53
+N7;nervure d’aile;wing rib;3;2;296 x 53
+N8;nervure d’aile;wing rib;3;2;296 x 53
+N9;nervure d’aile;wing rib;3;2;296 x 53
+N10;nervure d’aile;wing rib;3;2;296 x 53
+N11;nervure d’aile;wing rib;3;2;296 x 53
+N12;nervure d’aile;wing rib;3;2;296 x 53
+N13;nervure d’aile;wing rib;3;2;296 x 53
+N14;nervure d’aile;wing rib;3;2;296 x 53
+N15;nervure d’aile;wing rib;3;2;296 x 53
+N16;nervure d’aile;wing rib;3;2;296 x 53
+N17;nervure d’aile;wing rib;3;2;296 x 53
+N18;nervure d’aile;wing rib;3;2;296 x 53
+N19;nervure d’aile;wing rib;3;2;296 x 53
+N20;nervure d’aile;wing rib;3;2;296 x 53
+N21;nervure d’aile;wing rib;3;2;296 x 53
+N22;nervure d’aile;wing rib;3;2;296 x 53
+N23;nervure d’aile;wing rib;3;2;296 x 53
+N24;nervure d’aile;wing rib;3;2;296 x 53
+N25;nervure d’aile;wing rib;3;2;296 x 53
+N26;nervure d’aile;wing rib;3;2;296 x 53
+NR1;doublage de nervure;rib doubler;3;2;296 x 53
+NR2;doublage de nervure;rib doubler;3;2;296 x 53
+NR3;doublage de nervure;rib doubler;3;2;296 x 53
+NR4;doublage de nervure;rib doubler;3;2;296 x 53
+NR5;doublage de nervure;rib doubler;3;2;296 x 53
+NR6;doublage de nervure;rib doubler;3;2;296 x 53
+NR7;doublage de nervure;rib doubler;3;2;296 x 53
+NR8;doublage de nervure;rib doubler;3;2;296 x 53
